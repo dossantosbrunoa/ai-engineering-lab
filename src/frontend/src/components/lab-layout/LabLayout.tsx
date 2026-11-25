@@ -3,54 +3,60 @@ import { useTranslation } from 'react-i18next'
 
 /**
  * Every lab passes already-translated content (from its own i18n namespace).
- * The layout owns the order of sections so the educational explanation always
- * appears before the controls, as required by CLAUDE.md.
+ * The layout owns the order of the page so the educational text ("About this lab")
+ * always appears before the controls, as required by CLAUDE.md:
+ * title → subtitle → About this lab (no heading, no card) → Experiment card → Under the hood card.
+ *
+ * All body text (subtitle, About text and the text inside both cards) uses one size, `text-base`.
+ * Only headings and the highlighted value of a summary metric are larger.
  */
 export interface LabLayoutProps {
   title: ReactNode
-  summary?: ReactNode
-  /** "What you will learn": the concept in everyday words, why it matters and a small example. */
-  learn: {
-    concept: ReactNode
-    whyItMatters: ReactNode
-    example: ReactNode
+  /**
+   * One sentence right below the title: the practical question the lab answers, in plain words.
+   * It comes before the About text, so it must not use terms that only the About text explains.
+   */
+  subtitle: ReactNode
+  /**
+   * "About this lab": one continuous text in three parts, shown right after the title with no
+   * heading and no card. The same structure is used by every lab (CLAUDE.md, ADR-003). A string is
+   * rendered as one paragraph; other content (for example a paragraph followed by a bullet list) is
+   * rendered as given.
+   */
+  about: {
+    /** What the concept is, in simple words; alternatives may follow as a bullet list with bold names. */
+    introduction: ReactNode
+    /** Where it is used in the flow of an AI application, explained with a concrete example. */
+    usage: ReactNode
+    /** Conclusion: the trade-off, what to try in this lab and what the lab cannot prove. */
+    conclusion: ReactNode
   }
-  /** "The experiment": the question, what to change, what to observe and what it cannot prove. */
-  experiment: {
-    question: ReactNode
-    whatToChange: ReactNode
-    whatToObserve: ReactNode
-    limitations: ReactNode
-  }
-  input: ReactNode
-  configuration: ReactNode
-  results: ReactNode
+  /** Everything the learner needs to run the experiment: input, settings, results and their states. */
+  experiment: ReactNode
   /** Whether results come from the real implementation or are illustrative. */
   resultKind: 'measured' | 'simulated'
-  /** References to the actual source files that implement the lab. */
+  /** References to the backend source files that implement the lab. */
   underTheHood: ReactNode
-  questions: ReactNode
 }
 
-function LabSection({ title, children, className }: { title: ReactNode; children: ReactNode; className?: string }) {
+/**
+ * A card whose inner text lines up with the body text above it: on medium screens and up the card
+ * extends outward by exactly its padding plus its 1px border. On small screens it stays inside the page
+ * margin so there is no horizontal scroll.
+ */
+function LabCard({ title, children }: { title: ReactNode; children: ReactNode }) {
   const headingId = useId()
 
   return (
-    <section aria-labelledby={headingId} className={`space-y-3 rounded-xl border p-5 ${className ?? ''}`}>
+    <section
+      aria-labelledby={headingId}
+      className="space-y-4 rounded-xl border bg-card p-5 text-base leading-relaxed shadow-sm md:-mx-[calc(1.25rem+1px)]"
+    >
       <h2 id={headingId} className="text-xl font-semibold">
         {title}
       </h2>
       {children}
     </section>
-  )
-}
-
-function Item({ label, children }: { label: ReactNode; children: ReactNode }) {
-  return (
-    <div>
-      <dt className="font-medium">{label}</dt>
-      <dd className="text-muted-foreground">{children}</dd>
-    </div>
   )
 }
 
@@ -61,38 +67,36 @@ export function LabLayout(props: LabLayoutProps) {
     <article className="space-y-6">
       <header className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight">{props.title}</h1>
-        {props.summary ? <p className="text-lg text-muted-foreground">{props.summary}</p> : null}
+        <p className="text-base text-muted-foreground" data-testid="lab-subtitle">
+          {props.subtitle}
+        </p>
       </header>
 
-      <LabSection title={t('labLayout.sections.learn')} className="bg-muted/40">
-        <dl className="space-y-3">
-          <Item label={t('labLayout.learn.concept')}>{props.learn.concept}</Item>
-          <Item label={t('labLayout.learn.whyItMatters')}>{props.learn.whyItMatters}</Item>
-          <Item label={t('labLayout.learn.example')}>{props.learn.example}</Item>
-        </dl>
-      </LabSection>
+      {/* One continuous text (introduction, usage, conclusion) before any control. No visible heading
+          and no card; the accessible name keeps it reachable as a region for screen readers. */}
+      <section
+        aria-label={t('labLayout.sections.about')}
+        className="max-w-4xl space-y-4 text-base leading-relaxed"
+        data-testid="lab-about-text"
+      >
+        {(['introduction', 'usage', 'conclusion'] as const).map((part) => {
+          const content = props.about[part]
+          return (
+            <div key={part} data-about-part={part} className="space-y-2">
+              {typeof content === 'string' ? <p>{content}</p> : content}
+            </div>
+          )
+        })}
+      </section>
 
-      <LabSection title={t('labLayout.sections.experiment')} className="bg-muted/40">
-        <dl className="space-y-3">
-          <Item label={t('labLayout.experiment.question')}>{props.experiment.question}</Item>
-          <Item label={t('labLayout.experiment.whatToChange')}>{props.experiment.whatToChange}</Item>
-          <Item label={t('labLayout.experiment.whatToObserve')}>{props.experiment.whatToObserve}</Item>
-          <Item label={t('labLayout.experiment.limitations')}>{props.experiment.limitations}</Item>
-        </dl>
-      </LabSection>
-
-      <LabSection title={t('labLayout.sections.input')}>{props.input}</LabSection>
-      <LabSection title={t('labLayout.sections.configuration')}>{props.configuration}</LabSection>
-
-      <LabSection title={t('labLayout.sections.results')}>
-        <p className="rounded-md border border-dashed px-3 py-2 text-sm" data-result-kind={props.resultKind}>
+      <LabCard title={t('labLayout.sections.experiment')}>
+        <p className="text-muted-foreground" data-result-kind={props.resultKind}>
           {t(`labLayout.resultKind.${props.resultKind}`)}
         </p>
-        {props.results}
-      </LabSection>
+        {props.experiment}
+      </LabCard>
 
-      <LabSection title={t('labLayout.sections.underTheHood')}>{props.underTheHood}</LabSection>
-      <LabSection title={t('labLayout.sections.questions')}>{props.questions}</LabSection>
+      <LabCard title={t('labLayout.sections.underTheHood')}>{props.underTheHood}</LabCard>
     </article>
   )
 }

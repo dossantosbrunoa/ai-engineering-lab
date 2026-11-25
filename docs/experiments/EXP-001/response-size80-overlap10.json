@@ -1,0 +1,68 @@
+{
+  "strategy": "fixed",
+  "configuration": {
+    "chunkSize": 80,
+    "overlap": 10
+  },
+  "countingUnit": "utf16-code-unit",
+  "chunks": [
+    {
+      "index": 0,
+      "start": 0,
+      "end": 80,
+      "length": 80,
+      "overlapWithPrevious": 0,
+      "endsMidWord": true,
+      "content": "The Order Service processes customer orders. It publishes an event after an orde"
+    },
+    {
+      "index": 1,
+      "start": 70,
+      "end": 150,
+      "length": 80,
+      "overlapWithPrevious": 10,
+      "endsMidWord": true,
+      "content": "er an order is confirmed.\n\nThe Payment Service consumes the event and records th"
+    },
+    {
+      "index": 2,
+      "start": 140,
+      "end": 220,
+      "length": 80,
+      "overlapWithPrevious": 10,
+      "endsMidWord": false,
+      "content": "records the payment result. Failed messages are retried before being moved to a "
+    },
+    {
+      "index": 3,
+      "start": 210,
+      "end": 290,
+      "length": 80,
+      "overlapWithPrevious": 10,
+      "endsMidWord": true,
+      "content": "oved to a dead-letter queue.\n\nEach service owns its PostgreSQL database. OpenTel"
+    },
+    {
+      "index": 4,
+      "start": 280,
+      "end": 354,
+      "length": 74,
+      "overlapWithPrevious": 10,
+      "endsMidWord": false,
+      "content": "e. OpenTelemetry collects traces to help developers investigate failures.\n"
+    }
+  ],
+  "metrics": {
+    "textLength": 354,
+    "chunkCount": 5,
+    "totalChunkLength": 394,
+    "coveredLength": 354,
+    "uncoveredLength": 0,
+    "repeatedLength": 40,
+    "redundancyRatio": 0.11299435028248588,
+    "minChunkLength": 74,
+    "maxChunkLength": 80,
+    "averageChunkLength": 78.8,
+    "midWordCuts": 3
+  }
+}

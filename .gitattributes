@@ -1,0 +1,2 @@
+# Sample texts must have identical character counts on every operating system (LAB-001, ADR-005).
+datasets/** text eol=lf

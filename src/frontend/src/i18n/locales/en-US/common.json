@@ -6,6 +6,16 @@
   "nav": {
     "mainLabel": "Main navigation",
     "home": "Home",
+    "chunking": "Introduction to Chunking",
+    "groups": {
+      "general": "General",
+      "labs": "Labs"
+    },
+    "sidebar": {
+      "toggle": "Collapse or expand the side menu (Ctrl+B)",
+      "title": "Side menu",
+      "description": "Navigation between the pages and labs."
+    },
     "skipToContent": "Skip to main content"
   },
   "language": {
@@ -17,61 +27,22 @@
   },
   "home": {
     "title": "Learn AI Engineering by running real experiments",
-    "intro": "This is a local learning lab for software engineers who are new to AI. Each lab asks one practical question, lets you change the inputs and shows the real output and the code that produced it.",
-    "loop": {
-      "title": "How every lab works",
-      "learn": {
-        "title": "Learn",
-        "description": "Read a short, plain-language explanation of one concept and why it matters."
-      },
-      "build": {
-        "title": "Build",
-        "description": "Run the real implementation with your own input and settings."
-      },
-      "break": {
-        "title": "Break",
-        "description": "Try edge cases and bad settings to see where the idea stops working."
-      },
-      "measure": {
-        "title": "Measure",
-        "description": "Compare actual results, and note what the experiment cannot prove."
-      }
-    },
+    "intro": "This is a local learning lab for software engineers who are new to AI. Each lab explains one concept in a short text, lets you experiment with the real implementation, shows the actual results and points to the backend code that produced them.",
     "labs": {
       "title": "Labs",
-      "description": "Labs are added one at a time. A lab is only marked as available after it is implemented and tested.",
-      "status": {
-        "planned": "Planned",
-        "available": "Available"
-      },
       "items": {
         "chunking": {
-          "title": "LAB-001 — Chunking",
-          "description": "How to split a long text into smaller pieces, and what changes when the pieces overlap."
+          "title": "LAB-001 — Introduction to Chunking",
+          "description": "How to split a long text into smaller pieces in three simple ways, and what changes with each one."
         }
       }
     }
   },
   "labLayout": {
     "sections": {
-      "learn": "What you will learn",
-      "experiment": "The experiment",
-      "input": "Input",
-      "configuration": "Configuration",
-      "results": "Processing and results",
-      "underTheHood": "Under the hood",
-      "questions": "Questions to explore"
-    },
-    "learn": {
-      "concept": "In everyday words",
-      "whyItMatters": "Why it matters",
-      "example": "A small example"
-    },
-    "experiment": {
-      "question": "The question",
-      "whatToChange": "What to change",
-      "whatToObserve": "What to observe",
-      "limitations": "What this experiment cannot prove"
+      "about": "About this lab",
+      "experiment": "Experiment",
+      "underTheHood": "Under the hood"
     },
     "resultKind": {
       "measured": "Real measurement: computed by the actual implementation from your input.",

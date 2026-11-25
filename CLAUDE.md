@@ -15,14 +15,38 @@ Open-source, local-first interactive learning platform for software engineers wh
 - Use relative paths and avoid secrets in the repository. Bind local services to loopback by default.
 
 ## Mandatory educational UI
-Every lab has a visible, short **What you will learn** section explaining the concept in everyday language, why it matters, and a small example; a separate **The experiment** section explains the question, what to change, what to observe, and what the experiment cannot prove. Do not hide these explanations only in README or tooltips. Put them before controls; keep advanced explanations optional. Then show Input, Configuration, Processing/Results, Under the Hood (actual code references), and Questions to explore. Clearly distinguish real measurements from simulations. Results must show actual inputs, intermediate artifacts when relevant, units and limitations. Never imply that one configuration is universally optimal.
+Right below the lab title, every lab shows a **subtitle**: one sentence with the practical question the lab answers, in plain words. It comes before any explanation, so it must not use terms that only the introductory text explains. Then comes a visible introductory text, **About this lab** (pt-BR: "Sobre este lab"), before the controls. It has **no visible heading and is not inside a card** (it keeps "About this lab" only as its accessible name). It is one continuous text of **at most three parts, with no subheadings**:
+1. Introduction: what the concept is, in simple words. Where the lab compares alternatives, list them as bullet points with the name in bold (the same name used by the Configuration controls) and their advantages and disadvantages, simply and directly. Settings that belong to one alternative (for example overlap, which only applies to fixed-size chunking) are explained inside that alternative's bullet, never as alternatives of their own.
+2. Where it is used in the flow of an AI application, explained with a concrete example (for instance, an application that answers questions about a long manual). Say which sources it applies to (such as PDF or Word files) and which later steps, such as storage or retrieval, are covered by later labs instead of explaining them in advance.
+3. Conclusion: the trade-off (no configuration is universally best), what to try in this lab, and what the lab cannot prove.
+
+Do not hide this text only in README or tooltips, and do not add optional or collapsible extra explanations after it. Then show exactly two cards: **Experiment** (pt-BR: "Experimento"), with every element of the experiment (input, settings, run button, results, summary, loading/error/empty states), and **Under the hood**, with references to the actual backend code only. The text inside both cards lines up with the body text. The subtitle, the introductory text, all text inside both cards and the tooltips use one size, the body size; only headings and highlighted metric values are larger. Show settings only when they apply to the selected option (for example chunk size and overlap only for fixed-size chunking). Prefer a visual result over repeating the same data in several views, and put secondary details (per-item data, metric explanations) in tooltips that also open on keyboard focus. Do not show request/response JSON in the UI and do not add "Questions to explore" sections. Clearly distinguish real measurements from simulations. Results must show actual inputs, intermediate artifacts when relevant, units and limitations. Never imply that one configuration is universally optimal.
 
 ## Workflow
-Use /bootstrap-project, /plan-lab, /implement-lab, /review-lab, /run-experiment, and /prepare-release. A lab must have approved acceptance criteria, passing relevant tests, working bilingual interactive UI, translation parity and language-switch tests, accessible beginner explanations, reproduction steps and updated documentation. Record unverified steps explicitly. Read docs/development-workflow.md for sequence. Update actual build/run/test commands in README after bootstrap.
+Follow the sequence in docs/development-workflow.md (the single source for it): /bootstrap-project (once), /plan-lab, /implement-lab, manual evaluation by the maintainer, /refine-lab (repeated until the maintainer accepts the lab), /review-lab (findings go back to /refine-lab), /run-experiment, /prepare-release. Each skill keeps to its own responsibility; the detailed steps live in `.claude/skills/`. Claude Code stays optional for contributors.
+
+A lab is done when it has approved acceptance criteria, passing relevant tests, working bilingual interactive UI, translation parity and language-switch tests, accessible beginner explanations, verified sources, reproduction steps, updated documentation, the maintainer's acceptance and a completed review. Record unverified steps explicitly. Keep the actual build/run/test commands in README up to date.
 
 ## Internationalization (mandatory from v0.1)
 - Use i18next and react-i18next with en-US and pt-BR resources, organized by common and lab namespaces under src/frontend/src/i18n/locales/.
 - On first access detect browser language (Portuguese variants map to pt-BR; English variants to en-US; unsupported languages fall back to en-US). Persist explicit selection in localStorage and provide a visible language selector. Switch without reload or loss of experiment state.
-- Translate all user-facing labels, navigation, accessibility labels, educational sections, experiments, validation/error messages and reflection questions. Never hardcode UI copy. Keep translation keys in parity and update the document lang attribute.
+- Translate all user-facing labels, navigation, accessibility labels, educational sections, experiments and validation/error messages. Never hardcode UI copy. Keep translation keys in parity and update the document lang attribute.
 - Format display numbers and dates using the selected locale. Preserve raw input, code, SQL, JSON, identifiers and measured values. Backend errors should expose stable codes and parameters for frontend localization.
 - Test both locales, persistence, fallback, translation parity and state preservation. English public repository documentation remains the default; include both languages for UI copy in lab specs.
+
+## Laboratory refinement
+After a lab is implemented, the maintainer evaluates its functionality, usability and educational content manually, and /refine-lab processes that feedback (plan, explicit approval, implementation, manual validation), repeating until the maintainer accepts the lab. /refine-lab also fixes /review-lab findings. The detailed refinement steps live only in `.claude/skills/refine-lab/SKILL.md`.
+
+Do not confuse refinement with experiments: experiments (/run-experiment) investigate AI Engineering concepts with a hypothesis and recorded results, not UI, usability or content feedback.
+
+## Technical research and references
+These rules apply to every skill, agent and contributor:
+- Prioritize Microsoft Learn and official Microsoft documentation as primary technical sources.
+- When they are insufficient, use the official documentation of the relevant technology or reputable primary research.
+- Verify that each source actually supports the statement it is cited for. Never invent references or quotes, and never imply that a source was consulted when it was not.
+- Record the sources actually consulted (title, URL, what each one supports, date checked) in the lab specification.
+- Distinguish established concepts from simplified educational implementations and from project decisions.
+- Do not present partial or non-exhaustive classifications as universal or complete.
+- Explain known limitations and trade-offs.
+- Every lab must be understandable without knowledge from later labs. Name later concepts only to say they will be covered later.
+

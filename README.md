@@ -1,14 +1,19 @@
 # AI Engineering Lab
 An open-source, local-first interactive learning platform for software engineers exploring AI systems.
 
-**Status:** foundation only. The application shell (home page, navigation, language selector and the shared lab layout) runs locally. **No labs are runnable yet**; [LAB-001 Chunking](docs/labs/LAB-001-chunking.md) is planned.
+**Status:** pre-release. The application shell and [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) run locally. LAB-001 is implemented, reviewed and **accepted by the maintainer** (2026-11-26); v0.1.0 is prepared but not released yet.
+
+## Labs
+| Lab | Question | Status | URL (local / Docker) |
+|---|---|---|---|
+| [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) | Where should a long document be cut into pieces, and what changes when it is cut differently? Introductory: three simplified strategies (fixed size, paragraphs, sentences), not every chunking strategy. | Accepted | `http://127.0.0.1:5173/labs/chunking` / `http://127.0.0.1:8080/labs/chunking` |
 
 ## Requirements
 | Tool | Version | Used for |
 |---|---|---|
 | .NET SDK | 10.0.402 or a later 10.0 feature band (pinned in `global.json`) | API and backend tests |
 | Node.js | 24 (see `.nvmrc`) with npm 11 | Frontend |
-| Docker Desktop (optional) | Docker Compose v2+ | Running everything with one command |
+| Docker Desktop (optional) | Docker Compose 2.17 or later (needed for `additional_contexts`) | Running everything with one command |
 
 Claude Code is **not** required to build, run or test the project.
 
@@ -35,6 +40,8 @@ docker compose up --build
 ```
 Open `http://127.0.0.1:8080`. Stop with `docker compose down`. Only the web container is published, and only on `127.0.0.1`; the API is reachable through the web container at `/api`.
 
+Sample texts in `datasets/` are bundled into the frontend at build time ([ADR-005](docs/decisions/ADR-005.md)). Compose passes the folder to the frontend build as a named additional context, so `datasets/` stays the only copy.
+
 ## Test and check
 Backend (xUnit):
 ```bash
@@ -59,9 +66,10 @@ The same checks run in GitHub Actions (`.github/workflows/ci.yml`).
 src/backend/AiEngineeringLab.Api      ASP.NET Core Minimal API, one folder per feature under Features/
 src/backend/AiEngineeringLab.Tests    xUnit tests, mirroring the API feature folders
 src/frontend/src/app                  Application shell: routes, navigation, language selector, API status
-src/frontend/src/features             One folder per page or lab (currently: home)
+src/frontend/src/features             One folder per page or lab (home, chunking)
 src/frontend/src/components/lab-layout Shared lab layout with the mandatory educational sections
-src/frontend/src/i18n                 i18next setup and en-US / pt-BR translation files
+src/frontend/src/i18n                 i18next setup and en-US / pt-BR translation files (common + one namespace per lab)
+datasets/                             Sample texts; the single source of truth for lab samples
 ```
 
 ## Learning path

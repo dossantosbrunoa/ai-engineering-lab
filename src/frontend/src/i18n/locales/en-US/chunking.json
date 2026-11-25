@@ -1,0 +1,147 @@
+{
+  "title": "LAB-001 — Introduction to Chunking",
+  "subtitle": "Where should a long document be cut into pieces, and what changes when it is cut differently?",
+  "about": {
+    "introduction": "Chunking is the process of splitting a long text into smaller pieces called chunks. There are many chunking strategies, which can take into account anything from the length of the text to its structure and meaning. In this introductory lab, we will explore three simple strategies:",
+    "strategies": {
+      "fixed": "splits the text into chunks of up to N characters, where N is the Chunk size setting. It is simple, predictable, and produces chunks of similar sizes, but it can split words and sentences in half. In this lab, it is the only strategy that uses overlap, an optional setting that repeats some characters from the end of one chunk at the beginning of the next. Overlap helps keep continuity and context near the split points, at the cost of duplicated text.",
+      "paragraph": "keeps each paragraph the author wrote together (paragraphs are separated by a blank line), but produces chunks of very different sizes, and a long paragraph stays long.",
+      "sentence": "produces smaller chunks than Paragraphs and tries to keep sentences whole, but a sentence on its own can lose the context of its neighbors, and the simple punctuation rule used in this lab can get abbreviations such as \"Dr.\" wrong."
+    },
+    "usage": "Imagine an AI-powered application that needs to answer questions about a manual containing hundreds of pages. Instead of sending the entire manual to the AI model with every question, we can prepare the document in advance by splitting its content into smaller chunks. When someone asks a question, the application can retrieve only the relevant chunks and provide them to the model to help generate an answer. This reduces the amount of information processed and avoids sending unnecessary content. The same principle can be applied to PDF documents, Word files, web pages, and other text sources. In later labs, we will explore how these chunks can be stored, retrieved, and used by AI. For now, our focus is on understanding how different ways of splitting a document can influence this process.",
+    "conclusion": "There is no single way of splitting that works best in every case. Smaller chunks can provide more specific information but may lose context; larger chunks keep more context but may include text that does not matter to the question. In this lab, the sample is already loaded (Load sample restores it). Use the Fixed size strategy to split it into chunks of 80 characters without overlap and then with 20 characters of overlap, and compare Chunks, Repeated characters and Cuts inside words; then try the other strategies.",
+    "scope": "This lab presents the fundamentals of splitting text. Its three strategies are simplified for teaching: sizes are counted in characters, not in tokens, the units AI models use to measure text (tokens are covered in a later lab), and are not tied to the input limit of any model; paragraphs are found only by blank lines, and sentences only by punctuation. More advanced strategies may be explored in later labs, as new concepts are introduced. The lab shows how the text is divided, but it does not measure the quality of an AI's answers: no AI model is used here."
+  },
+  "input": {
+    "label": "Text to split",
+    "help": "Paste any text (up to {{max}} characters), or use the sample.",
+    "length": "Length: {{value}} characters",
+    "loadSample": "Load sample",
+    "clear": "Clear",
+    "sampleSource": "Sample file: {{path}} (English in both languages, so results are comparable)."
+  },
+  "config": {
+    "strategy": {
+      "legend": "Strategy",
+      "options": {
+        "fixed": {
+          "label": "Fixed size"
+        },
+        "paragraph": {
+          "label": "Paragraphs"
+        },
+        "sentence": {
+          "label": "Sentences"
+        }
+      }
+    },
+    "chunkSize": {
+      "label": "Chunk size (characters)",
+      "help": "Whole number from {{min}} to {{max}}."
+    },
+    "overlap": {
+      "label": "Overlap (characters)",
+      "help": "Whole number from 0 up to chunk size − 1."
+    },
+    "run": "Run",
+    "running": "Running…"
+  },
+  "results": {
+    "empty": "Run the lab to see the chunks.",
+    "errorsIntro": "The lab did not run:",
+    "keptPrevious": "The results below are from your last successful run.",
+    "runLabel": {
+      "fixed": "{{strategy}} (chunk size {{chunkSize}}, overlap {{overlap}})"
+    },
+    "chunks": {
+      "title": "Chunks returned by the API",
+      "legend": "Each colored box is one chunk. To see its data, hover over a box, or press Tab to reach the boxes and the arrow keys to move between them.",
+      "positionNote": "Positions in the original text, counted from 0. End is the first position after the chunk.",
+      "label": "Chunk {{index}}",
+      "start": "Start",
+      "end": "End",
+      "length": "Length",
+      "overlap": "Overlap",
+      "endsMidWord": "Ends inside a word",
+      "yes": "Yes",
+      "no": "No",
+      "unit": "characters",
+      "repeatedFromPrevious": "Repeated from the previous chunk:",
+      "restOfChunk": "Rest of the chunk:",
+      "legendOverlap": "Underlined text is repeated from the previous chunk (overlap)."
+    },
+    "summary": {
+      "title": "Summary of this run",
+      "unitNote": "Lengths are in characters as JavaScript and .NET count them (UTF-16 code units): most letters, including accented ones such as \"é\", count as 1; some emoji count as 2. A letter written with a separate accent mark can be split between chunks.",
+      "unit": "characters",
+      "explain": "What does “{{label}}” mean?",
+      "items": {
+        "chunkCount": {
+          "label": "Chunks",
+          "help": "How many pieces the text was cut into. For the same text, a smaller chunk size or a larger overlap usually gives more chunks, and each chunk is one more item for the next steps of the application to handle."
+        },
+        "textLength": {
+          "label": "Original text",
+          "help": "How many characters the original text has. It is the reference for comparing with the size of the chunks."
+        },
+        "totalChunkLength": {
+          "label": "Total chunk length",
+          "help": "All chunk lengths added together. It grows above the original text when there is overlap, and can be smaller when a strategy drops blank lines or the spaces between chunks."
+        },
+        "averageChunkLength": {
+          "label": "Average chunk length",
+          "help": "Total chunk length divided by the number of chunks. It gives an idea of how much text each piece carries."
+        },
+        "repeatedLength": {
+          "label": "Repeated characters",
+          "help": "Extra copies of text created by overlap: total chunk length minus the original characters that are in some chunk. A character that appears in three chunks counts twice."
+        },
+        "volumeIncrease": {
+          "label": "Text volume increase",
+          "help": "How much more text the chunks contain than the original: (total chunk length − original text) ÷ original text. It shows how much extra text the next steps of the application would have to handle."
+        },
+        "midWordCuts": {
+          "label": "Cuts inside words",
+          "help": "How many chunks end in the middle of a word. Cuts like these can separate information that belongs together. With overlap, a word cut at the end of one chunk may appear whole at the start of the next; this count does not check that."
+        }
+      }
+    },
+    "comparison": {
+      "title": "Comparison with the previous run",
+      "metric": "Metric",
+      "previous": "Previous run",
+      "current": "Current run",
+      "difference": "Difference",
+      "differenceNote": "Difference = current run − previous run. Percentages are compared in percentage points (pp), the difference between the two percentages. Whether a change is good or bad depends on what you need.",
+      "differentTexts": "The two runs used different texts, so this is not a controlled comparison on the same document.",
+      "percentagePoints": "{{value}} pp"
+    }
+  },
+  "underTheHood": {
+    "intro": "Every result on this page comes from the backend; the page only divides two of its numbers to compute Text volume increase and subtracts the two runs in the comparison. These are the files that implement the algorithm:",
+    "files": {
+      "endpoint": "HTTP endpoint POST /api/labs/chunking/run, reading the body and returning errors",
+      "runner": "Validates, picks the strategy and builds the response",
+      "validator": "Validation rules, limits and error codes",
+      "fixed": "Fixed-size strategy, overlap and the rule that keeps emoji whole",
+      "paragraph": "Paragraph strategy (blank-line rule)",
+      "sentence": "Sentence strategy (punctuation rule)",
+      "metrics": "Chunk fields and summary metrics"
+    }
+  },
+  "errors": {
+    "invalidRequest": "The request could not be read: a value is missing or has the wrong type (for example, a decimal number where a whole number is expected).",
+    "textRequired": "Enter some text first. Text with only spaces or line breaks is not enough.",
+    "textTooLong": "The text is too long: {{actual}} characters. The maximum is {{max}}.",
+    "strategyRequired": "Choose a strategy.",
+    "strategyUnsupported": "Unknown strategy \"{{actual}}\". Supported strategies: {{supported}}.",
+    "chunkSizeRequired": "Enter a chunk size.",
+    "chunkSizeOutOfRange": "Chunk size must be between {{min}} and {{max}} (received {{actual}}).",
+    "overlapOutOfRange": "Overlap must be between {{min}} and {{max}} (received {{actual}}).",
+    "tooManyChunks": "These settings would create about {{estimated}} chunks; the maximum is {{max}}. Use a larger chunk size or a smaller overlap.",
+    "tooManyChunksStructural": "With this strategy the text would create {{estimated}} chunks; the maximum is {{max}}. Use a shorter text.",
+    "notAWholeNumber": "Enter a whole number, without decimals or letters.",
+    "networkError": "Could not reach the API. Check that it is running (see the README).",
+    "unknownError": "Unexpected response from the API (HTTP status {{status}}). Check that the API is running."
+  }
+}

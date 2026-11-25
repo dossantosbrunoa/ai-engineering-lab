@@ -1,0 +1,77 @@
+{
+  "strategy": "fixed",
+  "configuration": {
+    "chunkSize": 80,
+    "overlap": 20
+  },
+  "countingUnit": "utf16-code-unit",
+  "chunks": [
+    {
+      "index": 0,
+      "start": 0,
+      "end": 80,
+      "length": 80,
+      "overlapWithPrevious": 0,
+      "endsMidWord": true,
+      "content": "The Order Service processes customer orders. It publishes an event after an orde"
+    },
+    {
+      "index": 1,
+      "start": 60,
+      "end": 140,
+      "length": 80,
+      "overlapWithPrevious": 20,
+      "endsMidWord": false,
+      "content": " event after an order is confirmed.\n\nThe Payment Service consumes the event and "
+    },
+    {
+      "index": 2,
+      "start": 120,
+      "end": 200,
+      "length": 80,
+      "overlapWithPrevious": 20,
+      "endsMidWord": true,
+      "content": "sumes the event and records the payment result. Failed messages are retried befo"
+    },
+    {
+      "index": 3,
+      "start": 180,
+      "end": 260,
+      "length": 80,
+      "overlapWithPrevious": 20,
+      "endsMidWord": true,
+      "content": "ges are retried before being moved to a dead-letter queue.\n\nEach service owns it"
+    },
+    {
+      "index": 4,
+      "start": 240,
+      "end": 320,
+      "length": 80,
+      "overlapWithPrevious": 20,
+      "endsMidWord": false,
+      "content": "Each service owns its PostgreSQL database. OpenTelemetry collects traces to help"
+    },
+    {
+      "index": 5,
+      "start": 300,
+      "end": 354,
+      "length": 54,
+      "overlapWithPrevious": 20,
+      "endsMidWord": false,
+      "content": "lects traces to help developers investigate failures.\n"
+    }
+  ],
+  "metrics": {
+    "textLength": 354,
+    "chunkCount": 6,
+    "totalChunkLength": 454,
+    "coveredLength": 354,
+    "uncoveredLength": 0,
+    "repeatedLength": 100,
+    "redundancyRatio": 0.2824858757062147,
+    "minChunkLength": 54,
+    "maxChunkLength": 80,
+    "averageChunkLength": 75.66666666666667,
+    "midWordCuts": 3
+  }
+}

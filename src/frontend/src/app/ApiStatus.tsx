@@ -23,12 +23,13 @@ export function ApiStatus() {
     return () => controller.abort()
   }, [])
 
-  const dotColor = { checking: 'bg-muted-foreground', online: 'bg-green-600', offline: 'bg-destructive' }[status]
+  const dotColor = { checking: 'bg-slate-400', online: 'bg-emerald-500', offline: 'bg-red-500' }[status]
 
   return (
-    <p className="flex items-center gap-2 text-sm" role="status" aria-live="polite">
-      <span aria-hidden="true" className={`inline-block size-2 rounded-full ${dotColor}`} />
-      <span>
+    <p className="flex items-center gap-2 text-sm group-data-[collapsible=icon]:justify-center" role="status" aria-live="polite">
+      <span aria-hidden="true" className={`inline-block size-2 shrink-0 rounded-full ${dotColor}`} />
+      {/* In the collapsed side menu only the colored dot is visible; the text stays available to screen readers. */}
+      <span className="group-data-[collapsible=icon]:sr-only">
         {t('apiStatus.label')}: {t(`apiStatus.${status}`)}
       </span>
     </p>

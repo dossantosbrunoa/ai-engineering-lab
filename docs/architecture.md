@@ -11,5 +11,8 @@ flowchart LR
 
 Use HTTP JSON contracts. Keep shared components minimal. Keep local ports on loopback. No authentication or cloud dependencies initially. Source structure (created during bootstrap): `src/backend/AiEngineeringLab.slnx` with `AiEngineeringLab.Api` (endpoints under `Features/<Feature>/`) and `AiEngineeringLab.Tests`; `src/frontend` with `src/app` (shell), `src/features/<feature>`, `src/components/lab-layout` and `src/i18n`. In Docker Compose, an nginx `web` container serves the built frontend on `127.0.0.1:8080` and forwards `/api` to the `api` container, which is not published to the host. See README for commands.
 
+## Datasets
+`datasets/` is the single source of truth for sample texts. Small static samples are imported into the frontend bundle at build time (Vite `@datasets` alias with `?raw`); the API only exposes processing endpoints. Docker Compose passes `./datasets` to the frontend build as a named additional context. See [ADR-005](decisions/ADR-005.md).
+
 ## Internationalization
 Frontend uses i18next/react-i18next. Use src/frontend/src/i18n/index.ts and locales/{en-US,pt-BR}/common.json plus a namespace per lab (e.g. chunking.json). The application shell owns the language selector, browser detection, English fallback and persisted preference. Switching language must preserve input and results. Localize API error codes at the UI boundary; preserve raw technical data. No backend locale dependency is needed for deterministic algorithms.
