@@ -1,0 +1,15 @@
+bin/
+obj/
+node_modules/
+dist/
+coverage/
+TestResults/
+.vs/
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+CLAUDE.local.md
+.obsidian/
+**/.obsidian/
+*.user

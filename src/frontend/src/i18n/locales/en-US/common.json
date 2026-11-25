@@ -1,0 +1,101 @@
+{
+  "app": {
+    "name": "AI Engineering Lab",
+    "tagline": "Learn, Build, Break, Measure"
+  },
+  "nav": {
+    "mainLabel": "Main navigation",
+    "home": "Home",
+    "skipToContent": "Skip to main content"
+  },
+  "language": {
+    "label": "Language",
+    "options": {
+      "en-US": "English (US)",
+      "pt-BR": "Português (Brasil)"
+    }
+  },
+  "home": {
+    "title": "Learn AI Engineering by running real experiments",
+    "intro": "This is a local learning lab for software engineers who are new to AI. Each lab asks one practical question, lets you change the inputs and shows the real output and the code that produced it.",
+    "loop": {
+      "title": "How every lab works",
+      "learn": {
+        "title": "Learn",
+        "description": "Read a short, plain-language explanation of one concept and why it matters."
+      },
+      "build": {
+        "title": "Build",
+        "description": "Run the real implementation with your own input and settings."
+      },
+      "break": {
+        "title": "Break",
+        "description": "Try edge cases and bad settings to see where the idea stops working."
+      },
+      "measure": {
+        "title": "Measure",
+        "description": "Compare actual results, and note what the experiment cannot prove."
+      }
+    },
+    "labs": {
+      "title": "Labs",
+      "description": "Labs are added one at a time. A lab is only marked as available after it is implemented and tested.",
+      "status": {
+        "planned": "Planned",
+        "available": "Available"
+      },
+      "items": {
+        "chunking": {
+          "title": "LAB-001 — Chunking",
+          "description": "How to split a long text into smaller pieces, and what changes when the pieces overlap."
+        }
+      }
+    }
+  },
+  "labLayout": {
+    "sections": {
+      "learn": "What you will learn",
+      "experiment": "The experiment",
+      "input": "Input",
+      "configuration": "Configuration",
+      "results": "Processing and results",
+      "underTheHood": "Under the hood",
+      "questions": "Questions to explore"
+    },
+    "learn": {
+      "concept": "In everyday words",
+      "whyItMatters": "Why it matters",
+      "example": "A small example"
+    },
+    "experiment": {
+      "question": "The question",
+      "whatToChange": "What to change",
+      "whatToObserve": "What to observe",
+      "limitations": "What this experiment cannot prove"
+    },
+    "resultKind": {
+      "measured": "Real measurement: computed by the actual implementation from your input.",
+      "simulated": "Simulation: illustrative values, not a real measurement."
+    }
+  },
+  "states": {
+    "loading": "Loading…",
+    "empty": "Nothing to show yet.",
+    "errorTitle": "Something went wrong",
+    "retry": "Try again"
+  },
+  "apiStatus": {
+    "label": "API status",
+    "checking": "Checking…",
+    "online": "Connected",
+    "offline": "Not reachable. Is the API running?"
+  },
+  "footer": {
+    "localFirst": "Runs on your computer. No cloud or paid services required."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This page does not exist.",
+    "backHome": "Back to home"
+  }
+}

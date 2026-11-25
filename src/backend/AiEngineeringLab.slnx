@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AiEngineeringLab.Api/AiEngineeringLab.Api.csproj" />
+  <Project Path="AiEngineeringLab.Tests/AiEngineeringLab.Tests.csproj" />
+</Solution>

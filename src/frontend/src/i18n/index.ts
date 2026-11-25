@@ -1,0 +1,74 @@
+import i18next, { type i18n } from 'i18next'
+import LanguageDetector from 'i18next-browser-languagedetector'
+import { initReactI18next } from 'react-i18next'
+import enUSCommon from './locales/en-US/common.json'
+import ptBRCommon from './locales/pt-BR/common.json'
+import {
+  fallbackLanguage,
+  languageStorageKey,
+  matchSupportedLanguage,
+  supportedLanguages,
+  type SupportedLanguage,
+} from './languages'
+
+export const defaultNamespace = 'common'
+
+// Lab namespaces (for example "chunking") are added here when each lab is implemented.
+export const resources = {
+  'en-US': { common: enUSCommon },
+  'pt-BR': { common: ptBRCommon },
+} as const
+
+/**
+ * Creates an independent i18next instance. The app uses one shared instance;
+ * tests create fresh ones so detection can be checked from a clean state.
+ *
+ * Detection order: explicit choice saved in localStorage, then the browser language.
+ * Detected languages are not written back to storage; only an explicit choice is saved.
+ */
+export function createAppI18n(): i18n {
+  const instance = i18next.createInstance()
+
+  instance.on('languageChanged', (language) => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = language
+    }
+  })
+
+  void instance
+    .use(LanguageDetector)
+    .use(initReactI18next)
+    .init({
+      resources,
+      defaultNS: defaultNamespace,
+      ns: [defaultNamespace],
+      supportedLngs: [...supportedLanguages],
+      fallbackLng: fallbackLanguage,
+      load: 'currentOnly',
+      initAsync: false,
+      interpolation: { escapeValue: false }, // React already escapes output.
+      returnNull: false,
+      detection: {
+        order: ['localStorage', 'navigator'],
+        lookupLocalStorage: languageStorageKey,
+        caches: [],
+        // Unsupported candidates are left unchanged so i18next skips them and tries the next
+        // one (e.g. an invalid stored value falls through to the browser language), then en-US.
+        convertDetectedLanguage: (tag) => matchSupportedLanguage(tag) ?? tag,
+      },
+    })
+
+  return instance
+}
+
+/** Changes the language and remembers it as the learner's explicit choice. */
+export async function changeAppLanguage(instance: i18n, language: SupportedLanguage): Promise<void> {
+  try {
+    window.localStorage.setItem(languageStorageKey, language)
+  } catch {
+    // Storage can be unavailable (private mode, blocked storage). The switch still works for this visit.
+  }
+  await instance.changeLanguage(language)
+}
+
+export const appI18n = createAppI18n()

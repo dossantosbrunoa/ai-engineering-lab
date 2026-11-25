@@ -1,0 +1,5 @@
+The Order Service processes customer orders. It publishes an event after an order is confirmed.
+
+The Payment Service consumes the event and records the payment result. Failed messages are retried before being moved to a dead-letter queue.
+
+Each service owns its PostgreSQL database. OpenTelemetry collects traces to help developers investigate failures.

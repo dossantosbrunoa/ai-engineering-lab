@@ -1,0 +1,23 @@
+# Local distribution of AI Engineering Lab.
+# Ports are published on 127.0.0.1 only, so the app is not exposed to your network.
+name: ai-engineering-lab
+
+services:
+  api:
+    build:
+      context: ./src/backend
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+    # Not published to the host; the web container reaches it on the internal network.
+    expose:
+      - "8080"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./src/frontend
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:8080:80"
+    restart: unless-stopped
