@@ -1,7 +1,7 @@
 # AI Engineering Lab
 
 ## Purpose
-Open-source, local-first interactive learning platform for software engineers who are new to AI Engineering. Learn, Build, Break, Measure. The learner must be able to reproduce experiments, inspect implementations and reach independent conclusions.
+The maintainer's personal AI Engineering learning journey, shared publicly as a local-first interactive lab for software engineers who are new to AI Engineering. Learn, Build, Break, Measure. The learner must be able to reproduce experiments, inspect implementations and reach independent conclusions.
 
 ## Stack and scope
 .NET 10 ASP.NET Core Minimal APIs, feature-oriented Vertical Slice Architecture; React, TypeScript, Vite, Tailwind CSS, shadcn/ui; xUnit and Vitest; Docker Compose and GitHub Actions. Introduce Ollama, PostgreSQL, pgvector and OpenTelemetry only when required by approved labs. No paid APIs, cloud hosting, authentication, or AI frameworks in v0.1. Claude Code is not a runtime dependency.
@@ -12,6 +12,7 @@ Open-source, local-first interactive learning platform for software engineers wh
 - Read docs/vision.md, docs/roadmap.md and relevant lab specification/ADRs. Keep scope to the approved task. Plan before editing; ask for explicit approval for new scope or significant architecture decisions.
 - Keep algorithms in backend feature slices and UI in frontend features. Prefer readable code over unnecessary abstraction. No invented benchmark results or fake successful tests.
 - Never commit, push, publish, delete user work, change global permissions or bypass approvals without explicit consent.
+- The maintainer researches, designs, implements and validates every lab. External input is limited to what CONTRIBUTING.md accepts; do not implement or adapt external proposals for new labs or roadmap items without the maintainer's explicit decision.
 - Use relative paths and avoid secrets in the repository. Bind local services to loopback by default.
 
 ## Mandatory educational UI
@@ -23,7 +24,7 @@ Right below the lab title, every lab shows a **subtitle**: one sentence with the
 Do not hide this text only in README or tooltips, and do not add optional or collapsible extra explanations after it. Then show exactly two cards: **Experiment** (pt-BR: "Experimento"), with every element of the experiment (input, settings, run button, results, summary, loading/error/empty states), and **Under the hood**, with references to the actual backend code only. The text inside both cards lines up with the body text. The subtitle, the introductory text, all text inside both cards and the tooltips use one size, the body size; only headings and highlighted metric values are larger. Show settings only when they apply to the selected option (for example chunk size and overlap only for fixed-size chunking). Prefer a visual result over repeating the same data in several views, and put secondary details (per-item data, metric explanations) in tooltips that also open on keyboard focus. Do not show request/response JSON in the UI and do not add "Questions to explore" sections. Clearly distinguish real measurements from simulations. Results must show actual inputs, intermediate artifacts when relevant, units and limitations. Never imply that one configuration is universally optimal.
 
 ## Workflow
-Follow the sequence in docs/development-workflow.md (the single source for it): /bootstrap-project (once), /plan-lab, /implement-lab, manual evaluation by the maintainer, /refine-lab (repeated until the maintainer accepts the lab), /review-lab (findings go back to /refine-lab), /run-experiment, /prepare-release. Each skill keeps to its own responsibility; the detailed steps live in `.claude/skills/`. Claude Code stays optional for contributors.
+Follow the sequence in docs/development-workflow.md (the single source for it): /bootstrap-project (once), /plan-lab, /implement-lab, manual evaluation by the maintainer, /refine-lab (repeated until the maintainer accepts the lab), /review-lab (findings go back to /refine-lab), /run-experiment, /prepare-release. Each skill keeps to its own responsibility; the detailed steps live in `.claude/skills/`. Claude Code stays optional: the same steps can be followed by hand.
 
 A lab is done when it has approved acceptance criteria, passing relevant tests, working bilingual interactive UI, translation parity and language-switch tests, accessible beginner explanations, verified sources, reproduction steps, updated documentation, the maintainer's acceptance and a completed review. Record unverified steps explicitly. Keep the actual build/run/test commands in README up to date.
 
@@ -40,7 +41,7 @@ After a lab is implemented, the maintainer evaluates its functionality, usabilit
 Do not confuse refinement with experiments: experiments (/run-experiment) investigate AI Engineering concepts with a hypothesis and recorded results, not UI, usability or content feedback.
 
 ## Technical research and references
-These rules apply to every skill, agent and contributor:
+These rules apply to every skill, agent and change to the repository:
 - Prioritize Microsoft Learn and official Microsoft documentation as primary technical sources.
 - When they are insufficient, use the official documentation of the relevant technology or reputable primary research.
 - Verify that each source actually supports the statement it is cited for. Never invent references or quotes, and never imply that a source was consulted when it was not.

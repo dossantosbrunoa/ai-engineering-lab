@@ -1,0 +1,31 @@
+{
+  "tokenizer": "Tiktoken (Microsoft.ML.Tokenizers 3.0.0)",
+  "encoding": "o200k_base",
+  "countingUnit": "utf16-code-unit",
+  "tokens": [
+    {
+      "index": 0,
+      "id": 87,
+      "value": "x"
+    },
+    {
+      "index": 1,
+      "id": 80,
+      "value": "q"
+    },
+    {
+      "index": 2,
+      "id": 89,
+      "value": "z"
+    },
+    {
+      "index": 3,
+      "id": 555,
+      "value": "pt"
+    }
+  ],
+  "metrics": {
+    "textLength": 5,
+    "tokenCount": 4
+  }
+}

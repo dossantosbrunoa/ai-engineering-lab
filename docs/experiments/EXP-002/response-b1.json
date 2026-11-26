@@ -1,0 +1,81 @@
+{
+  "tokenizer": "Tiktoken (Microsoft.ML.Tokenizers 3.0.0)",
+  "encoding": "o200k_base",
+  "countingUnit": "utf16-code-unit",
+  "tokens": [
+    {
+      "index": 0,
+      "id": 46,
+      "value": "O"
+    },
+    {
+      "index": 1,
+      "id": 2193,
+      "value": " program"
+    },
+    {
+      "index": 2,
+      "id": 3723,
+      "value": "ador"
+    },
+    {
+      "index": 3,
+      "id": 50420,
+      "value": " utiliza"
+    },
+    {
+      "index": 4,
+      "id": 3030,
+      "value": " uma"
+    },
+    {
+      "index": 5,
+      "id": 108504,
+      "value": " linguagem"
+    },
+    {
+      "index": 6,
+      "id": 334,
+      "value": " de"
+    },
+    {
+      "index": 7,
+      "id": 98358,
+      "value": " programação"
+    },
+    {
+      "index": 8,
+      "id": 1209,
+      "value": " para"
+    },
+    {
+      "index": 9,
+      "id": 2193,
+      "value": " program"
+    },
+    {
+      "index": 10,
+      "id": 277,
+      "value": "ar"
+    },
+    {
+      "index": 11,
+      "id": 1713,
+      "value": " um"
+    },
+    {
+      "index": 12,
+      "id": 17957,
+      "value": " programa"
+    },
+    {
+      "index": 13,
+      "id": 13,
+      "value": "."
+    }
+  ],
+  "metrics": {
+    "textLength": 78,
+    "tokenCount": 14
+  }
+}

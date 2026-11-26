@@ -1,0 +1,102 @@
+{
+  "title": "LAB-002 — Tokenização",
+  "subtitle": "Como um texto é dividido em pedaços numerados antes de ser processado por um modelo de IA?",
+  "about": {
+    "introduction": {
+      "p1": "No lab anterior, dividimos textos longos em fragmentos menores, chamados chunks, e os medimos em caracteres. Um modelo de IA, porém, não trabalha diretamente com as letras, e sim com números: qualquer texto que ele processa, inclusive cada chunk, é primeiro dividido em unidades bem menores, chamadas tokens, e cada token é representado por um número.",
+      "p2": "Isso acontece porque modelos de IA realizam operações matemáticas. A divisão do texto em tokens é chamada de <strong>tokenização</strong>, e o componente que faz isso é o <em>tokenizer</em>. Ele utiliza um vocabulário, uma lista de unidades de texto associadas a identificadores numéricos (IDs), e regras que determinam como o texto será dividido e convertido em uma sequência desses IDs. Um ID apenas aponta para uma entrada do vocabulário: o número sozinho não indica o significado do token nem sua semelhança com outros tokens. O que os tokens significam é aprendido pelo modelo durante o seu treinamento, um processo separado, visto em labs futuros.",
+      "p3": "Um token não corresponde necessariamente a uma palavra: uma palavra pode ser representada integralmente ou dividida em várias partes. Considere as palavras “programador”, “programar” e “programação”. Em vez de possuir uma entrada exclusiva no vocabulário para cada palavra, um tokenizer pode representar uma palavra combinando unidades menores já existentes e reutilizando seus IDs. Isso não significa que palavras com a mesma raiz serão sempre divididas da mesma maneira ou compartilharão tokens: a segmentação (a forma como o texto é dividido) depende do algoritmo, do vocabulário e das regras do tokenizer, que não seguem necessariamente a gramática ou o significado das palavras. No experimento, você pode verificar se este tokenizer reaproveita alguma parte delas.",
+      "p4": "Essa estratégia é conhecida como tokenização por <em>subwords</em> (partes de palavras). Ela permite representar uma grande variedade de palavras, inclusive aquelas que não estão integralmente presentes no vocabulário. Utilizar palavras completas tende a exigir vocabulários maiores, que ocupam mais memória, enquanto utilizar caracteres individuais tende a produzir sequências mais longas de tokens, que exigem mais processamento; as subwords buscam um equilíbrio entre essas abordagens. Espaços, números e sinais de pontuação também podem fazer parte dos tokens. Não existe uma maneira universal de transformar um texto em tokens: diferentes modelos de IA podem utilizar tokenizers com algoritmos, vocabulários e regras distintos, de modo que um mesmo texto pode produzir diferentes tokens, IDs e quantidades de tokens."
+    },
+    "usage": {
+      "p1": "Imagine a aplicação do lab anterior, que precisa processar informações de um manual. Antes que seus fragmentos de texto sejam processados por um modelo de IA, eles precisam ser convertidos em tokens. Isso também se aplica a textos extraídos de documentos, como arquivos PDF ou Word, a código-fonte e a dados estruturados, como JSON.",
+      "p2": "Nessa aplicação, a tokenização acontece dentro do sistema que executa o modelo, antes de ele processar o texto: quem usa a aplicação envia texto, e não tokens, e normalmente nem vê essa etapa. Este lab torna essa etapa visível: um tokenizer real roda no seu computador, junto com o lab, e divide em tokens o texto que você inserir, sem se conectar a nenhum serviço de IA. A quantidade de tokens importa porque serviços de IA costumam cobrar por ela e os modelos só conseguem processar uma quantidade limitada de tokens de cada vez. O que o modelo faz com esses números e como os fragmentos de texto podem ser guardados e buscados serão vistos em labs futuros."
+    },
+    "conclusion": {
+      "p1": "Execute o exemplo carregado no início e passe o mouse ou navegue com o teclado até cada token: todas as ocorrências do mesmo ID são destacadas, e assim você encontra tokens compartilhados por palavras diferentes. Observe também que um espaço pode fazer parte de um token. Carregue os outros exemplos (português ou inglês, japonês, JSON e C#), ou insira seu próprio texto, e observe como a segmentação e a quantidade de tokens mudam. A forma como o texto é escrito também afeta a quantidade: com o tokenizer deste lab, o exemplo JSON escrito em uma única linha, sem quebras de linha nem espaços, produz menos tokens do que os mesmos dados indentados; experimente. Para verificar se textos com a mesma quantidade de caracteres sempre produzem a mesma quantidade de tokens, tokenize uma palavra comum e anote a quantidade de tokens; depois tokenize uma sequência aleatória de letras com a mesma quantidade de caracteres.",
+      "p2": "Os outros exemplos também produzem quantidades diferentes, mas diferem ao mesmo tempo em idioma, conteúdo e formato, então não mostram qual fator causa cada diferença. Nenhum tokenizer é o melhor para todos os textos: cada um equilibra à sua maneira o tamanho do vocabulário e o comprimento das sequências, e os resultados dependem do tokenizer utilizado. Com um único tokenizer, este lab não consegue mostrar esse equilíbrio em si, o que outro tokenizer produziria, nem quantos tokens um serviço de IA específico contaria ou cobraria por este texto. Os exemplos são curtos e foram escolhidos para ensinar; eles não mostram como todos os idiomas ou formatos se comportam. Este lab não executa um modelo de IA nem avalia sua capacidade de interpretar o conteúdo.",
+      "p3": "Neste lab, dividimos textos em tokens e contamos quantas vezes cada um aparece. O próximo lab mostrará como contagens como essas podem representar textos inteiros como listas de números, chamadas vetores, para compará-los matematicamente."
+    }
+  },
+  "input": {
+    "label": "Texto de entrada",
+    "length": "Caracteres: {{value}} · Máximo deste lab: {{max}}",
+    "samples": "Carregar exemplo",
+    "clear": "Limpar",
+    "run": "Executar",
+    "running": "Executando…",
+    "sampleInfo": "Arquivo do exemplo: {{path}}. {{guidance}}",
+    "guidance": {
+      "portuguese": "Procure partes compartilhadas por palavras diferentes.",
+      "english": "Procure partes compartilhadas por palavras diferentes.",
+      "japanese": "Observe um texto escrito sem espaços entre as palavras e compare as quantidades de Caracteres e Tokens.",
+      "json": "Experimente alterar a formatação.",
+      "csharp": "Observe como os nomes no código, como ExecuteAsync, e a pontuação são divididos."
+    }
+  },
+  "samples": {
+    "portuguese": "Português",
+    "english": "Inglês",
+    "japanese": "Japonês (日本語)",
+    "json": "JSON",
+    "csharp": "C#"
+  },
+  "results": {
+    "heading": "Resultados",
+    "legend": "Cada caixa representa um token, em ordem. Passe o mouse ou navegue com o teclado até um token (clicar ou tocar também funciona) para destacar todas as ocorrências do mesmo ID; os demais tokens ficam esmaecidos, e Esc limpa o destaque. Pressione Tab para chegar aos tokens e as setas para navegar entre eles. Nas caixas, · marca um espaço, ↵ uma quebra de linha, ␍ um retorno de carro e → uma tabulação.",
+    "identity": "Tokenizer: {{tokenizer}} · Encoding (nome do vocabulário e das regras): {{encoding}}",
+    "stale": "Exibindo os resultados da última execução. Execute novamente para tokenizar o texto editado.",
+    "empty": "Execute o experimento para visualizar os tokens.",
+    "errorsIntro": "O lab não foi executado:",
+    "keptPrevious": "Os resultados abaixo são da sua última execução bem-sucedida.",
+    "partialNote": "Alguns caracteres, como muitos emojis, ocupam vários bytes no formato UTF-8, com o qual o tokenizer trabalha, e um token pode conter só parte desses bytes (às vezes junto com outros caracteres, como um espaço). Esses tokens não podem ser exibidos isoladamente como texto; eles aparecem como ⋯ em uma caixa tracejada, e o texto enviado abaixo mostra o original.",
+    "source": "Texto enviado",
+    "token": {
+      "label": "Token {{position}} de {{total}}",
+      "value": "Valor do token",
+      "id": "ID do token",
+      "position": "Posição: {{position}} de {{total}}",
+      "occurrences": "Ocorrências: {{value}}",
+      "partial": "Contém parte de um caractere",
+      "whitespace": "Espaço em branco",
+      "description": "ID {{id}}, ocorrências: {{occurrences}}",
+      "glyphs": {
+        "space": "espaço",
+        "newline": "quebra de linha",
+        "carriageReturn": "retorno de carro",
+        "tab": "tabulação"
+      }
+    },
+    "summary": {
+      "title": "Resumo desta execução",
+      "explain": "O que significa “{{label}}”?",
+      "items": {
+        "characters": {
+          "label": "Caracteres",
+          "help": "Comprimento do texto como o .NET e o JavaScript o contam. A maioria das letras conta como uma unidade; alguns emojis e letras escritas com um acento separado contam como duas ou mais. É a mesma unidade usada no lab anterior."
+        },
+        "tokens": {
+          "label": "Tokens",
+          "help": "Quantidade de unidades produzidas por este tokenizer. Depende do texto, do vocabulário e das regras do tokenizer."
+        }
+      }
+    }
+  },
+  "underTheHood": {
+    "intro": "Todos os tokens, IDs e métricas do resumo desta página vêm do backend; a página só conta os caracteres digitados na caixa de texto, confere o tamanho máximo e caracteres inválidos antes de enviar, conta quantas vezes cada ID aparece e decide quais caixas destacar. A conversão em tokens acontece em TokenizationRunner.Encode, que chama EncodeToTokens em um único tokenizer criado com CreateForEncoding(\"o200k_base\"); a métrica Tokens é o tamanho dessa sequência. Estes são os arquivos:",
+    "files": {
+      "runner": "Cria o tokenizer uma única vez, codifica o texto, decide quando um token pode ser exibido como texto e calcula as métricas",
+      "validator": "Regras de validação (texto obrigatório, tamanho máximo, Unicode válido) e códigos de erro",
+      "endpoint": "Endpoint HTTP POST /api/labs/tokenization/run, que lê o corpo da requisição e devolve os erros"
+    }
+  },
+  "errors": {
+    "invalidRequest": "Requisição inválida.",
+    "textRequired": "Insira um texto antes de executar o experimento.",
+    "textTooLong": "Este lab aceita no máximo {{max}} caracteres (recebido: {{actual}}).",
+    "invalidUnicode": "O texto contém uma sequência de caracteres inválida.",
+    "tokenizationFailed": "Não foi possível concluir a tokenização.",
+    "networkError": "Não foi possível acessar a API local. Tente novamente.",
+    "unknownError": "Resposta inesperada da API (status HTTP {{status}}). Verifique se a API está em execução."
+  }
+}

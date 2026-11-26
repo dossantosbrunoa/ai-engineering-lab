@@ -28,6 +28,8 @@ Specification **approved** by the maintainer (2026-11-24), with the change recor
 
 **Sixth `/review-lab` (2026-11-26):** no high- or medium-severity findings; its four low findings were deferred when the maintainer accepted the lab (see [Deferred at acceptance](#deferred-at-acceptance)).
 
+**Released in v0.1.0** (tag `v0.1.0` on commit `c98eae8`, 2026-11-26; status recorded on 2026-11-30).
+
 ### Refinement after the first review
 
 *(2026-11-25, approved by the maintainer.)*
@@ -86,6 +88,10 @@ Specification **approved** by the maintainer (2026-11-24), with the change recor
 Not verified at acceptance: the keyboard focus and hover of the Run button during a run in a real browser (jsdom cannot reproduce them; covered by automated tests only).
 
 Also deferred earlier: the cleanup of the unused parts of `components/ui/sidebar.tsx` and a dedicated error code for request bodies over 1 MB.
+
+### Later change to shared UI copy
+
+*(2026-11-29, approved by the maintainer during the LAB-002 refinement.)* The "Real measurement" note at the top of the Experiment card is the shared `common:labLayout.resultKind.measured` string, so it changed for this lab too. It read "Real measurement: computed by the actual implementation from your input." / "Medição real: calculada pela implementação real a partir da sua entrada." It now reads "Real measurement: computed from your input by this lab's code, not illustrative values (see Under the hood)." / "Medição real: calculada a partir da sua entrada pelo código deste lab, e não valores ilustrativos (veja Por dentro do código)." Reason: "actual implementation" could suggest a production implementation, and a sentence that names only the backend would contradict this lab's Under the hood text (the page computes text volume increase and the comparison differences). No algorithm, metric or test value of this lab changed; its tests check only the start "Real measurement".
 
 ## Problem
 
@@ -158,7 +164,7 @@ Não existe uma forma de cortar que seja a melhor para todos os casos. Fragmento
 
 O lab apresenta os fundamentos da fragmentação de textos. As três estratégias são simplificadas para fins didáticos: os tamanhos são contados em caracteres, não em tokens, as unidades que os modelos de IA usam para medir texto (os tokens serão vistos em um lab futuro), e não têm relação com o limite de entrada de nenhum modelo; os parágrafos são identificados apenas por linhas em branco, e as frases, apenas pela pontuação. Estratégias mais avançadas poderão ser exploradas nos próximos labs, conforme novos conceitos forem introduzidos. O lab mostra como o texto fica dividido, mas não mede a qualidade das respostas de uma IA: nenhum modelo de IA é usado aqui.
 
-Scope note: the second paragraph explains the idea with an example and leaves storage and retrieval to later labs. Embeddings, vector databases and retrieval are covered by later labs (v0.5–v0.6); this lab does not implement them. The copy does not explain tokens, embeddings or meaning-based (semantic) splitting, because those concepts belong to later labs. It names tokens once, only to say that sizes are not counted in them and that a later lab covers them (CLAUDE.md: "Name later concepts only to say they will be covered later"; maintainer decision, 2026-11-26).
+Scope note: the second paragraph explains the idea with an example and leaves storage and retrieval to later labs. Embeddings, vector databases and retrieval are covered by later labs (see the roadmap); this lab does not implement them. The copy does not explain tokens, embeddings or meaning-based (semantic) splitting, because those concepts belong to later labs. It names tokens once, only to say that sizes are not counted in them and that a later lab covers them (CLAUDE.md: "Name later concepts only to say they will be covered later"; maintainer decision, 2026-11-26).
 
 ## Scope
 

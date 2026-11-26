@@ -1,0 +1,16 @@
+{
+  "tokenizer": "Tiktoken (Microsoft.ML.Tokenizers 3.0.0)",
+  "encoding": "o200k_base",
+  "countingUnit": "utf16-code-unit",
+  "tokens": [
+    {
+      "index": 0,
+      "id": 9983,
+      "value": "house"
+    }
+  ],
+  "metrics": {
+    "textLength": 5,
+    "tokenCount": 1
+  }
+}

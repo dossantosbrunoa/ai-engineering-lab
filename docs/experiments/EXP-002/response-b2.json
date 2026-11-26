@@ -1,0 +1,56 @@
+{
+  "tokenizer": "Tiktoken (Microsoft.ML.Tokenizers 3.0.0)",
+  "encoding": "o200k_base",
+  "countingUnit": "utf16-code-unit",
+  "tokens": [
+    {
+      "index": 0,
+      "id": 32,
+      "value": "A"
+    },
+    {
+      "index": 1,
+      "id": 24261,
+      "value": " developer"
+    },
+    {
+      "index": 2,
+      "id": 23286,
+      "value": " rede"
+    },
+    {
+      "index": 3,
+      "id": 112997,
+      "value": "veloped"
+    },
+    {
+      "index": 4,
+      "id": 290,
+      "value": " the"
+    },
+    {
+      "index": 5,
+      "id": 63111,
+      "value": " unde"
+    },
+    {
+      "index": 6,
+      "id": 112997,
+      "value": "veloped"
+    },
+    {
+      "index": 7,
+      "id": 3490,
+      "value": " code"
+    },
+    {
+      "index": 8,
+      "id": 13,
+      "value": "."
+    }
+  ],
+  "metrics": {
+    "textLength": 45,
+    "tokenCount": 9
+  }
+}

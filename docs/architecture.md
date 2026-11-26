@@ -5,6 +5,7 @@ Proposed: monorepo, React/Vite frontend and ASP.NET Core Minimal API backend. Ea
 flowchart LR
  Browser --> React --> API[ASP.NET Core]
  API --> Chunking[Chunking feature]
+ API --> Tokenization[Tokenization feature]
  API -. future .-> PostgreSQL
  API -. future .-> Ollama
 ```
