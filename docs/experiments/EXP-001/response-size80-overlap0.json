@@ -1,0 +1,68 @@
+{
+  "strategy": "fixed",
+  "configuration": {
+    "chunkSize": 80,
+    "overlap": 0
+  },
+  "countingUnit": "utf16-code-unit",
+  "chunks": [
+    {
+      "index": 0,
+      "start": 0,
+      "end": 80,
+      "length": 80,
+      "overlapWithPrevious": 0,
+      "endsMidWord": true,
+      "content": "The Order Service processes customer orders. It publishes an event after an orde"
+    },
+    {
+      "index": 1,
+      "start": 80,
+      "end": 160,
+      "length": 80,
+      "overlapWithPrevious": 0,
+      "endsMidWord": false,
+      "content": "r is confirmed.\n\nThe Payment Service consumes the event and records the payment "
+    },
+    {
+      "index": 2,
+      "start": 160,
+      "end": 240,
+      "length": 80,
+      "overlapWithPrevious": 0,
+      "endsMidWord": false,
+      "content": "result. Failed messages are retried before being moved to a dead-letter queue.\n\n"
+    },
+    {
+      "index": 3,
+      "start": 240,
+      "end": 320,
+      "length": 80,
+      "overlapWithPrevious": 0,
+      "endsMidWord": false,
+      "content": "Each service owns its PostgreSQL database. OpenTelemetry collects traces to help"
+    },
+    {
+      "index": 4,
+      "start": 320,
+      "end": 354,
+      "length": 34,
+      "overlapWithPrevious": 0,
+      "endsMidWord": false,
+      "content": " developers investigate failures.\n"
+    }
+  ],
+  "metrics": {
+    "textLength": 354,
+    "chunkCount": 5,
+    "totalChunkLength": 354,
+    "coveredLength": 354,
+    "uncoveredLength": 0,
+    "repeatedLength": 0,
+    "redundancyRatio": 0,
+    "minChunkLength": 34,
+    "maxChunkLength": 80,
+    "averageChunkLength": 70.8,
+    "midWordCuts": 1
+  }
+}

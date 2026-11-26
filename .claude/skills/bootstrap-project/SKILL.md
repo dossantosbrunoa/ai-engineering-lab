@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 Input: $ARGUMENTS
 
-Read CLAUDE.md, vision, roadmap, architecture and foundation specification. Inspect existing files and SDK versions. Present plan and stop for approval before edits. After approval scaffold .NET 10 solution/API/xUnit, React TS Vite/Vitest, Tailwind and necessary shadcn components, CI and Dockerfiles/Compose; add home, navigation and lab layout with both educational sections. Do not implement chunking. Use npm lockfile and documented SDK requirements. Verify build, tests, compose config and local smoke test where possible. Update README with exact commands. Do not publish.
+Read CLAUDE.md, vision, roadmap, architecture and foundation specification. Inspect existing files and SDK versions. Present plan and stop for approval before edits. Run only once, when the repository is initialized. After approval scaffold .NET 10 solution/API/xUnit, React TS Vite/Vitest, Tailwind and necessary shadcn components, CI and Dockerfiles/Compose; add home, navigation and a lab layout that follows CLAUDE.md "Mandatory educational UI". Do not implement any lab. Use npm lockfile and documented SDK requirements. Verify build, tests, compose config and local smoke test where possible. Update README with exact commands. Do not publish.
 
 Report in Portuguese.
 

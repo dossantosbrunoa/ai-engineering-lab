@@ -1,14 +1,14 @@
 ---
 name: prepare-release
-description: Prepare release materials without publishing.
+description: Validate a delivery and prepare release materials without publishing.
 disable-model-invocation: true
 ---
 # prepare-release
 
 Input: $ARGUMENTS
 
-Verify clean-clone instructions, builds, tests, compose configuration, smoke test and docs. Update changelog and release checklist with verified outcomes only. Report blockers. Do not tag, commit, push or publish.
+Responsibility: validate and prepare the delivery. Do not tag, commit, push or publish.
+
+Verify clean-clone instructions, builds, tests, compose configuration, smoke test and docs. For each included lab, confirm the maintainer's acceptance, a completed /review-lab with findings resolved, verified sources, bilingual acceptance criteria and translation tests. Update the changelog and the release notes (docs/templates/release-template.md) with verified outcomes only. Report blockers.
 
 Report in Portuguese.
-
-Verify bilingual acceptance criteria and translation tests before marking the release ready.

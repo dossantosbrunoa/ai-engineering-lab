@@ -1,14 +1,22 @@
 ---
 name: plan-lab
-description: Plan a laboratory without implementing it.
+description: Research and specify a laboratory without implementing it.
 disable-model-invocation: true
 ---
 # plan-lab
 
 Input: $ARGUMENTS
 
-Read relevant docs and existing code. Create/update docs/labs specification using template: problem, plain-language lesson, experiment instructions, inputs, outputs, API, UI, limits, tests and acceptance criteria. Present plan in Portuguese and stop for approval. No source changes.
+Responsibility: research and the initial specification only. No source changes.
 
-Report in Portuguese.
+1. Read CLAUDE.md, docs/vision.md, docs/roadmap.md, related ADRs and existing code.
+2. Research the lab's concepts following CLAUDE.md "Technical research and references" (Microsoft Learn first). Record the sources actually consulted. Distinguish established concepts, simplified educational implementations and project decisions. Check that the lab does not require knowledge from later labs.
+3. Create or update the specification in docs/labs/ from docs/templates/lab-template.md:
+   - problem, scope and prerequisites;
+   - the subtitle (one plain-language question, with no term the About text has not explained yet) and the "About this lab" text, in en-US and pt-BR, following CLAUDE.md;
+   - inputs, outputs, API with stable error codes, UI;
+   - metrics with their formulas, limitations, tests and bilingual acceptance criteria;
+   - translation namespaces and sources.
+4. Present the plan in Portuguese and stop for the maintainer's approval.
 
-Specify beginner lesson and experiment copy in both en-US and pt-BR, translation namespaces, localized error codes and bilingual acceptance criteria.
+Next step after approval: /implement-lab.

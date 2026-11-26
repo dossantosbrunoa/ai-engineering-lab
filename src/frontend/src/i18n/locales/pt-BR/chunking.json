@@ -1,0 +1,147 @@
+{
+  "title": "LAB-001 — Introdução ao Chunking",
+  "subtitle": "Onde cortar um documento longo em pedaços, e o que muda quando o corte é feito de outro jeito?",
+  "about": {
+    "introduction": "Chunking é dividir um texto longo em pedaços menores, chamados fragmentos (chunks). Existem diversas estratégias de chunking, que podem considerar desde o comprimento do texto até sua estrutura e significado. Neste lab introdutório, vamos explorar três estratégias simples:",
+    "strategies": {
+      "fixed": "corta o texto em fragmentos de até N caracteres, em que N é a configuração Tamanho do fragmento. É simples, previsível e gera fragmentos de tamanho parecido, mas pode cortar palavras e frases ao meio. Neste lab, é a única estratégia que utiliza overlap, uma configuração opcional que repete alguns caracteres do fim de um fragmento no início do próximo. O overlap ajuda a manter a continuidade e o contexto perto dos pontos de corte, ao custo de texto repetido.",
+      "paragraph": "mantém juntos os parágrafos que o autor escreveu (os parágrafos são separados por uma linha em branco), mas gera fragmentos de tamanhos muito diferentes, e um parágrafo longo continua longo.",
+      "sentence": "gera fragmentos menores que Parágrafos e procura preservar frases completas, mas uma frase sozinha pode perder o contexto das vizinhas, e a regra simples de pontuação utilizada neste lab pode errar em abreviações como \"Dr.\" (doutor)."
+    },
+    "usage": "Imagine uma aplicação de inteligência artificial que precisa responder perguntas sobre um manual de centenas de páginas. Em vez de enviar todo o manual ao modelo de IA a cada pergunta, podemos preparar o documento antecipadamente, dividindo seu conteúdo em fragmentos menores. Quando alguém faz uma pergunta, a aplicação pode buscar apenas os fragmentos relevantes e fornecê-los ao modelo para ajudar na construção da resposta. Isso reduz a quantidade de informações processadas e evita enviar conteúdo desnecessário. O mesmo princípio pode ser aplicado a documentos PDF, arquivos Word, páginas web e outras fontes de texto. Nos próximos labs, veremos como esses fragmentos podem ser armazenados, buscados e utilizados pela IA. Por enquanto, nosso foco é entender como a forma de dividir um documento pode influenciar esse processo.",
+    "conclusion": "Não existe uma forma de cortar que seja a melhor para todos os casos. Fragmentos pequenos podem fornecer informações mais específicas, mas perder contexto; fragmentos grandes guardam mais contexto, mas podem trazer texto que não importa para a pergunta. Neste lab, o exemplo já vem carregado (Carregar exemplo o restaura). Use a estratégia Tamanho fixo para cortar em fragmentos de 80 caracteres sem overlap e depois com 20 caracteres de overlap, e compare Fragmentos, Caracteres repetidos e Cortes no meio de palavras; depois experimente as outras estratégias.",
+    "scope": "O lab apresenta os fundamentos da fragmentação de textos. As três estratégias são simplificadas para fins didáticos: os tamanhos são contados em caracteres, não em tokens, as unidades que os modelos de IA usam para medir texto (os tokens serão vistos em um lab futuro), e não têm relação com o limite de entrada de nenhum modelo; os parágrafos são identificados apenas por linhas em branco, e as frases, apenas pela pontuação. Estratégias mais avançadas poderão ser exploradas nos próximos labs, conforme novos conceitos forem introduzidos. O lab mostra como o texto fica dividido, mas não mede a qualidade das respostas de uma IA: nenhum modelo de IA é usado aqui."
+  },
+  "input": {
+    "label": "Texto a dividir",
+    "help": "Cole qualquer texto (até {{max}} caracteres) ou use o exemplo.",
+    "length": "Comprimento: {{value}} caracteres",
+    "loadSample": "Carregar exemplo",
+    "clear": "Limpar",
+    "sampleSource": "Arquivo de exemplo: {{path}} (em inglês nos dois idiomas, para que os resultados sejam comparáveis)."
+  },
+  "config": {
+    "strategy": {
+      "legend": "Estratégia",
+      "options": {
+        "fixed": {
+          "label": "Tamanho fixo"
+        },
+        "paragraph": {
+          "label": "Parágrafos"
+        },
+        "sentence": {
+          "label": "Frases"
+        }
+      }
+    },
+    "chunkSize": {
+      "label": "Tamanho do fragmento (caracteres)",
+      "help": "Número inteiro de {{min}} a {{max}}."
+    },
+    "overlap": {
+      "label": "Overlap (caracteres)",
+      "help": "Número inteiro de 0 até o tamanho do fragmento − 1."
+    },
+    "run": "Executar",
+    "running": "Executando…"
+  },
+  "results": {
+    "empty": "Execute o lab para ver os fragmentos.",
+    "errorsIntro": "O lab não foi executado:",
+    "keptPrevious": "Os resultados abaixo são da sua última execução bem-sucedida.",
+    "runLabel": {
+      "fixed": "{{strategy}} (tamanho do fragmento {{chunkSize}}, overlap {{overlap}})"
+    },
+    "chunks": {
+      "title": "Fragmentos retornados pela API",
+      "legend": "Cada caixa colorida é um fragmento. Para ver os dados de uma caixa, passe o mouse sobre ela, ou use Tab para chegar às caixas e as setas para passar de uma a outra.",
+      "positionNote": "Posições no texto original, contadas a partir de 0. Fim é a primeira posição depois do fragmento.",
+      "label": "Fragmento {{index}}",
+      "start": "Início",
+      "end": "Fim",
+      "length": "Comprimento",
+      "overlap": "Overlap",
+      "endsMidWord": "Termina no meio de palavra",
+      "yes": "Sim",
+      "no": "Não",
+      "unit": "caracteres",
+      "repeatedFromPrevious": "Repetido do fragmento anterior:",
+      "restOfChunk": "Restante do fragmento:",
+      "legendOverlap": "O trecho sublinhado se repete do fragmento anterior (overlap)."
+    },
+    "summary": {
+      "title": "Resumo desta execução",
+      "unitNote": "Os comprimentos estão em caracteres, contados como no JavaScript e no .NET (unidades de código UTF-16): a maioria das letras, inclusive as acentuadas como \"é\", conta como 1; alguns emoji contam como 2. Uma letra escrita com um acento separado pode ser dividida entre dois fragmentos.",
+      "unit": "caracteres",
+      "explain": "O que significa “{{label}}”?",
+      "items": {
+        "chunkCount": {
+          "label": "Fragmentos",
+          "help": "Em quantos fragmentos o texto foi cortado. Para o mesmo texto, um tamanho de fragmento menor ou um overlap maior costuma gerar mais fragmentos, e cada fragmento é mais um item para as próximas etapas da aplicação tratarem."
+        },
+        "textLength": {
+          "label": "Texto original",
+          "help": "Quantos caracteres o texto original tem. É a referência para comparar com o comprimento dos fragmentos."
+        },
+        "totalChunkLength": {
+          "label": "Comprimento total dos fragmentos",
+          "help": "A soma dos comprimentos de todos os fragmentos. Fica maior que o texto original quando há overlap e pode ficar menor quando a estratégia descarta linhas em branco ou os espaços entre fragmentos."
+        },
+        "averageChunkLength": {
+          "label": "Comprimento médio dos fragmentos",
+          "help": "O comprimento total dos fragmentos dividido pela quantidade. Dá uma ideia de quanto texto cada fragmento carrega."
+        },
+        "repeatedLength": {
+          "label": "Caracteres repetidos",
+          "help": "Cópias extras de texto criadas pelo overlap: o comprimento total dos fragmentos menos os caracteres originais que estão em algum fragmento. Um caractere que aparece em três fragmentos conta duas vezes."
+        },
+        "volumeIncrease": {
+          "label": "Aumento do volume de texto",
+          "help": "Quanto texto a mais os fragmentos têm em relação ao original: (comprimento total dos fragmentos − texto original) ÷ texto original. Mostra quanto texto extra as próximas etapas da aplicação teriam de tratar."
+        },
+        "midWordCuts": {
+          "label": "Cortes no meio de palavras",
+          "help": "Quantos fragmentos terminam no meio de uma palavra. Cortes assim podem separar informações que deveriam ficar juntas. Com overlap, uma palavra cortada no fim de um fragmento pode aparecer inteira no início do próximo; esta contagem não verifica isso."
+        }
+      }
+    },
+    "comparison": {
+      "title": "Comparação com a execução anterior",
+      "metric": "Métrica",
+      "previous": "Execução anterior",
+      "current": "Execução atual",
+      "difference": "Diferença",
+      "differenceNote": "Diferença = execução atual − execução anterior. As porcentagens são comparadas em pontos percentuais (p.p.), a diferença entre as duas porcentagens. Se uma mudança é boa ou ruim depende do que você precisa.",
+      "differentTexts": "As duas execuções usaram textos diferentes; por isso, esta não é uma comparação controlada sobre o mesmo documento.",
+      "percentagePoints": "{{value}} p.p."
+    }
+  },
+  "underTheHood": {
+    "intro": "Todos os resultados desta página vêm do backend; a página só divide dois desses números para calcular o Aumento do volume de texto e subtrai as duas execuções na comparação. Estes são os arquivos que implementam o algoritmo:",
+    "files": {
+      "endpoint": "Endpoint HTTP POST /api/labs/chunking/run, leitura do corpo e retorno de erros",
+      "runner": "Valida, escolhe a estratégia e monta a resposta",
+      "validator": "Regras de validação, limites e códigos de erro",
+      "fixed": "Estratégia de tamanho fixo, overlap e a regra que mantém emoji inteiros",
+      "paragraph": "Estratégia por parágrafos (regra das linhas em branco)",
+      "sentence": "Estratégia por frases (regra da pontuação)",
+      "metrics": "Campos dos fragmentos e métricas do resumo"
+    }
+  },
+  "errors": {
+    "invalidRequest": "Não foi possível ler a requisição: um valor está faltando ou tem o tipo errado (por exemplo, um número decimal onde se espera um número inteiro).",
+    "textRequired": "Digite algum texto primeiro. Texto só com espaços ou quebras de linha não basta.",
+    "textTooLong": "O texto é longo demais: {{actual}} caracteres. O máximo é {{max}}.",
+    "strategyRequired": "Escolha uma estratégia.",
+    "strategyUnsupported": "Estratégia desconhecida \"{{actual}}\". Estratégias suportadas: {{supported}}.",
+    "chunkSizeRequired": "Informe o tamanho do fragmento.",
+    "chunkSizeOutOfRange": "O tamanho do fragmento deve estar entre {{min}} e {{max}} (recebido: {{actual}}).",
+    "overlapOutOfRange": "O overlap deve estar entre {{min}} e {{max}} (recebido: {{actual}}).",
+    "tooManyChunks": "Estas configurações criariam cerca de {{estimated}} fragmentos; o máximo é {{max}}. Use um tamanho de fragmento maior ou um overlap menor.",
+    "tooManyChunksStructural": "Com esta estratégia, o texto criaria {{estimated}} fragmentos; o máximo é {{max}}. Use um texto menor.",
+    "notAWholeNumber": "Digite um número inteiro, sem casas decimais nem letras.",
+    "networkError": "Não foi possível acessar a API. Verifique se ela está em execução (veja o README).",
+    "unknownError": "Resposta inesperada da API (status HTTP {{status}}). Verifique se a API está em execução."
+  }
+}

@@ -1,7 +1,9 @@
 import i18next, { type i18n } from 'i18next'
 import LanguageDetector from 'i18next-browser-languagedetector'
 import { initReactI18next } from 'react-i18next'
+import enUSChunking from './locales/en-US/chunking.json'
 import enUSCommon from './locales/en-US/common.json'
+import ptBRChunking from './locales/pt-BR/chunking.json'
 import ptBRCommon from './locales/pt-BR/common.json'
 import {
   fallbackLanguage,
@@ -13,10 +15,10 @@ import {
 
 export const defaultNamespace = 'common'
 
-// Lab namespaces (for example "chunking") are added here when each lab is implemented.
+// One namespace per lab, plus "common" for the application shell.
 export const resources = {
-  'en-US': { common: enUSCommon },
-  'pt-BR': { common: ptBRCommon },
+  'en-US': { common: enUSCommon, chunking: enUSChunking },
+  'pt-BR': { common: ptBRCommon, chunking: ptBRChunking },
 } as const
 
 /**
@@ -41,7 +43,7 @@ export function createAppI18n(): i18n {
     .init({
       resources,
       defaultNS: defaultNamespace,
-      ns: [defaultNamespace],
+      ns: Object.keys(resources['en-US']),
       supportedLngs: [...supportedLanguages],
       fallbackLng: fallbackLanguage,
       load: 'currentOnly',

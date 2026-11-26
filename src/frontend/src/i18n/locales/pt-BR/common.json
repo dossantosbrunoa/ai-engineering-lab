@@ -6,6 +6,16 @@
   "nav": {
     "mainLabel": "Navegação principal",
     "home": "Início",
+    "chunking": "Introdução ao Chunking",
+    "groups": {
+      "general": "Geral",
+      "labs": "Labs"
+    },
+    "sidebar": {
+      "toggle": "Recolher ou expandir o menu lateral (Ctrl+B)",
+      "title": "Menu lateral",
+      "description": "Navegação entre as páginas e os labs."
+    },
     "skipToContent": "Pular para o conteúdo principal"
   },
   "language": {
@@ -17,61 +27,22 @@
   },
   "home": {
     "title": "Aprenda Engenharia de IA executando experimentos reais",
-    "intro": "Este é um laboratório de aprendizado local para pessoas desenvolvedoras que estão começando em IA. Cada lab faz uma pergunta prática, permite alterar as entradas e mostra o resultado real e o código que o produziu.",
-    "loop": {
-      "title": "Como cada lab funciona",
-      "learn": {
-        "title": "Aprender",
-        "description": "Leia uma explicação curta e simples de um conceito e por que ele importa."
-      },
-      "build": {
-        "title": "Construir",
-        "description": "Execute a implementação real com sua própria entrada e configurações."
-      },
-      "break": {
-        "title": "Quebrar",
-        "description": "Teste casos extremos e configurações ruins para ver onde a ideia deixa de funcionar."
-      },
-      "measure": {
-        "title": "Medir",
-        "description": "Compare resultados reais e anote o que o experimento não consegue provar."
-      }
-    },
+    "intro": "Este é um laboratório de aprendizado local para pessoas desenvolvedoras que estão começando em IA. Cada lab explica um conceito em um texto curto, permite experimentar com a implementação real, mostra os resultados reais e indica o código do backend que os produziu.",
     "labs": {
       "title": "Labs",
-      "description": "Os labs são adicionados um de cada vez. Um lab só aparece como disponível depois de implementado e testado.",
-      "status": {
-        "planned": "Planejado",
-        "available": "Disponível"
-      },
       "items": {
         "chunking": {
-          "title": "LAB-001 — Chunking",
-          "description": "Como dividir um texto longo em pedaços menores e o que muda quando os pedaços se sobrepõem."
+          "title": "LAB-001 — Introdução ao Chunking",
+          "description": "Como dividir um texto longo em pedaços menores de três formas simples, e o que muda em cada uma."
         }
       }
     }
   },
   "labLayout": {
     "sections": {
-      "learn": "O que você vai aprender",
-      "experiment": "O experimento",
-      "input": "Entrada",
-      "configuration": "Configuração",
-      "results": "Processamento e resultados",
-      "underTheHood": "Por dentro do código",
-      "questions": "Perguntas para explorar"
-    },
-    "learn": {
-      "concept": "Em palavras simples",
-      "whyItMatters": "Por que isso importa",
-      "example": "Um pequeno exemplo"
-    },
-    "experiment": {
-      "question": "A pergunta",
-      "whatToChange": "O que alterar",
-      "whatToObserve": "O que observar",
-      "limitations": "O que este experimento não consegue provar"
+      "about": "Sobre este lab",
+      "experiment": "Experimento",
+      "underTheHood": "Por dentro do código"
     },
     "resultKind": {
       "measured": "Medição real: calculada pela implementação real a partir da sua entrada.",

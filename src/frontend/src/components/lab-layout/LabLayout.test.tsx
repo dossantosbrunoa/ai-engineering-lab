@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it } from 'vitest'
@@ -17,28 +17,22 @@ function FixtureLab({ resultKind = 'measured' }: { resultKind?: LabLayoutProps['
       <LanguageSelector />
       <LabLayout
         title="Fixture lab"
-        learn={{ concept: 'concept text', whyItMatters: 'why text', example: 'example text' }}
-        experiment={{
-          question: 'question text',
-          whatToChange: 'change text',
-          whatToObserve: 'observe text',
-          limitations: 'limitations text',
-        }}
-        input={
-          <label>
-            Fixture input
-            <textarea value={text} onChange={(event) => setText(event.target.value)} />
-          </label>
+        subtitle="Fixture question?"
+        about={{ introduction: 'introduction text', usage: 'usage text', conclusion: 'conclusion text' }}
+        experiment={
+          <>
+            <label>
+              Fixture input
+              <textarea value={text} onChange={(event) => setText(event.target.value)} />
+            </label>
+            <button type="button" onClick={() => setResult(`length=${text.length}`)}>
+              Run fixture
+            </button>
+            {result ? <output>{result}</output> : null}
+          </>
         }
-        configuration={
-          <button type="button" onClick={() => setResult(`length=${text.length}`)}>
-            Run fixture
-          </button>
-        }
-        results={result ? <output>{result}</output> : null}
         resultKind={resultKind}
         underTheHood="code reference"
-        questions="question list"
       />
     </>
   )
@@ -52,19 +46,34 @@ describe('LabLayout', () => {
 
     renderWithProviders(<FixtureLab />)
 
-    expect(sectionHeadings()).toEqual([
-      'What you will learn',
-      'The experiment',
-      'Input',
-      'Configuration',
-      'Processing and results',
-      'Under the hood',
-      'Questions to explore',
+    // The introductory text has no visible heading; then come exactly two cards: Experiment and Under the hood.
+    expect(sectionHeadings()).toEqual(['Experiment', 'Under the hood'])
+    // "About this lab" is one continuous text: introduction, usage, conclusion — no subtopics, no card.
+    // It keeps an accessible name so screen readers can still find it as a region.
+    const about = screen.getByRole('region', { name: 'About this lab' })
+    // Every lab has a one-sentence subtitle right below the title and before the About text,
+    // in the same size as the body text.
+    const title = screen.getByRole('heading', { level: 1, name: 'Fixture lab' })
+    const subtitle = screen.getByTestId('lab-subtitle')
+    expect(subtitle).toHaveTextContent('Fixture question?')
+    expect(title.nextElementSibling).toBe(subtitle)
+    expect(subtitle.compareDocumentPosition(about) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(subtitle).toHaveClass('text-base')
+    expect(about).not.toHaveClass('border')
+    const experimentCard = screen.getByRole('region', { name: 'Experiment' })
+    expect(about.compareDocumentPosition(experimentCard) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    // Everything needed for the experiment (input, controls, results, measurement label) is in that one card.
+    expect(within(experimentCard).getByLabelText('Fixture input')).toBeInTheDocument()
+    expect(within(experimentCard).getByRole('button', { name: 'Run fixture' })).toBeInTheDocument()
+    expect(within(experimentCard).getByText(/^Real measurement/)).toBeInTheDocument()
+    const paragraphs = [...screen.getByTestId('lab-about-text').querySelectorAll('p')].map((p) => p.textContent)
+    expect(paragraphs).toEqual(['introduction text', 'usage text', 'conclusion text'])
+    expect(within(about).queryAllByRole('heading', { level: 3 })).toHaveLength(0)
+    expect([...about.querySelectorAll('[data-about-part]')].map((el) => el.getAttribute('data-about-part'))).toEqual([
+      'introduction',
+      'usage',
+      'conclusion',
     ])
-    expect(screen.getByText('In everyday words')).toBeInTheDocument()
-    expect(screen.getByText('Why it matters')).toBeInTheDocument()
-    expect(screen.getByText('A small example')).toBeInTheDocument()
-    expect(screen.getByText('What this experiment cannot prove')).toBeInTheDocument()
     expect(screen.getByText(/^Real measurement/)).toBeInTheDocument()
   })
 
@@ -73,16 +82,40 @@ describe('LabLayout', () => {
 
     renderWithProviders(<FixtureLab />)
 
-    expect(sectionHeadings()).toEqual([
-      'O que você vai aprender',
-      'O experimento',
-      'Entrada',
-      'Configuração',
-      'Processamento e resultados',
-      'Por dentro do código',
-      'Perguntas para explorar',
-    ])
-    expect(screen.getByText('O que este experimento não consegue provar')).toBeInTheDocument()
+    expect(sectionHeadings()).toEqual(['Experimento', 'Por dentro do código'])
+    expect(within(screen.getByRole('region', { name: 'Sobre este lab' })).getByText('usage text')).toBeInTheDocument()
+  })
+
+  it('renders rich content (paragraph + bullet list) in a part of "About this lab" without nesting it in a <p>', () => {
+    stubBrowserLanguages('en-US')
+
+    renderWithProviders(
+      <LabLayout
+        title="Rich fixture"
+        subtitle="Rich question?"
+        about={{
+          introduction: (
+            <>
+              <p>lead sentence</p>
+              <ul>
+                <li>
+                  <strong>Option A</strong>: pros and cons
+                </li>
+              </ul>
+            </>
+          ),
+          usage: 'usage text',
+          conclusion: 'conclusion text',
+        }}
+        experiment={null}
+        resultKind="measured"
+        underTheHood={null}
+      />,
+    )
+
+    const introduction = screen.getByTestId('lab-about-text').querySelector('[data-about-part="introduction"]')!
+    expect(introduction.querySelector('p ul, p p')).toBeNull()
+    expect(within(introduction as HTMLElement).getByRole('listitem')).toHaveTextContent('Option A: pros and cons')
   })
 
   it('labels simulated results clearly', () => {
@@ -105,7 +138,7 @@ describe('LabLayout', () => {
 
     await user.selectOptions(screen.getByLabelText('Language'), 'pt-BR')
 
-    expect(screen.getByRole('heading', { name: 'O que você vai aprender' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Sobre este lab' })).toBeInTheDocument()
     expect(screen.getByLabelText('Fixture input')).toHaveValue(rawInput)
     expect(screen.getByRole('status').textContent).toBe(resultBefore)
   })

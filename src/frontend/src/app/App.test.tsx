@@ -3,7 +3,9 @@ import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { languageStorageKey } from '@/i18n/languages'
 import { renderWithProviders, stubBrowserLanguages } from '@/test/render'
+import i18nResources from '@/i18n/locales/en-US/common.json'
 import { App } from './App'
+import { labs } from './labs'
 
 function stubHealth(response: Promise<Response>) {
   const fetchMock = vi.fn(() => response)
@@ -24,8 +26,12 @@ describe('App shell and home page', () => {
     expect(screen.getByRole('heading', { level: 1, name: /learn ai engineering/i })).toBeInTheDocument()
     const nav = screen.getByRole('navigation', { name: 'Main navigation' })
     expect(within(nav).getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
-    expect(screen.getByText('LAB-001 — Chunking')).toBeInTheDocument()
-    expect(screen.getByText('Planned')).toBeInTheDocument()
+    expect(within(nav).getByRole('link', { name: 'Introduction to Chunking' })).toHaveAttribute('href', '/labs/chunking')
+    expect(screen.getByText('LAB-001 — Introduction to Chunking')).toBeInTheDocument()
+    // Lab status badges and the status explanation were removed (2026-11-26), on the home page and in the side menu.
+    expect(screen.queryByText(/^(In review|Available|Planned)$/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Labs are added one at a time/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Open lab/)).not.toBeInTheDocument()
     expect(await screen.findByText(/API status: Connected/)).toBeInTheDocument()
   })
 
@@ -36,7 +42,10 @@ describe('App shell and home page', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: /aprenda engenharia de ia/i })).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: 'Navegação principal' })).toBeInTheDocument()
-    expect(screen.getByText('Planejado')).toBeInTheDocument()
+    expect(screen.queryByText(/^(Em revisão|Disponível|Planejado)$/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Os labs são adicionados um de cada vez/)).not.toBeInTheDocument()
+    expect(within(screen.getByRole('main')).getByText('LAB-001 — Introdução ao Chunking')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Introdução ao Chunking' })).toHaveAttribute('href', '/labs/chunking')
     expect(screen.getByLabelText('Idioma')).toHaveValue('pt-BR')
   })
 
@@ -65,6 +74,83 @@ describe('App shell and home page', () => {
     renderWithProviders(<App />)
 
     expect(await screen.findByText(/Status da API: Inacessível/)).toBeInTheDocument()
+  })
+
+  it.each(labs.map((lab) => [lab.id, lab] as const))('renders the %s card on the home page as one link', (_id, lab) => {
+    stubBrowserLanguages('en-US')
+
+    renderWithProviders(<App />)
+
+    // Applies to every lab in app/labs.ts, so new labs are covered automatically.
+    const main = within(screen.getByRole('main'))
+    const title = i18nResources.home.labs.items[lab.id].title
+    const card = main.getByRole('link', { name: title })
+    expect(card).toHaveAttribute('href', lab.path)
+    expect(card).toHaveAccessibleDescription(i18nResources.home.labs.items[lab.id].description)
+    expect(within(card).getByText(i18nResources.home.labs.items[lab.id].description)).toBeInTheDocument()
+  })
+
+  it('opens the lab when any part of its card is clicked', async () => {
+    stubBrowserLanguages('pt-BR')
+    const user = userEvent.setup()
+    renderWithProviders(<App />)
+
+    // Click the description text, not the title: the whole card is the link.
+    await user.click(within(screen.getByRole('main')).getByText(/Como dividir um texto longo/))
+
+    expect(screen.getByRole('heading', { level: 1, name: 'LAB-001 — Introdução ao Chunking' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Sobre este lab' })).toBeInTheDocument()
+  })
+
+  it.each([
+    ['en-US', 'Labs', /How every lab works/],
+    ['pt-BR', 'Labs', /Como cada lab funciona/],
+  ] as const)('shows only the introduction and the list of labs on the home page (%s)', (language, labsHeading, removedSection) => {
+    stubBrowserLanguages(language)
+
+    renderWithProviders(<App />)
+
+    // The "How every lab works" section was removed (2026-11-26): the introduction already says what a lab offers.
+    const main = within(screen.getByRole('main'))
+    expect(main.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual([labsHeading])
+    expect(main.queryByText(removedSection)).not.toBeInTheDocument()
+  })
+
+  it('collapses the side menu with a translated button and remembers the choice', async () => {
+    stubBrowserLanguages('en-US')
+    const user = userEvent.setup()
+    const { unmount } = renderWithProviders(<App />)
+    const sidebar = () => document.querySelector('[data-slot="sidebar"]')
+    const toggle = screen.getByRole('button', { name: 'Collapse or expand the side menu (Ctrl+B)' })
+
+    expect(sidebar()).toHaveAttribute('data-state', 'expanded')
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+
+    await user.click(toggle)
+
+    expect(sidebar()).toHaveAttribute('data-state', 'collapsed')
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(document.cookie).toContain('sidebar_state=false')
+    // Collapsed: links keep their accessible names (the labels become tooltips).
+    expect(screen.getByRole('link', { name: 'Introduction to Chunking' })).toBeInTheDocument()
+
+    unmount()
+    renderWithProviders(<App />)
+    expect(document.querySelector('[data-slot="sidebar"]')).toHaveAttribute('data-state', 'collapsed')
+  })
+
+  it('translates the side menu groups and the toggle button', () => {
+    stubBrowserLanguages('pt-BR')
+
+    renderWithProviders(<App />, { route: '/labs/chunking' })
+
+    const nav = screen.getByRole('navigation', { name: 'Navegação principal' })
+    expect(within(nav).getByText('Geral')).toBeInTheDocument()
+    expect(within(nav).getByText('Labs')).toBeInTheDocument()
+    expect(within(nav).getByRole('link', { name: 'Introdução ao Chunking' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('button', { name: 'Recolher ou expandir o menu lateral (Ctrl+B)' })).toBeInTheDocument()
+    // The first banner is the application top bar (page title); the lab page has its own <header> inside <article>.
+    expect(screen.getAllByRole('banner')[0]).toHaveTextContent('Introdução ao Chunking')
   })
 
   it('shows a translated not-found page for unknown routes', () => {

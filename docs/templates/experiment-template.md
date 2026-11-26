@@ -4,6 +4,12 @@
 
 Pending.
 
+## Related lab
+
+The reviewed lab used to run this experiment (`LAB-XXX`). Experiments investigate AI Engineering concepts, not UI or usability feedback.
+
+Pending.
+
 ## Research question
 
 Pending.
@@ -33,6 +39,12 @@ Pending.
 Pending.
 
 ## Limitations
+
+Pending.
+
+## Sources
+
+Verified sources for the hypothesis and its interpretation (title, URL, date checked, what each supports).
 
 Pending.
 
