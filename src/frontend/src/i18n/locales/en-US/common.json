@@ -7,6 +7,7 @@
     "mainLabel": "Main navigation",
     "home": "Home",
     "chunking": "Introduction to Chunking",
+    "tokenization": "Tokenization",
     "groups": {
       "general": "General",
       "labs": "Labs"
@@ -27,13 +28,17 @@
   },
   "home": {
     "title": "Learn AI Engineering by running real experiments",
-    "intro": "This is a local learning lab for software engineers who are new to AI. Each lab explains one concept in a short text, lets you experiment with the real implementation, shows the actual results and points to the backend code that produced them.",
+    "intro": "AI Engineering Lab is a personal learning journey into AI Engineering, shared publicly with software engineers who are also new to AI. Each lab explains one concept and lets you run, on your own inputs, code that applies it; the page shows the results and points to that code in the backend.",
     "labs": {
       "title": "Labs",
       "items": {
         "chunking": {
           "title": "LAB-001 — Introduction to Chunking",
           "description": "How to split a long text into smaller pieces in three simple ways, and what changes with each one."
+        },
+        "tokenization": {
+          "title": "LAB-002 — Tokenization",
+          "description": "How text is split into numbered pieces, and how the number of pieces changes with the text."
         }
       }
     }
@@ -45,7 +50,7 @@
       "underTheHood": "Under the hood"
     },
     "resultKind": {
-      "measured": "Real measurement: computed by the actual implementation from your input.",
+      "measured": "Real measurement: computed from your input by this lab's code, not illustrative values (see Under the hood).",
       "simulated": "Simulation: illustrative values, not a real measurement."
     }
   },

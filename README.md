@@ -1,12 +1,13 @@
 # AI Engineering Lab
-An open-source, local-first interactive learning platform for software engineers exploring AI systems.
+A personal learning journey into AI Engineering, shared publicly as local-first interactive experiments with reproducible results. It is written for software engineers who are also new to AI.
 
-**Status:** pre-release. The application shell and [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) run locally. LAB-001 is implemented, reviewed and **accepted by the maintainer** (2026-11-26); v0.1.0 is prepared but not released yet.
+**Status:** v0.2.0 released (2026-11-30). The application shell, [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) (released in v0.1.0, 2026-11-26) and [LAB-002 Tokenization](docs/labs/LAB-002-tokenization.md) (released in v0.2.0, 2026-11-30) run locally. Each lab was accepted by the maintainer after review and refinement. See the [changelog](CHANGELOG.md) and the [roadmap](docs/roadmap.md).
 
 ## Labs
 | Lab | Question | Status | URL (local / Docker) |
 |---|---|---|---|
-| [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) | Where should a long document be cut into pieces, and what changes when it is cut differently? Introductory: three simplified strategies (fixed size, paragraphs, sentences), not every chunking strategy. | Accepted | `http://127.0.0.1:5173/labs/chunking` / `http://127.0.0.1:8080/labs/chunking` |
+| [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) | Where should a long document be cut into pieces, and what changes when it is cut differently? Introductory: three simplified strategies (fixed size, paragraphs, sentences), not every chunking strategy. | Released in v0.1.0 | `http://127.0.0.1:5173/labs/chunking` / `http://127.0.0.1:8080/labs/chunking` |
+| [LAB-002 Tokenization](docs/labs/LAB-002-tokenization.md) | How is text split into numbered pieces before an AI model processes it? One fixed local tokenizer (`Microsoft.ML.Tokenizers` 3.0.0, `o200k_base`); no AI model runs. | Released in v0.2.0 | `http://127.0.0.1:5173/labs/tokenization` / `http://127.0.0.1:8080/labs/tokenization` |
 
 ## Requirements
 | Tool | Version | Used for |
@@ -66,7 +67,7 @@ The same checks run in GitHub Actions (`.github/workflows/ci.yml`).
 src/backend/AiEngineeringLab.Api      ASP.NET Core Minimal API, one folder per feature under Features/
 src/backend/AiEngineeringLab.Tests    xUnit tests, mirroring the API feature folders
 src/frontend/src/app                  Application shell: routes, navigation, language selector, API status
-src/frontend/src/features             One folder per page or lab (home, chunking)
+src/frontend/src/features             One folder per page or lab (home, chunking, tokenization)
 src/frontend/src/components/lab-layout Shared lab layout with the mandatory educational sections
 src/frontend/src/i18n                 i18next setup and en-US / pt-BR translation files (common + one namespace per lab)
 datasets/                             Sample texts; the single source of truth for lab samples
@@ -80,3 +81,6 @@ The application UI supports English (en-US) and Brazilian Portuguese (pt-BR). On
 
 ## Maintainer workflow
 See [development workflow](docs/development-workflow.md) for the optional Claude Code commands.
+
+## License and contributions
+The license is pending (MIT is proposed; see [LICENSE-NOTE.md](LICENSE-NOTE.md)). An open-source license lets anyone use, study and fork the code; it does not make this a community-developed project. The maintainer researches, designs, implements and validates every lab. Feedback, corrections and reproductions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).

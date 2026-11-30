@@ -7,6 +7,7 @@
     "mainLabel": "Navegação principal",
     "home": "Início",
     "chunking": "Introdução ao Chunking",
+    "tokenization": "Tokenização",
     "groups": {
       "general": "Geral",
       "labs": "Labs"
@@ -27,13 +28,17 @@
   },
   "home": {
     "title": "Aprenda Engenharia de IA executando experimentos reais",
-    "intro": "Este é um laboratório de aprendizado local para pessoas desenvolvedoras que estão começando em IA. Cada lab explica um conceito em um texto curto, permite experimentar com a implementação real, mostra os resultados reais e indica o código do backend que os produziu.",
+    "intro": "O AI Engineering Lab é uma jornada pessoal de aprendizado em Engenharia de IA, compartilhada publicamente com pessoas desenvolvedoras que também estão começando em IA. Cada lab explica um conceito e permite executar, com suas próprias entradas, um código que o aplica; a página mostra os resultados e indica onde esse código está no backend.",
     "labs": {
       "title": "Labs",
       "items": {
         "chunking": {
           "title": "LAB-001 — Introdução ao Chunking",
           "description": "Como dividir um texto longo em pedaços menores de três formas simples, e o que muda em cada uma."
+        },
+        "tokenization": {
+          "title": "LAB-002 — Tokenização",
+          "description": "Como um texto é dividido em pedaços numerados, e como a quantidade de pedaços muda com o texto."
         }
       }
     }
@@ -45,7 +50,7 @@
       "underTheHood": "Por dentro do código"
     },
     "resultKind": {
-      "measured": "Medição real: calculada pela implementação real a partir da sua entrada.",
+      "measured": "Medição real: calculada a partir da sua entrada pelo código deste lab, e não valores ilustrativos (veja Por dentro do código).",
       "simulated": "Simulação: valores ilustrativos, não uma medição real."
     }
   },
