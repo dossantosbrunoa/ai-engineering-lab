@@ -8,7 +8,7 @@ import { TokenList } from './components/TokenList'
 import { TokenSummary } from './components/TokenSummary'
 import { useErrorMessage, useIntegerFormat } from './format'
 import { initialSample, samples } from './samples'
-import type { ApiError, TokenizationRun } from './types'
+import type { TokenizationFailure, TokenizationRun } from './types'
 
 // Must match TokenizationLimits.MaxTextLength in the backend. Shown as a hint and checked before a request
 // (the API checks it too). The textarea has no maxLength, so a long paste is never cut silently.
@@ -45,7 +45,7 @@ export function TokenizationLabPage() {
   // sample follows the language of the first visit only; a later language switch does not replace it.
   const [text, setText] = useState(() => initialSample(i18n.resolvedLanguage ?? i18n.language).text)
   const [isRunning, setIsRunning] = useState(false)
-  const [errors, setErrors] = useState<ApiError[]>([])
+  const [failure, setFailure] = useState<TokenizationFailure | null>(null)
   const [current, setCurrent] = useState<TokenizationRun | null>(null)
   // Increases on every successful run. It is the key of the token list, so a new result starts with
   // the keyboard position on the first token.
@@ -67,6 +67,9 @@ export function TokenizationLabPage() {
   const loadedSample = samples.find((sample) => sample.text === text)
   const isStale = current !== null && current.submittedText !== text
   const hasPartial = current?.response.tokens.some((token) => token.value === null) === true
+  // An error about the text is true only for the text that was submitted, so it is shown only while the text
+  // box holds that same text (the learner may also edit it before the answer arrives). Other errors stay.
+  const errors = failure?.errors.filter((error) => error.field !== 'text' || failure.submittedText === text) ?? []
   const textErrors = errors.filter((error) => error.field === 'text')
 
   async function run() {
@@ -76,13 +79,16 @@ export function TokenizationLabPage() {
     // Same rule and parameters as the API's TEXT_TOO_LONG. Checked here so a very long paste gets this
     // message without a request: above 1 MiB a proxy (nginx in Docker) would answer before the API does.
     if (submittedText.length > maxTextLength) {
-      setErrors([{ code: 'TEXT_TOO_LONG', field: 'text', parameters: { max: maxTextLength, actual: submittedText.length } }])
+      setFailure({
+        submittedText,
+        errors: [{ code: 'TEXT_TOO_LONG', field: 'text', parameters: { max: maxTextLength, actual: submittedText.length } }],
+      })
       return
     }
     // A lone surrogate cannot travel as valid JSON text: the API would only see a malformed request
     // (INVALID_REQUEST), so the specific message is shown here, as the validator would.
     if (hasLoneSurrogate(submittedText)) {
-      setErrors([{ code: 'INVALID_UNICODE', field: 'text' }])
+      setFailure({ submittedText, errors: [{ code: 'INVALID_UNICODE', field: 'text' }] })
       return
     }
 
@@ -90,7 +96,7 @@ export function TokenizationLabPage() {
     const controller = new AbortController()
     abortRef.current = controller
     // Errors of the previous run would otherwise stay next to "Loading…" until the answer arrives.
-    setErrors([])
+    setFailure(null)
     setIsRunning(true)
 
     try {
@@ -103,9 +109,9 @@ export function TokenizationLabPage() {
           focused instanceof HTMLElement && focused.matches('li[data-token-index]') && resultsRef.current?.contains(focused) === true
         setCurrent({ submittedText, response: result.response })
         setRunNumber((value) => value + 1)
-        setErrors([])
+        setFailure(null)
       } else {
-        setErrors(result.errors)
+        setFailure({ submittedText, errors: result.errors })
       }
     } catch {
       return // Aborted because Clear was pressed, a newer run started or the page closed.
@@ -120,7 +126,7 @@ export function TokenizationLabPage() {
     setIsRunning(false)
     setText('')
     setCurrent(null)
-    setErrors([])
+    setFailure(null)
   }
 
   const describedBy = ['length', textErrors.length > 0 ? 'error' : null]

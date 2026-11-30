@@ -1,13 +1,13 @@
 # AI Engineering Lab
 A personal learning journey into AI Engineering, shared publicly as local-first interactive experiments with reproducible results. It is written for software engineers who are also new to AI.
 
-**Status:** v0.2.0 released (2026-11-30). The application shell, [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) (released in v0.1.0, 2026-11-26) and [LAB-002 Tokenization](docs/labs/LAB-002-tokenization.md) (released in v0.2.0, 2026-11-30) run locally. Each lab was accepted by the maintainer after review and refinement. See the [changelog](CHANGELOG.md) and the [roadmap](docs/roadmap.md).
+**Status:** v0.2.1 released (2026-11-30). The application shell, [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) (released in v0.1.0, 2026-11-26) and [LAB-002 Tokenization](docs/labs/LAB-002-tokenization.md) (released in v0.2.0, 2026-11-30; updated in v0.2.1, 2026-11-30) run locally. Each lab was accepted by the maintainer after review and refinement. See the [changelog](CHANGELOG.md) and the [roadmap](docs/roadmap.md).
 
 ## Labs
 | Lab | Question | Status | URL (local / Docker) |
 |---|---|---|---|
 | [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) | Where should a long document be cut into pieces, and what changes when it is cut differently? Introductory: three simplified strategies (fixed size, paragraphs, sentences), not every chunking strategy. | Released in v0.1.0 | `http://127.0.0.1:5173/labs/chunking` / `http://127.0.0.1:8080/labs/chunking` |
-| [LAB-002 Tokenization](docs/labs/LAB-002-tokenization.md) | How is text split into numbered pieces before an AI model processes it? One fixed local tokenizer (`Microsoft.ML.Tokenizers` 3.0.0, `o200k_base`); no AI model runs. | Released in v0.2.0 | `http://127.0.0.1:5173/labs/tokenization` / `http://127.0.0.1:8080/labs/tokenization` |
+| [LAB-002 Tokenization](docs/labs/LAB-002-tokenization.md) | How is text split into numbered pieces before an AI model processes it? One fixed local tokenizer (`Microsoft.ML.Tokenizers` 3.0.0, `o200k_base`); no AI model runs. | Released in v0.2.0 (2026-11-30); updated in v0.2.1 (2026-11-30) | `http://127.0.0.1:5173/labs/tokenization` / `http://127.0.0.1:8080/labs/tokenization` |
 
 ## Requirements
 | Tool | Version | Used for |

@@ -49,4 +49,10 @@ export interface ApiError {
   parameters?: Record<string, unknown> | null
 }
 
+/** The errors of one run, together with the exact text that was submitted. */
+export interface TokenizationFailure {
+  submittedText: string
+  errors: ApiError[]
+}
+
 export type RunResult = { ok: true; response: TokenizationResponse } | { ok: false; errors: ApiError[] }

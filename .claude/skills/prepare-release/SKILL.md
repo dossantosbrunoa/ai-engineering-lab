@@ -11,7 +11,7 @@ Responsibility: validate and prepare the delivery. Do not tag, commit, push or p
 
 Verify clean-clone instructions, builds, tests, compose configuration, smoke test and docs. For each included lab, confirm the maintainer's acceptance, a completed /review-lab with findings resolved, verified sources, bilingual acceptance criteria and translation tests. Update the changelog and the release notes (docs/templates/release-template.md) with verified outcomes only. Report blockers.
 
-Release commit: only when the maintainer confirms that the release will be published, and no blocker remains, prepare the documentation changes of the release commit described in docs/development-workflow.md ("Release status"): mark the release and each included lab as "Released in vX.Y.Z (date)" in the README, the roadmap, the lab specifications and the release notes, and move the changelog's Unreleased entries to a `vX.Y.Z — date` section. Leave committing, merging and tagging the merge commit to the maintainer.
+Release commit: only when the maintainer confirms that the release will be published, and no blocker remains, prepare the documentation changes of the release commit described in docs/development-workflow.md ("Release status"): mark the release and each included lab as "Released in vX.Y.Z (date)" in the README, the roadmap, the lab specifications and the release notes, move the changelog's Unreleased entries to a `vX.Y.Z — date` section, and make the release notes refer to that section, not to `Unreleased`. Leave committing, merging and tagging the merge commit to the maintainer.
 
 Before preparing a release, compare the git tags (`git tag`, `git ls-remote --tags origin`) with the documented release status and report any mismatch.
 

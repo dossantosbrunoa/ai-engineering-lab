@@ -859,6 +859,117 @@ describe('TokenizationLabPage — errors', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Unexpected response from the API (HTTP status 200).')
   })
 
+  it('removes an error about the text when the text is edited, and the next run works', async () => {
+    stubBrowserLanguages('en-US')
+    const fetchMock = mockFetch(jsonResponse(portugueseResponse))
+    const user = userEvent.setup()
+    renderWithProviders(<TokenizationLabPage />)
+    const textarea = screen.getByRole('textbox')
+    await user.clear(textarea)
+    await user.click(textarea)
+    await user.paste('a'.repeat(5001))
+    await user.click(runButton())
+    await screen.findByRole('alert')
+    expect(textarea).toHaveAttribute('aria-invalid', 'true')
+    expect(textarea).toHaveAccessibleDescription(/received 5,001/)
+
+    await user.clear(textarea)
+    await user.type(textarea, 'ok')
+
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.queryByText(/received 5,001/)).not.toBeInTheDocument()
+    expect(textarea).toHaveAttribute('aria-invalid', 'false')
+    expect(textarea).not.toHaveAccessibleDescription(/received/)
+    expect(fetchMock).not.toHaveBeenCalled()
+
+    await user.click(runButton())
+    await waitFor(() => expect(tokenBoxes()).toHaveLength(14))
+    expect(JSON.parse(String(fetchMock.mock.calls[0]![1]!.body))).toEqual({ text: 'ok' })
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('removes an error about the text when a sample is loaded, without a request', async () => {
+    stubBrowserLanguages('pt-BR')
+    const fetchMock = mockFetch()
+    const user = userEvent.setup()
+    renderWithProviders(<TokenizationLabPage />)
+    const textarea = screen.getByRole('textbox')
+    await user.clear(textarea)
+    await user.click(textarea)
+    await user.paste('a'.repeat(5001))
+    await user.click(runButton())
+    await screen.findByRole('alert')
+    expect(textarea).toHaveAccessibleDescription(/recebido: 5.001/)
+
+    await user.click(screen.getByRole('button', { name: 'Inglês' }))
+
+    expect(textarea).toHaveValue(readDataset('english.txt'))
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(textarea).toHaveAttribute('aria-invalid', 'false')
+    expect(textarea).not.toHaveAccessibleDescription(/recebido/)
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('shows the error about the text again when the same text is restored', async () => {
+    stubBrowserLanguages('en-US')
+    mockFetch()
+    const user = userEvent.setup()
+    renderWithProviders(<TokenizationLabPage />)
+    const textarea = screen.getByRole('textbox')
+    await user.clear(textarea)
+    await user.click(textarea)
+    await user.paste('a'.repeat(5001))
+    await user.click(runButton())
+    await screen.findByRole('alert')
+
+    await user.type(textarea, 'b')
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    await user.type(textarea, '{Backspace}')
+
+    expect(textarea).toHaveValue('a'.repeat(5001))
+    expect(screen.getByRole('alert')).toHaveTextContent('received 5,001')
+    expect(textarea).toHaveAttribute('aria-invalid', 'true')
+  })
+
+  it('does not show an error about the submitted text when the text was edited before the answer', async () => {
+    stubBrowserLanguages('en-US')
+    let resolveRun: (response: Response) => void = () => {}
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockImplementationOnce(() => new Promise<Response>((resolvePromise) => (resolveRun = resolvePromise)))
+    vi.stubGlobal('fetch', fetchMock)
+    const user = userEvent.setup()
+    renderWithProviders(<TokenizationLabPage />)
+    const textarea = screen.getByRole('textbox')
+    await user.clear(textarea)
+    await user.click(runButton())
+    expect(screen.getByRole('status')).toHaveTextContent('Loading…')
+    await user.type(textarea, 'new text')
+
+    await act(async () => resolveRun(problem([{ code: 'TEXT_REQUIRED', field: 'text' }])))
+
+    // The run has ended (the answer was processed), so the missing error is not just a late one.
+    await waitFor(() => expect(screen.queryByText('Loading…')).not.toBeInTheDocument())
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(textarea).toHaveAttribute('aria-invalid', 'false')
+    expect(textarea).not.toHaveAccessibleDescription(/Enter text/)
+  })
+
+  it('keeps an error that is not about the text after the text is edited', async () => {
+    stubBrowserLanguages('en-US')
+    mockFetch(new TypeError('Failed to fetch'))
+    const user = userEvent.setup()
+    renderWithProviders(<TokenizationLabPage />)
+    await user.click(runButton())
+    await screen.findByRole('alert')
+
+    await user.type(screen.getByRole('textbox'), '!')
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Could not reach the local API. Try again.')
+    expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'false')
+  })
+
   it('removes the previous errors as soon as a new run starts', async () => {
     stubBrowserLanguages('en-US')
     let resolveSecond: (response: Response) => void = () => {}

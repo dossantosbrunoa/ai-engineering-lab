@@ -6,6 +6,16 @@ Each section summarizes the state a release delivered, not every intermediate st
 
 Nothing yet.
 
+## v0.2.1 — 2026-11-30
+
+Roadmap reorder and LAB-002 Tokenization corrections. Tag `v0.2.1`, created by the maintainer on the merge commit ([release notes](docs/releases/v0.2.1.md)).
+
+- Roadmap reordered on 2026-11-30: LAB-004 Text Embeddings, LAB-005 Vector Database, LAB-006 Semantic Search, LAB-007 Token Embeddings; LAB-008 and LAB-009 unchanged. The labs are listed in three thematic groups (Text Processing Foundations, Information Retrieval, Language Model Foundations), which do not affect releases. The LAB-003 question no longer mentions comparing texts. The planning notes now cover where to introduce vector similarity, explaining text embeddings (LAB-004) before token embeddings (LAB-007), the boundary between LAB-005 and LAB-006, and whether Token Embeddings needs its own lab. New references separate what each source says from this project's reading. The prerequisites of the possible future topics and the lab numbers in the LAB-002 specification were updated.
+- LAB-002 Tokenization: the last sentence of the conclusion (en-US and pt-BR) no longer says that the vectors are used to compare texts mathematically, because LAB-003 will not cover it. About part 2 says "the token IDs" instead of "these numbers". An error about the text is shown only for the text that was submitted: it no longer stays after the text is edited or a sample is loaded. The remaining review findings are deferred (see the specification, "Deferred after the review of 2026-11-30"). No change to the API, the tokenizer, the samples or the measured values.
+- Release notes: the v0.1.0 and v0.2.0 notes refer to their own changelog sections instead of `Unreleased`, and the development workflow and the `/prepare-release` skill now require this for every release.
+- Development dependencies (pull request #2, merged into `main` on 2026-11-30): `shadcn` 4.23.1, `minimatch` 11.0.9 (indirect) and five other indirect packages. No production package changed. `shadcn` also provides CSS for the built page, but the built CSS and JavaScript are identical with and without the update. `npm audit` reports 0 advisories with this update (4 moderate ones without it, all in development packages).
+- Release preparation for v0.2.1 (2026-11-30): clean-clone builds and tests (backend 150, frontend 217), the README steps without Docker, and the Docker Compose build and smoke test passed on this branch merged with `main`. The maintainer validated the changes in a browser, in both languages, with no problems found. See `docs/releases/v0.2.1.md`.
+
 ## v0.2.0 — 2026-11-30
 
 LAB-002 Tokenization. Tag `v0.2.0`, created by the maintainer on the merge commit ([release notes](docs/releases/v0.2.0.md)).
