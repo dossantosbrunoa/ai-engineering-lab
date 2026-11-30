@@ -33,7 +33,8 @@ A release, and each lab it includes, is marked "released" in the last commit of 
 
 1. When the maintainer confirms that `vX.Y.Z` will be published, the release commit is prepared (by `/prepare-release` or by hand). It changes documentation only, after the checks of the release notes have passed:
    - the status becomes "Released in vX.Y.Z (date)" in the README, the roadmap, each included lab specification and the release notes;
-   - the changelog's `Unreleased` entries move to a new `vX.Y.Z — date` section, and `Unreleased` starts empty.
+   - the changelog's `Unreleased` entries move to a new `vX.Y.Z — date` section, and `Unreleased` starts empty;
+   - the release notes refer to that new changelog section, not to `Unreleased`.
 2. The maintainer commits it, merges the branch into `main` and creates the tag `vX.Y.Z` on the merge commit (optionally also a GitHub Release).
 3. If the publication does not happen after all, a new commit reverts the status.
 
