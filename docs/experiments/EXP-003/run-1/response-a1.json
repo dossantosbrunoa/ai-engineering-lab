@@ -1,0 +1,1 @@
+{"strategy":"bagOfWords","ngramSize":null,"vocabulary":["cachorro","dorme","gato","o","persegue"],"vectors":[[1,0,1,2,1],[1,0,1,2,1],[0,1,1,1,0]],"termCounts":null,"documentFrequencies":null,"inverseDocumentFrequencies":null,"metrics":{"documentCount":3,"vocabularySize":5,"termCount":13}}

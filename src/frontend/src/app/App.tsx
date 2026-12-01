@@ -1,18 +1,28 @@
+import type { ReactElement } from 'react'
 import { Route, Routes } from 'react-router'
 import { ChunkingLabPage } from '@/features/chunking/ChunkingLabPage'
 import { HomePage } from '@/features/home/HomePage'
 import { TokenizationLabPage } from '@/features/tokenization/TokenizationLabPage'
+import { VectorizationLabPage } from '@/features/vectorization/VectorizationLabPage'
 import { AppShell } from './AppShell'
+import { labs, type LabEntry } from './labs'
 import { NotFoundPage } from './NotFoundPage'
 
-// One route per implemented lab.
+const pages: Record<LabEntry['id'], ReactElement> = {
+  chunking: <ChunkingLabPage />,
+  tokenization: <TokenizationLabPage />,
+  vectorization: <VectorizationLabPage />,
+}
+
+// One route per visible lab (labs.ts). The address of a hidden lab shows the not-found page.
 export function App() {
   return (
     <Routes>
       <Route element={<AppShell />}>
         <Route index element={<HomePage />} />
-        <Route path="labs/chunking" element={<ChunkingLabPage />} />
-        <Route path="labs/tokenization" element={<TokenizationLabPage />} />
+        {labs.map((lab) => (
+          <Route key={lab.id} path={lab.path} element={pages[lab.id]} />
+        ))}
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

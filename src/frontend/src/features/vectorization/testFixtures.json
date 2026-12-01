@@ -1,0 +1,751 @@
+{
+ "ptBagOfWords": {
+  "request": {
+   "documents": [
+    "o gato persegue o cachorro",
+    "o cachorro persegue o gato",
+    "o gato dorme"
+   ],
+   "strategy": "bagOfWords",
+   "ngramSize": null
+  },
+  "response": {
+   "strategy": "bagOfWords",
+   "ngramSize": null,
+   "vocabulary": [
+    "cachorro",
+    "dorme",
+    "gato",
+    "o",
+    "persegue"
+   ],
+   "vectors": [
+    [
+     1,
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     0
+    ]
+   ],
+   "termCounts": null,
+   "documentFrequencies": null,
+   "inverseDocumentFrequencies": null,
+   "metrics": {
+    "documentCount": 3,
+    "vocabularySize": 5,
+    "termCount": 13
+   }
+  }
+ },
+ "ptPairs": {
+  "request": {
+   "documents": [
+    "o gato persegue o cachorro",
+    "o cachorro persegue o gato",
+    "o gato dorme"
+   ],
+   "strategy": "ngrams",
+   "ngramSize": 2
+  },
+  "response": {
+   "strategy": "ngrams",
+   "ngramSize": 2,
+   "vocabulary": [
+    "cachorro persegue",
+    "gato dorme",
+    "gato persegue",
+    "o cachorro",
+    "o gato",
+    "persegue o"
+   ],
+   "vectors": [
+    [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ]
+   ],
+   "termCounts": null,
+   "documentFrequencies": null,
+   "inverseDocumentFrequencies": null,
+   "metrics": {
+    "documentCount": 3,
+    "vocabularySize": 6,
+    "termCount": 10
+   }
+  }
+ },
+ "ptTriples": {
+  "request": {
+   "documents": [
+    "o gato persegue o cachorro",
+    "o cachorro persegue o gato",
+    "o gato dorme"
+   ],
+   "strategy": "ngrams",
+   "ngramSize": 3
+  },
+  "response": {
+   "strategy": "ngrams",
+   "ngramSize": 3,
+   "vocabulary": [
+    "cachorro persegue o",
+    "gato persegue o",
+    "o cachorro persegue",
+    "o gato dorme",
+    "o gato persegue",
+    "persegue o cachorro",
+    "persegue o gato"
+   ],
+   "vectors": [
+    [
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ]
+   ],
+   "termCounts": null,
+   "documentFrequencies": null,
+   "inverseDocumentFrequencies": null,
+   "metrics": {
+    "documentCount": 3,
+    "vocabularySize": 7,
+    "termCount": 7
+   }
+  }
+ },
+ "ptTfidf": {
+  "request": {
+   "documents": [
+    "o gato persegue o cachorro",
+    "o cachorro persegue o gato",
+    "o gato dorme"
+   ],
+   "strategy": "tfidf",
+   "ngramSize": null
+  },
+  "response": {
+   "strategy": "tfidf",
+   "ngramSize": null,
+   "vocabulary": [
+    "cachorro",
+    "dorme",
+    "gato",
+    "o",
+    "persegue"
+   ],
+   "vectors": [
+    [
+     1.2876820724517808,
+     0,
+     1,
+     2,
+     1.2876820724517808
+    ],
+    [
+     1.2876820724517808,
+     0,
+     1,
+     2,
+     1.2876820724517808
+    ],
+    [
+     0,
+     1.6931471805599454,
+     1,
+     1,
+     0
+    ]
+   ],
+   "termCounts": [
+    [
+     1,
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     0
+    ]
+   ],
+   "documentFrequencies": [
+    2,
+    1,
+    3,
+    3,
+    2
+   ],
+   "inverseDocumentFrequencies": [
+    1.2876820724517808,
+    1.6931471805599454,
+    1,
+    1,
+    1.2876820724517808
+   ],
+   "metrics": {
+    "documentCount": 3,
+    "vocabularySize": 5,
+    "termCount": 13
+   }
+  }
+ },
+ "ptTfidfWithFourth": {
+  "request": {
+   "documents": [
+    "o gato persegue o cachorro",
+    "o cachorro persegue o gato",
+    "o gato dorme",
+    "dorme"
+   ],
+   "strategy": "tfidf",
+   "ngramSize": null
+  },
+  "response": {
+   "strategy": "tfidf",
+   "ngramSize": null,
+   "vocabulary": [
+    "cachorro",
+    "dorme",
+    "gato",
+    "o",
+    "persegue"
+   ],
+   "vectors": [
+    [
+     1.5108256237659907,
+     0,
+     1.2231435513142097,
+     2.4462871026284194,
+     1.5108256237659907
+    ],
+    [
+     1.5108256237659907,
+     0,
+     1.2231435513142097,
+     2.4462871026284194,
+     1.5108256237659907
+    ],
+    [
+     0,
+     1.5108256237659907,
+     1.2231435513142097,
+     1.2231435513142097,
+     0
+    ],
+    [
+     0,
+     1.5108256237659907,
+     0,
+     0,
+     0
+    ]
+   ],
+   "termCounts": [
+    [
+     1,
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0
+    ]
+   ],
+   "documentFrequencies": [
+    2,
+    2,
+    3,
+    3,
+    2
+   ],
+   "inverseDocumentFrequencies": [
+    1.5108256237659907,
+    1.5108256237659907,
+    1.2231435513142097,
+    1.2231435513142097,
+    1.5108256237659907
+   ],
+   "metrics": {
+    "documentCount": 4,
+    "vocabularySize": 5,
+    "termCount": 14
+   }
+  }
+ },
+ "enBagOfWords": {
+  "request": {
+   "documents": [
+    "the cat chases the dog",
+    "the dog chases the cat",
+    "the cat sleeps"
+   ],
+   "strategy": "bagOfWords",
+   "ngramSize": null
+  },
+  "response": {
+   "strategy": "bagOfWords",
+   "ngramSize": null,
+   "vocabulary": [
+    "cat",
+    "chases",
+    "dog",
+    "sleeps",
+    "the"
+   ],
+   "vectors": [
+    [
+     1,
+     1,
+     1,
+     0,
+     2
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     2
+    ],
+    [
+     1,
+     0,
+     0,
+     1,
+     1
+    ]
+   ],
+   "termCounts": null,
+   "documentFrequencies": null,
+   "inverseDocumentFrequencies": null,
+   "metrics": {
+    "documentCount": 3,
+    "vocabularySize": 5,
+    "termCount": 13
+   }
+  }
+ },
+ "enPairs": {
+  "request": {
+   "documents": [
+    "the cat chases the dog",
+    "the dog chases the cat",
+    "the cat sleeps"
+   ],
+   "strategy": "ngrams",
+   "ngramSize": 2
+  },
+  "response": {
+   "strategy": "ngrams",
+   "ngramSize": 2,
+   "vocabulary": [
+    "cat chases",
+    "cat sleeps",
+    "chases the",
+    "dog chases",
+    "the cat",
+    "the dog"
+   ],
+   "vectors": [
+    [
+     1,
+     0,
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ]
+   ],
+   "termCounts": null,
+   "documentFrequencies": null,
+   "inverseDocumentFrequencies": null,
+   "metrics": {
+    "documentCount": 3,
+    "vocabularySize": 6,
+    "termCount": 10
+   }
+  }
+ },
+ "enTfidf": {
+  "request": {
+   "documents": [
+    "the cat chases the dog",
+    "the dog chases the cat",
+    "the cat sleeps"
+   ],
+   "strategy": "tfidf",
+   "ngramSize": null
+  },
+  "response": {
+   "strategy": "tfidf",
+   "ngramSize": null,
+   "vocabulary": [
+    "cat",
+    "chases",
+    "dog",
+    "sleeps",
+    "the"
+   ],
+   "vectors": [
+    [
+     1,
+     1.2876820724517808,
+     1.2876820724517808,
+     0,
+     2
+    ],
+    [
+     1,
+     1.2876820724517808,
+     1.2876820724517808,
+     0,
+     2
+    ],
+    [
+     1,
+     0,
+     0,
+     1.6931471805599454,
+     1
+    ]
+   ],
+   "termCounts": [
+    [
+     1,
+     1,
+     1,
+     0,
+     2
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     2
+    ],
+    [
+     1,
+     0,
+     0,
+     1,
+     1
+    ]
+   ],
+   "documentFrequencies": [
+    3,
+    2,
+    2,
+    1,
+    3
+   ],
+   "inverseDocumentFrequencies": [
+    1,
+    1.2876820724517808,
+    1.2876820724517808,
+    1.6931471805599454,
+    1
+   ],
+   "metrics": {
+    "documentCount": 3,
+    "vocabularySize": 5,
+    "termCount": 13
+   }
+  }
+ },
+ "enTfidfWithFourth": {
+  "request": {
+   "documents": [
+    "the cat chases the dog",
+    "the dog chases the cat",
+    "the cat sleeps",
+    "sleeps"
+   ],
+   "strategy": "tfidf",
+   "ngramSize": null
+  },
+  "response": {
+   "strategy": "tfidf",
+   "ngramSize": null,
+   "vocabulary": [
+    "cat",
+    "chases",
+    "dog",
+    "sleeps",
+    "the"
+   ],
+   "vectors": [
+    [
+     1.2231435513142097,
+     1.5108256237659907,
+     1.5108256237659907,
+     0,
+     2.4462871026284194
+    ],
+    [
+     1.2231435513142097,
+     1.5108256237659907,
+     1.5108256237659907,
+     0,
+     2.4462871026284194
+    ],
+    [
+     1.2231435513142097,
+     0,
+     0,
+     1.5108256237659907,
+     1.2231435513142097
+    ],
+    [
+     0,
+     0,
+     0,
+     1.5108256237659907,
+     0
+    ]
+   ],
+   "termCounts": [
+    [
+     1,
+     1,
+     1,
+     0,
+     2
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     2
+    ],
+    [
+     1,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   ],
+   "documentFrequencies": [
+    3,
+    2,
+    2,
+    2,
+    3
+   ],
+   "inverseDocumentFrequencies": [
+    1.2231435513142097,
+    1.5108256237659907,
+    1.5108256237659907,
+    1.5108256237659907,
+    1.2231435513142097
+   ],
+   "metrics": {
+    "documentCount": 4,
+    "vocabularySize": 5,
+    "termCount": 14
+   }
+  }
+ },
+ "noWords": {
+  "request": {
+   "documents": [
+    "?!",
+    "…"
+   ],
+   "strategy": "tfidf",
+   "ngramSize": null
+  },
+  "response": {
+   "strategy": "tfidf",
+   "ngramSize": null,
+   "vocabulary": [],
+   "vectors": [
+    [],
+    []
+   ],
+   "termCounts": [
+    [],
+    []
+   ],
+   "documentFrequencies": [],
+   "inverseDocumentFrequencies": [],
+   "metrics": {
+    "documentCount": 2,
+    "vocabularySize": 0,
+    "termCount": 0
+   }
+  }
+ },
+ "noPairs": {
+  "request": {
+   "documents": [
+    "one",
+    "two"
+   ],
+   "strategy": "ngrams",
+   "ngramSize": 2
+  },
+  "response": {
+   "strategy": "ngrams",
+   "ngramSize": 2,
+   "vocabulary": [],
+   "vectors": [
+    [],
+    []
+   ],
+   "termCounts": null,
+   "documentFrequencies": null,
+   "inverseDocumentFrequencies": null,
+   "metrics": {
+    "documentCount": 2,
+    "vocabularySize": 0,
+    "termCount": 0
+   }
+  }
+ },
+ "oneWithoutTerms": {
+  "request": {
+   "documents": [
+    "one two",
+    "three"
+   ],
+   "strategy": "ngrams",
+   "ngramSize": 2
+  },
+  "response": {
+   "strategy": "ngrams",
+   "ngramSize": 2,
+   "vocabulary": [
+    "one two"
+   ],
+   "vectors": [
+    [
+     1
+    ],
+    [
+     0
+    ]
+   ],
+   "termCounts": null,
+   "documentFrequencies": null,
+   "inverseDocumentFrequencies": null,
+   "metrics": {
+    "documentCount": 2,
+    "vocabularySize": 1,
+    "termCount": 1
+   }
+  }
+ }
+}

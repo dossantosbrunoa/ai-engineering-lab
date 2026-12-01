@@ -1,0 +1,470 @@
+{
+ "en-US": {
+  "bagOfWords": {
+   "terms": [
+    [
+     "cat",
+     "chases",
+     "dog"
+    ],
+    [
+     "dog",
+     "chases",
+     "cat"
+    ],
+    [
+     "cat",
+     "sees",
+     "cat"
+    ]
+   ],
+   "request": {
+    "documents": [
+     "cat chases dog",
+     "dog chases cat",
+     "cat sees cat"
+    ],
+    "strategy": "bagOfWords",
+    "ngramSize": null
+   },
+   "response": {
+    "strategy": "bagOfWords",
+    "ngramSize": null,
+    "vocabulary": [
+     "cat",
+     "chases",
+     "dog",
+     "sees"
+    ],
+    "vectors": [
+     [
+      1,
+      1,
+      1,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      1
+     ]
+    ],
+    "termCounts": null,
+    "documentFrequencies": null,
+    "inverseDocumentFrequencies": null,
+    "metrics": {
+     "documentCount": 3,
+     "vocabularySize": 4,
+     "termCount": 9
+    }
+   }
+  },
+  "ngrams": {
+   "terms": [
+    [
+     "cat chases",
+     "chases dog"
+    ],
+    [
+     "dog chases",
+     "chases cat"
+    ],
+    [
+     "cat sees",
+     "sees cat"
+    ]
+   ],
+   "request": {
+    "documents": [
+     "cat chases dog",
+     "dog chases cat",
+     "cat sees cat"
+    ],
+    "strategy": "ngrams",
+    "ngramSize": 2
+   },
+   "response": {
+    "strategy": "ngrams",
+    "ngramSize": 2,
+    "vocabulary": [
+     "cat chases",
+     "cat sees",
+     "chases cat",
+     "chases dog",
+     "dog chases",
+     "sees cat"
+    ],
+    "vectors": [
+     [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "termCounts": null,
+    "documentFrequencies": null,
+    "inverseDocumentFrequencies": null,
+    "metrics": {
+     "documentCount": 3,
+     "vocabularySize": 6,
+     "termCount": 6
+    }
+   }
+  },
+  "tfidf": {
+   "terms": [
+    [
+     "cat",
+     "chases",
+     "dog"
+    ],
+    [
+     "dog",
+     "chases",
+     "cat"
+    ],
+    [
+     "cat",
+     "sees",
+     "cat"
+    ]
+   ],
+   "request": {
+    "documents": [
+     "cat chases dog",
+     "dog chases cat",
+     "cat sees cat"
+    ],
+    "strategy": "tfidf",
+    "ngramSize": null
+   },
+   "response": {
+    "strategy": "tfidf",
+    "ngramSize": null,
+    "vocabulary": [
+     "cat",
+     "chases",
+     "dog",
+     "sees"
+    ],
+    "vectors": [
+     [
+      1,
+      1.2876820724517808,
+      1.2876820724517808,
+      0
+     ],
+     [
+      1,
+      1.2876820724517808,
+      1.2876820724517808,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      1.6931471805599454
+     ]
+    ],
+    "termCounts": [
+     [
+      1,
+      1,
+      1,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      1
+     ]
+    ],
+    "documentFrequencies": [
+     3,
+     2,
+     2,
+     1
+    ],
+    "inverseDocumentFrequencies": [
+     1,
+     1.2876820724517808,
+     1.2876820724517808,
+     1.6931471805599454
+    ],
+    "metrics": {
+     "documentCount": 3,
+     "vocabularySize": 4,
+     "termCount": 9
+    }
+   }
+  }
+ },
+ "pt-BR": {
+  "bagOfWords": {
+   "terms": [
+    [
+     "gato",
+     "persegue",
+     "cachorro"
+    ],
+    [
+     "cachorro",
+     "persegue",
+     "gato"
+    ],
+    [
+     "gato",
+     "vê",
+     "gato"
+    ]
+   ],
+   "request": {
+    "documents": [
+     "gato persegue cachorro",
+     "cachorro persegue gato",
+     "gato vê gato"
+    ],
+    "strategy": "bagOfWords",
+    "ngramSize": null
+   },
+   "response": {
+    "strategy": "bagOfWords",
+    "ngramSize": null,
+    "vocabulary": [
+     "cachorro",
+     "gato",
+     "persegue",
+     "vê"
+    ],
+    "vectors": [
+     [
+      1,
+      1,
+      1,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    "termCounts": null,
+    "documentFrequencies": null,
+    "inverseDocumentFrequencies": null,
+    "metrics": {
+     "documentCount": 3,
+     "vocabularySize": 4,
+     "termCount": 9
+    }
+   }
+  },
+  "ngrams": {
+   "terms": [
+    [
+     "gato persegue",
+     "persegue cachorro"
+    ],
+    [
+     "cachorro persegue",
+     "persegue gato"
+    ],
+    [
+     "gato vê",
+     "vê gato"
+    ]
+   ],
+   "request": {
+    "documents": [
+     "gato persegue cachorro",
+     "cachorro persegue gato",
+     "gato vê gato"
+    ],
+    "strategy": "ngrams",
+    "ngramSize": 2
+   },
+   "response": {
+    "strategy": "ngrams",
+    "ngramSize": 2,
+    "vocabulary": [
+     "cachorro persegue",
+     "gato persegue",
+     "gato vê",
+     "persegue cachorro",
+     "persegue gato",
+     "vê gato"
+    ],
+    "vectors": [
+     [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+     ]
+    ],
+    "termCounts": null,
+    "documentFrequencies": null,
+    "inverseDocumentFrequencies": null,
+    "metrics": {
+     "documentCount": 3,
+     "vocabularySize": 6,
+     "termCount": 6
+    }
+   }
+  },
+  "tfidf": {
+   "terms": [
+    [
+     "gato",
+     "persegue",
+     "cachorro"
+    ],
+    [
+     "cachorro",
+     "persegue",
+     "gato"
+    ],
+    [
+     "gato",
+     "vê",
+     "gato"
+    ]
+   ],
+   "request": {
+    "documents": [
+     "gato persegue cachorro",
+     "cachorro persegue gato",
+     "gato vê gato"
+    ],
+    "strategy": "tfidf",
+    "ngramSize": null
+   },
+   "response": {
+    "strategy": "tfidf",
+    "ngramSize": null,
+    "vocabulary": [
+     "cachorro",
+     "gato",
+     "persegue",
+     "vê"
+    ],
+    "vectors": [
+     [
+      1.2876820724517808,
+      1,
+      1.2876820724517808,
+      0
+     ],
+     [
+      1.2876820724517808,
+      1,
+      1.2876820724517808,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      1.6931471805599454
+     ]
+    ],
+    "termCounts": [
+     [
+      1,
+      1,
+      1,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    "documentFrequencies": [
+     2,
+     3,
+     2,
+     1
+    ],
+    "inverseDocumentFrequencies": [
+     1.2876820724517808,
+     1,
+     1.2876820724517808,
+     1.6931471805599454
+    ],
+    "metrics": {
+     "documentCount": 3,
+     "vocabularySize": 4,
+     "termCount": 9
+    }
+   }
+  }
+ }
+}

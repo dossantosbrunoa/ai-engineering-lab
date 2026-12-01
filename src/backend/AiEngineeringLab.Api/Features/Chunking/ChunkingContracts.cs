@@ -38,12 +38,6 @@ public sealed record ChunkingResponse(
     IReadOnlyList<Chunk> Chunks,
     ChunkingMetrics Metrics);
 
-/// <summary>A stable, machine-readable error. The frontend localizes it from Code and Parameters.</summary>
-public sealed record ChunkingError(string Code, string? Field = null, IReadOnlyDictionary<string, object>? Parameters = null);
-
-/// <summary>RFC 7807 problem details with a list of stable error codes.</summary>
-public sealed record ChunkingProblem(string Type, string Title, int Status, IReadOnlyList<ChunkingError> Errors);
-
 /// <summary>A half-open range [Start, End) of positions in the source text.</summary>
 public readonly record struct SourceSpan(int Start, int End)
 {
@@ -70,7 +64,6 @@ public static class ChunkingLimits
 
 public static class ChunkingErrorCodes
 {
-    public const string InvalidRequest = "INVALID_REQUEST";
     public const string TextRequired = "TEXT_REQUIRED";
     public const string TextTooLong = "TEXT_TOO_LONG";
     public const string StrategyRequired = "STRATEGY_REQUIRED";

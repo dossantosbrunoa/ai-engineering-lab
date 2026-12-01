@@ -1,6 +1,7 @@
 using AiEngineeringLab.Api.Features.Chunking;
 using AiEngineeringLab.Api.Features.Health;
 using AiEngineeringLab.Api.Features.Tokenization;
+using AiEngineeringLab.Api.Features.Vectorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +11,7 @@ var app = builder.Build();
 app.MapHealthEndpoints();
 app.MapChunkingEndpoints();
 app.MapTokenizationEndpoints();
+app.MapVectorizationEndpoints();
 
 app.Run();
 

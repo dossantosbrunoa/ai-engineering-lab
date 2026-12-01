@@ -1,0 +1,31 @@
+namespace AiEngineeringLab.Api.Http;
+
+/// <summary>A stable, machine-readable error. The frontend localizes it from Code and Parameters.</summary>
+public sealed record LabError(string Code, string? Field = null, IReadOnlyDictionary<string, object>? Parameters = null);
+
+/// <summary>RFC 7807 problem details with a list of stable error codes.</summary>
+public sealed record LabProblem(string Type, string Title, int Status, IReadOnlyList<LabError> Errors);
+
+/// <summary>Builds the error responses of every lab endpoint. Each lab keeps its own titles and error codes.</summary>
+public static class LabProblems
+{
+    /// <summary>The request cannot be read, has a value of the wrong type or is too large. Used by every lab.</summary>
+    public const string InvalidRequestCode = "INVALID_REQUEST";
+
+    // Placeholders until the project has a public URL.
+    private const string ValidationType = "https://github.com/ai-engineering-lab/errors/validation";
+    private const string ServerType = "https://github.com/ai-engineering-lab/errors/server";
+
+    public static IResult Validation(int status, string title, IReadOnlyList<LabError> errors) =>
+        Create(ValidationType, status, title, errors);
+
+    /// <summary>An unexpected failure. Never include exception details or the learner's text.</summary>
+    public static IResult ServerError(string title, LabError error) =>
+        Create(ServerType, StatusCodes.Status500InternalServerError, title, [error]);
+
+    private static IResult Create(string type, int status, string title, IReadOnlyList<LabError> errors) =>
+        Results.Json(
+            new LabProblem(type, title, status, errors),
+            statusCode: status,
+            contentType: "application/problem+json");
+}

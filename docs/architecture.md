@@ -6,11 +6,12 @@ flowchart LR
  Browser --> React --> API[ASP.NET Core]
  API --> Chunking[Chunking feature]
  API --> Tokenization[Tokenization feature]
+ API --> Vectorization[Vectorization feature]
  API -. future .-> PostgreSQL
  API -. future .-> Ollama
 ```
 
-Use HTTP JSON contracts. Keep shared components minimal. Keep local ports on loopback. No authentication or cloud dependencies initially. Source structure (created during bootstrap): `src/backend/AiEngineeringLab.slnx` with `AiEngineeringLab.Api` (endpoints under `Features/<Feature>/`) and `AiEngineeringLab.Tests`; `src/frontend` with `src/app` (shell), `src/features/<feature>`, `src/components/lab-layout` and `src/i18n`. In Docker Compose, an nginx `web` container serves the built frontend on `127.0.0.1:8080` and forwards `/api` to the `api` container, which is not published to the host. See README for commands.
+Use HTTP JSON contracts. Keep shared components minimal. Since LAB-002, the third lab implemented, the labs share only the repeated HTTP code: the backend's `Http/` folder reads JSON bodies and returns problem details, and the frontend's `src/lib/labApi.ts` sends requests and reads their errors. Each feature keeps its own contracts, validation, error codes, messages and algorithms, and features do not import from each other. Keep local ports on loopback. No authentication or cloud dependencies initially. Source structure (created during bootstrap): `src/backend/AiEngineeringLab.slnx` with `AiEngineeringLab.Api` (endpoints under `Features/<Feature>/`) and `AiEngineeringLab.Tests`; `src/frontend` with `src/app` (shell), `src/features/<feature>`, `src/components/lab-layout` and `src/i18n`. In Docker Compose, an nginx `web` container serves the built frontend on `127.0.0.1:8080` and forwards `/api` to the `api` container, which is not published to the host. The frontend lists its labs in `src/app/labs.ts`. A lab with `hidden: true` (currently LAB-XXX Tokenization) has no menu entry, home page card or route, but its code, API, translations and tests stay in the repository. See README for commands.
 
 ## Datasets
 `datasets/` is the single source of truth for sample texts. Small static samples are imported into the frontend bundle at build time (Vite `@datasets` alias with `?raw`); the API only exposes processing endpoints. Docker Compose passes `./datasets` to the frontend build as a named additional context. See [ADR-005](decisions/ADR-005.md).

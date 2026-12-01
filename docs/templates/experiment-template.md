@@ -6,7 +6,7 @@ Pending.
 
 ## Related lab
 
-The reviewed lab used to run this experiment (`LAB-XXX`). Experiments investigate AI Engineering concepts, not UI or usability feedback.
+The reviewed lab used to run this experiment (`LAB-NNN`). Experiments investigate AI Engineering concepts, not UI or usability feedback.
 
 Pending.
 

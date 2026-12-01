@@ -105,7 +105,7 @@ afterEach(() => {
 
 describe('TokenizationLabPage — education', () => {
   type Language = 'en-US' | 'pt-BR'
-  const rawSpec = () => readFileSync(resolve(process.cwd(), '../../docs/labs/LAB-002-tokenization.md'), 'utf8').replace(/\r\n/g, '\n')
+  const rawSpec = () => readFileSync(resolve(process.cwd(), '../../docs/labs/LAB-XXX-tokenization.md'), 'utf8').replace(/\r\n/g, '\n')
   // The UI renders the spec's **bold** and *italic* as <strong> and <em>; textContent has no markers.
   const withoutMarkers = (text: string) => text.replace(/\*\*|\*/g, '')
 
@@ -170,8 +170,8 @@ describe('TokenizationLabPage — education', () => {
   })
 
   it.each([
-    ['en-US', 'About this lab', ['Experiment', 'Under the hood'], 'LAB-002 — Tokenization', 'How is text split into numbered pieces before an AI model processes it?'],
-    ['pt-BR', 'Sobre este lab', ['Experimento', 'Por dentro do código'], 'LAB-002 — Tokenização', 'Como um texto é dividido em pedaços numerados antes de ser processado por um modelo de IA?'],
+    ['en-US', 'About this lab', ['Experiment', 'Under the hood'], 'LAB-XXX — Tokenization', 'How is text split into numbered pieces before an AI model processes it?'],
+    ['pt-BR', 'Sobre este lab', ['Experimento', 'Por dentro do código'], 'LAB-XXX — Tokenização', 'Como um texto é dividido em pedaços numerados antes de ser processado por um modelo de IA?'],
   ] as const)('shows the subtitle and the three-part About text verbatim from the spec in %s', (language, aboutName, headings, title, subtitle) => {
     stubBrowserLanguages(language)
 
@@ -308,7 +308,7 @@ describe('TokenizationLabPage — running', () => {
       ['characters', '78'],
       ['tokens', '14'],
     ])
-    expect(screen.getByText('Medição real: calculada a partir da sua entrada pelo código deste lab, e não valores ilustrativos (veja Por dentro do código).')).toBeInTheDocument()
+    expect(screen.queryByText(/Medição real/)).not.toBeInTheDocument() // Only simulations have a label.
   })
 
   it('shows a leading space with a visible marker without changing the token value', async () => {
@@ -737,7 +737,7 @@ describe('TokenizationLabPage — language switch', () => {
 
     await act(() => changeAppLanguage(i18n, 'pt-BR'))
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('LAB-002 — Tokenização')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('LAB-XXX — Tokenização')
     expect(screen.getByRole('textbox')).toHaveValue(textBefore)
     expect(tokenBoxes()).toHaveLength(14)
     expect(screen.getByTestId('stale-note')).toHaveTextContent('Exibindo os resultados da última execução.')

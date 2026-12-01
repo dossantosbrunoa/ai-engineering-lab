@@ -1,0 +1,781 @@
+{
+  "comparedAt": "2026-12-02T13:47:42.612Z",
+  "runs": [
+    "docs/experiments/EXP-003/run-1",
+    "docs/experiments/EXP-003/run-2"
+  ],
+  "tolerance": 1e-10,
+  "summary": {
+    "a1": {
+      "documentCount": 3,
+      "vocabularySize": 5,
+      "termCount": 13
+    },
+    "a2": {
+      "documentCount": 3,
+      "vocabularySize": 6,
+      "termCount": 10
+    },
+    "a3": {
+      "documentCount": 3,
+      "vocabularySize": 5,
+      "termCount": 13
+    },
+    "b1": {
+      "documentCount": 4,
+      "vocabularySize": 5,
+      "termCount": 14
+    },
+    "b2": {
+      "documentCount": 4,
+      "vocabularySize": 5,
+      "termCount": 14
+    }
+  },
+  "hypotheses": {
+    "docs/experiments/EXP-003/run-1": [
+      {
+        "hypothesis": "H1",
+        "name": "A1: D1 and D2 have equal count vectors",
+        "passed": true,
+        "details": {
+          "d1": [
+            1,
+            0,
+            1,
+            2,
+            1
+          ],
+          "d2": [
+            1,
+            0,
+            1,
+            2,
+            1
+          ]
+        }
+      },
+      {
+        "hypothesis": "H1",
+        "name": "A2: D1 and D2 have different bigram count vectors",
+        "passed": true,
+        "details": {
+          "differingTerms": [
+            "cachorro persegue",
+            "gato persegue"
+          ]
+        }
+      },
+      {
+        "hypothesis": "H1",
+        "name": "A3: D1 and D2 have equal TF-IDF vectors (tolerance 1e-10)",
+        "passed": true,
+        "details": {
+          "d1": [
+            1.2876820724517808,
+            0,
+            1,
+            2,
+            1.2876820724517808
+          ],
+          "d2": [
+            1.2876820724517808,
+            0,
+            1,
+            2,
+            1.2876820724517808
+          ]
+        }
+      },
+      {
+        "hypothesis": "H2",
+        "name": "A1 and A3 have the same vocabulary and the same three metrics",
+        "passed": true,
+        "details": {
+          "a1": {
+            "documentCount": 3,
+            "vocabularySize": 5,
+            "termCount": 13
+          },
+          "a3": {
+            "documentCount": 3,
+            "vocabularySize": 5,
+            "termCount": 13
+          }
+        }
+      },
+      {
+        "hypothesis": "H2",
+        "name": "A3, D3: o, gato and dorme have the same raw TF",
+        "passed": true,
+        "details": [
+          {
+            "term": "o",
+            "tf": 1,
+            "df": 3,
+            "idf": 1,
+            "weight": 1
+          },
+          {
+            "term": "gato",
+            "tf": 1,
+            "df": 3,
+            "idf": 1,
+            "weight": 1
+          },
+          {
+            "term": "dorme",
+            "tf": 1,
+            "df": 1,
+            "idf": 1.6931471805599454,
+            "weight": 1.6931471805599454
+          }
+        ]
+      },
+      {
+        "hypothesis": "H2",
+        "name": "A3, D3: the IDF and weight of dorme differ from those of o and gato",
+        "passed": true,
+        "details": [
+          {
+            "term": "o",
+            "tf": 1,
+            "df": 3,
+            "idf": 1,
+            "weight": 1
+          },
+          {
+            "term": "gato",
+            "tf": 1,
+            "df": 3,
+            "idf": 1,
+            "weight": 1
+          },
+          {
+            "term": "dorme",
+            "tf": 1,
+            "df": 1,
+            "idf": 1.6931471805599454,
+            "weight": 1.6931471805599454
+          }
+        ]
+      },
+      {
+        "hypothesis": "H2",
+        "name": "A3: o and gato, which are in every document, have IDF 1 (tolerance 1e-10)",
+        "passed": true,
+        "details": {
+          "o": 1,
+          "gato": 1
+        }
+      },
+      {
+        "hypothesis": "H2",
+        "name": "A3: every weight equals TF times IDF (tolerance 1e-10)",
+        "passed": true,
+        "details": {
+          "mismatches": []
+        }
+      },
+      {
+        "hypothesis": "H2",
+        "name": "B2: every weight equals TF times IDF (tolerance 1e-10)",
+        "passed": true,
+        "details": {
+          "mismatches": []
+        }
+      },
+      {
+        "hypothesis": "H3",
+        "name": "A1/B1 and A3/B2 have the same vocabulary",
+        "passed": true,
+        "details": {
+          "a1": [
+            "cachorro",
+            "dorme",
+            "gato",
+            "o",
+            "persegue"
+          ],
+          "b1": [
+            "cachorro",
+            "dorme",
+            "gato",
+            "o",
+            "persegue"
+          ],
+          "b2": [
+            "cachorro",
+            "dorme",
+            "gato",
+            "o",
+            "persegue"
+          ]
+        }
+      },
+      {
+        "hypothesis": "H3",
+        "name": "The raw counts of D1-D3 are the same in A1/B1 and in A3/B2",
+        "passed": true,
+        "details": {
+          "b1d4": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "hypothesis": "H3",
+        "name": "At least one IDF differs between A3 and B2",
+        "passed": true,
+        "details": [
+          {
+            "term": "cachorro",
+            "dfInC": 2,
+            "idfInC": 1.2876820724517808,
+            "dfInCPlus": 2,
+            "idfInCPlus": 1.5108256237659907
+          },
+          {
+            "term": "dorme",
+            "dfInC": 1,
+            "idfInC": 1.6931471805599454,
+            "dfInCPlus": 2,
+            "idfInCPlus": 1.5108256237659907
+          },
+          {
+            "term": "gato",
+            "dfInC": 3,
+            "idfInC": 1,
+            "dfInCPlus": 3,
+            "idfInCPlus": 1.2231435513142097
+          },
+          {
+            "term": "o",
+            "dfInC": 3,
+            "idfInC": 1,
+            "dfInCPlus": 3,
+            "idfInCPlus": 1.2231435513142097
+          },
+          {
+            "term": "persegue",
+            "dfInC": 2,
+            "idfInC": 1.2876820724517808,
+            "dfInCPlus": 2,
+            "idfInCPlus": 1.5108256237659907
+          }
+        ]
+      },
+      {
+        "hypothesis": "H3",
+        "name": "At least one weight of an unchanged document (D1-D3) differs between A3 and B2",
+        "passed": true,
+        "details": [
+          {
+            "document": 1,
+            "term": "cachorro",
+            "before": 1.2876820724517808,
+            "after": 1.5108256237659907,
+            "change": "increase"
+          },
+          {
+            "document": 1,
+            "term": "gato",
+            "before": 1,
+            "after": 1.2231435513142097,
+            "change": "increase"
+          },
+          {
+            "document": 1,
+            "term": "o",
+            "before": 2,
+            "after": 2.4462871026284194,
+            "change": "increase"
+          },
+          {
+            "document": 1,
+            "term": "persegue",
+            "before": 1.2876820724517808,
+            "after": 1.5108256237659907,
+            "change": "increase"
+          },
+          {
+            "document": 2,
+            "term": "cachorro",
+            "before": 1.2876820724517808,
+            "after": 1.5108256237659907,
+            "change": "increase"
+          },
+          {
+            "document": 2,
+            "term": "gato",
+            "before": 1,
+            "after": 1.2231435513142097,
+            "change": "increase"
+          },
+          {
+            "document": 2,
+            "term": "o",
+            "before": 2,
+            "after": 2.4462871026284194,
+            "change": "increase"
+          },
+          {
+            "document": 2,
+            "term": "persegue",
+            "before": 1.2876820724517808,
+            "after": 1.5108256237659907,
+            "change": "increase"
+          },
+          {
+            "document": 3,
+            "term": "dorme",
+            "before": 1.6931471805599454,
+            "after": 1.5108256237659907,
+            "change": "decrease"
+          },
+          {
+            "document": 3,
+            "term": "gato",
+            "before": 1,
+            "after": 1.2231435513142097,
+            "change": "increase"
+          },
+          {
+            "document": 3,
+            "term": "o",
+            "before": 1,
+            "after": 1.2231435513142097,
+            "change": "increase"
+          }
+        ]
+      }
+    ],
+    "docs/experiments/EXP-003/run-2": [
+      {
+        "hypothesis": "H1",
+        "name": "A1: D1 and D2 have equal count vectors",
+        "passed": true,
+        "details": {
+          "d1": [
+            1,
+            0,
+            1,
+            2,
+            1
+          ],
+          "d2": [
+            1,
+            0,
+            1,
+            2,
+            1
+          ]
+        }
+      },
+      {
+        "hypothesis": "H1",
+        "name": "A2: D1 and D2 have different bigram count vectors",
+        "passed": true,
+        "details": {
+          "differingTerms": [
+            "cachorro persegue",
+            "gato persegue"
+          ]
+        }
+      },
+      {
+        "hypothesis": "H1",
+        "name": "A3: D1 and D2 have equal TF-IDF vectors (tolerance 1e-10)",
+        "passed": true,
+        "details": {
+          "d1": [
+            1.2876820724517808,
+            0,
+            1,
+            2,
+            1.2876820724517808
+          ],
+          "d2": [
+            1.2876820724517808,
+            0,
+            1,
+            2,
+            1.2876820724517808
+          ]
+        }
+      },
+      {
+        "hypothesis": "H2",
+        "name": "A1 and A3 have the same vocabulary and the same three metrics",
+        "passed": true,
+        "details": {
+          "a1": {
+            "documentCount": 3,
+            "vocabularySize": 5,
+            "termCount": 13
+          },
+          "a3": {
+            "documentCount": 3,
+            "vocabularySize": 5,
+            "termCount": 13
+          }
+        }
+      },
+      {
+        "hypothesis": "H2",
+        "name": "A3, D3: o, gato and dorme have the same raw TF",
+        "passed": true,
+        "details": [
+          {
+            "term": "o",
+            "tf": 1,
+            "df": 3,
+            "idf": 1,
+            "weight": 1
+          },
+          {
+            "term": "gato",
+            "tf": 1,
+            "df": 3,
+            "idf": 1,
+            "weight": 1
+          },
+          {
+            "term": "dorme",
+            "tf": 1,
+            "df": 1,
+            "idf": 1.6931471805599454,
+            "weight": 1.6931471805599454
+          }
+        ]
+      },
+      {
+        "hypothesis": "H2",
+        "name": "A3, D3: the IDF and weight of dorme differ from those of o and gato",
+        "passed": true,
+        "details": [
+          {
+            "term": "o",
+            "tf": 1,
+            "df": 3,
+            "idf": 1,
+            "weight": 1
+          },
+          {
+            "term": "gato",
+            "tf": 1,
+            "df": 3,
+            "idf": 1,
+            "weight": 1
+          },
+          {
+            "term": "dorme",
+            "tf": 1,
+            "df": 1,
+            "idf": 1.6931471805599454,
+            "weight": 1.6931471805599454
+          }
+        ]
+      },
+      {
+        "hypothesis": "H2",
+        "name": "A3: o and gato, which are in every document, have IDF 1 (tolerance 1e-10)",
+        "passed": true,
+        "details": {
+          "o": 1,
+          "gato": 1
+        }
+      },
+      {
+        "hypothesis": "H2",
+        "name": "A3: every weight equals TF times IDF (tolerance 1e-10)",
+        "passed": true,
+        "details": {
+          "mismatches": []
+        }
+      },
+      {
+        "hypothesis": "H2",
+        "name": "B2: every weight equals TF times IDF (tolerance 1e-10)",
+        "passed": true,
+        "details": {
+          "mismatches": []
+        }
+      },
+      {
+        "hypothesis": "H3",
+        "name": "A1/B1 and A3/B2 have the same vocabulary",
+        "passed": true,
+        "details": {
+          "a1": [
+            "cachorro",
+            "dorme",
+            "gato",
+            "o",
+            "persegue"
+          ],
+          "b1": [
+            "cachorro",
+            "dorme",
+            "gato",
+            "o",
+            "persegue"
+          ],
+          "b2": [
+            "cachorro",
+            "dorme",
+            "gato",
+            "o",
+            "persegue"
+          ]
+        }
+      },
+      {
+        "hypothesis": "H3",
+        "name": "The raw counts of D1-D3 are the same in A1/B1 and in A3/B2",
+        "passed": true,
+        "details": {
+          "b1d4": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "hypothesis": "H3",
+        "name": "At least one IDF differs between A3 and B2",
+        "passed": true,
+        "details": [
+          {
+            "term": "cachorro",
+            "dfInC": 2,
+            "idfInC": 1.2876820724517808,
+            "dfInCPlus": 2,
+            "idfInCPlus": 1.5108256237659907
+          },
+          {
+            "term": "dorme",
+            "dfInC": 1,
+            "idfInC": 1.6931471805599454,
+            "dfInCPlus": 2,
+            "idfInCPlus": 1.5108256237659907
+          },
+          {
+            "term": "gato",
+            "dfInC": 3,
+            "idfInC": 1,
+            "dfInCPlus": 3,
+            "idfInCPlus": 1.2231435513142097
+          },
+          {
+            "term": "o",
+            "dfInC": 3,
+            "idfInC": 1,
+            "dfInCPlus": 3,
+            "idfInCPlus": 1.2231435513142097
+          },
+          {
+            "term": "persegue",
+            "dfInC": 2,
+            "idfInC": 1.2876820724517808,
+            "dfInCPlus": 2,
+            "idfInCPlus": 1.5108256237659907
+          }
+        ]
+      },
+      {
+        "hypothesis": "H3",
+        "name": "At least one weight of an unchanged document (D1-D3) differs between A3 and B2",
+        "passed": true,
+        "details": [
+          {
+            "document": 1,
+            "term": "cachorro",
+            "before": 1.2876820724517808,
+            "after": 1.5108256237659907,
+            "change": "increase"
+          },
+          {
+            "document": 1,
+            "term": "gato",
+            "before": 1,
+            "after": 1.2231435513142097,
+            "change": "increase"
+          },
+          {
+            "document": 1,
+            "term": "o",
+            "before": 2,
+            "after": 2.4462871026284194,
+            "change": "increase"
+          },
+          {
+            "document": 1,
+            "term": "persegue",
+            "before": 1.2876820724517808,
+            "after": 1.5108256237659907,
+            "change": "increase"
+          },
+          {
+            "document": 2,
+            "term": "cachorro",
+            "before": 1.2876820724517808,
+            "after": 1.5108256237659907,
+            "change": "increase"
+          },
+          {
+            "document": 2,
+            "term": "gato",
+            "before": 1,
+            "after": 1.2231435513142097,
+            "change": "increase"
+          },
+          {
+            "document": 2,
+            "term": "o",
+            "before": 2,
+            "after": 2.4462871026284194,
+            "change": "increase"
+          },
+          {
+            "document": 2,
+            "term": "persegue",
+            "before": 1.2876820724517808,
+            "after": 1.5108256237659907,
+            "change": "increase"
+          },
+          {
+            "document": 3,
+            "term": "dorme",
+            "before": 1.6931471805599454,
+            "after": 1.5108256237659907,
+            "change": "decrease"
+          },
+          {
+            "document": 3,
+            "term": "gato",
+            "before": 1,
+            "after": 1.2231435513142097,
+            "change": "increase"
+          },
+          {
+            "document": 3,
+            "term": "o",
+            "before": 1,
+            "after": 1.2231435513142097,
+            "change": "increase"
+          }
+        ]
+      }
+    ]
+  },
+  "repeatability": [
+    {
+      "case": "a1",
+      "requestBytesEqual": true,
+      "responseBytesEqual": true,
+      "requestSha256": [
+        "86c8237370791de492d86f1cecc64850dc78531bde1f29158fdbfd999e3d5934",
+        "86c8237370791de492d86f1cecc64850dc78531bde1f29158fdbfd999e3d5934"
+      ],
+      "responseSha256": [
+        "a116734597d0187a16f8e9737d5573c10f9f8d13a9f14fc33bfaac4e0a2cf0a8",
+        "a116734597d0187a16f8e9737d5573c10f9f8d13a9f14fc33bfaac4e0a2cf0a8"
+      ],
+      "vocabularyOrder": true,
+      "counts": true,
+      "documentFrequencies": true,
+      "metrics": true,
+      "weightsWithinTolerance": true,
+      "idfWithinTolerance": true,
+      "repeatable": true
+    },
+    {
+      "case": "a2",
+      "requestBytesEqual": true,
+      "responseBytesEqual": true,
+      "requestSha256": [
+        "a5df964d70c77b2e32fe0daea3a968588f8f5b124472afa1d6db5f3eda27434f",
+        "a5df964d70c77b2e32fe0daea3a968588f8f5b124472afa1d6db5f3eda27434f"
+      ],
+      "responseSha256": [
+        "ccf85df0d54c9d367fd20c4514762779a56667d53bcde8f3cee2b1383aa0d15d",
+        "ccf85df0d54c9d367fd20c4514762779a56667d53bcde8f3cee2b1383aa0d15d"
+      ],
+      "vocabularyOrder": true,
+      "counts": true,
+      "documentFrequencies": true,
+      "metrics": true,
+      "weightsWithinTolerance": true,
+      "idfWithinTolerance": true,
+      "repeatable": true
+    },
+    {
+      "case": "a3",
+      "requestBytesEqual": true,
+      "responseBytesEqual": true,
+      "requestSha256": [
+        "ae1e499c59636e46d9f5883d82e51cec5271e441107f798a7e4caf8c66cd9f2b",
+        "ae1e499c59636e46d9f5883d82e51cec5271e441107f798a7e4caf8c66cd9f2b"
+      ],
+      "responseSha256": [
+        "58516fd4092f085d80ba9f6c39a5a59048fc7b9ad367ee9056cc5e938c88c09b",
+        "58516fd4092f085d80ba9f6c39a5a59048fc7b9ad367ee9056cc5e938c88c09b"
+      ],
+      "vocabularyOrder": true,
+      "counts": true,
+      "documentFrequencies": true,
+      "metrics": true,
+      "weightsWithinTolerance": true,
+      "idfWithinTolerance": true,
+      "repeatable": true
+    },
+    {
+      "case": "b1",
+      "requestBytesEqual": true,
+      "responseBytesEqual": true,
+      "requestSha256": [
+        "f747c14e59ed207be451d4fd5a5f22b29b9d0eec230876f4e5a2e496ca5969ba",
+        "f747c14e59ed207be451d4fd5a5f22b29b9d0eec230876f4e5a2e496ca5969ba"
+      ],
+      "responseSha256": [
+        "0ebc6bc59f702b54b5b48e7df025e229f4ffacb1b7d45b1d7d1bb2a5141cea62",
+        "0ebc6bc59f702b54b5b48e7df025e229f4ffacb1b7d45b1d7d1bb2a5141cea62"
+      ],
+      "vocabularyOrder": true,
+      "counts": true,
+      "documentFrequencies": true,
+      "metrics": true,
+      "weightsWithinTolerance": true,
+      "idfWithinTolerance": true,
+      "repeatable": true
+    },
+    {
+      "case": "b2",
+      "requestBytesEqual": true,
+      "responseBytesEqual": true,
+      "requestSha256": [
+        "df17bd4b3cb2f45f89259e47e779d1eda6ad3882f22945c06ca3c88417eead4a",
+        "df17bd4b3cb2f45f89259e47e779d1eda6ad3882f22945c06ca3c88417eead4a"
+      ],
+      "responseSha256": [
+        "a9579f4c06cb3cd1e509e0d004dab11d9be9f2e77871de746a1868b8abf34007",
+        "a9579f4c06cb3cd1e509e0d004dab11d9be9f2e77871de746a1868b8abf34007"
+      ],
+      "vocabularyOrder": true,
+      "counts": true,
+      "documentFrequencies": true,
+      "metrics": true,
+      "weightsWithinTolerance": true,
+      "idfWithinTolerance": true,
+      "repeatable": true
+    }
+  ]
+}

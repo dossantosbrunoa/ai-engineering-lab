@@ -153,6 +153,39 @@ describe('App shell and home page', () => {
     expect(screen.getAllByRole('banner')[0]).toHaveTextContent('Introdução ao Chunking')
   })
 
+  it.each([
+    ['en-US', 'Main navigation', ['Introduction to Chunking', 'Text Vectorization'], ['LAB-001 — Introduction to Chunking', 'LAB-002 — Text Vectorization']],
+    ['pt-BR', 'Navegação principal', ['Introdução ao Chunking', 'Text Vectorization'], ['LAB-001 — Introdução ao Chunking', 'LAB-002 — Text Vectorization']],
+  ] as const)('shows only LAB-001 and LAB-002, in this order, in the menu and on the home page (%s)', (language, navigation, names, titles) => {
+    stubBrowserLanguages(language)
+
+    renderWithProviders(<App />)
+
+    const labLinks = (container: HTMLElement) =>
+      within(container).getAllByRole('link').filter((link) => link.getAttribute('href')?.startsWith('/labs/'))
+    const menu = labLinks(screen.getByRole('navigation', { name: navigation }))
+    const cards = labLinks(screen.getByRole('main'))
+    expect(menu.map((link) => link.textContent)).toEqual(names)
+    for (const [index, title] of titles.entries()) expect(cards[index]).toHaveAccessibleName(title)
+    for (const links of [menu, cards]) {
+      expect(links.map((link) => link.getAttribute('href'))).toEqual(['/labs/chunking', '/labs/vectorization'])
+    }
+    expect(document.body).not.toHaveTextContent(/LAB-XXX|Tokeni[sz]a/i)
+  })
+
+  it.each([
+    ['en-US', 'Page not found'],
+    ['pt-BR', 'Página não encontrada'],
+  ] as const)('shows the not-found page at the address of the hidden lab (%s)', (language, heading) => {
+    // LAB-XXX Tokenization: its own tests render its page directly, so they still run.
+    stubBrowserLanguages(language)
+
+    renderWithProviders(<App />, { route: '/labs/tokenization' })
+
+    expect(screen.getByRole('heading', { name: heading })).toBeInTheDocument()
+    expect(document.body).not.toHaveTextContent(/LAB-XXX|Tokeni[sz]a/i)
+  })
+
   it('shows a translated not-found page for unknown routes', () => {
     stubBrowserLanguages('en-US')
 

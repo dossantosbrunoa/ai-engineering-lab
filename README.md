@@ -1,13 +1,14 @@
 # AI Engineering Lab
 A personal learning journey into AI Engineering, shared publicly as local-first interactive experiments with reproducible results. It is written for software engineers who are also new to AI.
 
-**Status:** v0.2.1 released (2026-11-30). The application shell, [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) (released in v0.1.0, 2026-11-26) and [LAB-002 Tokenization](docs/labs/LAB-002-tokenization.md) (released in v0.2.0, 2026-11-30; updated in v0.2.1, 2026-11-30) run locally. Each lab was accepted by the maintainer after review and refinement. See the [changelog](CHANGELOG.md) and the [roadmap](docs/roadmap.md).
+**Status:** v0.3.0 released (2026-12-02). The app shows [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) (released in v0.1.0, 2026-11-26; updated in v0.3.0), which was accepted by the maintainer after review and refinement, and [LAB-002 Text Vectorization](docs/labs/LAB-002-text-vectorization.md) (released in v0.3.0, 2026-12-02), which was accepted by the maintainer after three independent reviews. [LAB-XXX Tokenization](docs/labs/LAB-XXX-tokenization.md) was accepted and released in v0.2.0 (2026-11-30) as LAB-002, and updated in v0.2.1 (2026-11-30). Since v0.3.0 it is hidden in the app, because its topic will be covered later; its code and API are unchanged except for names and references, and one test check changed when the "Real measurement" note was removed from all labs. See the [renumbering](docs/roadmap.md#renumbering-of-2026-12-01), the [changelog](CHANGELOG.md) and the [roadmap](docs/roadmap.md).
 
 ## Labs
 | Lab | Question | Status | URL (local / Docker) |
 |---|---|---|---|
-| [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) | Where should a long document be cut into pieces, and what changes when it is cut differently? Introductory: three simplified strategies (fixed size, paragraphs, sentences), not every chunking strategy. | Released in v0.1.0 | `http://127.0.0.1:5173/labs/chunking` / `http://127.0.0.1:8080/labs/chunking` |
-| [LAB-002 Tokenization](docs/labs/LAB-002-tokenization.md) | How is text split into numbered pieces before an AI model processes it? One fixed local tokenizer (`Microsoft.ML.Tokenizers` 3.0.0, `o200k_base`); no AI model runs. | Released in v0.2.0 (2026-11-30); updated in v0.2.1 (2026-11-30) | `http://127.0.0.1:5173/labs/tokenization` / `http://127.0.0.1:8080/labs/tokenization` |
+| [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) | Where should a long document be cut into pieces, and what changes when it is cut differently? Introductory: three simplified strategies (fixed size, paragraphs, sentences), not every chunking strategy. | Released in v0.1.0; updated in v0.3.0 (2026-12-02) | `http://127.0.0.1:5173/labs/chunking` / `http://127.0.0.1:8080/labs/chunking` |
+| [LAB-002 Text Vectorization](docs/labs/LAB-002-text-vectorization.md) | How can texts be represented as lists of numbers based on the words they contain? Simplified implementations of Bag of Words, word N-grams and TF-IDF; no AI model runs. | Released in v0.3.0 (2026-12-02) | `http://127.0.0.1:5173/labs/vectorization` / `http://127.0.0.1:8080/labs/vectorization` |
+| [LAB-XXX Tokenization](docs/labs/LAB-XXX-tokenization.md) | How is text split into numbered pieces before an AI model processes it? One fixed local tokenizer (`Microsoft.ML.Tokenizers` 3.0.0, `o200k_base`); no AI model runs. | Released in v0.2.0 (2026-11-30) as LAB-002; updated in v0.2.1 (2026-11-30); hidden in the app since v0.3.0 (2026-12-02) | Not in the app; its API (`POST /api/labs/tokenization/run`) still works |
 
 ## Requirements
 | Tool | Version | Used for |
@@ -65,9 +66,11 @@ The same checks run in GitHub Actions (`.github/workflows/ci.yml`).
 ## Project structure
 ```
 src/backend/AiEngineeringLab.Api      ASP.NET Core Minimal API, one folder per feature under Features/
+src/backend/AiEngineeringLab.Api/Http Request reading and error responses shared by the labs
 src/backend/AiEngineeringLab.Tests    xUnit tests, mirroring the API feature folders
 src/frontend/src/app                  Application shell: routes, navigation, language selector, API status
-src/frontend/src/features             One folder per page or lab (home, chunking, tokenization)
+src/frontend/src/features             One folder per page or lab (home, chunking, tokenization, vectorization)
+src/frontend/src/lib                  Small shared helpers, such as sending lab requests and reading API errors
 src/frontend/src/components/lab-layout Shared lab layout with the mandatory educational sections
 src/frontend/src/i18n                 i18next setup and en-US / pt-BR translation files (common + one namespace per lab)
 datasets/                             Sample texts; the single source of truth for lab samples

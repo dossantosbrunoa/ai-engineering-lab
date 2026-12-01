@@ -5,7 +5,7 @@ namespace AiEngineeringLab.Tests.Features.Tokenization;
 
 /// <summary>
 /// Runs the real tokenizer (Microsoft.ML.Tokenizers 3.0.0, o200k_base). Expected IDs below were observed
-/// with that package and encoding during LAB-002 planning (docs/labs/LAB-002-tokenization.md, "Static samples")
+/// with that package and encoding during LAB-XXX planning (docs/labs/LAB-XXX-tokenization.md, "Static samples")
 /// and are checked again here together with invariants that do not depend on any particular ID.
 /// </summary>
 public sealed class TokenizationRunnerTests
@@ -126,7 +126,7 @@ public sealed class TokenizationRunnerTests
         Assert.Equal(expectedIds, RunOk(Sample(fileName)).Tokens.Select(t => t.Id));
     }
 
-    // Recorded in docs/labs/LAB-002-tokenization.md ("Static samples"). The About conclusion (p2) notes that the
+    // Recorded in docs/labs/LAB-XXX-tokenization.md ("Static samples"). The About conclusion (p2) notes that the
     // samples differ in several factors at once, so these counts do not show which factor causes a difference.
     [Theory]
     [InlineData("portuguese.txt", 78, 14)]
