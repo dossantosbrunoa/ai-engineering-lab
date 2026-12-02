@@ -6,7 +6,29 @@ Each section summarizes the state a release delivered, not every intermediate st
 
 ## Unreleased
 
-Nothing yet.
+## v0.4.0 — 2026-12-03
+
+LAB-003 Text Embeddings ([release notes](docs/releases/v0.4.0.md)).
+
+- LAB-003 Text Embeddings. The specification was approved on 2026-12-02 after a `/plan-lab` critical review. The lab was implemented on 2026-12-02, refined in five rounds on 2026-12-03, including the findings of three independent reviews, and accepted by the maintainer on 2026-12-03:
+  - `POST /api/labs/text-embeddings/run` sends two texts to a local Ollama with the model `embeddinggemma:300m-qat-q4_0`, adding the model's similarity instruction (`task: sentence similarity | query: `) once and `truncate: false`. It checks the answer (model, two vectors of 768 finite, nonzero values) and returns both vectors unchanged with their signed cosine similarity, calculated in C#. There is no SDK or AI framework: one typed `HttpClient` calls `POST /api/embed`. Stable error codes: `TEXT_REQUIRED`, `TEXT_TOO_LONG` (600 UTF-16 code units), `INVALID_TEXT`, `EMBEDDING_SERVICE_UNAVAILABLE`, `EMBEDDING_MODEL_NOT_AVAILABLE`, `EMBEDDING_TIMEOUT` (45 s), `INVALID_EMBEDDING_RESPONSE` and `EMBEDDING_FAILED`, with no provider text in the answers.
+  - Lab page: an About text with three fixed example figures, drawn as inline SVG with real text and checked against the backend; two editable texts with samples in `datasets/text-embeddings/` (Portuguese and English); the inputs on the left and the result on the right; the first 22 values and the last value of each vector, then the similarity with a tooltip. A completed run is announced to screen readers.
+  - Optional `ai` Compose profile with an `ollama` service (`ollama/ollama:0.40.19`, no published port). The model is never downloaded automatically; the README explains the native and Compose setups.
+  - Tests for the API (with a test double for Ollama), the cosine similarity, the figures and the page, in both languages, including the exact approved text. Three opt-in tests check a real Ollama when `AI_LAB_OLLAMA_URL` is set.
+  - Refinements (2026-12-03): a two-column layout with columns of equal height, loading inside the result box, 22 values instead of 20, and an explanation of why opposite meanings can get close values. The three review rounds led to:
+    - a clearer About text, with sources for every statement;
+    - more specific error messages;
+    - Ollama's two wordings for a missing model;
+    - a connection that ends early, unknown character sets and URL paths;
+    - safer logging;
+    - a screen-reader announcement only for the result of the current texts;
+    - more tests.
+
+    One medium finding of the third review is not fixed, by the maintainer's decision: field errors found by the page are not announced to screen readers, as in LAB-001 and LAB-002.
+- Shared error handling: a 502, 503 or 504 answer with a problem body now reaches the page with the lab's own localized code (`src/lib/labApi.ts`, backend `LabProblems.Upstream`). A proxy error without a body still shows the network error. The other labs keep the same behavior.
+- EXP-004 for LAB-003, executed on 2026-12-03: two runs of 36 cases against the real model returned identical scores and vectors, and H1, H2 and H3 were supported for its cases. The runner, the comparison script and the raw files are in `docs/experiments/EXP-004/`.
+- Release preparation for v0.4.0 (2026-12-03): clean-clone builds and tests (backend 334 passed and 3 skipped, frontend 469), the README steps without Docker, and the Docker Compose build and smoke test with the `ai` profile and the real model passed. See `docs/releases/v0.4.0.md`.
+- Releases are published by GitHub Actions (`.github/workflows/release.yml`) after the maintainer approves the run: the checks run again on the merge commit, then the tag and the GitHub release are created from the release notes ([ADR-006](docs/decisions/ADR-006.md)). `ci.yml` can also be called by other workflows.
 
 ## v0.3.0 — 2026-12-02
 

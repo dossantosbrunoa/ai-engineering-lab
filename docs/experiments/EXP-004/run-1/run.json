@@ -1,0 +1,436 @@
+{
+  "experiment": "EXP-004",
+  "startedAt": "2026-12-03T16:30:26.540Z",
+  "timeZone": "America/Sao_Paulo",
+  "timeZoneOffsetMinutes": -180,
+  "apiUrl": "http://127.0.0.1:8080/api/labs/text-embeddings/run",
+  "git": {
+    "commit": "437d87cad0cd5cdebfb02b1d73a59bbc6ad421f4",
+    "branch": "feature/add-text-embedding-class",
+    "workingTree": "?? docs/experiments/EXP-004/"
+  },
+  "versions": {
+    "node": "v24.22.1",
+    "os": "Windows_NT 10.0.26300 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1334U",
+    "logicalCpus": 12,
+    "totalMemoryBytes": 16849256448,
+    "docker": "29.9.3",
+    "ollama": "ollama version is 0.40.19"
+  },
+  "modelBefore": {
+    "name": "embeddinggemma:300m-qat-q4_0",
+    "digest": "101341d65c2ccbf23f16650b79d30b9fca94a45ffa09a9984c600157b81a58df",
+    "size": 238539501,
+    "details": {
+      "parent_model": "embeddinggemma:300m-qat-q4_0",
+      "format": "gguf",
+      "family": "gemma3",
+      "families": [
+        "gemma3"
+      ],
+      "parameter_size": "307.58M",
+      "quantization_level": "Q4_0",
+      "context_length": 2048,
+      "embedding_length": 768,
+      "runner": "ggml"
+    }
+  },
+  "datasets": [
+    {
+      "locale": "pt-BR",
+      "path": "datasets/text-embeddings/portuguese.json",
+      "bytes": 1734,
+      "sha256": "830baf69001fad52e5a317b04bc8b26a071d5b964d90aeba4f167050ebd989cd"
+    },
+    {
+      "locale": "en-US",
+      "path": "datasets/text-embeddings/english.json",
+      "bytes": 1623,
+      "sha256": "7d8c730f5c088b72a4ade897b84e2246f26c7d3f5b4e1d5e40d7638daf87fb4b"
+    }
+  ],
+  "cases": [
+    {
+      "locale": "pt-BR",
+      "case": "identical",
+      "requestSha256": "0d8e33e740e9236d7634881e99e24bbe6d7aefc6d641d6d362eaa090ea265a62",
+      "sentAt": "2026-12-03T16:30:27.216Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "030ff3cf47fd2be13ba5848bfbc29dce2fabe74cbe1d37479318805bcab301b2",
+      "elapsedMs": 1290
+    },
+    {
+      "locale": "pt-BR",
+      "case": "related-word",
+      "requestSha256": "70cb561bb59f90825acefeda0eddb601256c5a987173392880f23af28c25492c",
+      "sentAt": "2026-12-03T16:30:28.513Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "42d738b656757c772421612eb9a83a20c2f520a26157dad8ab304b68263b88d6",
+      "elapsedMs": 65
+    },
+    {
+      "locale": "pt-BR",
+      "case": "animal",
+      "requestSha256": "db3acc54fb4d38fc82a25e3f6defd95ca81bdb2dba35f07f8a0cf21303fd6d29",
+      "sentAt": "2026-12-03T16:30:28.580Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "cb01c77fe3b2bda687c41dd8af3d2d96fa90baa719f78a3e9ba68b545f4d82be",
+      "elapsedMs": 61
+    },
+    {
+      "locale": "pt-BR",
+      "case": "unrelated",
+      "requestSha256": "0fd93de9c7b092ed32e0a9ca137d3d91f989436dbe48167075e4b337a28ea27c",
+      "sentAt": "2026-12-03T16:30:28.645Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "90c28eaf3ecf307bf88a0f886ec6b1a0a54ceffe40a5ac28479099642c00a450",
+      "elapsedMs": 58
+    },
+    {
+      "locale": "pt-BR",
+      "case": "association",
+      "requestSha256": "cf8ede9992e53166362b6dd1e677df38aaa9ff7d6826c3c04487eaaf33f8ec06",
+      "sentAt": "2026-12-03T16:30:28.705Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "1988842aa6f24b91ef17b6764f90cd5ed2bda8b0519b0778636a7ed38d0fe620",
+      "elapsedMs": 125
+    },
+    {
+      "locale": "pt-BR",
+      "case": "functional",
+      "requestSha256": "f8c31d5d8ddb178a402b03e8903dec2e2c12cb08df6a5f7ffd289afc54575fab",
+      "sentAt": "2026-12-03T16:30:28.832Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "2e87d59df274fa25ebc74cdc14694af748e1559c4b8278e8c988aefacb7ce9c1",
+      "elapsedMs": 70
+    },
+    {
+      "locale": "pt-BR",
+      "case": "antonym",
+      "requestSha256": "a594c7d18e45f9176c56e09d2ef93d1fb8c75657c71c54532d340f743355e95b",
+      "sentAt": "2026-12-03T16:30:28.905Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "f995764e47f3e1769309385a90c65c6923862e3d8d638d5a99569356daf9392f",
+      "elapsedMs": 51
+    },
+    {
+      "locale": "pt-BR",
+      "case": "contrast",
+      "requestSha256": "0c31a60072e6bcea6e2dabb022c111f6ec6649b9c2d0011306b51a986b42587d",
+      "sentAt": "2026-12-03T16:30:28.957Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "a30524e7535193b767cc5f8fada0a1440ca1cde3d8a2fa50bc471e5ed52636e6",
+      "elapsedMs": 48
+    },
+    {
+      "locale": "pt-BR",
+      "case": "multilingual",
+      "requestSha256": "cc51dc68f7f1d26440acd1d7165a257c079b5b5a02feebffa9ad8001d7cbe125",
+      "sentAt": "2026-12-03T16:30:29.008Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "caa955ae93fb77a8dfb9055d4a904873a4278651398ecac7a8adfd2a8d45b997",
+      "elapsedMs": 45
+    },
+    {
+      "locale": "pt-BR",
+      "case": "ambiguity",
+      "requestSha256": "779bd779088edd9694c8d0e21a61c71a9a49218112f1c0495e0819d8adea9b71",
+      "sentAt": "2026-12-03T16:30:29.055Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "f8db705a17096634208fe92d8225278cb94a416ec35ad75dfa6b99d4f75f8786",
+      "elapsedMs": 51
+    },
+    {
+      "locale": "pt-BR",
+      "case": "context",
+      "requestSha256": "d8d72d16b3c56240415a9e854c5eaf2ca8e6b823d7ff660d52788aa969567b5d",
+      "sentAt": "2026-12-03T16:30:29.110Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "3f7f08330c96e08d5998c92a7e500352328af23b97d6ccb326d1ed8c1994e97c",
+      "elapsedMs": 47
+    },
+    {
+      "locale": "pt-BR",
+      "case": "paraphrase",
+      "requestSha256": "e94bab4cae3b73f5df677ad56a51b4122e69556f8bb7e1455c1d7c4a19989c27",
+      "sentAt": "2026-12-03T16:30:29.160Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "e0b2c2363152b4824ac11d9f7e212e9e3f0b1afbc29eccb335f551837a4b1396",
+      "elapsedMs": 51
+    },
+    {
+      "locale": "pt-BR",
+      "case": "hunger",
+      "requestSha256": "93836b54ee88a433b8079324151f7b5d617957062c7043ec4b523209d9868e53",
+      "sentAt": "2026-12-03T16:30:29.212Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "d3433237fe5fd522d6d0f59379714b9540f26c80c96fb9b61771c96eae171bc0",
+      "elapsedMs": 55
+    },
+    {
+      "locale": "pt-BR",
+      "case": "question",
+      "requestSha256": "63c2d25c71ac758c489396b9035b8128c780080c3d5e925e8d7e078f20457ed1",
+      "sentAt": "2026-12-03T16:30:29.270Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "5dfc6bdac3dfdc46f6f88cf126057709b823ead4470fa5f4e6b2c5dcc48e5e72",
+      "elapsedMs": 52
+    },
+    {
+      "locale": "pt-BR",
+      "case": "negation",
+      "requestSha256": "b3fb76437cb26350bffffef9030aa42013f5abb6a7dd6bbab741ba4c3d0a8bc8",
+      "sentAt": "2026-12-03T16:30:29.323Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "2d1d38b43f7f1979f94d4a6c1fb7c8b52bf5810d03c633fdf2f48b788cfabf3d",
+      "elapsedMs": 51
+    },
+    {
+      "locale": "pt-BR",
+      "case": "order",
+      "requestSha256": "ee26a7220fb8e376c3974a7401a40b72a18f586f3afad34206add799256666ab",
+      "sentAt": "2026-12-03T16:30:29.376Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "44652176aef91a45a5ceae33947eb0000a3046be24b3b2b3fb2fbc569906cd64",
+      "elapsedMs": 56
+    },
+    {
+      "locale": "pt-BR",
+      "case": "support",
+      "requestSha256": "7516c49318e783b5b0eca3cfeea2e4f0ab98bcf7f9c56545c76c35884862666b",
+      "sentAt": "2026-12-03T16:30:29.434Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "21d4b197ad73ee732eb74f8d48b83e500b717a2cea5ab8b6e35691d637a18c5b",
+      "elapsedMs": 73
+    },
+    {
+      "locale": "pt-BR",
+      "case": "multilingual-sentence",
+      "requestSha256": "8f7216b3df88c4edcf0b913ef5f580ae7aec1ba94f2fa8e9c97c795679048cbe",
+      "sentAt": "2026-12-03T16:30:29.511Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "f093a1dd389cdaeeb2a21314b55148b3cd0cc3548361128c6abad94e62efcbeb",
+      "elapsedMs": 91
+    },
+    {
+      "locale": "en-US",
+      "case": "identical",
+      "requestSha256": "b263090e0a671a0618e16818281f77f4a68c26fce83df592908aa8b7d17438f4",
+      "sentAt": "2026-12-03T16:30:29.607Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "f3fa288457f88d3b7d5839f9f640cac7b8a44dd1f327883d598c2b29ba5669de",
+      "elapsedMs": 136
+    },
+    {
+      "locale": "en-US",
+      "case": "related-word",
+      "requestSha256": "1bdda7392408c0cf2f9e16651e782971b8761ca098864dcd55b7437be421c972",
+      "sentAt": "2026-12-03T16:30:29.745Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "1d448acf8d2e03be334d3452b059ede4bbe736c74f5152a68df99e92dd2b0c8c",
+      "elapsedMs": 196
+    },
+    {
+      "locale": "en-US",
+      "case": "animal",
+      "requestSha256": "281db1285451fafe3e9d6b23325362b6e26ccedd816561b700733714bb18a044",
+      "sentAt": "2026-12-03T16:30:29.952Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "424bccff9c7b659972610115e2c4e11560954e5e330ed8cab4678a31163021c2",
+      "elapsedMs": 199
+    },
+    {
+      "locale": "en-US",
+      "case": "unrelated",
+      "requestSha256": "9fe6d971ebf669fa9b47fbb828741a85d8e9e9c1045c72cfe5bdb662e80d866c",
+      "sentAt": "2026-12-03T16:30:30.154Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "de5c2d813c3c1e3b086df01f924125263e25b497c411ff6ad6813047d93b76c7",
+      "elapsedMs": 236
+    },
+    {
+      "locale": "en-US",
+      "case": "association",
+      "requestSha256": "497dead38211807fd2e799dc412db465adca1ec46ebd3f86d7d423e4a73f0fdf",
+      "sentAt": "2026-12-03T16:30:30.402Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "cae4cb4890d2f9606690e4789067c427261119917b2a1bd4f361d5160423c226",
+      "elapsedMs": 331
+    },
+    {
+      "locale": "en-US",
+      "case": "functional",
+      "requestSha256": "ba34e31f66974b9d19ae4b229792be7e5f9ab2ba41c16205ff3854d4edaadca0",
+      "sentAt": "2026-12-03T16:30:30.739Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "3421b4690e9eb47eb31047740b60598382fd17d8c93f237beb8c129d988cf592",
+      "elapsedMs": 233
+    },
+    {
+      "locale": "en-US",
+      "case": "antonym",
+      "requestSha256": "9aad3f31901d3d180d70fcd7d6f87e5d5d36de4281c4a99f58cefa0da58ff46e",
+      "sentAt": "2026-12-03T16:30:30.977Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "94fd2127f39d6c71e6263ac946f577f304a2fd12bed1d1f345f99b31e08d76dd",
+      "elapsedMs": 219
+    },
+    {
+      "locale": "en-US",
+      "case": "contrast",
+      "requestSha256": "0eb855ab5ab3ebd4d6e3f98ed25fc6ca1e9ee4d30d796b7f04f59b3b53def93a",
+      "sentAt": "2026-12-03T16:30:31.205Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "0efb6569620b68a6feb6253a6a62d1626c5517b81f64622f75d171dbdb467bd2",
+      "elapsedMs": 197
+    },
+    {
+      "locale": "en-US",
+      "case": "multilingual",
+      "requestSha256": "ae49fd1ee1eecd5896442c031e20dc65390060dc9852dd8ad6201a27d416f24b",
+      "sentAt": "2026-12-03T16:30:31.406Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "354feb0ab663f6f27a9ab850251b1eacca1c9b69268cda2349f91381d1f7399a",
+      "elapsedMs": 350
+    },
+    {
+      "locale": "en-US",
+      "case": "ambiguity",
+      "requestSha256": "5fb9bbe407234251a3c0d54835238b6de5d3d95292c5db7086b1f7132d8df3df",
+      "sentAt": "2026-12-03T16:30:31.761Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "4bf26071486e70b91b4b213963fda554b5e40542a99810eff89586330f550d3a",
+      "elapsedMs": 424
+    },
+    {
+      "locale": "en-US",
+      "case": "context",
+      "requestSha256": "dabdf101762e85ec61598fcfb1f31a02c6e0bc7d88845796ece5a01fd070412c",
+      "sentAt": "2026-12-03T16:30:32.197Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "8640e374efead6792ad0cdfd51ce6826c78a2579320aac704bf2431a71c5ebf9",
+      "elapsedMs": 222
+    },
+    {
+      "locale": "en-US",
+      "case": "paraphrase",
+      "requestSha256": "45f96e827281bedb23d2101dbbba4f14867297b52ba68da4f8cafeb20a7c2efd",
+      "sentAt": "2026-12-03T16:30:32.421Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "617158954085e7d97c2184559779912c48710aea6a92755b1c0fc3ae2ee1ddb0",
+      "elapsedMs": 218
+    },
+    {
+      "locale": "en-US",
+      "case": "hunger",
+      "requestSha256": "c5be19a3adad05a56cc252782ac0fc1b6c92bdd3f613218818557b3988c6976a",
+      "sentAt": "2026-12-03T16:30:32.642Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "c4f9764c18cc5666626f14840508f10283f500445227138e3103ff9710a0737e",
+      "elapsedMs": 223
+    },
+    {
+      "locale": "en-US",
+      "case": "question",
+      "requestSha256": "594e57049bbcf8da5f6e1ee6526b0652fa6d1197fa0ee3b29ba98276f51514d0",
+      "sentAt": "2026-12-03T16:30:32.869Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "0ee065f74d14a1bef0137bf0f5fe7794c2b7a60702a066057e552be473bc6b07",
+      "elapsedMs": 267
+    },
+    {
+      "locale": "en-US",
+      "case": "negation",
+      "requestSha256": "690cd97db3cdb9878361054aa748b748443e09c54f98bd06913f07c2565cd5fd",
+      "sentAt": "2026-12-03T16:30:33.145Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "41d87a13c47103e720a9a4ac0a6cf115f658e45ac61daeab03a2ca0b4ef8dc13",
+      "elapsedMs": 238
+    },
+    {
+      "locale": "en-US",
+      "case": "order",
+      "requestSha256": "c0674983b0e0c1323de12aa0a303fe062d6fb344d55c4da525f1986f1966062f",
+      "sentAt": "2026-12-03T16:30:33.385Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "0c5a38a3f25077b86762b948367632b458b67a8b0af637a894b46eb210938a22",
+      "elapsedMs": 245
+    },
+    {
+      "locale": "en-US",
+      "case": "support",
+      "requestSha256": "e828b6adbecdead7c530c1d011e03f7f43da65145367e812a111b0c7fc9114fc",
+      "sentAt": "2026-12-03T16:30:33.643Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "2974c3a0b11a8f9746d54426dfc9e769080520f9bc4a581f1fba64262e1db6ea",
+      "elapsedMs": 310
+    },
+    {
+      "locale": "en-US",
+      "case": "multilingual-sentence",
+      "requestSha256": "7157799b521948c2826bd2034c2f5cff758f395b0c9a3b80743ed38805017555",
+      "sentAt": "2026-12-03T16:30:33.957Z",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "0c7e7c9a3fa3e273b34929d18082ffc7f6549399d0fff3890bbc143fd50dacd7",
+      "elapsedMs": 320
+    }
+  ],
+  "modelAfter": {
+    "name": "embeddinggemma:300m-qat-q4_0",
+    "digest": "101341d65c2ccbf23f16650b79d30b9fca94a45ffa09a9984c600157b81a58df",
+    "size": 238539501,
+    "details": {
+      "parent_model": "embeddinggemma:300m-qat-q4_0",
+      "format": "gguf",
+      "family": "gemma3",
+      "families": [
+        "gemma3"
+      ],
+      "parameter_size": "307.58M",
+      "quantization_level": "Q4_0",
+      "context_length": 2048,
+      "embedding_length": 768,
+      "runner": "ggml"
+    }
+  },
+  "ollamaPs": "NAME                            ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nembeddinggemma:300m-qat-q4_0    101341d65c2c    309 MB    100% CPU     2048       llamacpp    4 minutes from now",
+  "finishedAt": "2026-12-03T16:30:37.804Z",
+  "failures": 0
+}

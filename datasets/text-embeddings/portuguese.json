@@ -1,0 +1,92 @@
+[
+  {
+    "id": "identical",
+    "textA": "Cachorro",
+    "textB": "Cachorro"
+  },
+  {
+    "id": "related-word",
+    "textA": "Cachorro",
+    "textB": "Cão"
+  },
+  {
+    "id": "animal",
+    "textA": "Cachorro",
+    "textB": "Gato"
+  },
+  {
+    "id": "unrelated",
+    "textA": "Cachorro",
+    "textB": "Computador"
+  },
+  {
+    "id": "association",
+    "textA": "Médico",
+    "textB": "Hospital"
+  },
+  {
+    "id": "functional",
+    "textA": "Carro",
+    "textB": "Combustível"
+  },
+  {
+    "id": "antonym",
+    "textA": "Feliz",
+    "textB": "Triste"
+  },
+  {
+    "id": "contrast",
+    "textA": "Quente",
+    "textB": "Frio"
+  },
+  {
+    "id": "multilingual",
+    "textA": "Cachorro",
+    "textB": "Dog"
+  },
+  {
+    "id": "ambiguity",
+    "textA": "Sentei no banco da praça",
+    "textB": "Depositei dinheiro no banco"
+  },
+  {
+    "id": "context",
+    "textA": "Banco da praça",
+    "textB": "Assento de madeira"
+  },
+  {
+    "id": "paraphrase",
+    "textA": "O cachorro está dormindo",
+    "textB": "O cão está descansando"
+  },
+  {
+    "id": "hunger",
+    "textA": "Estou com muita fome",
+    "textB": "Preciso comer alguma coisa"
+  },
+  {
+    "id": "question",
+    "textA": "Qual é o horário de funcionamento?",
+    "textB": "A que horas a loja abre?"
+  },
+  {
+    "id": "negation",
+    "textA": "Eu gosto de café",
+    "textB": "Eu não gosto de café"
+  },
+  {
+    "id": "order",
+    "textA": "O cachorro mordeu o homem",
+    "textB": "O homem mordeu o cachorro"
+  },
+  {
+    "id": "support",
+    "textA": "O computador está lento",
+    "textB": "Meu notebook está demorando para responder"
+  },
+  {
+    "id": "multilingual-sentence",
+    "textA": "O gato está dormindo",
+    "textB": "The cat is sleeping"
+  }
+]

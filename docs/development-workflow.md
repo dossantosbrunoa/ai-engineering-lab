@@ -13,7 +13,7 @@ This is the single description of how a lab moves from idea to release. The slas
 7. **`/review-lab LAB-NNN`** — independent technical and educational review. Read-only.
 8. **If the review finds problems**, go back to `/refine-lab LAB-NNN` and validate the affected functionality again (step 4) before reviewing again.
 9. **`/run-experiment EXP-XXX`** — run a reproducible experiment on an AI Engineering concept and document the actual results (`docs/experiments/`, from `docs/templates/experiment-template.md`).
-10. **`/prepare-release vX.Y.Z`** — validate the delivery and prepare release notes (`docs/releases/`, from `docs/templates/release-template.md`). When the maintainer confirms the publication, it also prepares the release commit (see [Release status](#release-status)). Nothing is tagged or published automatically; the maintainer decides publication.
+10. **`/prepare-release vX.Y.Z`** — validate the delivery and prepare release notes (`docs/releases/`, from `docs/templates/release-template.md`). When the maintainer confirms the publication, it also prepares the release commit (see [Release status](#release-status)). It never tags or publishes; after the merge, GitHub Actions publishes the release only when the maintainer approves it ([ADR-006](decisions/ADR-006.md)).
 
 ## Responsibilities
 
@@ -35,7 +35,7 @@ A release, and each lab it includes, is marked "released" in the last commit of 
    - the status becomes "Released in vX.Y.Z (date)" in the README, the roadmap, each included lab specification and the release notes;
    - the changelog's `Unreleased` entries move to a new `vX.Y.Z — date` section, and `Unreleased` starts empty;
    - the release notes refer to that new changelog section, not to `Unreleased`.
-2. The maintainer commits it, merges the branch into `main` and creates the tag `vX.Y.Z` on the merge commit (optionally also a GitHub Release).
+2. The maintainer commits it and merges the branch into `main`. The merge starts `.github/workflows/release.yml` ([ADR-006](decisions/ADR-006.md)), which finds the new release notes and waits for the maintainer's approval in the `release` environment. After the approval it runs the CI again on the merge commit and, if it passes, creates the tag `vX.Y.Z` on that commit and the GitHub release, whose text is the release notes file. Without GitHub Actions, the maintainer creates the same tag and release by hand.
 3. If the publication does not happen after all, a new commit reverts the status.
 
 The tag is the evidence of publication. At the start of a new cycle (for example `/plan-lab`), the tags (`git tag`, `git ls-remote --tags origin`) are compared with the documented status, and any mismatch is corrected in that cycle.
@@ -48,7 +48,7 @@ Claude Code is never required. Without it, the maintainer follows the same steps
 - get an independent review;
 - record experiments with real results;
 - run the checks in the [README](../README.md#test-and-check) before a release;
-- mark the release as released in the last commit before the merge, then tag the merge commit (see [Release status](#release-status)).
+- mark the release as released in the last commit before the merge, then approve the release run in GitHub Actions, or tag the merge commit by hand (see [Release status](#release-status)).
 
 The project rules in `CLAUDE.md` (educational UI, internationalization, technical references) apply to everyone.
 

@@ -73,16 +73,19 @@ export async function postLabRequest<Response, Code extends string>({
     return { ok: false, errors: [{ code: 'NETWORK_ERROR' }] }
   }
 
-  // A proxy (Vite or nginx) answers 502/503/504 when the API process is not running.
-  if ([502, 503, 504].includes(response.status)) {
-    return { ok: false, errors: [{ code: 'NETWORK_ERROR' }] }
-  }
-
   const answer: unknown = await response.json().catch(() => null)
 
   if (response.ok && isResponse(answer)) return { ok: true, response: answer }
 
   const errors = response.ok ? [] : parseProblemErrors(answer, response.status, errorCodes)
+
+  // A proxy (Vite or nginx) answers 502/503/504 without a problem body when the API process is not running.
+  // The API itself also uses these statuses for a local service it depends on (for example Ollama), and then
+  // sends its own error codes, which the lab can explain better.
+  if ([502, 503, 504].includes(response.status) && !errors.some((error) => error.code !== 'UNKNOWN_ERROR')) {
+    return { ok: false, errors: [{ code: 'NETWORK_ERROR' }] }
+  }
+
   return errors.length > 0
     ? { ok: false, errors }
     : { ok: false, errors: [{ code: 'UNKNOWN_ERROR', parameters: { status: response.status } }] }

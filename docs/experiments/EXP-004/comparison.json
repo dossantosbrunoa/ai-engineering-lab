@@ -1,0 +1,644 @@
+{
+  "experiment": "EXP-004",
+  "runs": [
+    {
+      "folder": "docs/experiments/EXP-004/run-1",
+      "startedAt": "2026-12-03T16:30:26.540Z",
+      "finishedAt": "2026-12-03T16:30:37.804Z",
+      "cases": 36,
+      "failures": 0,
+      "modelDigestBefore": "101341d65c2ccbf23f16650b79d30b9fca94a45ffa09a9984c600157b81a58df",
+      "modelDigestAfter": "101341d65c2ccbf23f16650b79d30b9fca94a45ffa09a9984c600157b81a58df"
+    },
+    {
+      "folder": "docs/experiments/EXP-004/run-2",
+      "startedAt": "2026-12-03T16:30:42.635Z",
+      "finishedAt": "2026-12-03T16:31:05.439Z",
+      "cases": 36,
+      "failures": 0,
+      "modelDigestBefore": "101341d65c2ccbf23f16650b79d30b9fca94a45ffa09a9984c600157b81a58df",
+      "modelDigestAfter": "101341d65c2ccbf23f16650b79d30b9fca94a45ffa09a9984c600157b81a58df"
+    }
+  ],
+  "margin": 0.00001,
+  "contractProblems": [],
+  "hypotheses": {
+    "H1": {
+      "result": "supported",
+      "checks": [
+        {
+          "run": "docs/experiments/EXP-004/run-1",
+          "locale": "pt-BR",
+          "score": 1,
+          "deviationFrom1": 0,
+          "result": "supported"
+        },
+        {
+          "run": "docs/experiments/EXP-004/run-2",
+          "locale": "pt-BR",
+          "score": 1,
+          "deviationFrom1": 0,
+          "result": "supported"
+        },
+        {
+          "run": "docs/experiments/EXP-004/run-1",
+          "locale": "en-US",
+          "score": 1,
+          "deviationFrom1": 0,
+          "result": "supported"
+        },
+        {
+          "run": "docs/experiments/EXP-004/run-2",
+          "locale": "en-US",
+          "score": 1,
+          "deviationFrom1": 0,
+          "result": "supported"
+        }
+      ]
+    },
+    "H2": {
+      "result": "supported",
+      "checks": [
+        {
+          "hypothesis": "H2",
+          "run": "docs/experiments/EXP-004/run-1",
+          "locale": "pt-BR",
+          "higher": "related-word",
+          "lower": "unrelated",
+          "scoreHigher": 0.9787523064697664,
+          "scoreLower": 0.6767259919557065,
+          "difference": 0.3020263145140599,
+          "result": "supported"
+        },
+        {
+          "hypothesis": "H2",
+          "run": "docs/experiments/EXP-004/run-2",
+          "locale": "pt-BR",
+          "higher": "related-word",
+          "lower": "unrelated",
+          "scoreHigher": 0.9787523064697664,
+          "scoreLower": 0.6767259919557065,
+          "difference": 0.3020263145140599,
+          "result": "supported"
+        },
+        {
+          "hypothesis": "H2",
+          "run": "docs/experiments/EXP-004/run-1",
+          "locale": "pt-BR",
+          "higher": "animal",
+          "lower": "unrelated",
+          "scoreHigher": 0.699765570853258,
+          "scoreLower": 0.6767259919557065,
+          "difference": 0.023039578897551483,
+          "result": "supported"
+        },
+        {
+          "hypothesis": "H2",
+          "run": "docs/experiments/EXP-004/run-2",
+          "locale": "pt-BR",
+          "higher": "animal",
+          "lower": "unrelated",
+          "scoreHigher": 0.699765570853258,
+          "scoreLower": 0.6767259919557065,
+          "difference": 0.023039578897551483,
+          "result": "supported"
+        },
+        {
+          "hypothesis": "H2",
+          "run": "docs/experiments/EXP-004/run-1",
+          "locale": "en-US",
+          "higher": "related-word",
+          "lower": "unrelated",
+          "scoreHigher": 0.8835161912048247,
+          "scoreLower": 0.7002501880490762,
+          "difference": 0.18326600315574848,
+          "result": "supported"
+        },
+        {
+          "hypothesis": "H2",
+          "run": "docs/experiments/EXP-004/run-2",
+          "locale": "en-US",
+          "higher": "related-word",
+          "lower": "unrelated",
+          "scoreHigher": 0.8835161912048247,
+          "scoreLower": 0.7002501880490762,
+          "difference": 0.18326600315574848,
+          "result": "supported"
+        },
+        {
+          "hypothesis": "H2",
+          "run": "docs/experiments/EXP-004/run-1",
+          "locale": "en-US",
+          "higher": "animal",
+          "lower": "unrelated",
+          "scoreHigher": 0.7809394255202369,
+          "scoreLower": 0.7002501880490762,
+          "difference": 0.08068923747116064,
+          "result": "supported"
+        },
+        {
+          "hypothesis": "H2",
+          "run": "docs/experiments/EXP-004/run-2",
+          "locale": "en-US",
+          "higher": "animal",
+          "lower": "unrelated",
+          "scoreHigher": 0.7809394255202369,
+          "scoreLower": 0.7002501880490762,
+          "difference": 0.08068923747116064,
+          "result": "supported"
+        }
+      ]
+    },
+    "H3": {
+      "result": "supported",
+      "checks": [
+        {
+          "hypothesis": "H3",
+          "run": "docs/experiments/EXP-004/run-1",
+          "locale": "pt-BR",
+          "higher": "multilingual",
+          "lower": "unrelated",
+          "scoreHigher": 0.9298503421715397,
+          "scoreLower": 0.6767259919557065,
+          "difference": 0.25312435021583324,
+          "result": "supported"
+        },
+        {
+          "hypothesis": "H3",
+          "run": "docs/experiments/EXP-004/run-2",
+          "locale": "pt-BR",
+          "higher": "multilingual",
+          "lower": "unrelated",
+          "scoreHigher": 0.9298503421715397,
+          "scoreLower": 0.6767259919557065,
+          "difference": 0.25312435021583324,
+          "result": "supported"
+        },
+        {
+          "hypothesis": "H3",
+          "run": "docs/experiments/EXP-004/run-1",
+          "locale": "en-US",
+          "higher": "multilingual",
+          "lower": "unrelated",
+          "scoreHigher": 0.9298503421715397,
+          "scoreLower": 0.7002501880490762,
+          "difference": 0.22960015412246348,
+          "result": "supported"
+        },
+        {
+          "hypothesis": "H3",
+          "run": "docs/experiments/EXP-004/run-2",
+          "locale": "en-US",
+          "higher": "multilingual",
+          "lower": "unrelated",
+          "scoreHigher": 0.9298503421715397,
+          "scoreLower": 0.7002501880490762,
+          "difference": 0.22960015412246348,
+          "result": "supported"
+        }
+      ]
+    }
+  },
+  "repeatability": {
+    "maxAbsScoreDifference": 0,
+    "maxAbsVectorDifference": 0
+  },
+  "sameTextVectors": {
+    "maxAbsDifference": 0,
+    "texts": 57
+  },
+  "cases": [
+    {
+      "case": "pt-BR-identical",
+      "textA": "Cachorro",
+      "textB": "Cachorro",
+      "run1": 1,
+      "run2": 1,
+      "recomputedRun1": 1,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 0.9999998060003148,
+      "normB": 0.9999998060003148
+    },
+    {
+      "case": "pt-BR-related-word",
+      "textA": "Cachorro",
+      "textB": "Cão",
+      "run1": 0.9787523064697664,
+      "run2": 0.9787523064697664,
+      "recomputedRun1": 0.9787523063659481,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 0.9999998060003148,
+      "normB": 1.0000002409987108
+    },
+    {
+      "case": "pt-BR-animal",
+      "textA": "Cachorro",
+      "textB": "Gato",
+      "run1": 0.699765570853258,
+      "run2": 0.699765570853258,
+      "recomputedRun1": 0.6997655712218144,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 0.9999998060003148,
+      "normB": 1.0000003024460729
+    },
+    {
+      "case": "pt-BR-unrelated",
+      "textA": "Cachorro",
+      "textB": "Computador",
+      "run1": 0.6767259919557065,
+      "run2": 0.6767259919557065,
+      "recomputedRun1": 0.6767259916275072,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 0.9999998060003148,
+      "normB": 0.9999999120275012
+    },
+    {
+      "case": "pt-BR-association",
+      "textA": "Médico",
+      "textB": "Hospital",
+      "run1": 0.708778899106399,
+      "run2": 0.708778899106399,
+      "recomputedRun1": 0.7087788995364946,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.0000003016608041,
+      "normB": 1.0000003103263344
+    },
+    {
+      "case": "pt-BR-functional",
+      "textA": "Carro",
+      "textB": "Combustível",
+      "run1": 0.7732591714573752,
+      "run2": 0.7732591714573752,
+      "recomputedRun1": 0.7732591721740735,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.0000003029450222,
+      "normB": 0.9999998718628221
+    },
+    {
+      "case": "pt-BR-antonym",
+      "textA": "Feliz",
+      "textB": "Triste",
+      "run1": 0.6156048978924307,
+      "run2": 0.6156048978924307,
+      "recomputedRun1": 0.615604897974103,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 0.999999896620744,
+      "normB": 1.0000001386133726
+    },
+    {
+      "case": "pt-BR-contrast",
+      "textA": "Quente",
+      "textB": "Frio",
+      "run1": 0.832787326114271,
+      "run2": 0.832787326114271,
+      "recomputedRun1": 0.8327873263252684,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.0000001378968095,
+      "normB": 1.0000000284425363
+    },
+    {
+      "case": "pt-BR-multilingual",
+      "textA": "Cachorro",
+      "textB": "Dog",
+      "run1": 0.9298503421715397,
+      "run2": 0.9298503421715397,
+      "recomputedRun1": 0.9298503422363539,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 0.9999998060003148,
+      "normB": 1.0000001068005229
+    },
+    {
+      "case": "pt-BR-ambiguity",
+      "textA": "Sentei no banco da praça",
+      "textB": "Depositei dinheiro no banco",
+      "run1": 0.7298353324590956,
+      "run2": 0.7298353324590956,
+      "recomputedRun1": 0.7298353336314899,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.0000003694438624,
+      "normB": 0.9999997699908557
+    },
+    {
+      "case": "pt-BR-context",
+      "textA": "Banco da praça",
+      "textB": "Assento de madeira",
+      "run1": 0.6033153066569276,
+      "run2": 0.6033153066569276,
+      "recomputedRun1": 0.6033153035470825,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 0.9999996950035897,
+      "normB": 0.9999999266386908
+    },
+    {
+      "case": "pt-BR-paraphrase",
+      "textA": "O cachorro está dormindo",
+      "textB": "O cão está descansando",
+      "run1": 0.9131685322853778,
+      "run2": 0.9131685322853778,
+      "recomputedRun1": 0.9131685327252972,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.0000003332128542,
+      "normB": 1.000000234978668
+    },
+    {
+      "case": "pt-BR-hunger",
+      "textA": "Estou com muita fome",
+      "textB": "Preciso comer alguma coisa",
+      "run1": 0.8188406414931904,
+      "run2": 0.8188406414931904,
+      "recomputedRun1": 0.8188406407802462,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.00000000959454,
+      "normB": 1.000000192923675
+    },
+    {
+      "case": "pt-BR-question",
+      "textA": "Qual é o horário de funcionamento?",
+      "textB": "A que horas a loja abre?",
+      "run1": 0.8867905168367045,
+      "run2": 0.8867905168367045,
+      "recomputedRun1": 0.8867905175773937,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 0.9999999394583664,
+      "normB": 1.000000093569022
+    },
+    {
+      "case": "pt-BR-negation",
+      "textA": "Eu gosto de café",
+      "textB": "Eu não gosto de café",
+      "run1": 0.8495350201308991,
+      "run2": 0.8495350201308991,
+      "recomputedRun1": 0.8495350210590071,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.0000002259849636,
+      "normB": 0.9999998394741949
+    },
+    {
+      "case": "pt-BR-order",
+      "textA": "O cachorro mordeu o homem",
+      "textB": "O homem mordeu o cachorro",
+      "run1": 0.9699040354517496,
+      "run2": 0.9699040354517496,
+      "recomputedRun1": 0.969904035305516,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 0.999999912134655,
+      "normB": 1.0000002294779513
+    },
+    {
+      "case": "pt-BR-support",
+      "textA": "O computador está lento",
+      "textB": "Meu notebook está demorando para responder",
+      "run1": 0.8298298498776523,
+      "run2": 0.8298298498776523,
+      "recomputedRun1": 0.8298298504075478,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 0.9999999780438804,
+      "normB": 1.0000000072567738
+    },
+    {
+      "case": "pt-BR-multilingual-sentence",
+      "textA": "O gato está dormindo",
+      "textB": "The cat is sleeping",
+      "run1": 0.9380220804156493,
+      "run2": 0.9380220804156493,
+      "recomputedRun1": 0.9380220810281157,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.0000002506040677,
+      "normB": 0.999999926238191
+    },
+    {
+      "case": "en-US-identical",
+      "textA": "Dog",
+      "textB": "Dog",
+      "run1": 1,
+      "run2": 1,
+      "recomputedRun1": 1,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.0000001068005229,
+      "normB": 1.0000001068005229
+    },
+    {
+      "case": "en-US-related-word",
+      "textA": "Dog",
+      "textB": "Hound",
+      "run1": 0.8835161912048247,
+      "run2": 0.8835161912048247,
+      "recomputedRun1": 0.8835161911167723,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.0000001068005229,
+      "normB": 0.9999997716940393
+    },
+    {
+      "case": "en-US-animal",
+      "textA": "Dog",
+      "textB": "Cat",
+      "run1": 0.7809394255202369,
+      "run2": 0.7809394255202369,
+      "recomputedRun1": 0.780939425549741,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.0000001068005229,
+      "normB": 0.9999998585682395
+    },
+    {
+      "case": "en-US-unrelated",
+      "textA": "Dog",
+      "textB": "Computer",
+      "run1": 0.7002501880490762,
+      "run2": 0.7002501880490762,
+      "recomputedRun1": 0.700250187715717,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.0000001068005229,
+      "normB": 1.0000002885513066
+    },
+    {
+      "case": "en-US-association",
+      "textA": "Doctor",
+      "textB": "Hospital",
+      "run1": 0.7669363448973904,
+      "run2": 0.7669363448973904,
+      "recomputedRun1": 0.766936345111454,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 0.9999999424825593,
+      "normB": 1.0000003103263344
+    },
+    {
+      "case": "en-US-functional",
+      "textA": "Car",
+      "textB": "Fuel",
+      "run1": 0.7770661559904708,
+      "run2": 0.7770661559904708,
+      "recomputedRun1": 0.7770661556376746,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.0000001061099995,
+      "normB": 0.9999997253933749
+    },
+    {
+      "case": "en-US-antonym",
+      "textA": "Happy",
+      "textB": "Sad",
+      "run1": 0.6137495856047761,
+      "run2": 0.6137495856047761,
+      "recomputedRun1": 0.6137495849099608,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 0.9999999792522098,
+      "normB": 0.999999990458058
+    },
+    {
+      "case": "en-US-contrast",
+      "textA": "Hot",
+      "textB": "Cold",
+      "run1": 0.7439542579994318,
+      "run2": 0.7439542579994318,
+      "recomputedRun1": 0.7439542576901458,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 0.9999999202180697,
+      "normB": 0.9999998817493143
+    },
+    {
+      "case": "en-US-multilingual",
+      "textA": "Dog",
+      "textB": "Cachorro",
+      "run1": 0.9298503421715397,
+      "run2": 0.9298503421715397,
+      "recomputedRun1": 0.9298503422363539,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.0000001068005229,
+      "normB": 0.9999998060003148
+    },
+    {
+      "case": "en-US-ambiguity",
+      "textA": "I sat by the river bank",
+      "textB": "I deposited money at the bank",
+      "run1": 0.5767456948768881,
+      "run2": 0.5767456948768881,
+      "recomputedRun1": 0.5767456955878766,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.0000002292569077,
+      "normB": 1.000000134917962
+    },
+    {
+      "case": "en-US-context",
+      "textA": "River bank",
+      "textB": "Riverside",
+      "run1": 0.8501813080677852,
+      "run2": 0.8501813080677852,
+      "recomputedRun1": 0.8501813078488123,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.0000002869633027,
+      "normB": 0.9999999383807903
+    },
+    {
+      "case": "en-US-paraphrase",
+      "textA": "The dog is sleeping",
+      "textB": "The hound is resting",
+      "run1": 0.7781660350106266,
+      "run2": 0.7781660350106266,
+      "recomputedRun1": 0.7781660351788731,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.000000003069247,
+      "normB": 0.9999998599040054
+    },
+    {
+      "case": "en-US-hunger",
+      "textA": "I am very hungry",
+      "textB": "I need something to eat",
+      "run1": 0.8463649102440033,
+      "run2": 0.8463649102440033,
+      "recomputedRun1": 0.8463649110511391,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.0000000013655648,
+      "normB": 0.9999997617167058
+    },
+    {
+      "case": "en-US-question",
+      "textA": "What are the opening hours?",
+      "textB": "When does the shop open?",
+      "run1": 0.8315598981699646,
+      "run2": 0.8315598981699646,
+      "recomputedRun1": 0.8315598974287929,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 0.9999999438547739,
+      "normB": 1.0000001430036771
+    },
+    {
+      "case": "en-US-negation",
+      "textA": "I like coffee",
+      "textB": "I do not like coffee",
+      "run1": 0.8160191035713886,
+      "run2": 0.8160191035713886,
+      "recomputedRun1": 0.816019103735868,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.0000001081763463,
+      "normB": 0.9999998183442912
+    },
+    {
+      "case": "en-US-order",
+      "textA": "The dog bit the man",
+      "textB": "The man bit the dog",
+      "run1": 0.9761237799776019,
+      "run2": 0.9761237799776019,
+      "recomputedRun1": 0.9761237803423595,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.0000002152423924,
+      "normB": 1.0000000076301419
+    },
+    {
+      "case": "en-US-support",
+      "textA": "The computer is slow",
+      "textB": "My laptop takes a long time to respond",
+      "run1": 0.8034856858008884,
+      "run2": 0.8034856858008884,
+      "recomputedRun1": 0.8034856850306918,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 1.0000001981645503,
+      "normB": 1.000000013497394
+    },
+    {
+      "case": "en-US-multilingual-sentence",
+      "textA": "The cat is sleeping",
+      "textB": "O gato está dormindo",
+      "run1": 0.9380220804156493,
+      "run2": 0.9380220804156493,
+      "recomputedRun1": 0.9380220810281157,
+      "absScoreDifference": 0,
+      "maxAbsVectorDifference": 0,
+      "normA": 0.999999926238191,
+      "normB": 1.0000002506040677
+    }
+  ]
+}

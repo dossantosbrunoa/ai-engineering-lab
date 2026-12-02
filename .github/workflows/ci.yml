@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Also called by release.yml, which runs the same checks again after the release is approved.
+  workflow_call:
 
 permissions:
   contents: read

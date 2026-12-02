@@ -1,12 +1,12 @@
 # Roadmap
-v0.1.0 (LAB-001), v0.2.0 (Tokenization, released as LAB-002 and now called LAB-XXX) v0.2.1 (roadmap reorder and Tokenization corrections) and v0.3.0 (LAB-002 Text Vectorization, 2026-12-02) are released. LAB-002 was accepted by the maintainer on 2026-12-02 after three independent reviews. The later labs are planned and not implemented. Each minor release delivers one lab. Lab numbers no longer match release numbers: see [Renumbering of 2026-12-01](#renumbering-of-2026-12-01).
+v0.1.0 (LAB-001), v0.2.0 (Tokenization, released as LAB-002 and now called LAB-XXX) v0.2.1 (roadmap reorder and Tokenization corrections), v0.3.0 (LAB-002 Text Vectorization, 2026-12-02) and v0.4.0 (LAB-003 Text Embeddings, 2026-12-03) are released. LAB-002 was accepted by the maintainer on 2026-12-02 and LAB-003 on 2026-12-03, each after three independent reviews. The later labs are planned and not implemented. Each minor release delivers one lab. Lab numbers no longer match release numbers: see [Renumbering of 2026-12-01](#renumbering-of-2026-12-01).
 
 | Release | Lab | Practical question | Status |
 |---|---|---|---|
 | v0.1 | LAB-001 Introduction to Chunking | How can a text be split into smaller fragments? | Released 2026-11-26 (v0.1.0) |
 | v0.2 | LAB-XXX Tokenization | How is text split into numbered pieces before an AI model processes it? | Released in v0.2.0 (2026-11-30) as LAB-002; updated in v0.2.1 (2026-11-30). Hidden in the app from v0.3 on, with no position in the learning path yet |
 | v0.3 | LAB-002 Text Vectorization | How can texts be represented as lists of numbers based on the words they contain? | Released in v0.3.0 (2026-12-02) |
-| v0.4 | LAB-003 Text Embeddings | How can a text be represented by a list of numbers that reflects its meaning? | Planned |
+| v0.4 | LAB-003 Text Embeddings | How can a text be represented by a list of numbers that reflects its meaning? | Released in v0.4.0 (2026-12-03) |
 | v0.5 | LAB-004 Vector Database | How can many vectors be stored and searched efficiently? | Planned |
 | v0.6 | LAB-005 Semantic Search | How can texts be found by meaning instead of exact words? | Planned |
 | v0.7 | LAB-006 Token Embeddings | How can a model represent each token with numbers that reflect how it is used? | Planned |
