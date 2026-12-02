@@ -4,9 +4,11 @@ import { initReactI18next } from 'react-i18next'
 import enUSChunking from './locales/en-US/chunking.json'
 import enUSCommon from './locales/en-US/common.json'
 import enUSTokenization from './locales/en-US/tokenization.json'
+import enUSVectorization from './locales/en-US/vectorization.json'
 import ptBRChunking from './locales/pt-BR/chunking.json'
 import ptBRCommon from './locales/pt-BR/common.json'
 import ptBRTokenization from './locales/pt-BR/tokenization.json'
+import ptBRVectorization from './locales/pt-BR/vectorization.json'
 import {
   fallbackLanguage,
   languageStorageKey,
@@ -19,8 +21,18 @@ export const defaultNamespace = 'common'
 
 // One namespace per lab, plus "common" for the application shell.
 export const resources = {
-  'en-US': { common: enUSCommon, chunking: enUSChunking, tokenization: enUSTokenization },
-  'pt-BR': { common: ptBRCommon, chunking: ptBRChunking, tokenization: ptBRTokenization },
+  'en-US': {
+    common: enUSCommon,
+    chunking: enUSChunking,
+    tokenization: enUSTokenization,
+    vectorization: enUSVectorization,
+  },
+  'pt-BR': {
+    common: ptBRCommon,
+    chunking: ptBRChunking,
+    tokenization: ptBRTokenization,
+    vectorization: ptBRVectorization,
+  },
 } as const
 
 /**

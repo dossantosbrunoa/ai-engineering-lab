@@ -28,7 +28,7 @@ Specification **approved** by the maintainer (2026-11-24), with the change recor
 
 **Sixth `/review-lab` (2026-11-26):** no high- or medium-severity findings; its four low findings were deferred when the maintainer accepted the lab (see [Deferred at acceptance](#deferred-at-acceptance)).
 
-**Released in v0.1.0** (tag `v0.1.0` on commit `c98eae8`, 2026-11-26; status recorded on 2026-11-30).
+**Released in v0.1.0** (tag `v0.1.0` on commit `c98eae8`, 2026-11-26; status recorded on 2026-11-30). **Updated in v0.3.0 (2026-12-02):** a new last paragraph of the About text and no “Real measurement” note.
 
 ### Refinement after the first review
 
@@ -91,7 +91,13 @@ Also deferred earlier: the cleanup of the unused parts of `components/ui/sidebar
 
 ### Later change to shared UI copy
 
-*(2026-11-29, approved by the maintainer during the LAB-002 refinement.)* The "Real measurement" note at the top of the Experiment card is the shared `common:labLayout.resultKind.measured` string, so it changed for this lab too. It read "Real measurement: computed by the actual implementation from your input." / "Medição real: calculada pela implementação real a partir da sua entrada." It now reads "Real measurement: computed from your input by this lab's code, not illustrative values (see Under the hood)." / "Medição real: calculada a partir da sua entrada pelo código deste lab, e não valores ilustrativos (veja Por dentro do código)." Reason: "actual implementation" could suggest a production implementation, and a sentence that names only the backend would contradict this lab's Under the hood text (the page computes text volume increase and the comparison differences). No algorithm, metric or test value of this lab changed; its tests check only the start "Real measurement".
+*(2026-11-29, approved by the maintainer during the LAB-XXX refinement.)* The "Real measurement" note at the top of the Experiment card is the shared `common:labLayout.resultKind.measured` string, so it changed for this lab too. It read "Real measurement: computed by the actual implementation from your input." / "Medição real: calculada pela implementação real a partir da sua entrada." It now reads "Real measurement: computed from your input by this lab's code, not illustrative values (see Under the hood)." / "Medição real: calculada a partir da sua entrada pelo código deste lab, e não valores ilustrativos (veja Por dentro do código)." Reason: "actual implementation" could suggest a production implementation, and a sentence that names only the backend would contradict this lab's Under the hood text (the page computes text volume increase and the comparison differences). No algorithm, metric or test value of this lab changed; its tests check only the start "Real measurement".
+
+*(2026-12-01, approved by the maintainer during a LAB-002 refinement.)* This note was removed from all the labs: results without a label are real, and only simulations have a label (see [ADR-003](../decisions/ADR-003.md#revision-2026-12-01-second)). Nothing else in this lab changed. Its test now checks that the note does not appear.
+
+### Link to the next lab
+
+*(2026-12-01, approved by the maintainer.)* Because the Tokenization lab is now hidden, Text Vectorization (LAB-002) comes after this lab (see [Renumbering of 2026-12-01](../roadmap.md#renumbering-of-2026-12-01)). The About text has a new last paragraph: chunks are still text, many algorithms need numbers, and the next lab represents texts as lists of numbers. It also says that the text does not have to be split first, so the next lab does not depend on this one. LAB-002 does not mention this lab in its introduction, because the maintainer had removed that link. This lab's experiment, algorithms, API and other text did not change. The full frontend suite passed, and the paragraph was checked in Edge in both languages at 1280 and 360 pixels (see the [LAB-002 checks](LAB-002-text-vectorization.md#refinement-2026-12-01-simpler-experiment-and-renumbered-labs)).
 
 ## Problem
 
@@ -117,9 +123,10 @@ Chunk, chunk size, overlap and strategy are explained in the About text, before 
 *(Revised on 2026-11-25, [ADR-003](../decisions/ADR-003.md).)* The UI shows the text right below the subtitle (see below), with no visible heading, not inside a card and with no optional block after it. "About this lab" ("Sobre este lab") is only its accessible name. It is continuous text of three parts with no subheadings:
 1. **Introduction:** what chunking is, that many strategies exist and this introductory lab explores three of them, followed by a bullet list with the pros and cons of each, strategy names in bold.
 2. **Use in the flow:** where chunking is used in an AI application, explained with an example.
-3. **Conclusion:** two paragraphs.
+3. **Conclusion:** three paragraphs.
    - The trade-off and what to try.
    - The introductory scope of the lab and what it cannot prove.
+   - *(Added on 2026-12-01.)* Why the next lab represents texts as numbers.
 
 Overlap is described inside the Fixed size bullet, because it is a setting of that strategy, not a strategy of its own. *(Revised 2026-11-25: new copy from the maintainer that stresses the introductory nature of the lab. Revised again on 2026-11-25 after the first review: simplifications stated, paragraph rule explained, Chunk size named, "labs" instead of "lessons".)*
 
@@ -132,7 +139,7 @@ The text below is the source of truth. It is copied verbatim into `chunking.json
 - `about.introduction` holds the opening sentences;
 - `about.strategies.{fixed,paragraph,sentence}` hold the bullet texts;
 - `about.usage` holds the example paragraph;
-- `about.conclusion` and `about.scope` hold the two conclusion paragraphs.
+- `about.conclusion`, `about.scope` and `about.nextLab` hold the three conclusion paragraphs (`about.nextLab` since 2026-12-01).
 
 The bold names are not duplicated in the text keys: they are the same `config.strategy.options.*.label` translations used by the Configuration section, so the text and the controls always use the same names. A frontend test fails if the UI text differs from this document.
 
@@ -150,6 +157,8 @@ There is no single way of splitting that works best in every case. Smaller chunk
 
 This lab presents the fundamentals of splitting text. Its three strategies are simplified for teaching: sizes are counted in characters, not in tokens, the units AI models use to measure text (tokens are covered in a later lab), and are not tied to the input limit of any model; paragraphs are found only by blank lines, and sentences only by punctuation. More advanced strategies may be explored in later labs, as new concepts are introduced. The lab shows how the text is divided, but it does not measure the quality of an AI's answers: no AI model is used here.
 
+At the end of this lab, the document is split into chunks, but each chunk is still text. Many algorithms used to group texts or find information need numbers. In the next lab, we will see how to represent a text as a list of numbers based on the words it contains. This text can be a whole document or a single chunk: splitting the document is not required. To make each number easy to follow, we will use very short texts.
+
 **pt-BR**
 
 Chunking é dividir um texto longo em pedaços menores, chamados fragmentos (chunks). Existem diversas estratégias de chunking, que podem considerar desde o comprimento do texto até sua estrutura e significado. Neste lab introdutório, vamos explorar três estratégias simples:
@@ -163,6 +172,8 @@ Imagine uma aplicação de inteligência artificial que precisa responder pergun
 Não existe uma forma de cortar que seja a melhor para todos os casos. Fragmentos pequenos podem fornecer informações mais específicas, mas perder contexto; fragmentos grandes guardam mais contexto, mas podem trazer texto que não importa para a pergunta. Neste lab, o exemplo já vem carregado (Carregar exemplo o restaura). Use a estratégia Tamanho fixo para cortar em fragmentos de 80 caracteres sem overlap e depois com 20 caracteres de overlap, e compare Fragmentos, Caracteres repetidos e Cortes no meio de palavras; depois experimente as outras estratégias.
 
 O lab apresenta os fundamentos da fragmentação de textos. As três estratégias são simplificadas para fins didáticos: os tamanhos são contados em caracteres, não em tokens, as unidades que os modelos de IA usam para medir texto (os tokens serão vistos em um lab futuro), e não têm relação com o limite de entrada de nenhum modelo; os parágrafos são identificados apenas por linhas em branco, e as frases, apenas pela pontuação. Estratégias mais avançadas poderão ser exploradas nos próximos labs, conforme novos conceitos forem introduzidos. O lab mostra como o texto fica dividido, mas não mede a qualidade das respostas de uma IA: nenhum modelo de IA é usado aqui.
+
+Ao final deste lab, o documento está dividido em fragmentos, mas cada fragmento ainda é um texto. Muitos algoritmos usados para agrupar textos ou encontrar informações precisam de números. No próximo lab, veremos como representar um texto por uma lista de números com base nas palavras que ele contém. Esse texto pode ser um documento inteiro ou um fragmento: dividir o documento não é obrigatório. Para acompanhar cada número, usaremos textos bem curtos.
 
 Scope note: the second paragraph explains the idea with an example and leaves storage and retrieval to later labs. Embeddings, vector databases and retrieval are covered by later labs (see the roadmap); this lab does not implement them. The copy does not explain tokens, embeddings or meaning-based (semantic) splitting, because those concepts belong to later labs. It names tokens once, only to say that sizes are not counted in them and that a later lab covers them (CLAUDE.md: "Name later concepts only to say they will be covered later"; maintainer decision, 2026-11-26).
 
@@ -210,6 +221,13 @@ Statements in the UI (subtitle, About text and tooltips) and where they come fro
 | Larger chunks may include text that does not matter to the question. | [B] (partly) | "If you pass information to a language model that's not relevant to the query, you can get inaccurate or unrelated responses." The page does not tie this to chunk size directly. |
 | Sizes are not counted in tokens, the units AI models use to measure text, and are not tied to the input limit of any model. | [A] | "maximum token input limits of chat completion and embedding models"; "each token is around four characters of text for common OpenAI models"; chunk length is "the maximum number of characters or tokens". |
 | (Tooltip "Chunks") A larger overlap usually gives more chunks for the same text. | [A] | Its example table gives 172 chunks for `pages` with length 1000 and overlap 0, and 216 with overlap 200. Also observable in this lab. |
+
+**Link to the next lab:**
+
+| Statement in the UI | Source | Notes |
+|---|---|---|
+| Many algorithms used to group texts or find information need numbers. | Source (machine learning), simplified + project inference (search) | scikit-learn, [Feature extraction, text section](https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction): most algorithms expect "numerical feature vectors with a fixed size rather than the raw text documents with variable length", about machine learning algorithms; it also covers grouping. For finding information, it says only that TF-IDF was first a term weighting scheme for information retrieval, so that part is a project inference (the project's reading, which the page does not state directly). Recorded in the [LAB-002 sources](LAB-002-text-vectorization.md#sources), checked again on 2026-12-01. |
+| The next lab represents a text, whole or split, as a list of numbers based on its words, and uses very short texts. | Project statement | It describes LAB-002, where each document has at most 60 characters. Splitting is not required there. |
 
 **Observable in this lab (shown by the lab's own results, not cited):**
 - Fixed size produces chunks of similar sizes (all but the last reach the chunk size, or one unit less to keep an emoji whole), is predictable (the same input always gives the same chunks) and can cut words and sentences ("Cuts inside words"; the chunk boxes show cuts in the middle of sentences).
@@ -411,6 +429,8 @@ src/frontend/src/features/chunking/
 src/frontend/src/i18n/locales/{en-US,pt-BR}/chunking.json
 ```
 
+*(2026-11-30: reading the request and returning problem details moved to the API's `Http/` folder, and sending the request and reading its errors moved to `src/frontend/src/lib/labApi.ts`. All labs share this code, and this lab's behavior did not change. See [Shared HTTP code](LAB-002-text-vectorization.md#shared-http-code).)*
+
 Plain functions, no interfaces or DI beyond what Minimal APIs need. No new NuGet or npm packages: the chunk boxes use plain CSS and the tooltips use the shadcn/ui Tooltip already in the project.
 
 Infrastructure changes (approved):
@@ -424,7 +444,7 @@ Infrastructure changes (approved):
 
 In order, inside `LabLayout`:
 1. **Subtitle** and **About this lab**: the subtitle right below the title, then the text above, with no heading, no card and no optional block after it.
-2. **Experiment** card ("Experimento"), labelled as a real measurement, with every element of the experiment:
+2. **Experiment** card ("Experimento"), with real results and no label (only simulations have one), and with every element of the experiment:
    - **Settings (top, one row):** strategy radio group with the strategy names only (their pros and cons are in "About this lab"); chunk size and overlap inputs, with ranges in their help text and as `min`/`max` hints (the overlap maximum follows the chunk size), **shown only when Fixed size is selected**. For the other strategies they are invisible, not focusable and hidden from screen readers, but keep their space, so the panels below do not move when the strategy changes. Their values are kept. Enter in either field runs the lab, except while a run is in progress.
    - **Left:** labelled textarea with the maximum length in its help text and the current length below it (part of the textarea's description, not a live region); buttons "Load sample" (fills the textarea from the bundled sample, with no request), "Clear" and "Run", in that order ("Run" shows "Running…" during a run and is unavailable through `aria-disabled`, so it keeps the keyboard focus); the sample file path.
    - **Alignment:** the left and right panels share the rows of one grid (CSS subgrid on large screens): title, help line, box, footer. The text box and the chunk box always start and end at the same height.
@@ -459,7 +479,7 @@ Display rules: numbers use `Intl.NumberFormat` with the current language (1234 �
 2. **Complete translation:** every control, help text, table heading, metric label and unit, state and error message (all codes above) exists in both `chunking.json` files with identical keys; nothing user-facing is hardcoded.
 3. **Language switch:** switching keeps the input, configuration, current and previous results and displayed errors (re-rendered in the new language), with no new request.
 4. **Input:** editable text, sample loading from the static frontend resource built from `datasets/chunking/sample.txt` (no hand-made copy and no sample endpoint), three strategies, and controls that match the validation rules.
-5. **Real results:** only actual backend output is displayed, all inside the single Experiment card, and labelled as a real measurement:
+5. **Real results:** only actual backend output is displayed, all inside the single Experiment card, with no label (only simulations have one):
    - one colored box per chunk with overlap highlights;
    - per-chunk offsets and length in tooltips (mouse and keyboard), plus overlap and mid-word marker for fixed size only;
    - summary cards with the metrics for the strategy and plain-language tooltips;

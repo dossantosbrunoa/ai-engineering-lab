@@ -10,7 +10,7 @@ Pending.
 
 ## Labs included
 
-For each lab (`LAB-XXX`): maintainer acceptance after refinement, `/review-lab` result and whether its findings are resolved, verified sources.
+For each lab (`LAB-NNN`): maintainer acceptance after refinement, `/review-lab` result and whether its findings are resolved, verified sources.
 
 Pending.
 

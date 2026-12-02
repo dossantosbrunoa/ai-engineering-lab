@@ -148,9 +148,11 @@ describe('ChunkingLabPage — education', () => {
       ['Fixed size', 'Paragraphs', 'Sentences'],
       // Use in the flow: a concrete application, prepared in advance, relevant chunks only, other file types, later labs.
       [/^Imagine an AI-powered application/, /prepare the document in advance/, /retrieve only the relevant chunks/, /PDF documents, Word files/, /In later labs/],
-      // Conclusion (two paragraphs): trade-off and what to try; then the introductory scope and what it cannot prove.
+      // Conclusion (three paragraphs): trade-off and what to try; the introductory scope and what it cannot prove;
+      // then what is still missing and the next lab, without making this lab a requirement for it.
       [/^There is no single way of splitting/, /Fixed size strategy to split it into chunks of 80 characters without overlap/],
       [/^This lab presents the fundamentals of splitting text/, /simplified for teaching/, /More advanced strategies may be explored in later labs/, /no AI model is used here\.$/],
+      [/^At the end of this lab/, /each chunk is still text/, /In the next lab, .+ list of numbers/, /splitting the document is not required/],
     ],
     [
       'pt-BR',
@@ -160,8 +162,9 @@ describe('ChunkingLabPage — education', () => {
       [/^Imagine uma aplicação de inteligência artificial/, /preparar o documento antecipadamente/, /apenas os fragmentos relevantes/, /documentos PDF, arquivos Word/, /Nos próximos labs/],
       [/^Não existe uma forma de cortar/, /estratégia Tamanho fixo para cortar em fragmentos de 80 caracteres sem overlap/],
       [/^O lab apresenta os fundamentos da fragmentação de textos/, /simplificadas para fins didáticos/, /Estratégias mais avançadas poderão ser exploradas nos próximos labs/, /nenhum modelo de IA é usado aqui\.$/],
+      [/^Ao final deste lab/, /cada fragmento ainda é um texto/, /No próximo lab, .+ lista de números/, /dividir o documento não é obrigatório/],
     ],
-  ] as const)('shows "About this lab" before the controls in %s', (language, [aboutName, headings], intro, strategyNames, usage, conclusion, scope) => {
+  ] as const)('shows "About this lab" before the controls in %s', (language, [aboutName, headings], intro, strategyNames, usage, conclusion, scope, nextLab) => {
     stubBrowserLanguages(language)
 
     renderWithProviders(<ChunkingLabPage />)
@@ -188,12 +191,13 @@ describe('ChunkingLabPage — education', () => {
     expect(bullets[1]).not.toHaveTextContent(/overlap/i)
     expect(bullets[2]).not.toHaveTextContent(/overlap/i)
 
-    // 2 and 3. Use in the flow; conclusion in two paragraphs (trade-off, then introductory scope).
+    // 2 and 3. Use in the flow; conclusion in three paragraphs (trade-off, introductory scope, next lab).
     for (const pattern of usage) expect(part('usage').textContent).toMatch(pattern)
     const conclusionParagraphs = [...part('conclusion').querySelectorAll('p')].map((p) => p.textContent ?? '')
-    expect(conclusionParagraphs).toHaveLength(2)
+    expect(conclusionParagraphs).toHaveLength(3)
     for (const pattern of conclusion) expect(conclusionParagraphs[0]).toMatch(pattern)
     for (const pattern of scope) expect(conclusionParagraphs[1]).toMatch(pattern)
+    for (const pattern of nextLab) expect(conclusionParagraphs[2]).toMatch(pattern)
 
     // The UI text is the spec text verbatim (docs/labs/LAB-001-chunking.md, "About this lab").
     const spec = readFileSync(resolve(process.cwd(), '../../docs/labs/LAB-001-chunking.md'), 'utf8').replace(/\r\n/g, '\n')
@@ -292,7 +296,7 @@ describe('ChunkingLabPage — running', () => {
     expect(fetchMock).toHaveBeenCalledWith('/api/labs/chunking/run', expect.objectContaining({ method: 'POST' }))
     expect(sentBody(fetchMock)).toEqual({ text: workedExampleText, strategy: 'fixed', chunkSize: 10, overlap: 3 })
     const experiment = within(screen.getByRole('region', { name: 'Experiment' }))
-    expect(experiment.getByText(/^Real measurement/)).toBeInTheDocument()
+    expect(experiment.queryByText(/Real measurement/)).not.toBeInTheDocument() // Only simulations have a label.
 
     // Right side: one colored box per chunk, with the exact returned content (whitespace preserved).
     const boxes = chunkBoxes()

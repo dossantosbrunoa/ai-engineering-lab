@@ -1,0 +1,153 @@
+{
+  "title": "LAB-002 — Text Vectorization",
+  "subtitle": "Como podemos representar textos por meio de listas de números com base nas palavras que eles contêm?",
+  "about": {
+    "introduction": {
+      "p1": "Suponha que você tenha centenas de textos e queira que um programa agrupe os mais parecidos ou encontre os que contêm a informação de que você precisa. Muitos algoritmos usados nessas tarefas não trabalham diretamente com texto: eles precisam de números, e da mesma quantidade de números para cada texto, seja ele curto ou longo. Por isso, primeiro transformamos cada texto em uma lista de números, chamada vetor. Esse processo é chamado de vetorização de texto (em inglês, text vectorization).",
+      "p2": "Neste lab, criaremos esses vetores com três estratégias baseadas em técnicas clássicas. Elas contam palavras ou sequências de palavras; uma delas também transforma as contagens em pesos, números que também dependem de quantos textos contêm cada palavra. Nenhuma exige a execução de um modelo de IA. Existem outras estratégias, e algumas podem ser combinadas. O objetivo é entender como um texto se transforma em números e quais informações cada estratégia preserva ou perde. Ao final, você deverá conseguir explicar de onde vem cada número de um vetor e reconhecer as vantagens e desvantagens de cada estratégia.",
+      "p3": "Cada texto é chamado de documento, mesmo quando é apenas um fragmento de um arquivo maior, e uma coleção de documentos é chamada de corpus. Um termo é uma palavra ou uma sequência de palavras consecutivas, conforme a estratégia. A cada execução, criamos um vocabulário com os termos distintos encontrados no corpus. Cada posição do vetor corresponde a um termo do vocabulário, e o número nessa posição é a contagem desse termo no documento ou um peso calculado a partir dela. Neste lab, o número 0 significa que o termo não aparece no documento. Em uma mesma execução, todos os vetores têm as mesmas posições.",
+      "p4": "As figuras abaixo usam os mesmos três documentos curtos, A, B e C, diferentes dos textos iniciais do experimento. Cada figura mostra os documentos já divididos em termos e os vetores resultantes. Na tabela, cada linha é um termo, e cada coluna com borda, lida de cima para baixo, é o vetor de um documento:"
+    },
+    "strategies": {
+      "bagOfWords": {
+        "description": "conta quantas vezes cada palavra aparece em cada documento. O nome significa “saco de palavras”. Imagine colocar as palavras em um saco: você sabe quais estão lá e quantas vezes cada uma aparece, mas não a ordem delas.",
+        "caption": "A e B têm as mesmas palavras, nas mesmas quantidades. Por isso, seus vetores são iguais, mesmo com as palavras em outra ordem. Em C, “gato” aparece duas vezes e tem valor 2.",
+        "advantages": "é simples, e cada número é fácil de conferir.",
+        "disadvantages": "perde a ordem das palavras e conta todas as ocorrências da mesma forma, até as de palavras presentes em todos os documentos."
+      },
+      "ngrams": {
+        "description": "neste lab, conta sequências de palavras consecutivas, chamadas n-grams, em vez de palavras isoladas. N é a quantidade de palavras de cada sequência, definida em Tamanho (2 ou 3), e cada nova sequência começa uma palavra depois da anterior. A figura usa tamanho 2.",
+        "caption": "A e B têm as mesmas palavras, mas formam sequências diferentes. Por isso, seus vetores são diferentes. Neste exemplo, cada vetor tem 6 posições, em vez das 4 do Bag of Words.",
+        "advantages": "preserva parte da ordem das palavras.",
+        "disadvantages": "pode aumentar o vocabulário e, com isso, o comprimento dos vetores; não registra diretamente relações entre palavras que não aparecem juntas na mesma sequência; e um documento com menos palavras do que o Tamanho recebe apenas zeros."
+      },
+      "tfidf": {
+        "description": "parte da contagem de palavras, mas também considera em quantos documentos cada uma aparece. O nome vem do inglês Term Frequency–Inverse Document Frequency (frequência do termo–frequência inversa nos documentos). Neste lab, usamos palavras individuais, mas o TF-IDF também pode ser aplicado a n-grams. Primeiro, calculamos para cada palavra um número chamado IDF (frequência inversa nos documentos), que é maior quando menos documentos contêm a palavra. Esta é a fórmula usada neste lab:",
+        "explanation": "Nessa fórmula, total é a quantidade de documentos do corpus, DF (frequência nos documentos) é a quantidade de documentos que contêm a palavra e ln é o logaritmo natural. O 1 somado em cima e embaixo da fração funciona como um documento extra imaginário que contém cada palavra do vocabulário uma vez. Para uma palavra presente em todos os documentos, a fração é 1, e ln(1) é 0. O 1 somado no final faz com que o IDF dessa palavra seja 1, e não 0; por isso, seu peso não é 0. Depois, multiplicamos a contagem da palavra no documento (TF) pelo IDF dela. O resultado é o peso da palavra naquele documento:",
+        "caption": "O IDF de “vê” é maior porque a palavra está em apenas um documento, enquanto “gato” está nos três. Mesmo assim, “gato” tem o maior peso em C, porque aparece duas vezes. O IDF não faz parte do vetor, e A e B continuam com vetores iguais. O IDF e os pesos diferentes de 0 aparecem com três casas decimais, arredondados quando necessário.",
+        "advantages": "dá mais peso por ocorrência às palavras presentes em menos documentos, o que pode ajudar a destacar o que diferencia um texto dos outros.",
+        "disadvantages": "como este lab usa palavras individuais, também perde a ordem das palavras; os pesos de um documento podem mudar quando outros documentos do corpus mudam, mesmo que o texto dele continue igual; e um peso maior não significa necessariamente que a palavra seja mais importante para o significado."
+      }
+    },
+    "usage": "Imagine uma aplicação que precisa organizar trechos de um manual. Primeiro, ela extrai os textos de arquivos PDF ou Word e, se necessário, os divide em fragmentos. Depois, pode transformar cada fragmento em um vetor: esta é a etapa que você verá neste lab. Os vetores podem então ser usados em outras tarefas, como agrupar trechos parecidos. Aqui, trabalhamos diretamente com textos curtos e editáveis, sem extrair texto de arquivos, agrupar textos ou fazer buscas. O armazenamento de vetores e a busca por informações serão vistos em labs futuros.",
+    "conclusion": {
+      "p1": "Na tabela do resultado, assim como nas figuras, cada linha é um termo, e cada coluna “Doc.” é o vetor de um documento. O corpus inicial já está carregado; para restaurá-lo, escolha o idioma dele ao lado de Carregar exemplo. Execute Bag of Words e compare as colunas dos Documentos 1 e 2: os vetores são iguais, porque os textos têm as mesmas palavras, nas mesmas quantidades. Depois, selecione N-grams com tamanho 2 e execute novamente sem alterar os textos: agora os vetores são diferentes, porque algumas sequências de palavras são diferentes. Em seguida, execute TF-IDF. Na coluna Doc. 3, encontre os valores diferentes de 0 e abra os detalhes dos termos correspondentes para ver como cada contagem se torna um peso. O IDF e os pesos são calculados com mais casas decimais do que as três exibidas; por isso, multiplicar uma contagem pelo IDF exibido pode dar um número um pouco diferente do peso exibido. Anote os pesos do Documento 3, porque a próxima execução substituirá esse resultado. Por fim, adicione um documento apenas com <code>dorme</code> (exemplo em português) ou <code>sleeps</code> (exemplo em inglês), execute novamente e compare os novos pesos com os que você anotou: o texto do Documento 3 não mudou, mas seus pesos mudaram.",
+      "p2": "Nenhuma estratégia é a melhor para todos os casos, e esses exemplos não medem a qualidade de uma busca. Estas são implementações simplificadas: ignoram maiúsculas e minúsculas, formam palavras apenas com letras (incluindo acentos) e dígitos, separam pela pontuação (“e-mail” vira “e” e “mail”) e não removem palavras comuns nem unem formas da mesma palavra. Também existem outras fórmulas de TF-IDF: na usada aqui, uma palavra presente em todos os documentos mantém sua contagem como peso; em outras, pode receber zero.",
+      "p3": "Ao final deste lab, você terá uma representação numérica de cada texto, mas duas questões importantes continuam em aberto. A primeira é o significado: estes vetores registram contagens ou pesos de termos, mas não o que os termos significam. Por exemplo, “gato” e “felino” podem ter significados próximos, mas são palavras diferentes, e nenhuma das três estratégias relaciona diretamente uma à outra. A segunda é como usar os vetores: neste lab, observamos seus valores, mas não calculamos o quanto dois vetores são parecidos, não os armazenamos e não os usamos para encontrar textos. Labs futuros mostrarão como fazer isso com vetores que representam textos, mas não necessariamente com os deste lab.",
+      "p4": "No próximo lab, abordaremos a questão do significado. Veremos como modelos de IA podem representar um texto por meio de outro tipo de vetor, chamado embedding de texto, que busca refletir o significado do texto. Esse tipo de vetor é gerado por um modelo, e não calculado com as três estratégias deste lab. É outra forma de representar textos: não acrescenta significado aos vetores criados aqui nem depende deles."
+    }
+  },
+  "figure": {
+    "label": "Exemplo fixo de {{strategy}} — não é um resultado do experimento",
+    "documents": "Documentos",
+    "vectors": "Vetores",
+    "document": "Documento {{letter}}",
+    "headers": {
+      "term": "Termo",
+      "idf": "IDF"
+    },
+    "vectorsTable": "Vetores de exemplo: {{strategy}}",
+    "formula": {
+      "title": "Exemplos de cálculo",
+      "example": "“{{term}}” em {{letter}}",
+      "weight": "peso",
+      "total": "total",
+      "tfMeaning": "contagem no documento",
+      "dfMeaning": "documentos que contêm a palavra",
+      "totalMeaning": "documentos do corpus"
+    },
+    "advantages": "Vantagens:",
+    "disadvantages": "Desvantagens:"
+  },
+  "input": {
+    "heading": "Documentos",
+    "documentLabel": "Documento {{number}}",
+    "length": "{{value}} de {{max}} caracteres",
+    "add": "Adicionar",
+    "addLabel": "Adicionar documento",
+    "added": "Documento {{number}} adicionado. Total: {{total}}.",
+    "removeLabel": "Remover documento {{number}}",
+    "removed": "Documento {{number}} removido. Total: {{total}}.",
+    "samples": "Carregar exemplo",
+    "sampleInfo": "Arquivo do exemplo: {{path}}",
+    "clear": "Limpar",
+    "run": "Executar",
+    "running": "Executando…"
+  },
+  "samples": {
+    "portuguese": "Português",
+    "english": "Inglês"
+  },
+  "config": {
+    "strategy": {
+      "legend": "Estratégia",
+      "options": {
+        "bagOfWords": {
+          "label": "Bag of Words"
+        },
+        "ngrams": {
+          "label": "N-grams"
+        },
+        "tfidf": {
+          "label": "TF-IDF"
+        }
+      }
+    },
+    "size": {
+      "label": "Tamanho (palavras por sequência)"
+    }
+  },
+  "results": {
+    "empty": "O resultado aparecerá aqui. Escolha uma estratégia e selecione Executar para ver os vetores.",
+    "errorsIntro": "O lab não foi executado:",
+    "keptPrevious": "O resultado exibido é da sua última execução bem-sucedida.",
+    "stale": "Este resultado é da última execução bem-sucedida: {{run}}. Execute novamente para usar suas alterações.",
+    "runLabel": {
+      "ngrams": "{{strategy}} (tamanho {{size}})"
+    },
+    "title": "Resultado",
+    "region": "Tabela do resultado",
+    "table": {
+      "term": "Termo",
+      "document": "Doc. {{number}}",
+      "order": "Os termos são ordenados pelo código dos caracteres; por isso, letras acentuadas podem aparecer depois do z.",
+      "instructions": "Passe o mouse sobre um termo, clique ou toque nele para ver os detalhes. No teclado, use Tab, as setas para cima e para baixo, Home e End; Esc fecha os detalhes."
+    },
+    "emptyVocabulary": {
+      "words": "Nenhuma palavra foi encontrada nestes documentos; por isso, o vocabulário e todos os vetores estão vazios. Este lab forma palavras apenas com letras e dígitos.",
+      "ngrams": "Nenhum documento tem pelo menos {{size}} palavras; por isso, não há sequências para contar, e o vocabulário e todos os vetores estão vazios."
+    },
+    "noTerms": "O documento {{number}} não tem termos com esta estratégia; por isso, todos os valores do seu vetor são 0.",
+    "detail": {
+      "label": "Detalhes de “{{term}}”",
+      "position": "Posição no vetor: {{position}} de {{total}}",
+      "df": "Frequência nos documentos (DF), a quantidade de documentos que contêm este termo: {{df}} de {{total}}",
+      "idf": "Frequência inversa nos documentos (IDF), maior quando menos documentos contêm o termo: ln((1 + {{total}}) ÷ (1 + {{df}})) + 1 {{sign}} {{idf}}. ln é o logaritmo natural.",
+      "weight": "Documento {{number}}: peso = contagem (TF) {{tf}} × IDF {{sign}} {{weight}}",
+      "zeroWeight": "Documento {{number}}: peso = contagem (TF) 0 × IDF = 0"
+    }
+  },
+  "underTheHood": {
+    "intro": "Todos os vocabulários, vetores, contagens e pesos do resultado do experimento vêm do backend, e os valores das figuras da introdução foram gravados a partir dele. A página só conta os caracteres que você digita, confere o tamanho e os caracteres inválidos antes de enviar, confere a resposta, identifica os documentos cujo vetor só tem zeros, formata os números e verifica se você alterou algo desde a última execução bem-sucedida. VectorizationRunner.ExtractWords encontra as palavras, BuildTerms cria os termos, BuildVocabulary monta o vocabulário, CountTerms conta os termos, e CalculateIdf e CalculateWeights aplicam o TF-IDF. Estes são os arquivos:",
+    "files": {
+      "runner": "Extrai as palavras, cria os termos, monta o vocabulário e os vetores e aplica o TF-IDF",
+      "validator": "Regras de validação, limites e códigos de erro",
+      "endpoint": "Endpoint HTTP POST /api/labs/vectorization/run, que recebe a requisição e devolve o resultado ou os erros"
+    }
+  },
+  "errors": {
+    "invalidRequest": "Requisição inválida.",
+    "documentsRequired": "Adicione pelo menos um documento.",
+    "tooManyDocuments": "Este lab aceita no máximo {{max}} documentos (recebidos: {{actual}}).",
+    "documentRequired": "Documento {{number}}: insira algum texto. Apenas espaços ou quebras de linha não bastam.",
+    "documentTooLong": "Documento {{number}}: este lab aceita no máximo {{max}} caracteres (recebidos: {{actual}}).",
+    "invalidUnicode": "Documento {{number}}: o texto contém um caractere ou uma sequência de caracteres inválida.",
+    "strategyRequired": "Escolha uma estratégia.",
+    "strategyUnsupported": "Estratégia desconhecida \"{{actual}}\". Estratégias suportadas: {{supported}}.",
+    "ngramSizeRequired": "Escolha um tamanho para N-grams.",
+    "ngramSizeOutOfRange": "O tamanho deve estar entre {{min}} e {{max}} (recebido: {{actual}}).",
+    "vectorizationFailed": "Não foi possível concluir a vetorização.",
+    "networkError": "Não foi possível acessar a API local. Tente novamente.",
+    "unknownError": "Resposta inesperada da API (status HTTP {{status}}). Verifique se a API está em execução."
+  }
+}

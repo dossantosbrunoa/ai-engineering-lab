@@ -1,12 +1,14 @@
 # EXP-002 — Text Representation and Tokenization
 
+*(Note, 2026-12-01: the lab was LAB-002 when this experiment ran and is now LAB-XXX; Text Vectorization, then LAB-003, is now LAB-002. This document uses the new names, except in the commit record and in the statement about the roadmap of 2026-11-29. The script and the saved requests and responses did not change. The lab is hidden in the app, but its API still works. See [Renumbering of 2026-12-01](../roadmap.md#renumbering-of-2026-12-01).)*
+
 ## Status
 
-**Executed on 2026-11-30 at 02:29 UTC** (2026-11-29, 23:29 America/Sao_Paulo) against the real LAB-002 API, following the protocol below without changes. Results are measured; the shared-subword analysis is computed by the experiment script from the raw API responses (see [Metrics](#metrics)). Two runs produced byte-identical requests and responses. Not published.
+**Executed on 2026-11-30 at 02:29 UTC** (2026-11-29, 23:29 America/Sao_Paulo) against the real LAB-XXX API, following the protocol below without changes. Results are measured; the shared-subword analysis is computed by the experiment script from the raw API responses (see [Metrics](#metrics)). Two runs produced byte-identical requests and responses. Not published.
 
 ## Related lab
 
-[LAB-002 — Tokenization](../labs/LAB-002-tokenization.md), planned for `v0.2.0`. Run at the maintainer's request after the seventh `/review-lab` (2026-11-29: no high- or medium-severity findings; five low-severity findings open, none of which changes the API, the tokenizer or the samples). The maintainer accepted the lab on 2026-11-30, after this experiment was run, and deferred those findings. This investigation uses the lab's actual local backend, not mocked frontend data, and implements no later lab. Under the roadmap of 2026-11-29, LAB-003 is Classical Text Vectorization; the link is pedagogical (counting units of text), not a technical dependency.
+[LAB-XXX — Tokenization](../labs/LAB-XXX-tokenization.md), planned for `v0.2.0`. Run at the maintainer's request after the seventh `/review-lab` (2026-11-29: no high- or medium-severity findings; five low-severity findings open, none of which changes the API, the tokenizer or the samples). The maintainer accepted the lab on 2026-11-30, after this experiment was run, and deferred those findings. This investigation uses the lab's actual local backend, not mocked frontend data, and implements no later lab. Under the roadmap of 2026-11-29, LAB-003 is Classical Text Vectorization; the link is pedagogical (counting units of text), not a technical dependency.
 
 ## Research question
 
@@ -32,14 +34,14 @@ ASCII, no leading or trailing spaces, no final newline. Submitted unchanged; no 
 
 ### Investigation B — Shared subwords
 
-The canonical LAB-002 sample files, read from disk by the script (UTF-8, LF line endings, no final newline):
+The canonical LAB-XXX sample files, read from disk by the script (UTF-8, LF line endings, no final newline):
 
 | Case | File | Exact content | SHA-256 |
 |---|---|---|---|
 | B1 | `datasets/tokenization/portuguese.txt` | `O programador utiliza uma linguagem de programação para programar um programa.` | `ecb2cde091f21f7955dd0fec0e8028c5d2e6cbdeeb274e8ac463861a5836451a` |
 | B2 | `datasets/tokenization/english.txt` | `A developer redeveloped the undeveloped code.` | `6297bf7cf77de44db4197c2953e55dfa65fb77323c40ecd4894d0b4d24652a9f` |
 
-These sentences were chosen during LAB-002 planning for their teaching property (the planning probe showed shared subword IDs; the English sample was replaced then). This is therefore a reproducible demonstration of an existence claim, not a blind or representative sampling study.
+These sentences were chosen during LAB-XXX planning for their teaching property (the planning probe showed shared subword IDs; the English sample was replaced then). This is therefore a reproducible demonstration of an existence claim, not a blind or representative sampling study.
 
 The optional descriptive observations of the Japanese, JSON and C# samples were not run.
 
@@ -104,7 +106,7 @@ Script output (one line per case, then the A summary):
 {"investigation":"A","sameLength":true,"tokenCountDifference":3}
 ```
 
-These IDs match the values recorded in the LAB-002 backend tests (`TokenizationRunnerTests.Samples_ProduceTheRecordedIds`) and in the specification's "Static samples".
+These IDs match the values recorded in the LAB-XXX backend tests (`TokenizationRunnerTests.Samples_ProduceTheRecordedIds`) and in the specification's "Static samples".
 
 ## Findings
 
@@ -117,7 +119,7 @@ These IDs match the values recorded in the LAB-002 backend tests (`TokenizationR
 - The splits do not follow the grammatical parts of the words: the prefixes `re-` and `un-` are not separate tokens (`·rede`, `·unde`), and `veloped` is not a word part a grammar book would name. The tokenizer's vocabulary and rules decide the boundaries.
 - A shared ID only means that both words contain the same vocabulary entry. It does not show that the words are related in meaning, or how a model would treat them.
 
-**Connection to the lab.** Counting characters alone did not predict the number of tokens, and the count depends on the unit and on the tool that defines it. LAB-003 Classical Text Vectorization is planned to build on counting units of text; classical vectorization usually counts words or n-grams, not this tokenizer's IDs (see the ML.NET sources recorded in the LAB-002 specification and in `docs/roadmap.md`). Its design is decided in its own `/plan-lab`. No claim about answer quality or model performance is supported by this experiment.
+**Connection to the lab.** Counting characters alone did not predict the number of tokens, and the count depends on the unit and on the tool that defines it. LAB-002 Text Vectorization is planned to build on counting units of text; classical vectorization usually counts words or n-grams, not this tokenizer's IDs (see the ML.NET sources recorded in the LAB-XXX specification and in `docs/roadmap.md`). Its design is decided in its own `/plan-lab`. No claim about answer quality or model performance is supported by this experiment.
 
 ## Limitations
 
@@ -141,7 +143,7 @@ Checked as noted (America/Sao_Paulo). They support the motivation and the interp
 
 1. From the repository root, start the API: `dotnet run --project src/backend/AiEngineeringLab.Api --launch-profile http` (listens on `http://127.0.0.1:5080`; `curl http://127.0.0.1:5080/api/health` returns `{"status":"ok"}`).
 2. In another terminal, from the repository root: `node docs/experiments/EXP-002/run.mjs` (set `API_URL` for another address). It sends the four requests, overwrites the eight `request-*.json` and `response-*.json` files and prints one summary line per case plus the A summary. Exit status 0 means every request returned HTTP 200 and the token values rebuilt each sample exactly. The output should match [Raw results](#raw-results).
-3. To see the same results in the UI, follow the [LAB-002 reproduction steps](../labs/LAB-002-tokenization.md#reproduction): type `house`, then `xqzpt`, and press Run each time; load the Portuguese and English samples and hover over `·program` or `veloped` to see the matching IDs highlighted.
+3. The lab is hidden in the app (2026-12-01), so this step works only after it is shown again or on v0.2.1. To see the same results in the UI, follow the [LAB-XXX reproduction steps](../labs/LAB-XXX-tokenization.md#reproduction): type `house`, then `xqzpt`, and press Run each time; load the Portuguese and English samples and hover over `·program` or `veloped` to see the matching IDs highlighted.
 
 ## Publication
 

@@ -1,9 +1,10 @@
 using System.Reflection;
+using AiEngineeringLab.Api.Http;
 using Microsoft.ML.Tokenizers;
 
 namespace AiEngineeringLab.Api.Features.Tokenization;
 
-public sealed record TokenizationOutcome(TokenizationResponse? Response, IReadOnlyList<TokenizationError> Errors)
+public sealed record TokenizationOutcome(TokenizationResponse? Response, IReadOnlyList<LabError> Errors)
 {
     public bool IsValid => Response is not null;
 }

@@ -399,11 +399,12 @@ export function ChunkingLabPage() {
           </>
         ),
         usage: t('about.usage'),
-        // Conclusion part: the trade-off and what to try, then the introductory scope of this lab.
+        // Conclusion part: the trade-off and what to try, the introductory scope of this lab, then the next lab.
         conclusion: (
           <>
             <p>{t('about.conclusion')}</p>
             <p>{t('about.scope')}</p>
+            <p>{t('about.nextLab')}</p>
           </>
         ),
       }}

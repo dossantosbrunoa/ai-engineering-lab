@@ -5,13 +5,13 @@ This is the single description of how a lab moves from idea to release. The slas
 ## Sequence
 
 1. **`/bootstrap-project`** — plan, approve and implement the project foundation. Run only once, when the repository is initialized.
-2. **`/plan-lab LAB-XXX`** — research the technical references, write the lab specification (`docs/labs/`, from `docs/templates/lab-template.md`) and get the maintainer's approval. If the maintainer already wrote a specification that is not yet approved, the skill treats it as the initial proposal: it reviews it critically (concepts, sources, gaps, compatibility with the existing code, feasibility, educational progression), reports required corrections separately from optional suggestions, and applies only the approved changes to the same document. An already approved specification is changed through `/refine-lab` instead. No source changes.
-3. **`/implement-lab LAB-XXX`** — implement and test only the approved requirements.
+2. **`/plan-lab LAB-NNN`** — research the technical references, write the lab specification (`docs/labs/`, from `docs/templates/lab-template.md`) and get the maintainer's approval. If the maintainer already wrote a specification that is not yet approved, the skill treats it as the initial proposal: it reviews it critically (concepts, sources, gaps, compatibility with the existing code, feasibility, educational progression), reports required corrections separately from optional suggestions, and applies only the approved changes to the same document. An already approved specification is changed through `/refine-lab` instead. No source changes.
+3. **`/implement-lab LAB-NNN`** — implement and test only the approved requirements.
 4. **Manual evaluation by the maintainer** — functionality, usability and educational content, in both languages.
-5. **`/refine-lab LAB-XXX`** — analyze the maintainer's feedback, propose adjustments, get approval and implement them.
+5. **`/refine-lab LAB-NNN`** — analyze the maintainer's feedback, propose adjustments, get approval and implement them.
 6. **Repeat steps 4 and 5** until the maintainer accepts the lab.
-7. **`/review-lab LAB-XXX`** — independent technical and educational review. Read-only.
-8. **If the review finds problems**, go back to `/refine-lab LAB-XXX` and validate the affected functionality again (step 4) before reviewing again.
+7. **`/review-lab LAB-NNN`** — independent technical and educational review. Read-only.
+8. **If the review finds problems**, go back to `/refine-lab LAB-NNN` and validate the affected functionality again (step 4) before reviewing again.
 9. **`/run-experiment EXP-XXX`** — run a reproducible experiment on an AI Engineering concept and document the actual results (`docs/experiments/`, from `docs/templates/experiment-template.md`).
 10. **`/prepare-release vX.Y.Z`** — validate the delivery and prepare release notes (`docs/releases/`, from `docs/templates/release-template.md`). When the maintainer confirms the publication, it also prepares the release commit (see [Release status](#release-status)). Nothing is tagged or published automatically; the maintainer decides publication.
 

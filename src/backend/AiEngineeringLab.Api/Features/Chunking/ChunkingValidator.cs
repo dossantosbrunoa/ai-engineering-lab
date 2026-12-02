@@ -1,3 +1,5 @@
+using AiEngineeringLab.Api.Http;
+
 namespace AiEngineeringLab.Api.Features.Chunking;
 
 /// <summary>
@@ -6,9 +8,9 @@ namespace AiEngineeringLab.Api.Features.Chunking;
 /// </summary>
 public static class ChunkingValidator
 {
-    public static IReadOnlyList<ChunkingError> Validate(ChunkingRequest request)
+    public static IReadOnlyList<LabError> Validate(ChunkingRequest request)
     {
-        var errors = new List<ChunkingError>();
+        var errors = new List<LabError>();
 
         if (string.IsNullOrWhiteSpace(request.Text))
         {
@@ -39,7 +41,7 @@ public static class ChunkingValidator
         return errors;
     }
 
-    private static void ValidateFixedSettings(ChunkingRequest request, List<ChunkingError> errors)
+    private static void ValidateFixedSettings(ChunkingRequest request, List<LabError> errors)
     {
         if (request.ChunkSize is not { } chunkSize)
         {
@@ -81,7 +83,7 @@ public static class ChunkingValidator
         return (int)Math.Ceiling((textLength - overlap) / (double)step);
     }
 
-    public static ChunkingError TooManyChunks(int estimated) =>
+    public static LabError TooManyChunks(int estimated) =>
         new(ChunkingErrorCodes.TooManyChunks, null, Parameters(("max", ChunkingLimits.MaxChunks), ("estimated", estimated)));
 
     private static Dictionary<string, object> Parameters(params (string Key, object Value)[] values) =>

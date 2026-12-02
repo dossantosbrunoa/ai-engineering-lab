@@ -8,6 +8,7 @@
     "home": "Home",
     "chunking": "Introduction to Chunking",
     "tokenization": "Tokenization",
+    "vectorization": "Text Vectorization",
     "groups": {
       "general": "General",
       "labs": "Labs"
@@ -37,8 +38,12 @@
           "description": "How to split a long text into smaller pieces in three simple ways, and what changes with each one."
         },
         "tokenization": {
-          "title": "LAB-002 — Tokenization",
+          "title": "LAB-XXX — Tokenization",
           "description": "How text is split into numbered pieces, and how the number of pieces changes with the text."
+        },
+        "vectorization": {
+          "title": "LAB-002 — Text Vectorization",
+          "description": "Three ways to represent texts as lists of numbers based on their words, and what changes with each one."
         }
       }
     }
@@ -50,7 +55,6 @@
       "underTheHood": "Under the hood"
     },
     "resultKind": {
-      "measured": "Real measurement: computed from your input by this lab's code, not illustrative values (see Under the hood).",
       "simulated": "Simulation: illustrative values, not a real measurement."
     }
   },

@@ -1,0 +1,1 @@
+{"strategy":"ngrams","ngramSize":2,"vocabulary":["cachorro persegue","gato dorme","gato persegue","o cachorro","o gato","persegue o"],"vectors":[[0,0,1,1,1,1],[1,0,0,1,1,1],[0,1,0,0,1,0]],"termCounts":null,"documentFrequencies":null,"inverseDocumentFrequencies":null,"metrics":{"documentCount":3,"vocabularySize":6,"termCount":10}}

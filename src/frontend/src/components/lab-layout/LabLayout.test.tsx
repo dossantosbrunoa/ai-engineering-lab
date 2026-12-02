@@ -62,10 +62,9 @@ describe('LabLayout', () => {
     expect(about).not.toHaveClass('border')
     const experimentCard = screen.getByRole('region', { name: 'Experiment' })
     expect(about.compareDocumentPosition(experimentCard) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    // Everything needed for the experiment (input, controls, results, measurement label) is in that one card.
+    // Everything needed for the experiment (input, controls, results) is in that one card.
     expect(within(experimentCard).getByLabelText('Fixture input')).toBeInTheDocument()
     expect(within(experimentCard).getByRole('button', { name: 'Run fixture' })).toBeInTheDocument()
-    expect(within(experimentCard).getByText(/^Real measurement/)).toBeInTheDocument()
     const paragraphs = [...screen.getByTestId('lab-about-text').querySelectorAll('p')].map((p) => p.textContent)
     expect(paragraphs).toEqual(['introduction text', 'usage text', 'conclusion text'])
     expect(within(about).queryAllByRole('heading', { level: 3 })).toHaveLength(0)
@@ -74,7 +73,6 @@ describe('LabLayout', () => {
       'usage',
       'conclusion',
     ])
-    expect(screen.getByText(/^Real measurement/)).toBeInTheDocument()
   })
 
   it('shows the same section order in Brazilian Portuguese', () => {
@@ -118,12 +116,22 @@ describe('LabLayout', () => {
     expect(within(introduction as HTMLElement).getByRole('listitem')).toHaveTextContent('Option A: pros and cons')
   })
 
-  it('labels simulated results clearly', () => {
-    stubBrowserLanguages('en-US')
+  it.each([
+    ['en-US', 'Experiment', 'Simulation: illustrative values, not a real measurement.'],
+    ['pt-BR', 'Experimento', 'Simulação: valores ilustrativos, não uma medição real.'],
+  ] as const)('labels only simulations, so a result without a label is real (%s)', (language, card, label) => {
+    stubBrowserLanguages(language)
 
-    renderWithProviders(<FixtureLab resultKind="simulated" />)
+    const { unmount } = renderWithProviders(<FixtureLab resultKind="simulated" />)
+    expect(within(screen.getByRole('region', { name: card })).getByText(label)).toBeInTheDocument()
+    unmount()
 
-    expect(screen.getByText(/^Simulation: illustrative values/)).toBeInTheDocument()
+    renderWithProviders(<FixtureLab resultKind="measured" />)
+    expect(document.querySelector('[data-result-kind]')).toBeNull()
+    expect(document.body).not.toHaveTextContent(/measurement|medição|simula/i)
+    // The experiment comes right after the title of the card.
+    const heading = within(screen.getByRole('region', { name: card })).getByRole('heading', { level: 2 })
+    expect(heading.nextElementSibling).toContainElement(screen.getByLabelText('Fixture input'))
   })
 
   it('keeps the learner input and results when the language changes', async () => {

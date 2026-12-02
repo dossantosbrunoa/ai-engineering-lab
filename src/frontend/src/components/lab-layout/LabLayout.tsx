@@ -20,20 +20,20 @@ export interface LabLayoutProps {
   /**
    * "About this lab": one continuous text in three parts, shown right after the title with no
    * heading and no card. The same structure is used by every lab (CLAUDE.md, ADR-003). A string is
-   * rendered as one paragraph; other content (for example a paragraph followed by a bullet list) is
-   * rendered as given.
+   * rendered as one paragraph; other content (for example a paragraph followed by a bullet list, or an
+   * example figure) is rendered as given.
    */
   about: {
-    /** What the concept is, in simple words; alternatives may follow as a bullet list with bold names. */
+    /** Why the lab is useful, its goal and what the concept is; alternatives may follow as a bullet list with bold names. */
     introduction: ReactNode
     /** Where it is used in the flow of an AI application, explained with a concrete example. */
     usage: ReactNode
-    /** Conclusion: the trade-off, what to try in this lab and what the lab cannot prove. */
+    /** Conclusion: the trade-off, what to try and what the lab cannot prove; when useful, what is missing and what comes next. */
     conclusion: ReactNode
   }
   /** Everything the learner needs to run the experiment: input, settings, results and their states. */
   experiment: ReactNode
-  /** Whether results come from the real implementation or are illustrative. */
+  /** Whether results come from the real implementation or are illustrative. Only simulations have a visible label. */
   resultKind: 'measured' | 'simulated'
   /** References to the backend source files that implement the lab. */
   underTheHood: ReactNode
@@ -90,9 +90,12 @@ export function LabLayout(props: LabLayoutProps) {
       </section>
 
       <LabCard title={t('labLayout.sections.experiment')}>
-        <p className="text-muted-foreground" data-result-kind={props.resultKind}>
-          {t(`labLayout.resultKind.${props.resultKind}`)}
-        </p>
+        {/* Real results have no label: a result without a label is real (CLAUDE.md, ADR-003). */}
+        {props.resultKind === 'simulated' ? (
+          <p className="text-muted-foreground" data-result-kind="simulated">
+            {t('labLayout.resultKind.simulated')}
+          </p>
+        ) : null}
         {props.experiment}
       </LabCard>
 

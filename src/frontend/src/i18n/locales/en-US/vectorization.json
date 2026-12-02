@@ -1,0 +1,153 @@
+{
+  "title": "LAB-002 — Text Vectorization",
+  "subtitle": "How can texts be represented as lists of numbers based on the words they contain?",
+  "about": {
+    "introduction": {
+      "p1": "Suppose you have hundreds of texts and want a program to group the most similar ones or find those with the information you need. Many algorithms used for these tasks do not work directly with text: they need numbers, and the same quantity of numbers for each text, whether it is short or long. So we first turn each text into a list of numbers, called a vector. This process is called text vectorization.",
+      "p2": "In this lab, we will create these vectors with three strategies based on classical techniques. They count words or sequences of words; one of them also turns the counts into weights, numbers that also depend on how many texts contain each word. None of them requires running an AI model. Other strategies exist, and some can be combined. The goal is to understand how a text becomes numbers and what information each strategy keeps or loses. By the end, you should be able to explain where each number in a vector comes from and recognize the advantages and disadvantages of each strategy.",
+      "p3": "Each text is called a document, even when it is only a chunk of a longer file, and a collection of documents is called a corpus. A term is a word or a sequence of consecutive words, depending on the strategy. On every run, we create a vocabulary with the distinct terms found in the corpus. Each position in the vector corresponds to one term in the vocabulary, and the number in that position is either that term's count in the document or a weight calculated from it. In this lab, the number 0 means that the term does not appear in the document. In the same run, all vectors have the same positions.",
+      "p4": "The figures below use the same three short documents, A, B and C, which are different from the experiment's initial texts. Each figure shows the documents already split into terms and the resulting vectors. In the table, each row is a term, and each column with a border, read from top to bottom, is one document's vector:"
+    },
+    "strategies": {
+      "bagOfWords": {
+        "description": "counts how many times each word appears in each document. Imagine putting the words in a bag: you know which words are there and how many times each one appears, but not their order.",
+        "caption": "A and B have the same words, in the same quantities. So their vectors are equal, even though the words are in a different order. In C, “cat” appears twice and has a value of 2.",
+        "advantages": "it is simple, and each number is easy to check.",
+        "disadvantages": "it loses word order and counts every occurrence in the same way, even for words found in every document."
+      },
+      "ngrams": {
+        "description": "in this lab, counts sequences of consecutive words, called n-grams, instead of single words. N is the number of words in each sequence, set in Size (2 or 3), and each new sequence starts one word after the previous one. The figure uses size 2.",
+        "caption": "A and B have the same words, but form different sequences. So their vectors are different. In this example, each vector has 6 positions instead of the 4 in Bag of Words.",
+        "advantages": "it keeps part of the word order.",
+        "disadvantages": "it can increase the vocabulary and, with it, the length of the vectors; it does not directly record relationships between words that do not appear together in the same sequence; and a document with fewer words than Size gets only zeros."
+      },
+      "tfidf": {
+        "description": "starts with word counts, but also considers how many documents contain each word. The name is short for Term Frequency–Inverse Document Frequency. In this lab, we use single words, but TF-IDF can also be applied to n-grams. First, for each word, we calculate a number called IDF (inverse document frequency), which is larger when fewer documents contain the word. This is the formula used in this lab:",
+        "explanation": "In this formula, total is the number of documents in the corpus, DF (document frequency) is the number of documents that contain the word, and ln is the natural logarithm. The 1 added to the top and bottom of the fraction works like one imaginary extra document that contains each word in the vocabulary once. For a word found in every document, the fraction is 1, and ln(1) is 0. The 1 added at the end makes this word's IDF 1 instead of 0, so its weight is not 0. Then, we multiply the word's count in the document (TF) by its IDF. The result is the word's weight in that document:",
+        "caption": "The IDF of “sees” is higher because the word is in only one document, while “cat” is in all three. Even so, “cat” has the highest weight in C because it appears twice. IDF is not part of the vector, and A and B still have equal vectors. IDF and the weights that are not 0 are shown with three decimal places, rounded when needed.",
+        "advantages": "it gives more weight per occurrence to words found in fewer documents, which can help highlight what makes one text different from the others.",
+        "disadvantages": "because this lab uses single words, it also loses word order; a document's weights can change when other documents in the corpus change, even if its own text stays the same; and a higher weight does not necessarily mean that the word is more important to the meaning."
+      }
+    },
+    "usage": "Imagine an application that needs to organize passages from a manual. First, it extracts the text from PDF or Word files and, if needed, splits it into chunks. It can then turn each chunk into a vector: this is the step you will see in this lab. The vectors can then be used for other tasks, such as grouping similar passages. Here, we work directly with short, editable texts, without extracting text from files, grouping texts or searching them. Storing vectors and finding information will be covered in later labs.",
+    "conclusion": {
+      "p1": "In the result table, as in the figures, each row is a term, and each “Doc.” column is one document's vector. The initial corpus is already loaded; to restore it, choose its language next to Load sample. Run Bag of Words and compare the columns for Documents 1 and 2: the vectors are equal because the texts have the same words in the same quantities. Then select N-grams with size 2 and run again without changing the texts: now the vectors are different because some word sequences are different. Next, run TF-IDF. In the Doc. 3 column, find the values that are not 0 and open the details of their terms to see how each count becomes a weight. IDF and the weights are calculated with more decimal places than the three shown, so multiplying a count by the IDF shown can give a number slightly different from the weight shown. Write down the weights of Document 3, because the next run will replace this result. Finally, add a document containing only <code>sleeps</code> (English sample) or <code>dorme</code> (Portuguese sample), run again and compare the new weights with the ones you wrote down: the text of Document 3 did not change, but its weights did.",
+      "p2": "No strategy is universally best, and these examples do not measure search quality. These are simplified implementations: they ignore letter case, form words only from letters (including accents) and digits, split at punctuation (“e-mail” becomes “e” and “mail”), and do not remove common words or combine forms of the same word. There are also other TF-IDF formulas: in the one used here, a word found in every document keeps its count as its weight; in others, it can get zero.",
+      "p3": "By the end of this lab, you will have a numerical representation of each text, but two important questions remain. The first is meaning: these vectors record counts or weights of terms, but not what the terms mean. For example, “cat” and “feline” can have related meanings, but they are different words, and none of the three strategies directly relates one to the other. The second is how to use the vectors: in this lab, we look at their values, but we do not calculate how similar two vectors are, store them or use them to find texts. Future labs will show how to do this with vectors that represent texts, but not necessarily with the ones from this lab.",
+      "p4": "In the next lab, we will look at the question of meaning. We will see how AI models can represent a text with another type of vector, called a text embedding, which aims to reflect the text's meaning. This type of vector is generated by a model, not calculated with the three strategies in this lab. It is another way to represent texts: it neither adds meaning to the vectors created here nor depends on them."
+    }
+  },
+  "figure": {
+    "label": "Fixed {{strategy}} example — not an experiment result",
+    "documents": "Documents",
+    "vectors": "Vectors",
+    "document": "Document {{letter}}",
+    "headers": {
+      "term": "Term",
+      "idf": "IDF"
+    },
+    "vectorsTable": "Example vectors: {{strategy}}",
+    "formula": {
+      "title": "Calculation examples",
+      "example": "“{{term}}” in {{letter}}",
+      "weight": "weight",
+      "total": "total",
+      "tfMeaning": "count in the document",
+      "dfMeaning": "documents that contain the word",
+      "totalMeaning": "documents in the corpus"
+    },
+    "advantages": "Advantages:",
+    "disadvantages": "Disadvantages:"
+  },
+  "input": {
+    "heading": "Documents",
+    "documentLabel": "Document {{number}}",
+    "length": "{{value}} of {{max}} characters",
+    "add": "Add",
+    "addLabel": "Add document",
+    "added": "Document {{number}} added. Total: {{total}}.",
+    "removeLabel": "Remove document {{number}}",
+    "removed": "Document {{number}} removed. Total: {{total}}.",
+    "samples": "Load sample",
+    "sampleInfo": "Sample file: {{path}}",
+    "clear": "Clear",
+    "run": "Run",
+    "running": "Running…"
+  },
+  "samples": {
+    "portuguese": "Portuguese",
+    "english": "English"
+  },
+  "config": {
+    "strategy": {
+      "legend": "Strategy",
+      "options": {
+        "bagOfWords": {
+          "label": "Bag of Words"
+        },
+        "ngrams": {
+          "label": "N-grams"
+        },
+        "tfidf": {
+          "label": "TF-IDF"
+        }
+      }
+    },
+    "size": {
+      "label": "Size (words per sequence)"
+    }
+  },
+  "results": {
+    "empty": "The result will appear here. Choose a strategy and select Run to see the vectors.",
+    "errorsIntro": "The lab did not run:",
+    "keptPrevious": "The result shown is from your last successful run.",
+    "stale": "This result is from the last successful run: {{run}}. Run again to use your changes.",
+    "runLabel": {
+      "ngrams": "{{strategy}} (size {{size}})"
+    },
+    "title": "Result",
+    "region": "Result table",
+    "table": {
+      "term": "Term",
+      "document": "Doc. {{number}}",
+      "order": "Terms are sorted by character code, so accented letters can come after z.",
+      "instructions": "Hover over a term, or click or tap it, to see its details. On the keyboard, use Tab, the up and down arrow keys, Home and End; Esc closes the details."
+    },
+    "emptyVocabulary": {
+      "words": "No words were found in these documents, so the vocabulary and all vectors are empty. This lab forms words only from letters and digits.",
+      "ngrams": "No document has at least {{size}} words, so there are no sequences to count, and the vocabulary and all vectors are empty."
+    },
+    "noTerms": "Document {{number}} has no terms with this strategy, so all the values in its vector are 0.",
+    "detail": {
+      "label": "Details of “{{term}}”",
+      "position": "Position in the vector: {{position}} of {{total}}",
+      "df": "Document frequency (DF), the number of documents that contain this term: {{df}} of {{total}}",
+      "idf": "Inverse document frequency (IDF), larger when fewer documents contain the term: ln((1 + {{total}}) ÷ (1 + {{df}})) + 1 {{sign}} {{idf}}. ln is the natural logarithm.",
+      "weight": "Document {{number}}: weight = count (TF) {{tf}} × IDF {{sign}} {{weight}}",
+      "zeroWeight": "Document {{number}}: weight = count (TF) 0 × IDF = 0"
+    }
+  },
+  "underTheHood": {
+    "intro": "Every vocabulary, vector, count and weight in the experiment result comes from the backend, and the values in the figures of the introduction were recorded from it. The page only counts the characters you type, checks the length and invalid characters before sending, checks the response, finds the documents whose vector has only zeros, formats numbers and checks whether you changed anything since the last successful run. VectorizationRunner.ExtractWords finds the words, BuildTerms creates the terms, BuildVocabulary builds the vocabulary, CountTerms counts the terms, and CalculateIdf and CalculateWeights apply TF-IDF. These are the files:",
+    "files": {
+      "runner": "Extracts words, creates terms, builds the vocabulary and vectors, and applies TF-IDF",
+      "validator": "Validation rules, limits and error codes",
+      "endpoint": "HTTP endpoint POST /api/labs/vectorization/run, which receives the request and returns the result or errors"
+    }
+  },
+  "errors": {
+    "invalidRequest": "Invalid request.",
+    "documentsRequired": "Add at least one document.",
+    "tooManyDocuments": "This lab accepts at most {{max}} documents (received {{actual}}).",
+    "documentRequired": "Document {{number}}: enter some text. Spaces or line breaks alone are not enough.",
+    "documentTooLong": "Document {{number}}: this lab accepts at most {{max}} characters (received {{actual}}).",
+    "invalidUnicode": "Document {{number}}: the text contains an invalid character or character sequence.",
+    "strategyRequired": "Choose a strategy.",
+    "strategyUnsupported": "Unknown strategy \"{{actual}}\". Supported strategies: {{supported}}.",
+    "ngramSizeRequired": "Choose a size for N-grams.",
+    "ngramSizeOutOfRange": "Size must be between {{min}} and {{max}} (received {{actual}}).",
+    "vectorizationFailed": "Vectorization could not be completed.",
+    "networkError": "Could not reach the local API. Try again.",
+    "unknownError": "Unexpected response from the API (HTTP status {{status}}). Check that the API is running."
+  }
+}

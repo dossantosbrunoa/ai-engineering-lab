@@ -1,6 +1,8 @@
+using AiEngineeringLab.Api.Http;
+
 namespace AiEngineeringLab.Api.Features.Chunking;
 
-public sealed record ChunkingOutcome(ChunkingResponse? Response, IReadOnlyList<ChunkingError> Errors)
+public sealed record ChunkingOutcome(ChunkingResponse? Response, IReadOnlyList<LabError> Errors)
 {
     public bool IsValid => Response is not null;
 }

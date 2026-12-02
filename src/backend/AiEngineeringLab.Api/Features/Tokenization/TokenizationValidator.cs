@@ -1,3 +1,5 @@
+using AiEngineeringLab.Api.Http;
+
 namespace AiEngineeringLab.Api.Features.Tokenization;
 
 /// <summary>
@@ -6,7 +8,7 @@ namespace AiEngineeringLab.Api.Features.Tokenization;
 /// </summary>
 public static class TokenizationValidator
 {
-    public static IReadOnlyList<TokenizationError> Validate(TokenizationRequest request)
+    public static IReadOnlyList<LabError> Validate(TokenizationRequest request)
     {
         var text = request.Text;
 

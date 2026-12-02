@@ -1,0 +1,71 @@
+{
+  "experiment": "EXP-003",
+  "startedAt": "2026-12-02T13:47:41.423Z",
+  "timeZone": "America/Sao_Paulo",
+  "timeZoneOffsetMinutes": -180,
+  "apiUrl": "http://127.0.0.1:5080/api/labs/vectorization/run",
+  "git": {
+    "commit": "3dd512dc350ec6da90ef4388d6aacd01d6aaa449",
+    "branch": "feature/add-text-vectorization",
+    "workingTree": "?? docs/experiments/EXP-003/"
+  },
+  "versions": {
+    "dotnetSdk": "10.0.402",
+    "dotnetRuntimes": [
+      "Microsoft.AspNetCore.App 8.0.17 [C:\\Program Files\\dotnet\\shared\\Microsoft.AspNetCore.App]\r",
+      "Microsoft.AspNetCore.App 10.0.3 [C:\\Program Files\\dotnet\\shared\\Microsoft.AspNetCore.App]\r",
+      "Microsoft.AspNetCore.App 10.0.13 [C:\\Program Files\\dotnet\\shared\\Microsoft.AspNetCore.App]\r",
+      "Microsoft.NETCore.App 6.0.25 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r",
+      "Microsoft.NETCore.App 6.0.28 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r",
+      "Microsoft.NETCore.App 8.0.23 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r",
+      "Microsoft.NETCore.App 10.0.3 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r",
+      "Microsoft.NETCore.App 10.0.11 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r",
+      "Microsoft.NETCore.App 10.0.13 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]\r"
+    ],
+    "node": "v24.22.1",
+    "os": "Windows_NT 10.0.26300 x64"
+  },
+  "dataset": {
+    "path": "datasets/vectorization/portuguese.json",
+    "bytes": 85,
+    "sha256": "c0758f837bdefcb9c2993a09c0cb12919ffe55fe9d1aa84136299ea23e089855"
+  },
+  "cases": [
+    {
+      "case": "a1",
+      "requestSha256": "86c8237370791de492d86f1cecc64850dc78531bde1f29158fdbfd999e3d5934",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "a116734597d0187a16f8e9737d5573c10f9f8d13a9f14fc33bfaac4e0a2cf0a8"
+    },
+    {
+      "case": "a2",
+      "requestSha256": "a5df964d70c77b2e32fe0daea3a968588f8f5b124472afa1d6db5f3eda27434f",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "ccf85df0d54c9d367fd20c4514762779a56667d53bcde8f3cee2b1383aa0d15d"
+    },
+    {
+      "case": "a3",
+      "requestSha256": "ae1e499c59636e46d9f5883d82e51cec5271e441107f798a7e4caf8c66cd9f2b",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "58516fd4092f085d80ba9f6c39a5a59048fc7b9ad367ee9056cc5e938c88c09b"
+    },
+    {
+      "case": "b1",
+      "requestSha256": "f747c14e59ed207be451d4fd5a5f22b29b9d0eec230876f4e5a2e496ca5969ba",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "0ebc6bc59f702b54b5b48e7df025e229f4ffacb1b7d45b1d7d1bb2a5141cea62"
+    },
+    {
+      "case": "b2",
+      "requestSha256": "df17bd4b3cb2f45f89259e47e779d1eda6ad3882f22945c06ca3c88417eead4a",
+      "httpStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "responseSha256": "a9579f4c06cb3cd1e509e0d004dab11d9be9f2e77871de746a1868b8abf34007"
+    }
+  ],
+  "finishedAt": "2026-12-02T13:47:42.021Z"
+}

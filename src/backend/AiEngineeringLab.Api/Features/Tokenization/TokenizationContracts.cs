@@ -21,12 +21,6 @@ public sealed record TokenizationResponse(
     IReadOnlyList<TokenItem> Tokens,
     TokenizationMetrics Metrics);
 
-/// <summary>A stable, machine-readable error. The frontend localizes it from Code and Parameters.</summary>
-public sealed record TokenizationError(string Code, string? Field = null, IReadOnlyDictionary<string, object>? Parameters = null);
-
-/// <summary>RFC 7807 problem details with a list of stable error codes.</summary>
-public sealed record TokenizationProblem(string Type, string Title, int Status, IReadOnlyList<TokenizationError> Errors);
-
 public static class TokenizationLimits
 {
     /// <summary>An educational safeguard that bounds the number of rendered tokens, not a tokenizer or model limit.</summary>
@@ -36,7 +30,6 @@ public static class TokenizationLimits
 
 public static class TokenizationErrorCodes
 {
-    public const string InvalidRequest = "INVALID_REQUEST";
     public const string TextRequired = "TEXT_REQUIRED";
     public const string TextTooLong = "TEXT_TOO_LONG";
     public const string InvalidUnicode = "INVALID_UNICODE";

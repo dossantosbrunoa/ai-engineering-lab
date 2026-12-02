@@ -1,5 +1,6 @@
 using System.Text.Json;
 using AiEngineeringLab.Api.Features.Chunking;
+using ChunkingError = AiEngineeringLab.Api.Http.LabError;
 
 namespace AiEngineeringLab.Tests.Features.Chunking;
 

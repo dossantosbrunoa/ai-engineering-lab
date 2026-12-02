@@ -1,5 +1,4 @@
-using System.Text.Json;
-using Microsoft.AspNetCore.Http.Features;
+using AiEngineeringLab.Api.Http;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.Extensions.Options;
 
@@ -7,8 +6,7 @@ namespace AiEngineeringLab.Api.Features.Chunking;
 
 public static class ChunkingEndpoints
 {
-    // Placeholder until the project has a public URL.
-    private const string ProblemType = "https://github.com/ai-engineering-lab/errors/validation";
+    private const string InvalidRequestTitle = "Invalid chunking request";
 
     public static IEndpointRouteBuilder MapChunkingEndpoints(this IEndpointRouteBuilder endpoints)
     {
@@ -16,56 +14,19 @@ public static class ChunkingEndpoints
         return endpoints;
     }
 
-    // The body is read manually so malformed JSON and oversized bodies return the same
-    // stable error contract as validation errors, instead of an empty framework 400.
     private static async Task<IResult> RunAsync(
         HttpRequest httpRequest,
         IOptions<JsonOptions> jsonOptions,
         CancellationToken cancellationToken)
     {
-        if (httpRequest.ContentLength > ChunkingLimits.MaxRequestBodyBytes)
-        {
-            return Problem(StatusCodes.Status413PayloadTooLarge, "Request body too large", InvalidRequest());
-        }
-
-        var bodySizeFeature = httpRequest.HttpContext.Features.Get<IHttpMaxRequestBodySizeFeature>();
-        if (bodySizeFeature is { IsReadOnly: false })
-        {
-            bodySizeFeature.MaxRequestBodySize = ChunkingLimits.MaxRequestBodyBytes;
-        }
-
-        ChunkingRequest? request;
-        try
-        {
-            request = await JsonSerializer.DeserializeAsync<ChunkingRequest>(
-                httpRequest.Body, jsonOptions.Value.SerializerOptions, cancellationToken);
-        }
-        catch (JsonException)
-        {
-            return Problem(StatusCodes.Status400BadRequest, "Invalid chunking request", InvalidRequest());
-        }
-        catch (BadHttpRequestException exception) when (exception.StatusCode == StatusCodes.Status413PayloadTooLarge)
-        {
-            return Problem(StatusCodes.Status413PayloadTooLarge, "Request body too large", InvalidRequest());
-        }
-
-        if (request is null)
-        {
-            return Problem(StatusCodes.Status400BadRequest, "Invalid chunking request", InvalidRequest());
-        }
+        var (request, problem) = await LabRequestReader.ReadAsync<ChunkingRequest>(
+            httpRequest, jsonOptions, ChunkingLimits.MaxRequestBodyBytes, InvalidRequestTitle, cancellationToken);
+        if (request is null) return problem!;
 
         var outcome = ChunkingRunner.Run(request);
 
         return outcome.IsValid
             ? TypedResults.Ok(outcome.Response)
-            : Problem(StatusCodes.Status400BadRequest, "Invalid chunking request", [.. outcome.Errors]);
+            : LabProblems.Validation(StatusCodes.Status400BadRequest, InvalidRequestTitle, outcome.Errors);
     }
-
-    private static ChunkingError InvalidRequest() => new(ChunkingErrorCodes.InvalidRequest);
-
-    private static IResult Problem(int status, string title, params ChunkingError[] errors) =>
-        Results.Json(
-            new ChunkingProblem(ProblemType, title, status, errors),
-            statusCode: status,
-            contentType: "application/problem+json");
 }
