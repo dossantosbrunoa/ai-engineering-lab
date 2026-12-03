@@ -1,13 +1,14 @@
 # AI Engineering Lab
 A personal learning journey into AI Engineering, shared publicly as local-first interactive experiments with reproducible results. It is written for software engineers who are also new to AI.
 
-**Status:** v0.3.0 released (2026-12-02). The app shows [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) (released in v0.1.0, 2026-11-26; updated in v0.3.0), which was accepted by the maintainer after review and refinement, and [LAB-002 Text Vectorization](docs/labs/LAB-002-text-vectorization.md) (released in v0.3.0, 2026-12-02), which was accepted by the maintainer after three independent reviews. [LAB-XXX Tokenization](docs/labs/LAB-XXX-tokenization.md) was accepted and released in v0.2.0 (2026-11-30) as LAB-002, and updated in v0.2.1 (2026-11-30). Since v0.3.0 it is hidden in the app, because its topic will be covered later; its code and API are unchanged except for names and references, and one test check changed when the "Real measurement" note was removed from all labs. See the [renumbering](docs/roadmap.md#renumbering-of-2026-12-01), the [changelog](CHANGELOG.md) and the [roadmap](docs/roadmap.md).
+**Status:** v0.4.0 released (2026-12-03). The app shows [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) (released in v0.1.0, 2026-11-26; updated in v0.3.0), which was accepted by the maintainer after review and refinement, and [LAB-002 Text Vectorization](docs/labs/LAB-002-text-vectorization.md) (released in v0.3.0, 2026-12-02), which was accepted by the maintainer after three independent reviews. [LAB-XXX Tokenization](docs/labs/LAB-XXX-tokenization.md) was accepted and released in v0.2.0 (2026-11-30) as LAB-002, and updated in v0.2.1 (2026-11-30). Since v0.3.0 it is hidden in the app, because its topic will be covered later; its code and API are unchanged except for names and references, and one test check changed when the "Real measurement" note was removed from all labs. [LAB-003 Text Embeddings](docs/labs/LAB-003-text-embeddings.md) (released in v0.4.0, 2026-12-03) was accepted by the maintainer after three independent reviews; it needs a local Ollama (see below). See the [renumbering](docs/roadmap.md#renumbering-of-2026-12-01), the [changelog](CHANGELOG.md) and the [roadmap](docs/roadmap.md).
 
 ## Labs
 | Lab | Question | Status | URL (local / Docker) |
 |---|---|---|---|
 | [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) | Where should a long document be cut into pieces, and what changes when it is cut differently? Introductory: three simplified strategies (fixed size, paragraphs, sentences), not every chunking strategy. | Released in v0.1.0; updated in v0.3.0 (2026-12-02) | `http://127.0.0.1:5173/labs/chunking` / `http://127.0.0.1:8080/labs/chunking` |
 | [LAB-002 Text Vectorization](docs/labs/LAB-002-text-vectorization.md) | How can texts be represented as lists of numbers based on the words they contain? Simplified implementations of Bag of Words, word N-grams and TF-IDF; no AI model runs. | Released in v0.3.0 (2026-12-02) | `http://127.0.0.1:5173/labs/vectorization` / `http://127.0.0.1:8080/labs/vectorization` |
+| [LAB-003 Text Embeddings](docs/labs/LAB-003-text-embeddings.md) | How can a text be represented by a list of numbers that reflects its meaning? A real local embedding model (EmbeddingGemma through Ollama) and cosine similarity between two texts. Needs Ollama (see below). | Released in v0.4.0 (2026-12-03) | `http://127.0.0.1:5173/labs/text-embeddings` / `http://127.0.0.1:8080/labs/text-embeddings` |
 | [LAB-XXX Tokenization](docs/labs/LAB-XXX-tokenization.md) | How is text split into numbered pieces before an AI model processes it? One fixed local tokenizer (`Microsoft.ML.Tokenizers` 3.0.0, `o200k_base`); no AI model runs. | Released in v0.2.0 (2026-11-30) as LAB-002; updated in v0.2.1 (2026-11-30); hidden in the app since v0.3.0 (2026-12-02) | Not in the app; its API (`POST /api/labs/tokenization/run`) still works |
 
 ## Requirements
@@ -15,6 +16,7 @@ A personal learning journey into AI Engineering, shared publicly as local-first 
 |---|---|---|
 | .NET SDK | 10.0.402 or a later 10.0 feature band (pinned in `global.json`) | API and backend tests |
 | Node.js | 24 (see `.nvmrc`) with npm 11 | Frontend |
+| Ollama 0.11.10 or later (optional) | Native install, or the `ai` Compose profile below | LAB-003 only; the other labs work without it |
 | Docker Desktop (optional) | Docker Compose 2.17 or later (needed for `additional_contexts`) | Running everything with one command |
 
 Claude Code is **not** required to build, run or test the project.
@@ -36,11 +38,31 @@ npm run dev
 
 Check the API directly: `curl http://127.0.0.1:5080/api/health` returns `{"status":"ok"}`. The footer of the web page shows the API status.
 
+## Ollama for LAB-003
+LAB-003 asks a local [Ollama](https://ollama.com) for text embeddings with the model `embeddinggemma:300m-qat-q4_0` (239 MB). Nothing is downloaded automatically: the app, the build and CI never pull a model. The model is used under the Terms of Use linked from its [model card](https://gemma.ai/models/embeddinggemma/model-card-v1/); it is not part of this repository. It runs on a CPU; no GPU is needed. Speed was not measured. The first comparison after Ollama starts is slower, because Ollama loads the model.
+
+Without Docker: install Ollama 0.11.10 or later, then download the model once:
+```bash
+ollama pull embeddinggemma:300m-qat-q4_0
+```
+Ollama listens on `http://127.0.0.1:11434`, which is the API's default (`TextEmbeddings:OllamaBaseUrl` in `src/backend/AiEngineeringLab.Api/appsettings.json`).
+
+With Docker Compose, see the `ai` profile in the next section. Only these two setups are supported: both native, or both in Compose. An API in Compose cannot reach an Ollama installed on the host at `127.0.0.1`.
+
+If Ollama or the model is missing, LAB-003 shows an error with these instructions; the other labs keep working.
+
 ## Run with Docker Compose
 ```bash
 docker compose up --build
 ```
 Open `http://127.0.0.1:8080`. Stop with `docker compose down`. Only the web container is published, and only on `127.0.0.1`; the API is reachable through the web container at `/api`.
+
+To use LAB-003 in Compose, start the optional `ai` profile, which adds an `ollama` service (image `ollama/ollama:0.40.19`, models kept in the `ollama-models` volume, no port published), then download the model once:
+```bash
+docker compose --profile ai up --build
+docker compose exec ollama ollama pull embeddinggemma:300m-qat-q4_0
+```
+Stop with `docker compose --profile ai down`. The Ollama image is much larger than the model (several GB). Without the profile, `docker compose up --build` works as before and LAB-003 reports that Ollama is not reachable.
 
 Sample texts in `datasets/` are bundled into the frontend at build time ([ADR-005](docs/decisions/ADR-005.md)). Compose passes the folder to the frontend build as a named additional context, so `datasets/` stays the only copy.
 
@@ -59,9 +81,17 @@ npm run typecheck
 npm run build
 ```
 
-Compose file validation: `docker compose config --quiet`.
+The backend tests never need Ollama: they replace it with a test double. Three opt-in tests check the real integration (model name, 768 dimensions, finite values, identical texts, the longest allowed input) and are skipped unless `AI_LAB_OLLAMA_URL` is set. The longest-input test uses a 2-minute time limit, so it shows that the model accepts that input, not that the app's 45-second limit is enough for it:
+```bash
+AI_LAB_OLLAMA_URL=http://127.0.0.1:11434 dotnet test src/backend/AiEngineeringLab.slnx --filter Category=Ollama
+```
+(PowerShell: `$env:AI_LAB_OLLAMA_URL='http://127.0.0.1:11434'; dotnet test src/backend/AiEngineeringLab.slnx --filter Category=Ollama`.)
+
+Compose file validation: `docker compose config --quiet` (and `docker compose --profile ai config --quiet`).
 
 The same checks run in GitHub Actions (`.github/workflows/ci.yml`).
+
+Releases are published by `.github/workflows/release.yml` after a release pull request is merged into `main`: it waits for the maintainer's approval, runs the checks again and creates the tag and the GitHub release from `docs/releases/vX.Y.Z.md`. It needs a one-time repository setting, an environment named `release` with a required reviewer; see [ADR-006](docs/decisions/ADR-006.md).
 
 ## Project structure
 ```
@@ -69,7 +99,7 @@ src/backend/AiEngineeringLab.Api      ASP.NET Core Minimal API, one folder per f
 src/backend/AiEngineeringLab.Api/Http Request reading and error responses shared by the labs
 src/backend/AiEngineeringLab.Tests    xUnit tests, mirroring the API feature folders
 src/frontend/src/app                  Application shell: routes, navigation, language selector, API status
-src/frontend/src/features             One folder per page or lab (home, chunking, tokenization, vectorization)
+src/frontend/src/features             One folder per page or lab (home, chunking, tokenization, vectorization, text-embeddings)
 src/frontend/src/lib                  Small shared helpers, such as sending lab requests and reading API errors
 src/frontend/src/components/lab-layout Shared lab layout with the mandatory educational sections
 src/frontend/src/i18n                 i18next setup and en-US / pt-BR translation files (common + one namespace per lab)

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "identical",
+    "textA": "Dog",
+    "textB": "Dog"
+  },
+  {
+    "id": "related-word",
+    "textA": "Dog",
+    "textB": "Hound"
+  },
+  {
+    "id": "animal",
+    "textA": "Dog",
+    "textB": "Cat"
+  },
+  {
+    "id": "unrelated",
+    "textA": "Dog",
+    "textB": "Computer"
+  },
+  {
+    "id": "association",
+    "textA": "Doctor",
+    "textB": "Hospital"
+  },
+  {
+    "id": "functional",
+    "textA": "Car",
+    "textB": "Fuel"
+  },
+  {
+    "id": "antonym",
+    "textA": "Happy",
+    "textB": "Sad"
+  },
+  {
+    "id": "contrast",
+    "textA": "Hot",
+    "textB": "Cold"
+  },
+  {
+    "id": "multilingual",
+    "textA": "Dog",
+    "textB": "Cachorro"
+  },
+  {
+    "id": "ambiguity",
+    "textA": "I sat by the river bank",
+    "textB": "I deposited money at the bank"
+  },
+  {
+    "id": "context",
+    "textA": "River bank",
+    "textB": "Riverside"
+  },
+  {
+    "id": "paraphrase",
+    "textA": "The dog is sleeping",
+    "textB": "The hound is resting"
+  },
+  {
+    "id": "hunger",
+    "textA": "I am very hungry",
+    "textB": "I need something to eat"
+  },
+  {
+    "id": "question",
+    "textA": "What are the opening hours?",
+    "textB": "When does the shop open?"
+  },
+  {
+    "id": "negation",
+    "textA": "I like coffee",
+    "textB": "I do not like coffee"
+  },
+  {
+    "id": "order",
+    "textA": "The dog bit the man",
+    "textB": "The man bit the dog"
+  },
+  {
+    "id": "support",
+    "textA": "The computer is slow",
+    "textB": "My laptop takes a long time to respond"
+  },
+  {
+    "id": "multilingual-sentence",
+    "textA": "The cat is sleeping",
+    "textB": "O gato está dormindo"
+  }
+]

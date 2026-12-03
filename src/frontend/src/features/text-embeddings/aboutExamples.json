@@ -1,0 +1,13 @@
+{
+  "vectors": [
+    { "id": "dog", "vector": [0.8, 0.6] },
+    { "id": "hound", "vector": [0.78, 0.62] },
+    { "id": "cat", "vector": [0.6, 0.8] },
+    { "id": "computer", "vector": [0.87, -0.5] }
+  ],
+  "angles": [
+    { "degrees": 15, "a": [1, 0], "b": [0.965926, 0.258819], "similarity": 0.965926 },
+    { "degrees": 90, "a": [1, 0], "b": [0, 1], "similarity": 0 },
+    { "degrees": 180, "a": [1, 0], "b": [-1, 0], "similarity": -1 }
+  ]
+}

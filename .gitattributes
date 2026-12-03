@@ -1,2 +1,5 @@
 # Sample texts must have identical character counts on every operating system (LAB-001, ADR-005).
 datasets/** text eol=lf
+
+# Shell scripts run on Linux runners (release.yml, ADR-006).
+*.sh text eol=lf

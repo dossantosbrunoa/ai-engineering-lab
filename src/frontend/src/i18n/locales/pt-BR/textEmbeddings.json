@@ -1,0 +1,112 @@
+{
+  "title": "LAB-003 — Text Embeddings",
+  "subtitle": "Como um texto pode ser representado por uma lista de números que reflete seu significado?",
+  "about": {
+    "introduction": {
+      "p1": "Imagine as frases “O cachorro está dormindo”, “O cão está descansando” e “O computador precisa de manutenção”. Elas usam palavras diferentes, mas conseguimos perceber que as duas primeiras descrevem situações semelhantes e que a terceira trata de outro assunto. Um programa que apenas verifica quais palavras aparecem e com que frequência, como Bag of Words, N-grams e TF-IDF do lab anterior, encontra em comum entre as duas primeiras frases apenas “O” e “está”. O objetivo deste lab é representar textos com números que reflitam seu significado e comparar esses números.",
+      "p2": "Embeddings de texto (em inglês, text embeddings) são listas de números que representam uma palavra, uma frase, um parágrafo ou um documento inteiro. Eles são produzidos por um modelo de embeddings: um programa que já aprendeu, a partir de grandes quantidades de texto, quais palavras e frases costumam estar relacionadas. Como os modelos aprendem não faz parte deste lab. Uma lista ordenada de números como essa é chamada de vetor, e cada posição da lista é uma dimensão do vetor. Por exemplo, um modelo poderia representar quatro palavras com estes vetores:",
+      "p3": "No lab anterior, cada posição de um vetor tinha um significado conhecido, como quantas vezes uma palavra aparece. Em um embedding, os valores vêm do que o modelo aprendeu, e um número isolado normalmente não tem um significado que possamos nomear: uma dimensão não precisa representar animais ou aparelhos eletrônicos. É a combinação dos valores que representa as relações aprendidas pelo modelo, como as relações entre “cachorro”, “cão” e “gato”, ou entre frases que descrevem situações semelhantes. Modelos reais produzem centenas ou até milhares de números para cada texto; o modelo deste lab produz 768. Para ilustrar a ideia, o exemplo usa apenas duas dimensões, uma em cada eixo:",
+      "p4": "As setas de “cachorro”, “cão” e “gato” apontam em direções parecidas, enquanto a seta de “computador” aponta em uma direção claramente diferente. Para comparar dois vetores com um único número, este lab usa a similaridade de cosseno. Imagine cada vetor como uma seta que parte do mesmo ponto, como na figura acima. A similaridade de cosseno considera apenas o ângulo entre as duas setas, não o comprimento delas: quanto menor o ângulo, maior o valor.",
+      "p5": "O resultado é um número sem unidade, de -1 a 1. Valores próximos de 1 indicam direções parecidas, valores próximos de 0 indicam um ângulo próximo de 90 graus, e valores próximos de -1 indicam direções opostas. O mesmo cálculo funciona com 768 dimensões. Aplicado a embeddings, ele estima o quanto dois textos estão relacionados de acordo com o modelo. Significados opostos não são o mesmo que direções opostas: opostos como “feliz” e “triste” tratam do mesmo assunto e costumam aparecer nos mesmos tipos de frase, como “Estou muito feliz hoje” e “Estou muito triste hoje”, por isso um modelo pode colocá-los próximos. Com modelos reais, até textos sobre assuntos sem relação podem receber valores acima de zero; por isso, compare os valores de pares diferentes entre si, em vez de ler um valor isoladamente."
+    },
+    "usage": "Imagine uma aplicação que ajuda alguém a encontrar informações em um longo manual de produto. Uma pessoa pergunta “Como resolver a lentidão do computador?”, e um trecho do manual diz “Melhore o desempenho do seu dispositivo”. A pergunta e o trecho podem ser transformados em embeddings e comparados, embora quase não tenham palavras em comum. O texto pode vir de arquivos PDF ou Word, inclusive de fragmentos como os do LAB-001, e não precisa passar antes por Bag of Words, N-grams ou TF-IDF. Alguns modelos, incluindo o deste lab, esperam uma breve instrução (um prefixo) antes de cada texto, indicando para que o embedding será usado. Em uma busca, a pergunta e os trechos recebem instruções diferentes; este lab dá aos dois textos a instrução para comparar dois textos entre si, “task: sentence similarity | query:”. Armazenar muitos embeddings e encontrar os trechos mais relevantes são assuntos de labs futuros; este lab compara apenas dois textos.",
+    "conclusion": "Embeddings podem capturar relações que a contagem de palavras não captura, mas têm um custo: precisam de um modelo que deve ser baixado e executado, costumam exigir mais processamento do que contar palavras e, diferentemente das contagens do lab anterior, o significado de cada número não pode ser conferido um a um. Os resultados também dependem do modelo. Este lab usa o EmbeddingGemma, um modelo já treinado pelo Google com textos em mais de 100 idiomas. Ter sido treinado em muitos idiomas não significa que funcione igualmente bem em todos. Ele roda no seu próprio computador por meio do Ollama, um programa gratuito que executa modelos de IA localmente; o Experimento mostra o modelo pelo seu nome exato no Ollama, embeddinggemma:300m-qat-q4_0. O modelo transforma cada texto em um vetor de 768 números, e nossa aplicação calcula a similaridade de cosseno entre os dois vetores. Experimente textos idênticos, palavras relacionadas, assuntos sem relação, significados opostos, textos em idiomas diferentes e uma palavra com dois significados, como “banco” em “Sentei no banco da praça” e “Depositei dinheiro no banco”: em cada frase, as palavras ao redor dão à palavra um significado diferente. Para interpretar um valor, compare-o com os valores de outros pares: por exemplo, compare o exemplo “Opostos (feliz e triste)” com “Palavras sem relação”. Um valor alto não significa que dois textos tenham o mesmo significado, o valor não é uma porcentagem de significado em comum, e um único modelo com poucos exemplos não consegue mostrar se os embeddings funcionam bem em geral. O próximo lab trata de armazenar muitos embeddings em um banco de dados vetorial, um banco de dados feito para esse tipo de dado."
+  },
+  "figures": {
+    "fixedExample": "Exemplo fixo:",
+    "words": {
+      "dog": "Cachorro",
+      "hound": "Cão",
+      "cat": "Gato",
+      "computer": "Computador"
+    },
+    "textToEmbeddings": {
+      "word": "Palavra",
+      "model": "Modelo de embeddings",
+      "vector": "Vetor",
+      "arrow": "passa pelo modelo de embeddings e vira",
+      "caption": "palavras representadas por embeddings de duas dimensões. Os valores são ilustrativos, não resultados do modelo."
+    },
+    "vectorSpace": {
+      "dimension1": "Dimensão 1",
+      "dimension2": "Dimensão 2",
+      "caption": "os vetores ilustrativos da figura anterior desenhados como setas."
+    },
+    "cosine": {
+      "angle": "Ângulo:",
+      "similarity": "Similaridade:",
+      "caption": "o ângulo entre dois vetores e sua similaridade de cosseno."
+    }
+  },
+  "input": {
+    "sample": {
+      "label": "Par de exemplo",
+      "placeholder": "Escolha um exemplo…"
+    },
+    "textA": "Texto A",
+    "textB": "Texto B",
+    "length": "{{length}} de {{max}} caracteres",
+    "model": "Modelo:",
+    "run": "Comparar textos",
+    "running": "Comparando…"
+  },
+  "samples": {
+    "identical": "Palavras idênticas",
+    "related-word": "Palavras relacionadas",
+    "animal": "Dois animais",
+    "unrelated": "Palavras sem relação",
+    "association": "Associação",
+    "functional": "Uso (carro e combustível)",
+    "antonym": "Opostos (feliz e triste)",
+    "contrast": "Opostos (quente e frio)",
+    "multilingual": "Mesma palavra em dois idiomas",
+    "ambiguity": "Uma palavra com dois significados",
+    "context": "Significado pelo contexto",
+    "paraphrase": "Mesma ideia, outras palavras",
+    "hunger": "Mesma necessidade, outras palavras",
+    "question": "Duas perguntas sobre a mesma coisa",
+    "negation": "Negação",
+    "order": "Ordem das palavras",
+    "support": "Mesmo problema, outras palavras",
+    "multilingual-sentence": "Mesma frase em dois idiomas"
+  },
+  "results": {
+    "title": "Resultado",
+    "empty": "Escolha ou escreva dois textos e selecione “Comparar textos”. A primeira comparação pode demorar, porque o Ollama carrega o modelo.",
+    "stale": "Os textos mudaram desde este resultado. Selecione “Comparar textos” novamente para atualizá-lo.",
+    "announce": "Comparação concluída.",
+    "keptPrevious": "O resultado anterior continua sendo mostrado abaixo.",
+    "similarity": {
+      "label": "Similaridade de cosseno",
+      "explain": "O que é similaridade de cosseno?",
+      "help": "Compara as direções dos dois vetores. Um valor maior indica direções mais próximas, não necessariamente o mesmo significado. Textos sem relação também podem receber valores positivos; por isso, compare com outros pares."
+    },
+    "embedding": {
+      "title": "Embedding do {{text}}: {{dimensions}} dimensões",
+      "last": "valor {{position}}"
+    }
+  },
+  "errors": {
+    "invalidRequest": "Não foi possível ler a requisição. Recarregue a página e tente novamente.",
+    "textRequired": "O {{field}} está vazio. Escreva uma palavra, uma frase ou um trecho curto.",
+    "textTooLong": "O {{field}} tem {{actual}} caracteres; o limite é {{maxLength}}.",
+    "invalidText": "O {{field}} contém um caractere inválido (metade de um par de caracteres). Remova-o e tente novamente.",
+    "serviceUnavailable": "O Ollama não está em execução ou não pode ser acessado. Inicie o Ollama como descrito no README e tente novamente.",
+    "modelNotAvailable": "O Ollama não tem o modelo {{model}}. Baixe-o com “ollama pull {{model}}” (se usar o Docker Compose: “docker compose exec ollama ollama pull {{model}}”) e tente novamente.",
+    "timeout": "O Ollama não respondeu a tempo. A primeira comparação pode ser lenta enquanto o modelo carrega, e textos muito longos ou com caracteres incomuns demoram mais; tente novamente ou use um texto mais curto.",
+    "invalidResponse": "O Ollama retornou embeddings que este lab não consegue usar, então nenhum resultado é mostrado.",
+    "failed": "Não foi possível criar os embeddings. Tente novamente; se continuar falhando, verifique o Ollama.",
+    "networkError": "Não foi possível acessar a API local. Tente novamente.",
+    "unknownError": "Resposta inesperada da API (status {{status}})."
+  },
+  "underTheHood": {
+    "intro": "Os arquivos do backend que pedem os embeddings ao modelo e os comparam:",
+    "files": {
+      "client": "a requisição ao Ollama: o modelo, os dois textos com o prefixo de similaridade e truncate igual a false, para que um texto longo demais cause um erro em vez de ser cortado",
+      "runner": "obtém os dois embeddings, verifica-os e os compara",
+      "cosine": "a similaridade de cosseno, calculada passo a passo",
+      "validator": "verifica se os dois textos existem, não são longos demais e são válidos",
+      "endpoint": "o endpoint HTTP e suas respostas de erro"
+    }
+  }
+}

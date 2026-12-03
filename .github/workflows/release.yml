@@ -1,0 +1,84 @@
+# Publishes a release after a pull request is merged into main, once the maintainer approves it.
+# See docs/decisions/ADR-006.md and docs/development-workflow.md ("Release status").
+#
+# 1. detect:  finds release notes marked "Released in vX.Y.Z (" with no tag yet. If there is none, the run
+#             ends here and asks for nothing.
+# 2. approve: waits for the maintainer's approval (environment "release", with a required reviewer).
+# 3. checks:  runs the whole CI again on the merge commit.
+# 4. publish: creates the tag vX.Y.Z on the merge commit and the GitHub release, with the release notes from
+#             docs/releases/vX.Y.Z.md as its text.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# One release run at a time; a second merge waits instead of cancelling a run that waits for approval.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      version: ${{ steps.find.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: find
+        run: bash .github/scripts/release.sh detect >> "$GITHUB_OUTPUT"
+      # Without a required reviewer, GitHub would run the "release" environment with no approval at all.
+      - name: Check that the release environment requires approval
+        if: steps.find.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rules=$(gh api "repos/$GITHUB_REPOSITORY/environments/release" --jq '[.protection_rules[]?.type] | join(",")') || {
+            echo "::error::The 'release' environment does not exist. Create it with a required reviewer (see ADR-006)."
+            exit 1
+          }
+          if [[ ",$rules," != *",required_reviewers,"* ]]; then
+            echo "::error::The 'release' environment has no required reviewer (see ADR-006)."
+            exit 1
+          fi
+
+  approve:
+    needs: detect
+    if: needs.detect.outputs.version != ''
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - env:
+          VERSION: ${{ needs.detect.outputs.version }}
+        run: echo "Approved release $VERSION of commit $GITHUB_SHA"
+
+  checks:
+    needs: approve
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: [detect, checks]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.detect.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare the release text
+        run: |
+          bash .github/scripts/release.sh title "$VERSION" > "$RUNNER_TEMP/title.txt"
+          bash .github/scripts/release.sh notes "$VERSION" "$GITHUB_REPOSITORY" > "$RUNNER_TEMP/notes.md"
+      - name: Create the tag and the release
+        run: |
+          gh release create "$VERSION" \
+            --target "$GITHUB_SHA" \
+            --title "$(cat "$RUNNER_TEMP/title.txt")" \
+            --notes-file "$RUNNER_TEMP/notes.md"

@@ -15,9 +15,17 @@ public static class LabProblems
     // Placeholders until the project has a public URL.
     private const string ValidationType = "https://github.com/ai-engineering-lab/errors/validation";
     private const string ServerType = "https://github.com/ai-engineering-lab/errors/server";
+    private const string UpstreamType = "https://github.com/ai-engineering-lab/errors/upstream";
 
     public static IResult Validation(int status, string title, IReadOnlyList<LabError> errors) =>
         Create(ValidationType, status, title, errors);
+
+    /// <summary>
+    /// A local service the lab depends on (for example Ollama) is unavailable, too slow or answered badly:
+    /// 502, 503 or 504. Never include the service's own error text or the learner's text.
+    /// </summary>
+    public static IResult Upstream(int status, string title, LabError error) =>
+        Create(UpstreamType, status, title, [error]);
 
     /// <summary>An unexpected failure. Never include exception details or the learner's text.</summary>
     public static IResult ServerError(string title, LabError error) =>

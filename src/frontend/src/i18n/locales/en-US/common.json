@@ -9,6 +9,7 @@
     "chunking": "Introduction to Chunking",
     "tokenization": "Tokenization",
     "vectorization": "Text Vectorization",
+    "textEmbeddings": "Text Embeddings",
     "groups": {
       "general": "General",
       "labs": "Labs"
@@ -44,6 +45,10 @@
         "vectorization": {
           "title": "LAB-002 — Text Vectorization",
           "description": "Three ways to represent texts as lists of numbers based on their words, and what changes with each one."
+        },
+        "textEmbeddings": {
+          "title": "LAB-003 — Text Embeddings",
+          "description": "Represent texts as lists of numbers that reflect their meaning, and compare two texts with cosine similarity."
         }
       }
     }

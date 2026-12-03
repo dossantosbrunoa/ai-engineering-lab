@@ -3,10 +3,12 @@ import LanguageDetector from 'i18next-browser-languagedetector'
 import { initReactI18next } from 'react-i18next'
 import enUSChunking from './locales/en-US/chunking.json'
 import enUSCommon from './locales/en-US/common.json'
+import enUSTextEmbeddings from './locales/en-US/textEmbeddings.json'
 import enUSTokenization from './locales/en-US/tokenization.json'
 import enUSVectorization from './locales/en-US/vectorization.json'
 import ptBRChunking from './locales/pt-BR/chunking.json'
 import ptBRCommon from './locales/pt-BR/common.json'
+import ptBRTextEmbeddings from './locales/pt-BR/textEmbeddings.json'
 import ptBRTokenization from './locales/pt-BR/tokenization.json'
 import ptBRVectorization from './locales/pt-BR/vectorization.json'
 import {
@@ -26,12 +28,14 @@ export const resources = {
     chunking: enUSChunking,
     tokenization: enUSTokenization,
     vectorization: enUSVectorization,
+    textEmbeddings: enUSTextEmbeddings,
   },
   'pt-BR': {
     common: ptBRCommon,
     chunking: ptBRChunking,
     tokenization: ptBRTokenization,
     vectorization: ptBRVectorization,
+    textEmbeddings: ptBRTextEmbeddings,
   },
 } as const
 

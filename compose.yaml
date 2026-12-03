@@ -8,6 +8,9 @@ services:
       context: ./src/backend
     environment:
       ASPNETCORE_ENVIRONMENT: Production
+      # LAB-003. Only reachable when the optional "ai" profile runs the ollama service below. There is no
+      # depends_on, so the API and the other labs start without Ollama.
+      TextEmbeddings__OllamaBaseUrl: http://ollama:11434
     # Not published to the host; the web container reaches it on the internal network.
     expose:
       - "8080"
@@ -25,3 +28,16 @@ services:
     ports:
       - "127.0.0.1:8080:80"
     restart: unless-stopped
+
+  # Optional, for LAB-003 only: docker compose --profile ai up -d --build
+  # Then download the model once: docker compose exec ollama ollama pull embeddinggemma:300m-qat-q4_0
+  # No port is published; only the api container reaches it on the internal network.
+  ollama:
+    image: ollama/ollama:0.40.19
+    profiles: [ai]
+    volumes:
+      - ollama-models:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama-models:
