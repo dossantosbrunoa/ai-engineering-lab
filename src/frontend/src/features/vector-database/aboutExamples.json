@@ -1,0 +1,70 @@
+{
+  "plane": { "minX": 0, "maxX": 110, "minY": 0, "maxY": 68 },
+  "query": { "id": "puppy", "position": [54, 35] },
+  "k": 3,
+  "words": [
+    { "id": "apple", "position": [12, 60], "list": 1, "layer": 0 },
+    { "id": "banana", "position": [22, 52], "list": 1, "layer": 2 },
+    { "id": "orange", "position": [8, 44], "list": 1, "layer": 0 },
+    { "id": "hamster", "position": [40, 28], "list": 2, "layer": 0 },
+    { "id": "cat", "position": [48, 41], "list": 2, "layer": 0 },
+    { "id": "dog", "position": [59, 30], "list": 2, "layer": 0 },
+    { "id": "wolf", "position": [67, 42], "list": 3, "layer": 1 },
+    { "id": "fox", "position": [79, 50], "list": 3, "layer": 0 },
+    { "id": "bicycle", "position": [66, 12], "list": 4, "layer": 0 },
+    { "id": "car", "position": [81, 18], "list": 4, "layer": 2 },
+    { "id": "bus", "position": [93, 6], "list": 4, "layer": 0 }
+  ],
+  "exact": {
+    "order": ["dog", "cat", "wolf", "hamster", "bicycle", "fox", "car", "banana", "orange", "bus", "apple"],
+    "circleRadius": 15.2,
+    "comparisons": 11
+  },
+  "hnsw": {
+    "entryPoint": "banana",
+    "searchEffort": 3,
+    "links": [
+      { "layer": 2, "pairs": [["banana", "car"]] },
+      { "layer": 1, "pairs": [["banana", "car"], ["banana", "wolf"], ["car", "wolf"]] },
+      {
+        "layer": 0,
+        "pairs": [
+          ["apple", "banana"],
+          ["apple", "orange"],
+          ["banana", "orange"],
+          ["banana", "cat"],
+          ["orange", "hamster"],
+          ["hamster", "cat"],
+          ["hamster", "dog"],
+          ["cat", "dog"],
+          ["dog", "wolf"],
+          ["wolf", "fox"],
+          ["fox", "car"],
+          ["hamster", "bicycle"],
+          ["bicycle", "car"],
+          ["car", "bus"],
+          ["bicycle", "bus"]
+        ]
+      }
+    ],
+    "steps": [
+      { "layer": 2, "path": ["banana", "car"] },
+      { "layer": 1, "path": ["car", "wolf"] },
+      { "layer": 0, "path": ["wolf", "dog", "cat"] }
+    ],
+    "found": ["dog", "cat", "wolf"],
+    "comparisons": 7
+  },
+  "ivfflat": {
+    "centers": [
+      { "list": 1, "position": [14, 52], "radius": [13, 13] },
+      { "list": 2, "position": [49, 33], "radius": [15, 12] },
+      { "list": 3, "position": [73, 46], "radius": [11, 9] },
+      { "list": 4, "position": [80, 12], "radius": [18, 11] }
+    ],
+    "runs": [
+      { "probes": 1, "lists": [2], "found": ["dog", "cat", "hamster"], "missed": ["wolf"], "recall": 0.6667, "comparisons": 7 },
+      { "probes": 2, "lists": [2, 3], "found": ["dog", "cat", "wolf"], "missed": [], "recall": 1, "comparisons": 9 }
+    ]
+  }
+}

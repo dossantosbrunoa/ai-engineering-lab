@@ -10,6 +10,9 @@ TestResults/
 !.env.example
 .claude/settings.local.json
 CLAUDE.local.md
+# LAB-004: generated Wikipedia-derived corpora stay local until the licensing review approves redistribution
+datasets/vector-database/candidate-*/
+datasets/vector-database/v[0-9]*/
 .obsidian/
 **/.obsidian/
 *.user

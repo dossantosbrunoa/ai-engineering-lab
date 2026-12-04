@@ -1,0 +1,226 @@
+{
+  "title": "LAB-004 — Vector Database",
+  "subtitle": "How can many vectors be stored and searched efficiently?",
+  "about": {
+    "introduction": {
+      "p1": "An application that works with many texts may need to store thousands of embeddings. An embedding is a vector: a list of numbers that represents aspects of a text's meaning, and two vectors can be compared by the angle between them. To find the stored texts closest to a given text, the simplest way is to compare its vector with every stored vector, but that work grows with the size of the collection. The goal of this lab is to store embeddings in a database and compare three of several ways to find the closest ones.",
+      "p2": "A vector database stores vectors together with their original texts and can find the vectors closest to a given vector, called its nearest neighbors. This lab uses PostgreSQL, a free database, with pgvector, an extension that adds vector storage and search to it. You type a word or a sentence, the lab turns it into an embedding with the same model as the stored passages, and looks for the K stored passages closest to it. Your text is used only for the search and is not stored. Closeness is measured with the cosine distance, which is 1 minus the cosine similarity: vectors that point in the same direction have distance 0, and smaller values mean closer vectors.",
+      "p3": "To avoid comparing your text with every stored vector, a database can build an index: an extra structure, prepared in advance, that tells the search where to look, like the index at the end of a book. Vector indexes are usually approximate: on large collections they can be faster, but they may miss some of the true nearest neighbors. The fraction of the true nearest neighbors that a search finds is called recall; 1 means it found all of them. Even when an index exists, the database decides how to run each search and may check every vector instead, so the lab shows the method that was actually used. In this lab, both indexes are built automatically, with fixed settings, as soon as all the sample passages are loaded. The three ways compared here are:",
+      "exact": "compares the vector of your text with every stored vector, without an index. It always finds the true nearest neighbors, so it is the reference for recall, but its work grows with the number of vectors.",
+      "hnsw": "builds an index in layers. Every vector is in the bottom layer, linked to some of its close neighbors. When the index is built, each vector is also drawn at random to enter the layers above, with a chance that gets smaller at each layer, so the upper layers have few vectors and their links make long jumps. A search starts at an entry point in the top layer, moves to the linked vector closest to your text until no linked vector is closer, then goes down one layer from there, and repeats until the bottom layer. Building the index takes time and storage. The <b>search effort</b> is how many candidates the search keeps in the bottom layer while it follows the links: more effort usually raises recall and takes longer.",
+      "ivfflat": "builds an index that splits the vectors into groups called lists. The lists come from a grouping method called k-means: each list has a center, and each vector goes to the list with the closest center. A search compares the vector of your text with the centers and checks only the lists with the closest centers. It is usually faster to build than HNSW, but it may miss neighbors that are in lists it did not check. The number of lists is chosen when the index is built, which should happen after the data is loaded, so the lists reflect the data. This lab uses 4 lists, more than usual for so few passages, so that the effect of the next setting can be seen. The <b>lists searched</b> setting controls how many lists each search visits, from 1 to 4: more lists usually raise recall and take longer."
+    },
+    "usage": "Imagine an application that answers questions about long product manuals. Each passage of the manuals, extracted from PDF or Word files and split into chunks like those of LAB-001, is turned into an embedding and stored in a vector database together with its text and its origin. Later, the application turns what a person types into an embedding and looks for the passages closest to it. In this lab, the stored passages are 100 short excerpts of Wikipedia articles in English and Portuguese, prepared in advance; each result shows the title of its article as a link. The passages and your text are turned into embeddings by EmbeddingGemma, a model that runs on your computer through Ollama. This model expects a short instruction before each text that says what the embedding is for: the stored passages get the one for documents, “title: none | text:”, and your text gets the one for searches, “task: search result | query:”. Whether the passages found really answer what a person needs, and how to measure that, is the subject of the next lab, Semantic Search; here, the closest passages are simply those whose vectors are closest.",
+    "conclusion": "No method is best in every case. Exact search is simple and always finds the true nearest neighbors; indexes can make searches in large collections faster, at the cost of build time, storage and possibly missed neighbors. Type a text, compare the three methods with the same K, and change the search effort and the lists searched to see how recall and search time change. This first version has only 100 passages: with so few vectors, checking every vector is already fast, so the indexes may show no advantage, and the database may prefer not to use them. Search times are measured on your computer and vary from run to run. The lab makes simplified choices for teaching: a small collection, a short text as the search, and each vector stored twice, once for each index type, so the two indexes can be compared separately. Its results describe this collection, model and computer; they do not show that one method is always better, and close vectors are not necessarily relevant to what you were looking for."
+  },
+  "figures": {
+    "fixedExample": "Fixed example, not a result of your text.",
+    "simplification": "To keep the drawing simple, each word is a point on a plane with 2 dimensions instead of a vector of 768 numbers, and the places are invented: the closer two points are, the closer their vectors. The search text is “{{query}}”, and the search looks for K = {{k}} neighbors.",
+    "words": {
+      "puppy": "puppy",
+      "apple": "apple",
+      "banana": "banana",
+      "orange": "orange",
+      "hamster": "hamster",
+      "cat": "cat",
+      "dog": "dog",
+      "wolf": "wolf",
+      "fox": "fox",
+      "bicycle": "bicycle",
+      "car": "car",
+      "bus": "bus"
+    },
+    "exact": {
+      "caption": "Exact search: a line joins the search text to every word it is compared with, and the dashed circle holds the {{k}} nearest neighbors.",
+      "compare": "The search compares “{{query}}” with all {{total}} words, one by one: {{comparisons}} comparisons. With more stored vectors, there are as many more comparisons.",
+      "keep": "It keeps the {{k}} closest, inside the circle: {{found}}. They are the true nearest neighbors."
+    },
+    "hnsw": {
+      "caption": "HNSW: the same words in three layers, from the top down. In each layer, the gray lines are the links between neighbors, the faint dots are words that are not in that layer, the blue arrows are the steps of the search and the ring marks where it starts.",
+      "layerTop": "Layer {{layer}} (top)",
+      "layerMiddle": "Layer {{layer}}",
+      "layerBottom": "Layer {{layer}} (every word)",
+      "stepTop": "Layer {{layer}}, the top: the search starts at the entry point, {{start}}, and follows the links while they lead closer to “{{query}}”: {{path}}. No linked word is closer, so it goes down one layer from there.",
+      "stepMiddle": "Layer {{layer}}: it starts at {{start}} and goes on the same way: {{path}}. Then it goes down again.",
+      "stepBottom": "Layer {{layer}}, the bottom, where every word is: it starts at {{start}} and visits {{path}}, keeping the {{effort}} closest words it has found (search effort = {{effort}}).",
+      "result": "Result: {{found}}, the same neighbors as the exact search, with {{comparisons}} comparisons instead of {{total}}."
+    },
+    "ivfflat": {
+      "caption": "IVFFlat: the same words split into {{total}} lists. Each ellipse outlines a list and ◆ marks its center; the ellipse is only a drawing, each word's list is the one with the closest center. Dashed lines join the search text to the centers, the lists checked are filled, the rings mark the neighbors found and × a neighbor that was missed.",
+      "runTitle": "Lists searched = {{probes}}",
+      "lists": "When the index was built, k-means split the words into {{total}} lists and found the center of each one; each word is in the list with the closest center.",
+      "runMissed": "Lists searched = {{probes}}: the search compares “{{query}}” with the {{centers}} centers and checks only list {{lists}}, whose center is the closest. It finds {{found}} and misses {{missed}}, which is in a list it did not check. Recall: {{recall}}. Comparisons: {{comparisons}}, the centers included.",
+      "runAll": "Lists searched = {{probes}}: the search checks lists {{lists}}, the ones with the closest centers. It finds {{found}}. Recall: {{recall}}. Comparisons: {{comparisons}}, the centers included."
+    }
+  },
+  "labels": {
+    "sections": {
+      "collection": "Collection",
+      "indexes": "Indexes",
+      "search": "Search"
+    },
+    "methods": {
+      "exact": "Exact search",
+      "hnsw": "HNSW",
+      "ivfflat": "IVFFlat",
+      "all": "Compare all"
+    },
+    "searchEffort": "Search effort",
+    "listsSearched": "Lists searched",
+    "k": "Neighbors (K)",
+    "method": "Method"
+  },
+  "dependencies": {
+    "checking": "Checking the database and the sample passages…",
+    "databaseUnavailable": "The lab database is not reachable. Start PostgreSQL as described in README (section “PostgreSQL for LAB-004”), then check again.",
+    "corpusMissing": "The sample passages were not found on this computer. Prepare them as described in README (section “Corpus for LAB-004”), then check again.",
+    "corpusInvalid": "The sample passages on this computer do not match their manifest ({{reason}}). Prepare them again as described in README, then check again.",
+    "recheck": "Check again"
+  },
+  "collection": {
+    "prepareHelp": "The database is reachable but does not have the lab's tables yet. Preparing it creates them; it does not load any text.",
+    "prepare": "Prepare database",
+    "preparing": "Preparing…",
+    "progress": "{{committed}} of {{target}} sample passages loaded.",
+    "seed": "Load sample passages",
+    "seedResume": "Continue loading",
+    "seeding": "Loading sample passages: {{committed}} of {{target}}…",
+    "cancel": "Cancel",
+    "cancelling": "Stopping after the current group of passages…",
+    "seedComplete": "All {{target}} sample passages are loaded.",
+    "indexesPending": "All {{target}} sample passages are loaded, but the indexes are not built yet. Continue loading to build them.",
+    "seedHelp": "Each group of passages is turned into embeddings on your computer; this can take several minutes. You can cancel and continue later: loaded passages are kept. When the last passages are loaded, the lab builds the HNSW and IVFFlat indexes."
+  },
+  "attribution": {
+    "languages": {
+      "en": "English",
+      "pt": "Portuguese"
+    }
+  },
+  "indexes": {
+    "help": "The lab builds both indexes once all the sample passages are loaded, with fixed settings. The size and build time below were measured on this computer during that build.",
+    "notBuilt": "Not built yet: it is built when all the sample passages are loaded.",
+    "ready": "Ready.",
+    "settingsHnsw": "Settings: m = {{m}}, ef_construction = {{efConstruction}}.",
+    "settingsIvfflat": "Number of lists: {{lists}}.",
+    "builtWith": "Built with {{count}} records."
+  },
+  "search": {
+    "text": "Your text",
+    "textHelp": "A word or a sentence in any language. It is turned into a vector for the search and is not stored.",
+    "length": "{{length}} of {{max}} characters",
+    "run": "Search",
+    "running": "Searching…",
+    "ivfflatChecksAll": "With these settings, IVFFlat checks every vector.",
+    "maxProbes": "At most {{max}}, the number of lists of the IVFFlat index.",
+    "empty": "Type a text and press Search to see the stored passages closest to it.",
+    "textHelpButton": "Help for Your text"
+  },
+  "results": {
+    "profile": "Instruction added before your text:",
+    "attribution": "The results are excerpts of Wikipedia articles: each title links to its article, and the excerpts have normalized whitespace.",
+    "searchedText": "Searched text:",
+    "tabsLabel": "Results by method",
+    "hint": "Point at a title, or move to it with the keyboard, to see its excerpt, language and record ID.",
+    "announce": "Search complete.",
+    "methodUsed": {
+      "hnswIndex": "Used the HNSW index",
+      "ivfflatIndex": "Used the IVFFlat index",
+      "sequentialScan": "Checked every vector",
+      "other": "Used another plan"
+    },
+    "planMismatch": "The database did not use the requested index; this result is not compared.",
+    "tie": "Some neighbors are tied in distance; recall may count a tie as a miss.",
+    "missed": "Exact neighbors not found:",
+    "noneMissed": "No exact neighbor was missed.",
+    "fewer": "Returned {{count}} of {{k}} neighbors.",
+    "columns": {
+      "rank": "Position",
+      "rankShort": "Pos.",
+      "article": "Article"
+    },
+    "tableCaption": "Passages found by {{method}}",
+    "missedCaption": "Exact neighbors that {{method}} did not find",
+    "metrics": {
+      "distance": {
+        "label": "Cosine distance",
+        "help": "How far apart the directions of the two vectors are. 0 means the same direction; smaller values mean closer vectors.",
+        "short": "Distance"
+      },
+      "exactRank": {
+        "label": "In exact search",
+        "help": "Where the exact search placed this passage. A dash means it is not among the K passages that the exact search found.",
+        "short": "In exact"
+      },
+      "recall": {
+        "label": "Recall",
+        "help": "The fraction of the exact search's neighbors that this method also found. 1 means it found all of them. It does not measure whether the texts are relevant."
+      },
+      "searchTime": {
+        "label": "Search time",
+        "help": "The middle value of 5 runs of the database search on this computer, in milliseconds. It does not include creating embeddings. Small differences may be noise."
+      },
+      "indexSize": {
+        "label": "Index size",
+        "help": "The space the index takes in the database."
+      },
+      "buildTime": {
+        "label": "Build time",
+        "help": "How long the database took to build the index on this computer."
+      },
+      "explain": "What is {{label}}?"
+    },
+    "units": {
+      "ms": "{{value}} ms",
+      "kb": "{{value}} KB"
+    },
+    "details": {
+      "excerpt": "Excerpt",
+      "language": "Language",
+      "notInExact": "Not among the exact neighbors",
+      "id": "Record ID",
+      "untitled": "Passage without title"
+    }
+  },
+  "errors": {
+    "invalidRequest": "The request could not be read. Reload the page and try again.",
+    "textRequired": "Write a word or a sentence to search for.",
+    "textTooLong": "The text has {{actual}} characters; the limit is {{maxLength}}.",
+    "invalidText": "The text contains an invalid character. Remove it and try again.",
+    "kOutOfRange": "Choose 5, 10 or 20 neighbors.",
+    "searchEffortOutOfRange": "The search effort must be between {{min}} and {{max}}.",
+    "probesOutOfRange": "Lists searched must be between {{min}} and {{max}}.",
+    "invalidMethod": "Choose one of the offered methods.",
+    "invalidTargetSize": "This number of sample passages is not offered.",
+    "databaseNotPrepared": "The database is not prepared yet. Press “Prepare database”.",
+    "corpusMissing": "The sample passages were not found on this computer. See README.",
+    "corpusInvalid": "The sample passages do not match their manifest ({{reason}}). See README.",
+    "corpusMismatch": "The stored sample passages come from another version of the corpus. Reset the lab database as described in README.",
+    "embeddingModelChanged": "The embedding model changed (stored {{storedDigest}}, now {{currentDigest}}). Vectors of different models cannot be mixed; reset the lab database as described in README.",
+    "indexNotReady": "The {{method}} index is not built yet. Load all the sample passages to build it.",
+    "notEnoughRecords": "This needs at least {{required}} records; there are {{available}}.",
+    "operationBusy": "Another operation is still running. Wait for it to finish.",
+    "databaseUnavailable": "The lab database is not reachable. See README.",
+    "databaseTimeout": "The database did not answer in time. Try again.",
+    "serviceUnavailable": "Ollama is not reachable. Start it as described in README.",
+    "modelNotAvailable": "The model {{model}} is not available in Ollama. Download it as described in README.",
+    "timeout": "Ollama did not answer in time. Try again; the first request after Ollama starts is slower.",
+    "invalidResponse": "Ollama returned an unexpected answer.",
+    "embeddingFailed": "Ollama could not create the embeddings.",
+    "failed": "The operation failed. Try again.",
+    "networkError": "The API is not reachable. Is it running?",
+    "unknownError": "Something unexpected happened (status {{status}})."
+  },
+  "underTheHood": {
+    "intro": "These backend files implement the lab. The search runs in PostgreSQL with pgvector; the API applies the settings, checks the plan and measures the time.",
+    "files": {
+      "migration": "Creates the vector extension, the table with two vector columns and their constraints.",
+      "collection": "Database preparation, status, the seed in batches (ON CONFLICT DO NOTHING) and the embedding of the search text, which is not stored.",
+      "corpus": "Reads and validates the local corpus and its manifest.",
+      "ollama": "Sends the texts to Ollama with the document instruction or the search instruction and reads the model digest.",
+      "indexes": "The CREATE INDEX statements for HNSW (m = 16, ef_construction = 64) and IVFFlat (lists = 4), run when the sample passages finish loading.",
+      "search": "The search query, the planner settings (enable_seqscan, enable_indexscan, hnsw.ef_search, ivfflat.probes), EXPLAIN and the timed runs.",
+      "metrics": "Recall, the tie rule (K + 1 exact neighbors) and the median; reading the plan."
+    }
+  }
+}

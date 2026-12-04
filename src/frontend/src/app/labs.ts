@@ -1,8 +1,8 @@
-import { Binary, Compass, Scissors, Table2, type LucideIcon } from 'lucide-react'
+import { Binary, Compass, Database, Scissors, Table2, type LucideIcon } from 'lucide-react'
 
 export interface LabEntry {
   /** Translation keys home.labs.items.<id>.* and nav.<id> in the common namespace. */
-  id: 'chunking' | 'tokenization' | 'vectorization' | 'textEmbeddings'
+  id: 'chunking' | 'tokenization' | 'vectorization' | 'textEmbeddings' | 'vectorDatabase'
   path: string
   icon: LucideIcon
   /**
@@ -16,6 +16,7 @@ const allLabs: readonly LabEntry[] = [
   { id: 'chunking', path: '/labs/chunking', icon: Scissors },
   { id: 'vectorization', path: '/labs/vectorization', icon: Table2 },
   { id: 'textEmbeddings', path: '/labs/text-embeddings', icon: Compass },
+  { id: 'vectorDatabase', path: '/labs/vector-database', icon: Database },
   // LAB-XXX has no position in the learning path yet (docs/roadmap.md, "Renumbering of 2026-12-01").
   { id: 'tokenization', path: '/labs/tokenization', icon: Binary, hidden: true },
 ]

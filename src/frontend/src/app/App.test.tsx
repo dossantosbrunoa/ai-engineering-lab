@@ -157,16 +157,16 @@ describe('App shell and home page', () => {
     [
       'en-US',
       'Main navigation',
-      ['Introduction to Chunking', 'Text Vectorization', 'Text Embeddings'],
-      ['LAB-001 — Introduction to Chunking', 'LAB-002 — Text Vectorization', 'LAB-003 — Text Embeddings'],
+      ['Introduction to Chunking', 'Text Vectorization', 'Text Embeddings', 'Vector Database'],
+      ['LAB-001 — Introduction to Chunking', 'LAB-002 — Text Vectorization', 'LAB-003 — Text Embeddings', 'LAB-004 — Vector Database'],
     ],
     [
       'pt-BR',
       'Navegação principal',
-      ['Introdução ao Chunking', 'Text Vectorization', 'Text Embeddings'],
-      ['LAB-001 — Introdução ao Chunking', 'LAB-002 — Text Vectorization', 'LAB-003 — Text Embeddings'],
+      ['Introdução ao Chunking', 'Text Vectorization', 'Text Embeddings', 'Vector Database'],
+      ['LAB-001 — Introdução ao Chunking', 'LAB-002 — Text Vectorization', 'LAB-003 — Text Embeddings', 'LAB-004 — Vector Database'],
     ],
-  ] as const)('shows only LAB-001, LAB-002 and LAB-003, in this order, in the menu and on the home page (%s)', (language, navigation, names, titles) => {
+  ] as const)('shows only LAB-001 to LAB-004, in this order, in the menu and on the home page (%s)', (language, navigation, names, titles) => {
     stubBrowserLanguages(language)
 
     renderWithProviders(<App />)
@@ -178,7 +178,7 @@ describe('App shell and home page', () => {
     expect(menu.map((link) => link.textContent)).toEqual(names)
     for (const [index, title] of titles.entries()) expect(cards[index]).toHaveAccessibleName(title)
     for (const links of [menu, cards]) {
-      expect(links.map((link) => link.getAttribute('href'))).toEqual(['/labs/chunking', '/labs/vectorization', '/labs/text-embeddings'])
+      expect(links.map((link) => link.getAttribute('href'))).toEqual(['/labs/chunking', '/labs/vectorization', '/labs/text-embeddings', '/labs/vector-database'])
     }
     expect(document.body).not.toHaveTextContent(/LAB-XXX|Tokeni[sz]a/i)
   })

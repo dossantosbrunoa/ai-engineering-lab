@@ -1,7 +1,7 @@
 # AI Engineering Lab
 A personal learning journey into AI Engineering, shared publicly as local-first interactive experiments with reproducible results. It is written for software engineers who are also new to AI.
 
-**Status:** v0.4.0 released (2026-12-03). The app shows [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) (released in v0.1.0, 2026-11-26; updated in v0.3.0), which was accepted by the maintainer after review and refinement, and [LAB-002 Text Vectorization](docs/labs/LAB-002-text-vectorization.md) (released in v0.3.0, 2026-12-02), which was accepted by the maintainer after three independent reviews. [LAB-XXX Tokenization](docs/labs/LAB-XXX-tokenization.md) was accepted and released in v0.2.0 (2026-11-30) as LAB-002, and updated in v0.2.1 (2026-11-30). Since v0.3.0 it is hidden in the app, because its topic will be covered later; its code and API are unchanged except for names and references, and one test check changed when the "Real measurement" note was removed from all labs. [LAB-003 Text Embeddings](docs/labs/LAB-003-text-embeddings.md) (released in v0.4.0, 2026-12-03) was accepted by the maintainer after three independent reviews; it needs a local Ollama (see below). See the [renumbering](docs/roadmap.md#renumbering-of-2026-12-01), the [changelog](CHANGELOG.md) and the [roadmap](docs/roadmap.md).
+**Status:** v0.4.0 released (2026-12-03). The app shows [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) (released in v0.1.0, 2026-11-26; updated in v0.3.0), which was accepted by the maintainer after review and refinement, and [LAB-002 Text Vectorization](docs/labs/LAB-002-text-vectorization.md) (released in v0.3.0, 2026-12-02), which was accepted by the maintainer after three independent reviews. [LAB-XXX Tokenization](docs/labs/LAB-XXX-tokenization.md) was accepted and released in v0.2.0 (2026-11-30) as LAB-002, and updated in v0.2.1 (2026-11-30). Since v0.3.0 it is hidden in the app, because its topic will be covered later; its code and API are unchanged except for names and references, and one test check changed when the "Real measurement" note was removed from all labs. [LAB-003 Text Embeddings](docs/labs/LAB-003-text-embeddings.md) (released in v0.4.0, 2026-12-03) was accepted by the maintainer after three independent reviews; it needs a local Ollama (see below). [LAB-004 Vector Database](docs/labs/LAB-004-vector-database.md) is implemented as an initial feasibility version with 100 passages and awaits the maintainer's evaluation; it is not released. See the [renumbering](docs/roadmap.md#renumbering-of-2026-12-01), the [changelog](CHANGELOG.md) and the [roadmap](docs/roadmap.md).
 
 ## Labs
 | Lab | Question | Status | URL (local / Docker) |
@@ -9,6 +9,7 @@ A personal learning journey into AI Engineering, shared publicly as local-first 
 | [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) | Where should a long document be cut into pieces, and what changes when it is cut differently? Introductory: three simplified strategies (fixed size, paragraphs, sentences), not every chunking strategy. | Released in v0.1.0; updated in v0.3.0 (2026-12-02) | `http://127.0.0.1:5173/labs/chunking` / `http://127.0.0.1:8080/labs/chunking` |
 | [LAB-002 Text Vectorization](docs/labs/LAB-002-text-vectorization.md) | How can texts be represented as lists of numbers based on the words they contain? Simplified implementations of Bag of Words, word N-grams and TF-IDF; no AI model runs. | Released in v0.3.0 (2026-12-02) | `http://127.0.0.1:5173/labs/vectorization` / `http://127.0.0.1:8080/labs/vectorization` |
 | [LAB-003 Text Embeddings](docs/labs/LAB-003-text-embeddings.md) | How can a text be represented by a list of numbers that reflects its meaning? A real local embedding model (EmbeddingGemma through Ollama) and cosine similarity between two texts. Needs Ollama (see below). | Released in v0.4.0 (2026-12-03) | `http://127.0.0.1:5173/labs/text-embeddings` / `http://127.0.0.1:8080/labs/text-embeddings` |
+| [LAB-004 Vector Database](docs/labs/LAB-004-vector-database.md) | How can many vectors be stored and searched efficiently? 100 Wikipedia passages embedded locally, stored in PostgreSQL with pgvector, and searched for a text you type with exact search, HNSW and IVFFlat. Needs PostgreSQL, Ollama and a locally generated corpus (see below). | Implemented (initial version, 100 passages); not released | `http://127.0.0.1:5173/labs/vector-database` / `http://127.0.0.1:8080/labs/vector-database` |
 | [LAB-XXX Tokenization](docs/labs/LAB-XXX-tokenization.md) | How is text split into numbered pieces before an AI model processes it? One fixed local tokenizer (`Microsoft.ML.Tokenizers` 3.0.0, `o200k_base`); no AI model runs. | Released in v0.2.0 (2026-11-30) as LAB-002; updated in v0.2.1 (2026-11-30); hidden in the app since v0.3.0 (2026-12-02) | Not in the app; its API (`POST /api/labs/tokenization/run`) still works |
 
 ## Requirements
@@ -16,7 +17,9 @@ A personal learning journey into AI Engineering, shared publicly as local-first 
 |---|---|---|
 | .NET SDK | 10.0.402 or a later 10.0 feature band (pinned in `global.json`) | API and backend tests |
 | Node.js | 24 (see `.nvmrc`) with npm 11 | Frontend |
-| Ollama 0.11.10 or later (optional) | Native install, or the `ai` Compose profile below | LAB-003 only; the other labs work without it |
+| Ollama 0.11.10 or later (optional) | Native install, or the `ai` Compose profile below | LAB-003 and LAB-004 only; the other labs work without it |
+| PostgreSQL with pgvector (optional) | The `ai` Compose profile below (`pgvector/pgvector:0.8.7-pg18`) | LAB-004 only |
+| Node.js 24 for the corpus script (optional) | Same as the frontend | Preparing the LAB-004 corpus once |
 | Docker Desktop (optional) | Docker Compose 2.17 or later (needed for `additional_contexts`) | Running everything with one command |
 
 Claude Code is **not** required to build, run or test the project.
@@ -51,18 +54,49 @@ With Docker Compose, see the `ai` profile in the next section. Only these two se
 
 If Ollama or the model is missing, LAB-003 shows an error with these instructions; the other labs keep working.
 
+## PostgreSQL for LAB-004
+LAB-004 stores Wikipedia passages and their embeddings in a local PostgreSQL with the [pgvector](https://github.com/pgvector/pgvector) extension (image `pgvector/pgvector:0.8.7-pg18`). It is part of the optional `ai` Compose profile, together with Ollama, and is published only on `127.0.0.1:55432`, so an API run on the host can reach it too. Nothing connects to it at startup; the other labs work without it.
+
+Start only the database (for example to use it with the API run on the host):
+```bash
+docker compose --profile ai up -d postgres
+```
+
+**Credentials.** The database name, user and password (`ai_lab` / `ai_lab` / `ai_lab_local`) are fixed local development values in `compose.yaml` and `appsettings.json`, by the maintainer's decision ([ADR-008](docs/decisions/ADR-008.md)). They are not secrets: the database is reachable only from this computer and holds only lab data. Do not reuse them anywhere else.
+
+**Prepare the database.** In the lab, press "Prepare database": the API applies the EF Core migrations (it creates the `vector` extension and the tables). This happens only on that explicit action, never at startup. To create a new migration (maintainers only): `dotnet tool restore` and `dotnet ef migrations add <Name> --project src/backend/AiEngineeringLab.Api --context VectorDatabaseDbContext --output-dir Features/VectorDatabase/Migrations`.
+
+**Reset (deletes all LAB-004 records).** Stop the services and remove the database volume:
+```bash
+docker compose --profile ai down
+docker volume rm ai-engineering-lab_vector-db-data
+```
+Reset is needed when the stored passages come from another corpus version or another embedding model (the lab says so with `CORPUS_MISMATCH` or `EMBEDDING_MODEL_CHANGED`). Texts added with the first LAB-004 version (before the refinement of 2026-12-03, which removed "Add text") also stay in the volume and can appear in results without a title until you reset it.
+
+## Corpus for LAB-004
+LAB-004 seeds its collection from 100 short Wikipedia passages (English and Portuguese) that you generate locally once. The generated files are **not** in the repository: they are ignored by Git until the licensing review is complete (see the [LAB-004 specification](docs/labs/LAB-004-vector-database.md#scope) and [datasets/vector-database/README.md](datasets/vector-database/README.md)). The script needs internet access to read the pinned Wikipedia snapshot from Hugging Face; the app never downloads it.
+
+From the repository root:
+```bash
+npm --prefix datasets/vector-database ci
+node datasets/vector-database/prepare_corpus.mjs --revision b04c8d1ceb2f5cd4588862100d08de323dccfbaa --count 100 --output datasets/vector-database/candidate-100-filtered
+```
+The result must have the SHA-256 `e4a8537d6d78d223846d46a49df5341edca145a5aaf66013e720c378707c5a0f` in its `manifest.json`; the lab checks it. The API reads the folder configured as `VectorDatabase:CorpusDirectory` (host default: `datasets/vector-database/candidate-100-filtered`); Compose mounts `datasets/vector-database` read-only into the API container ([ADR-007](docs/decisions/ADR-007.md)).
+
+**Loading the passages.** In the lab, press "Load sample passages". The API embeds 2 passages per request with Ollama (`embeddinggemma:300m-qat-q4_0`, document instruction `title: none | text:`) and stores them. On the development computer (CPU only, Compose), each request took 2 to 11 seconds and loading all 100 passages took about 5 minutes; you can cancel and continue later. Speed depends on your computer.
+
 ## Run with Docker Compose
 ```bash
 docker compose up --build
 ```
 Open `http://127.0.0.1:8080`. Stop with `docker compose down`. Only the web container is published, and only on `127.0.0.1`; the API is reachable through the web container at `/api`.
 
-To use LAB-003 in Compose, start the optional `ai` profile, which adds an `ollama` service (image `ollama/ollama:0.40.19`, models kept in the `ollama-models` volume, no port published), then download the model once:
+To use LAB-003 or LAB-004 in Compose, start the optional `ai` profile, which adds an `ollama` service (image `ollama/ollama:0.40.19`, models kept in the `ollama-models` volume, no port published) and a `postgres` service for LAB-004 (see above), then download the model once:
 ```bash
 docker compose --profile ai up --build
 docker compose exec ollama ollama pull embeddinggemma:300m-qat-q4_0
 ```
-Stop with `docker compose --profile ai down`. The Ollama image is much larger than the model (several GB). Without the profile, `docker compose up --build` works as before and LAB-003 reports that Ollama is not reachable.
+Stop with `docker compose --profile ai down`. The Ollama image is much larger than the model (several GB). Without the profile, `docker compose up --build` works as before; LAB-003 reports that Ollama is not reachable and LAB-004 that its database is not reachable.
 
 Sample texts in `datasets/` are bundled into the frontend at build time ([ADR-005](docs/decisions/ADR-005.md)). Compose passes the folder to the frontend build as a named additional context, so `datasets/` stays the only copy.
 
@@ -87,6 +121,11 @@ AI_LAB_OLLAMA_URL=http://127.0.0.1:11434 dotnet test src/backend/AiEngineeringLa
 ```
 (PowerShell: `$env:AI_LAB_OLLAMA_URL='http://127.0.0.1:11434'; dotnet test src/backend/AiEngineeringLab.slnx --filter Category=Ollama`.)
 
+The LAB-004 backend tests never need PostgreSQL or Ollama: the database address points to a closed port and Ollama is a test double. One opt-in test runs the whole slice against a real PostgreSQL with pgvector (it creates and drops its own temporary database, so lab data is not touched; Ollama is still a test double with invented vectors). It is skipped unless `AI_LAB_POSTGRES_URL` is set, and never runs in CI:
+```bash
+AI_LAB_POSTGRES_URL='Host=127.0.0.1;Port=55432;Database=ai_lab;Username=ai_lab;Password=ai_lab_local' dotnet test src/backend/AiEngineeringLab.slnx --filter Category=Postgres
+```
+
 Compose file validation: `docker compose config --quiet` (and `docker compose --profile ai config --quiet`).
 
 The same checks run in GitHub Actions (`.github/workflows/ci.yml`).
@@ -99,11 +138,12 @@ src/backend/AiEngineeringLab.Api      ASP.NET Core Minimal API, one folder per f
 src/backend/AiEngineeringLab.Api/Http Request reading and error responses shared by the labs
 src/backend/AiEngineeringLab.Tests    xUnit tests, mirroring the API feature folders
 src/frontend/src/app                  Application shell: routes, navigation, language selector, API status
-src/frontend/src/features             One folder per page or lab (home, chunking, tokenization, vectorization, text-embeddings)
+src/frontend/src/features             One folder per page or lab (home, chunking, tokenization, vectorization, text-embeddings, vector-database)
 src/frontend/src/lib                  Small shared helpers, such as sending lab requests and reading API errors
 src/frontend/src/components/lab-layout Shared lab layout with the mandatory educational sections
 src/frontend/src/i18n                 i18next setup and en-US / pt-BR translation files (common + one namespace per lab)
 datasets/                             Sample texts; the single source of truth for lab samples
+datasets/vector-database              LAB-004 corpus preparation script; generated corpora stay local (ignored by Git)
 ```
 
 ## Learning path

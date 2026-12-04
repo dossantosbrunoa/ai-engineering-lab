@@ -6,6 +6,13 @@ Each section summarizes the state a release delivered, not every intermediate st
 
 ## Unreleased
 
+- LAB-004 Vector Database, initial feasibility version with 100 passages (implemented 2026-12-03; awaiting the maintainer's evaluation, not released). Specification approved on 2026-12-03 after a `/plan-lab` critical review; [ADR-007](docs/decisions/ADR-007.md) (backend-read corpus, read-only mount) and [ADR-008](docs/decisions/ADR-008.md) (PostgreSQL + pgvector, EF Core migrations applied by an explicit action, fixed local credentials).
+  - `POST /api/labs/vector-database/{status,setup,seed,search}`: a locally generated Wikipedia corpus (ignored by Git until the licensing review) is embedded by Ollama with the document instruction and stored in PostgreSQL with pgvector, and the HNSW and IVFFlat indexes are built when the seed completes; a text typed by the learner is embedded with the query instruction (never stored) and searched with exact search, HNSW and IVFFlat, compared with recall, median time, index size and build time, and the executed plan is checked.
+  - Refinement (2026-12-03, maintainer's feedback): search by a typed text instead of a stored reference record; adding texts, the record list and the record detail were removed (`records/list`, `records/get`, `records/add`, `PAGE_OUT_OF_RANGE`, `RECORD_NOT_FOUND`); results show only the article title as a link, with the excerpt, distance, language, exact position and ID in a tooltip table; the search effort minimum is K instead of K + 1.
+  - Refinement (2026-12-04, maintainer's feedback): no build or rebuild buttons; the indexes are built automatically with fixed settings (IVFFlat: 4 lists) when the seed completes, and `indexes/build` and `LISTS_OUT_OF_RANGE` were removed; results are one table per method (position, article, cosine distance and, for HNSW and IVFFlat, the position in the exact search); the search settings and the results are side by side, with a placeholder before the first search; the index information moved below the search.
+  - The `ai` Compose profile gains a `postgres` service (`pgvector/pgvector:0.8.7-pg18`, `127.0.0.1:55432`). `LabProblems` gains `Conflict`.
+  - The corpus script gains deterministic text-quality filters, retries and manifest metadata.
+
 ## v0.4.0 — 2026-12-03
 
 LAB-003 Text Embeddings ([release notes](docs/releases/v0.4.0.md)).

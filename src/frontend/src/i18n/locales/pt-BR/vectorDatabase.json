@@ -1,0 +1,226 @@
+{
+  "title": "LAB-004 — Vector Database",
+  "subtitle": "Como armazenar e buscar muitos vetores com eficiência?",
+  "about": {
+    "introduction": {
+      "p1": "Uma aplicação que trabalha com muitos textos pode precisar armazenar milhares de embeddings. Um embedding é um vetor: uma lista de números que representa aspectos do significado de um texto, e dois vetores podem ser comparados pelo ângulo entre eles. Para encontrar os textos armazenados mais próximos de um texto, o jeito mais simples é comparar o vetor dele com cada vetor armazenado, mas esse trabalho cresce com o tamanho da coleção. O objetivo deste lab é armazenar embeddings em um banco de dados e comparar três entre várias formas de encontrar os mais próximos.",
+      "p2": "Um banco de dados vetorial armazena vetores junto com os textos originais e consegue encontrar os vetores mais próximos de um vetor, chamados de vizinhos mais próximos. Este lab usa o PostgreSQL, um banco de dados gratuito, com o pgvector, uma extensão que acrescenta armazenamento e busca de vetores. Você digita uma palavra ou uma frase, o lab a transforma em embedding com o mesmo modelo dos trechos armazenados e procura os K trechos armazenados mais próximos dela. Seu texto é usado apenas na busca e não é armazenado. A proximidade é medida pela distância de cosseno, que é 1 menos a similaridade de cosseno: vetores que apontam na mesma direção têm distância 0, e valores menores indicam vetores mais próximos.",
+      "p3": "Para não comparar o seu texto com todos os vetores armazenados, um banco de dados pode construir um índice: uma estrutura extra, preparada com antecedência, que indica à busca onde procurar, como o índice no final de um livro. Índices de vetores costumam ser aproximados: em coleções grandes podem ser mais rápidos, mas podem deixar de encontrar alguns dos vizinhos mais próximos de verdade. A fração dos vizinhos mais próximos de verdade que uma busca encontra se chama recall; 1 significa que ela encontrou todos. Mesmo quando existe um índice, o banco decide como executar cada busca e pode verificar todos os vetores em vez de usá-lo; por isso o lab mostra o método realmente usado. Neste lab, os dois índices são construídos automaticamente, com configurações fixas, assim que todos os trechos de exemplo são carregados. As três formas comparadas aqui são:",
+      "exact": "compara o vetor do seu texto com todos os vetores armazenados, sem índice. Sempre encontra os vizinhos mais próximos de verdade, por isso é a referência para o recall, mas o trabalho cresce com a quantidade de vetores.",
+      "hnsw": "constrói um índice em camadas. Todos os vetores ficam na camada de baixo, cada um ligado a alguns vizinhos próximos. Na construção do índice, cada vetor também é sorteado para entrar nas camadas de cima, com uma chance que diminui a cada camada; por isso as camadas de cima têm poucos vetores, e suas ligações dão saltos longos. A busca começa em um ponto de entrada na camada do topo, vai para o vetor ligado mais próximo do seu texto até nenhum vetor ligado estar mais próximo, desce uma camada a partir dali e repete até a camada de baixo. Construí-lo leva tempo e ocupa espaço. O <b>esforço de busca</b> é quantos candidatos a busca mantém na camada de baixo enquanto segue as ligações: mais esforço costuma aumentar o recall e levar mais tempo.",
+      "ivfflat": "constrói um índice que divide os vetores em grupos chamados listas. As listas vêm de um método de agrupamento chamado k-means: cada lista tem um centro, e cada vetor fica na lista do centro mais próximo. A busca compara o vetor do seu texto com os centros e verifica apenas as listas dos centros mais próximos. Costuma ser mais rápido de construir que o HNSW, mas pode deixar de encontrar vizinhos que estão em listas não consultadas. O número de listas é escolhido na construção do índice, que deve acontecer depois de carregar os dados, para que as listas reflitam os dados. Este lab usa 4 listas, mais do que o comum para tão poucos trechos, para que o efeito da próxima configuração possa ser visto. A configuração <b>listas consultadas</b> controla quantas listas cada busca visita, de 1 a 4: mais listas costumam aumentar o recall e levar mais tempo."
+    },
+    "usage": "Imagine uma aplicação que responde perguntas sobre longos manuais de produtos. Cada trecho dos manuais, extraído de arquivos PDF ou Word e dividido em fragmentos como os do LAB-001, é transformado em embedding e armazenado em um banco de dados vetorial junto com seu texto e sua origem. Depois, a aplicação transforma o que uma pessoa digita em embedding e procura os trechos mais próximos dele. Neste lab, os trechos armazenados são 100 pequenos excertos de artigos da Wikipedia em inglês e português, preparados com antecedência; cada resultado mostra o título do seu artigo como link. Os trechos e o seu texto são transformados em embeddings pelo EmbeddingGemma, um modelo que roda no seu computador por meio do Ollama. Esse modelo espera uma breve instrução antes de cada texto, indicando para que o embedding será usado: os trechos armazenados recebem a instrução para documentos, “title: none | text:”, e o seu texto recebe a instrução para buscas, “task: search result | query:”. Saber se os trechos encontrados respondem de fato ao que uma pessoa precisa, e como medir isso, é o assunto do próximo lab, Busca Semântica; aqui, os trechos mais próximos são simplesmente aqueles cujos vetores estão mais próximos.",
+    "conclusion": "Nenhum método é o melhor em todos os casos. A busca exata é simples e sempre encontra os vizinhos mais próximos de verdade; os índices podem deixar buscas em coleções grandes mais rápidas, ao custo de tempo de construção, espaço e possíveis vizinhos perdidos. Digite um texto, compare os três métodos com o mesmo K e altere o esforço de busca e as listas consultadas para ver como o recall e o tempo de busca mudam. Esta primeira versão tem apenas 100 trechos: com tão poucos vetores, verificar todos já é rápido, então os índices podem não mostrar vantagem, e o banco pode preferir não usá-los. Os tempos de busca são medidos no seu computador e variam de uma execução para outra. O lab faz escolhas simplificadas para fins didáticos: uma coleção pequena, um texto curto como busca e cada vetor armazenado duas vezes, uma para cada tipo de índice, para que os dois índices possam ser comparados separadamente. Os resultados descrevem esta coleção, este modelo e este computador; não mostram que um método é sempre melhor, e vetores próximos não são necessariamente relevantes para o que você procurava."
+  },
+  "figures": {
+    "fixedExample": "Exemplo fixo, não é um resultado do seu texto.",
+    "simplification": "Para simplificar o desenho, cada palavra é um ponto num plano de 2 dimensões, em vez de um vetor de 768 números, e as posições foram inventadas: quanto mais perto dois pontos estão, mais próximos são seus vetores. O texto da busca é “{{query}}”, e a busca procura K = {{k}} vizinhos.",
+    "words": {
+      "puppy": "filhote",
+      "apple": "maçã",
+      "banana": "banana",
+      "orange": "laranja",
+      "hamster": "hamster",
+      "cat": "gato",
+      "dog": "cachorro",
+      "wolf": "lobo",
+      "fox": "raposa",
+      "bicycle": "bicicleta",
+      "car": "carro",
+      "bus": "ônibus"
+    },
+    "exact": {
+      "caption": "Busca exata: uma linha liga o texto da busca a cada palavra com que ele é comparado, e o círculo tracejado contém os {{k}} vizinhos mais próximos.",
+      "compare": "A busca compara “{{query}}” com todas as {{total}} palavras, uma a uma: {{comparisons}} comparações. Com mais vetores armazenados, são outras tantas comparações a mais.",
+      "keep": "Ela fica com as {{k}} mais próximas, dentro do círculo: {{found}}. Esses são os vizinhos mais próximos de verdade."
+    },
+    "hnsw": {
+      "caption": "HNSW: as mesmas palavras em três camadas, do topo para baixo. Em cada camada, as linhas cinzas são as ligações entre vizinhos, os pontos claros são palavras que não estão naquela camada, as setas azuis são os passos da busca e o anel marca onde ela começa.",
+      "layerTop": "Camada {{layer}} (topo)",
+      "layerMiddle": "Camada {{layer}}",
+      "layerBottom": "Camada {{layer}} (todas as palavras)",
+      "stepTop": "Camada {{layer}}, o topo: a busca começa no ponto de entrada, {{start}}, e segue as ligações enquanto elas levam para mais perto de “{{query}}”: {{path}}. Nenhuma palavra ligada está mais perto, então ela desce uma camada a partir dali.",
+      "stepMiddle": "Camada {{layer}}: ela começa em {{start}} e continua do mesmo jeito: {{path}}. Depois desce de novo.",
+      "stepBottom": "Camada {{layer}}, a de baixo, onde estão todas as palavras: ela começa em {{start}} e visita {{path}}, guardando as {{effort}} palavras mais próximas que encontrou (esforço de busca = {{effort}}).",
+      "result": "Resultado: {{found}}, os mesmos vizinhos da busca exata, com {{comparisons}} comparações em vez de {{total}}."
+    },
+    "ivfflat": {
+      "caption": "IVFFlat: as mesmas palavras divididas em {{total}} listas. Cada elipse contorna uma lista e ◆ marca seu centro; a elipse é só um desenho, a lista de cada palavra é a do centro mais próximo. Linhas tracejadas ligam o texto da busca aos centros, as listas verificadas estão preenchidas, os anéis marcam os vizinhos encontrados e × um vizinho que ficou de fora.",
+      "runTitle": "Listas consultadas = {{probes}}",
+      "lists": "Na construção do índice, o k-means dividiu as palavras em {{total}} listas e encontrou o centro de cada uma; cada palavra fica na lista do centro mais próximo.",
+      "runMissed": "Listas consultadas = {{probes}}: a busca compara “{{query}}” com os {{centers}} centros e verifica apenas a lista {{lists}}, cujo centro é o mais próximo. Ela encontra {{found}} e deixa de fora {{missed}}, que está em uma lista não verificada. Recall: {{recall}}. Comparações: {{comparisons}}, contando os centros.",
+      "runAll": "Listas consultadas = {{probes}}: a busca verifica as listas {{lists}}, as dos centros mais próximos. Ela encontra {{found}}. Recall: {{recall}}. Comparações: {{comparisons}}, contando os centros."
+    }
+  },
+  "labels": {
+    "sections": {
+      "collection": "Coleção",
+      "indexes": "Índices",
+      "search": "Busca"
+    },
+    "methods": {
+      "exact": "Busca exata",
+      "hnsw": "HNSW",
+      "ivfflat": "IVFFlat",
+      "all": "Comparar todos"
+    },
+    "searchEffort": "Esforço de busca",
+    "listsSearched": "Listas consultadas",
+    "k": "Vizinhos (K)",
+    "method": "Método"
+  },
+  "dependencies": {
+    "checking": "Verificando o banco de dados e os trechos de exemplo…",
+    "databaseUnavailable": "O banco de dados do lab não está acessível. Inicie o PostgreSQL como descrito no README (seção “PostgreSQL for LAB-004”) e verifique novamente.",
+    "corpusMissing": "Os trechos de exemplo não foram encontrados neste computador. Prepare-os como descrito no README (seção “Corpus for LAB-004”) e verifique novamente.",
+    "corpusInvalid": "Os trechos de exemplo deste computador não correspondem ao seu manifesto ({{reason}}). Prepare-os de novo como descrito no README e verifique novamente.",
+    "recheck": "Verificar novamente"
+  },
+  "collection": {
+    "prepareHelp": "O banco de dados está acessível, mas ainda não tem as tabelas do lab. Prepará-lo cria as tabelas; nenhum texto é carregado.",
+    "prepare": "Preparar banco de dados",
+    "preparing": "Preparando…",
+    "progress": "{{committed}} de {{target}} trechos de exemplo carregados.",
+    "seed": "Carregar trechos de exemplo",
+    "seedResume": "Continuar carregando",
+    "seeding": "Carregando trechos de exemplo: {{committed}} de {{target}}…",
+    "cancel": "Cancelar",
+    "cancelling": "Parando depois do grupo de trechos atual…",
+    "seedComplete": "Todos os {{target}} trechos de exemplo estão carregados.",
+    "indexesPending": "Todos os {{target}} trechos de exemplo estão carregados, mas os índices ainda não foram construídos. Continue carregando para construí-los.",
+    "seedHelp": "Cada grupo de trechos é transformado em embeddings no seu computador; isso pode levar vários minutos. Você pode cancelar e continuar depois: os trechos já carregados são mantidos. Quando os últimos trechos são carregados, o lab constrói os índices HNSW e IVFFlat."
+  },
+  "attribution": {
+    "languages": {
+      "en": "inglês",
+      "pt": "português"
+    }
+  },
+  "indexes": {
+    "help": "O lab constrói os dois índices quando todos os trechos de exemplo estão carregados, com configurações fixas. O tamanho e o tempo de construção abaixo foram medidos neste computador durante essa construção.",
+    "notBuilt": "Ainda não construído: ele é construído quando todos os trechos de exemplo estão carregados.",
+    "ready": "Pronto.",
+    "settingsHnsw": "Configurações: m = {{m}}, ef_construction = {{efConstruction}}.",
+    "settingsIvfflat": "Número de listas: {{lists}}.",
+    "builtWith": "Construído com {{count}} registros."
+  },
+  "search": {
+    "text": "Seu texto",
+    "textHelp": "Uma palavra ou uma frase, em qualquer idioma. Ela é transformada em vetor para a busca e não é armazenada.",
+    "length": "{{length}} de {{max}} caracteres",
+    "run": "Buscar",
+    "running": "Buscando…",
+    "ivfflatChecksAll": "Com estas configurações, o IVFFlat verifica todos os vetores.",
+    "maxProbes": "No máximo {{max}}, o número de listas do índice IVFFlat.",
+    "empty": "Digite um texto e pressione Buscar para ver os trechos armazenados mais próximos dele.",
+    "textHelpButton": "Ajuda sobre Seu texto"
+  },
+  "results": {
+    "profile": "Instrução adicionada antes do seu texto:",
+    "attribution": "Os resultados são trechos de artigos da Wikipedia: cada título leva ao seu artigo, e os trechos têm espaços normalizados.",
+    "searchedText": "Texto buscado:",
+    "tabsLabel": "Resultados por método",
+    "hint": "Aponte para um título, ou chegue até ele pelo teclado, para ver o trecho, o idioma e o ID do registro.",
+    "announce": "Busca concluída.",
+    "methodUsed": {
+      "hnswIndex": "Usou o índice HNSW",
+      "ivfflatIndex": "Usou o índice IVFFlat",
+      "sequentialScan": "Verificou todos os vetores",
+      "other": "Usou outro plano"
+    },
+    "planMismatch": "O banco não usou o índice pedido; este resultado não entra na comparação.",
+    "tie": "Alguns vizinhos estão empatados na distância; o recall pode contar um empate como perda.",
+    "missed": "Vizinhos exatos não encontrados:",
+    "noneMissed": "Nenhum vizinho exato ficou de fora.",
+    "fewer": "Retornou {{count}} de {{k}} vizinhos.",
+    "columns": {
+      "rank": "Posição",
+      "rankShort": "Pos.",
+      "article": "Artigo"
+    },
+    "tableCaption": "Trechos encontrados por {{method}}",
+    "missedCaption": "Vizinhos exatos que {{method}} não encontrou",
+    "metrics": {
+      "distance": {
+        "label": "Distância de cosseno",
+        "help": "Quão diferentes são as direções dos dois vetores. 0 significa a mesma direção; valores menores indicam vetores mais próximos.",
+        "short": "Distância"
+      },
+      "exactRank": {
+        "label": "Na busca exata",
+        "help": "A posição em que a busca exata colocou este trecho. Um traço indica que ele não está entre os K trechos encontrados pela busca exata.",
+        "short": "Na exata"
+      },
+      "recall": {
+        "label": "Recall",
+        "help": "A fração dos vizinhos da busca exata que este método também encontrou. 1 significa que encontrou todos. Não mede se os textos são relevantes."
+      },
+      "searchTime": {
+        "label": "Tempo de busca",
+        "help": "O valor do meio de 5 execuções da busca no banco neste computador, em milissegundos. Não inclui a criação de embeddings. Diferenças pequenas podem ser ruído."
+      },
+      "indexSize": {
+        "label": "Tamanho do índice",
+        "help": "O espaço que o índice ocupa no banco de dados."
+      },
+      "buildTime": {
+        "label": "Tempo de construção",
+        "help": "Quanto tempo o banco levou para construir o índice neste computador."
+      },
+      "explain": "O que é {{label}}?"
+    },
+    "units": {
+      "ms": "{{value}} ms",
+      "kb": "{{value}} KB"
+    },
+    "details": {
+      "excerpt": "Trecho",
+      "language": "Idioma",
+      "notInExact": "Fora dos vizinhos exatos",
+      "id": "ID do registro",
+      "untitled": "Trecho sem título"
+    }
+  },
+  "errors": {
+    "invalidRequest": "Não foi possível ler a solicitação. Recarregue a página e tente novamente.",
+    "textRequired": "Escreva uma palavra ou uma frase para buscar.",
+    "textTooLong": "O texto tem {{actual}} caracteres; o limite é {{maxLength}}.",
+    "invalidText": "O texto contém um caractere inválido. Remova-o e tente novamente.",
+    "kOutOfRange": "Escolha 5, 10 ou 20 vizinhos.",
+    "searchEffortOutOfRange": "O esforço de busca deve estar entre {{min}} e {{max}}.",
+    "probesOutOfRange": "As listas consultadas devem estar entre {{min}} e {{max}}.",
+    "invalidMethod": "Escolha um dos métodos oferecidos.",
+    "invalidTargetSize": "Esta quantidade de trechos de exemplo não é oferecida.",
+    "databaseNotPrepared": "O banco de dados ainda não foi preparado. Pressione “Preparar banco de dados”.",
+    "corpusMissing": "Os trechos de exemplo não foram encontrados neste computador. Veja o README.",
+    "corpusInvalid": "Os trechos de exemplo não correspondem ao seu manifesto ({{reason}}). Veja o README.",
+    "corpusMismatch": "Os trechos de exemplo armazenados vêm de outra versão do corpus. Reinicie o banco do lab como descrito no README.",
+    "embeddingModelChanged": "O modelo de embeddings mudou (armazenado {{storedDigest}}, agora {{currentDigest}}). Vetores de modelos diferentes não podem ser misturados; reinicie o banco do lab como descrito no README.",
+    "indexNotReady": "O índice {{method}} ainda não foi construído. Carregue todos os trechos de exemplo para construí-lo.",
+    "notEnoughRecords": "Isto precisa de pelo menos {{required}} registros; há {{available}}.",
+    "operationBusy": "Outra operação ainda está em andamento. Aguarde o fim dela.",
+    "databaseUnavailable": "O banco de dados do lab não está acessível. Veja o README.",
+    "databaseTimeout": "O banco de dados não respondeu a tempo. Tente novamente.",
+    "serviceUnavailable": "O Ollama não está acessível. Inicie-o como descrito no README.",
+    "modelNotAvailable": "O modelo {{model}} não está disponível no Ollama. Baixe-o como descrito no README.",
+    "timeout": "O Ollama não respondeu a tempo. Tente novamente; a primeira solicitação depois que o Ollama inicia é mais lenta.",
+    "invalidResponse": "O Ollama retornou uma resposta inesperada.",
+    "embeddingFailed": "O Ollama não conseguiu criar os embeddings.",
+    "failed": "A operação falhou. Tente novamente.",
+    "networkError": "A API não está acessível. Ela está em execução?",
+    "unknownError": "Aconteceu algo inesperado (status {{status}})."
+  },
+  "underTheHood": {
+    "intro": "Estes arquivos do backend implementam o lab. A busca roda no PostgreSQL com o pgvector; a API aplica as configurações, verifica o plano e mede o tempo.",
+    "files": {
+      "migration": "Cria a extensão vector, a tabela com duas colunas de vetores e suas restrições.",
+      "collection": "Preparação do banco, status, o carregamento em lotes (ON CONFLICT DO NOTHING) e o embedding do texto da busca, que não é armazenado.",
+      "corpus": "Lê e valida o corpus local e seu manifesto.",
+      "ollama": "Envia os textos ao Ollama com a instrução de documento ou a instrução de busca e lê o digest do modelo.",
+      "indexes": "Os comandos CREATE INDEX do HNSW (m = 16, ef_construction = 64) e do IVFFlat (lists = 4), executados quando os trechos de exemplo terminam de carregar.",
+      "search": "A consulta de busca, as configurações do planejador (enable_seqscan, enable_indexscan, hnsw.ef_search, ivfflat.probes), o EXPLAIN e as execuções cronometradas.",
+      "metrics": "Recall, a regra de empate (K + 1 vizinhos exatos) e a mediana; a leitura do plano."
+    }
+  }
+}
