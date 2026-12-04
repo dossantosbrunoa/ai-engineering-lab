@@ -6,6 +6,21 @@ Each section summarizes the state a release delivered, not every intermediate st
 
 ## Unreleased
 
+## v0.5.0 — 2026-12-07
+
+LAB-004 Vector Database ([release notes](docs/releases/v0.5.0.md)).
+
+- LAB-004 Vector Database. The specification was approved on 2026-12-03 after a `/plan-lab` critical review, with [ADR-007](docs/decisions/ADR-007.md) (a corpus read by the backend from a read-only mount), [ADR-008](docs/decisions/ADR-008.md) (PostgreSQL with pgvector, EF Core migrations applied by an explicit action, fixed local credentials) and, during refinement, [ADR-009](docs/decisions/ADR-009.md) (loading in the background). The lab was implemented on 2026-12-03, refined in several rounds up to 2026-12-07, including the findings of two independent reviews, and accepted by the maintainer on 2026-12-07:
+  - `POST /api/labs/vector-database/{status,setup,seed/start,seed/progress,seed/cancel,search}`. A locally generated corpus of 10,000 Wikipedia passages (English and Portuguese; never committed, ignored by Git) is validated against its manifest, embedded by Ollama (`embeddinggemma:300m-qat-q4_0`) with the document instruction in batches of 32, in the background, and stored in PostgreSQL with pgvector; the learner loads the first 100 or all 10,000, can cancel and continue, and the HNSW (`m` 16, `ef_construction` 64) and IVFFlat (4 or 10 lists) indexes are built when the loading ends. A text typed by the learner is embedded with the query instruction, never stored, and searched with exact search, HNSW and IVFFlat; each method returns its neighbors with cosine distance, recall against exact search, median time of 5 runs and the method the database actually used (read from the plan). Stable error codes, including `CORPUS_MISSING`, `CORPUS_INVALID` (with a translated reason), `CORPUS_MISMATCH`, `EMBEDDING_MODEL_CHANGED`, `DATABASE_NOT_PREPARED`, `OPERATION_BUSY` and `INDEX_NOT_READY`.
+  - Lab page: an About text with three fixed example figures (exact search, HNSW layers, IVFFlat lists) whose values are checked by backend tests; the collection with its loading progress; the search form beside one result table per method, in tabs for Compare all; the article title of each result as a link to its Wikipedia article, with one attribution and modification sentence; when the corpus is missing, the steps that generate it.
+  - `datasets/vector-database/prepare_corpus.mjs` generates the fixed corpus from a pinned Hugging Face revision, with deterministic quality filters, and records its provenance in `manifest.json`. The `ai` Compose profile gains a `postgres` service (`pgvector/pgvector:0.8.7-pg18`, `127.0.0.1:55432`) and mounts the corpus folder read-only into the API. The frontend image copies only the sample folders it imports.
+  - Tests for the API, the corpus reader, the Ollama client (test double), the search metrics, the figures and the page in both languages; three opt-in tests run the slice against a real PostgreSQL when `AI_LAB_POSTGRES_URL` is set.
+  - Shared: `LabProblems` gains `Conflict`; the Vitest time limit per test is 30 s.
+- [EXP-005](docs/experiments/EXP-005-vector-database.md) was executed on 2026-12-07 with the LAB-004 API, the real model and 100 and 10,000 passages.
+- Corpus distribution (maintainer decision, 2026-12-07): only the script and its configuration are distributed; each learner generates the corpus locally, and nothing from it is published.
+- LAB-003: the test of a run cancelled by the learner now cancels only after the request reaches the Ollama test double, instead of after a fixed 200 ms, which could fail on a slow start of the test server. The LAB-003 code is unchanged.
+- Frontend lock file: `minimatch` 11.0.9 → 11.0.11 (`npm audit fix`, low-severity advisory [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w) in a development dependency of the `shadcn` CLI).
+
 ## v0.4.0 — 2026-12-03
 
 LAB-003 Text Embeddings ([release notes](docs/releases/v0.4.0.md)).

@@ -347,10 +347,12 @@ public sealed class TextEmbeddingsEndpointTests(WebApplicationFactory<Program> f
     [Fact]
     public async Task Run_CancelledByTheLearner_CancelsTheOllamaRequestWithoutATimeout()
     {
+        var ollamaRequestStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var ollamaRequestCancelled = new TaskCompletionSource();
         var handler = new FakeOllamaHandler(async (_, cancellationToken) =>
         {
             using var registration = cancellationToken.Register(() => ollamaRequestCancelled.TrySetResult());
+            ollamaRequestStarted.TrySetResult();
             await Task.Delay(Timeout.Infinite, cancellationToken);
             throw new InvalidOperationException("unreachable");
         });
@@ -365,10 +367,14 @@ public sealed class TextEmbeddingsEndpointTests(WebApplicationFactory<Program> f
                 services.PostConfigure<TextEmbeddingsOptions>(options => options.Timeout = TimeSpan.FromMinutes(5));
             });
         }).CreateClient();
-        using var learner = new CancellationTokenSource(TimeSpan.FromMilliseconds(200));
+        using var learner = new CancellationTokenSource();
 
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(
-            () => client.PostAsJsonAsync(RunUrl, new { textA = "A", textB = "B" }, learner.Token));
+        // The learner cancels only once the request has reached Ollama, so a slow start of the test server cannot
+        // make the cancellation happen before there is an Ollama request to cancel.
+        var request = client.PostAsJsonAsync(RunUrl, new { textA = "A", textB = "B" }, learner.Token);
+        await ollamaRequestStarted.Task.WaitAsync(TimeSpan.FromSeconds(30));
+        await learner.CancelAsync();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => request);
 
         await ollamaRequestCancelled.Task.WaitAsync(TimeSpan.FromSeconds(10));
         // The endpoint ends quietly: an information entry, no error and no timeout.

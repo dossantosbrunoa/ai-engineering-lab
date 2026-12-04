@@ -1,0 +1,687 @@
+{
+  "experiment": "EXP-005",
+  "checkedAt": "2026-12-07T21:55:52.420Z",
+  "runFolder": "docs/experiments/EXP-005/size-10000/run-1",
+  "k": 10,
+  "storedRecords": 10000,
+  "dimensions": [
+    768
+  ],
+  "h1Checksum": {
+    "before": {
+      "md5OfAllVectors": "cf416f5ff0332f504df40d80463f081a",
+      "records": 10000,
+      "columnsEqual": true
+    },
+    "restartedAt": "2026-12-07T21:55:59.416Z",
+    "after": {
+      "md5OfAllVectors": "cf416f5ff0332f504df40d80463f081a",
+      "records": 10000,
+      "columnsEqual": true
+    }
+  },
+  "h1Fidelity": [
+    {
+      "id": 1,
+      "sourceId": "en:12:8cd75adcae8a11a2",
+      "textSha256": "8cd75adcae8a11a2dd1a1cbab3f3147bbd52afe8220cfed871a4d6645f1280a6",
+      "textSha256Matches": true,
+      "maxAbsoluteDifference": 0,
+      "cosineDistanceStoredToFresh": 0
+    },
+    {
+      "id": 2501,
+      "sourceId": "en:3459:d5da449a4895a55c",
+      "textSha256": "d5da449a4895a55cdc5587c4a9939e6a0ad1561d9add88b0cc61ae411fc78a42",
+      "textSha256Matches": true,
+      "maxAbsoluteDifference": 0,
+      "cosineDistanceStoredToFresh": 0
+    },
+    {
+      "id": 5001,
+      "sourceId": "en:4047693:1477332d29d6db89",
+      "textSha256": "1477332d29d6db8989446811a30aff88bca08914ade242f4684bbbe23ccc6abb",
+      "textSha256Matches": true,
+      "maxAbsoluteDifference": 0,
+      "cosineDistanceStoredToFresh": -2.220446049250313e-16
+    },
+    {
+      "id": 7501,
+      "sourceId": "en:4062411:5b8a25d1fd2c8123",
+      "textSha256": "5b8a25d1fd2c81231f64edd8d4038991a34f57ffc71772b26397c713cafc9cbc",
+      "textSha256Matches": true,
+      "maxAbsoluteDifference": 0,
+      "cosineDistanceStoredToFresh": 0
+    },
+    {
+      "id": 10000,
+      "sourceId": "pt:17686:53428d624cb0af0a",
+      "textSha256": "53428d624cb0af0acb00a1628d5e4e62e5d48a028af2766705b603f6d6ae0f34",
+      "textSha256Matches": true,
+      "maxAbsoluteDifference": 0,
+      "cosineDistanceStoredToFresh": -2.220446049250313e-16
+    }
+  ],
+  "h2": [
+    {
+      "query": "en-01",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 1.0031760744322327e-7,
+      "gapBetweenKthAndNext": 0.002534395677648238,
+      "independentIds": [
+        4,
+        2561,
+        122,
+        4535,
+        4209,
+        2505,
+        4215,
+        200,
+        260,
+        9990
+      ],
+      "apiIds": [
+        4,
+        2561,
+        122,
+        4535,
+        4209,
+        2505,
+        4215,
+        200,
+        260,
+        9990
+      ]
+    },
+    {
+      "query": "en-02",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 7.247228628326496e-8,
+      "gapBetweenKthAndNext": 0.008594428721521608,
+      "independentIds": [
+        6346,
+        8141,
+        4601,
+        9960,
+        4140,
+        5162,
+        1356,
+        220,
+        1976,
+        1508
+      ],
+      "apiIds": [
+        6346,
+        8141,
+        4601,
+        9960,
+        4140,
+        5162,
+        1356,
+        220,
+        1976,
+        1508
+      ]
+    },
+    {
+      "query": "en-03",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 6.897914761605506e-8,
+      "gapBetweenKthAndNext": 0.002443816456991099,
+      "independentIds": [
+        581,
+        9670,
+        5728,
+        7020,
+        6476,
+        4468,
+        6712,
+        819,
+        6472,
+        1862
+      ],
+      "apiIds": [
+        581,
+        9670,
+        5728,
+        7020,
+        6476,
+        4468,
+        6712,
+        819,
+        6472,
+        1862
+      ]
+    },
+    {
+      "query": "en-04",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 6.109522876496243e-8,
+      "gapBetweenKthAndNext": 0.023181550469946077,
+      "independentIds": [
+        1659,
+        1168,
+        8531,
+        1370,
+        1035,
+        1454,
+        9490,
+        8850,
+        1729,
+        8333
+      ],
+      "apiIds": [
+        1659,
+        1168,
+        8531,
+        1370,
+        1035,
+        1454,
+        9490,
+        8850,
+        1729,
+        8333
+      ]
+    },
+    {
+      "query": "en-05",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 7.105824684217055e-8,
+      "gapBetweenKthAndNext": 0.00035228162761358206,
+      "independentIds": [
+        1,
+        401,
+        14,
+        12,
+        3516,
+        29,
+        497,
+        5882,
+        7313,
+        1528
+      ],
+      "apiIds": [
+        1,
+        401,
+        14,
+        12,
+        3516,
+        29,
+        497,
+        5882,
+        7313,
+        1528
+      ]
+    },
+    {
+      "query": "en-06",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 7.785677291760607e-8,
+      "gapBetweenKthAndNext": 0.005121131209200214,
+      "independentIds": [
+        645,
+        2276,
+        4531,
+        8708,
+        1913,
+        2760,
+        4044,
+        5036,
+        4209,
+        7842
+      ],
+      "apiIds": [
+        645,
+        2276,
+        4531,
+        8708,
+        1913,
+        2760,
+        4044,
+        5036,
+        4209,
+        7842
+      ]
+    },
+    {
+      "query": "en-07",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 7.361332876598681e-8,
+      "gapBetweenKthAndNext": 0.0004540350657400438,
+      "independentIds": [
+        7668,
+        4007,
+        667,
+        741,
+        2911,
+        2300,
+        4005,
+        745,
+        3681,
+        9595
+      ],
+      "apiIds": [
+        7668,
+        4007,
+        667,
+        741,
+        2911,
+        2300,
+        4005,
+        745,
+        3681,
+        9595
+      ]
+    },
+    {
+      "query": "en-08",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 7.355502817940618e-8,
+      "gapBetweenKthAndNext": 0.003987135752056115,
+      "independentIds": [
+        8058,
+        8918,
+        2459,
+        7932,
+        8476,
+        8616,
+        338,
+        3765,
+        9004,
+        9832
+      ],
+      "apiIds": [
+        8058,
+        8918,
+        2459,
+        7932,
+        8476,
+        8616,
+        338,
+        3765,
+        9004,
+        9832
+      ]
+    },
+    {
+      "query": "en-09",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 5.233731781295603e-8,
+      "gapBetweenKthAndNext": 0.0041623351570665434,
+      "independentIds": [
+        271,
+        812,
+        2518,
+        4027,
+        4191,
+        1799,
+        3469,
+        4147,
+        2900,
+        57
+      ],
+      "apiIds": [
+        271,
+        812,
+        2518,
+        4027,
+        4191,
+        1799,
+        3469,
+        4147,
+        2900,
+        57
+      ]
+    },
+    {
+      "query": "en-10",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 5.171011940863224e-8,
+      "gapBetweenKthAndNext": 0.005325185572178981,
+      "independentIds": [
+        1832,
+        63,
+        1629,
+        9485,
+        1577,
+        3143,
+        9487,
+        9653,
+        1361,
+        6785
+      ],
+      "apiIds": [
+        1832,
+        63,
+        1629,
+        9485,
+        1577,
+        3143,
+        9487,
+        9653,
+        1361,
+        6785
+      ]
+    },
+    {
+      "query": "pt-01",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 8.339430435100326e-8,
+      "gapBetweenKthAndNext": 0.003840020765251362,
+      "independentIds": [
+        122,
+        4,
+        2561,
+        200,
+        260,
+        4209,
+        4535,
+        4215,
+        9990,
+        198
+      ],
+      "apiIds": [
+        122,
+        4,
+        2561,
+        200,
+        260,
+        4209,
+        4535,
+        4215,
+        9990,
+        198
+      ]
+    },
+    {
+      "query": "pt-02",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 6.939049856935497e-8,
+      "gapBetweenKthAndNext": 0.008624891531376244,
+      "independentIds": [
+        6346,
+        8141,
+        9960,
+        1508,
+        4140,
+        5162,
+        4601,
+        7134,
+        1356,
+        1976
+      ],
+      "apiIds": [
+        6346,
+        8141,
+        9960,
+        1508,
+        4140,
+        5162,
+        4601,
+        7134,
+        1356,
+        1976
+      ]
+    },
+    {
+      "query": "pt-03",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 4.989301705116134e-8,
+      "gapBetweenKthAndNext": 0.012404702274926405,
+      "independentIds": [
+        5728,
+        9670,
+        6476,
+        7020,
+        6472,
+        6712,
+        2250,
+        4468,
+        1862,
+        864
+      ],
+      "apiIds": [
+        5728,
+        9670,
+        6476,
+        7020,
+        6472,
+        6712,
+        2250,
+        4468,
+        1862,
+        864
+      ]
+    },
+    {
+      "query": "pt-04",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 5.619813536750229e-8,
+      "gapBetweenKthAndNext": 0.0010453495469433527,
+      "independentIds": [
+        1168,
+        1454,
+        1659,
+        1370,
+        9490,
+        8850,
+        1452,
+        8531,
+        98,
+        9680
+      ],
+      "apiIds": [
+        1168,
+        1454,
+        1659,
+        1370,
+        9490,
+        8850,
+        1452,
+        8531,
+        98,
+        9680
+      ]
+    },
+    {
+      "query": "pt-05",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 8.430372799850261e-8,
+      "gapBetweenKthAndNext": 0.0027026089133755926,
+      "independentIds": [
+        14,
+        12,
+        1,
+        401,
+        3516,
+        5882,
+        1528,
+        1392,
+        674,
+        4170
+      ],
+      "apiIds": [
+        14,
+        12,
+        1,
+        401,
+        3516,
+        5882,
+        1528,
+        1392,
+        674,
+        4170
+      ]
+    },
+    {
+      "query": "pt-06",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 6.79333099773416e-8,
+      "gapBetweenKthAndNext": 0.009247503801358303,
+      "independentIds": [
+        2276,
+        645,
+        8708,
+        3870,
+        4531,
+        4044,
+        5036,
+        2760,
+        200,
+        8826
+      ],
+      "apiIds": [
+        2276,
+        645,
+        8708,
+        3870,
+        4531,
+        4044,
+        5036,
+        2760,
+        200,
+        8826
+      ]
+    },
+    {
+      "query": "pt-07",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 7.546920277601288e-8,
+      "gapBetweenKthAndNext": 0.00009833406331549721,
+      "independentIds": [
+        7668,
+        7578,
+        2300,
+        7608,
+        667,
+        1004,
+        5336,
+        1912,
+        930,
+        1478
+      ],
+      "apiIds": [
+        7668,
+        7578,
+        2300,
+        7608,
+        667,
+        1004,
+        5336,
+        1912,
+        930,
+        1478
+      ]
+    },
+    {
+      "query": "pt-08",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 5.665187885472989e-8,
+      "gapBetweenKthAndNext": 0.0005847041036278755,
+      "independentIds": [
+        8058,
+        8918,
+        7932,
+        8616,
+        8476,
+        338,
+        9004,
+        8742,
+        9832,
+        7726
+      ],
+      "apiIds": [
+        8058,
+        8918,
+        7932,
+        8616,
+        8476,
+        338,
+        9004,
+        8742,
+        9832,
+        7726
+      ]
+    },
+    {
+      "query": "pt-09",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 5.962486082644602e-8,
+      "gapBetweenKthAndNext": 0.0061294875191733045,
+      "independentIds": [
+        271,
+        2518,
+        812,
+        5948,
+        2900,
+        8584,
+        8994,
+        8038,
+        4027,
+        818
+      ],
+      "apiIds": [
+        271,
+        2518,
+        812,
+        5948,
+        2900,
+        8584,
+        8994,
+        8038,
+        4027,
+        818
+      ]
+    },
+    {
+      "query": "pt-10",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 4.380870632925138e-8,
+      "gapBetweenKthAndNext": 0.008252729253304336,
+      "independentIds": [
+        1832,
+        5062,
+        8332,
+        3620,
+        4866,
+        5480,
+        6920,
+        1629,
+        6540,
+        3118
+      ],
+      "apiIds": [
+        1832,
+        5062,
+        8332,
+        3620,
+        4866,
+        5480,
+        6920,
+        1629,
+        6540,
+        3118
+      ]
+    }
+  ]
+}

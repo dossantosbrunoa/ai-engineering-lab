@@ -1,0 +1,682 @@
+{
+  "experiment": "EXP-005",
+  "checkedAt": "2026-12-07T21:58:32.780Z",
+  "database": "ai_lab_exp005",
+  "runFolder": "docs/experiments/EXP-005/size-100/run-1",
+  "k": 10,
+  "storedRecords": 100,
+  "dimensions": [
+    768
+  ],
+  "h1Checksum": {
+    "before": {
+      "md5OfAllVectors": "c48869f7ba489da2de7d11a850064d12",
+      "records": 100,
+      "columnsEqual": true
+    }
+  },
+  "h1Fidelity": [
+    {
+      "id": 1,
+      "sourceId": "en:12:8cd75adcae8a11a2",
+      "textSha256": "8cd75adcae8a11a2dd1a1cbab3f3147bbd52afe8220cfed871a4d6645f1280a6",
+      "textSha256Matches": true,
+      "maxAbsoluteDifference": 0,
+      "cosineDistanceStoredToFresh": 0
+    },
+    {
+      "id": 26,
+      "sourceId": "pt:249:6912f3b35043c9aa",
+      "textSha256": "6912f3b35043c9aa853ff335e16aaa0c5546ad76758fa07487252e0b30917890",
+      "textSha256Matches": true,
+      "maxAbsoluteDifference": 0,
+      "cosineDistanceStoredToFresh": 0
+    },
+    {
+      "id": 51,
+      "sourceId": "en:594:14494fe5abd59b40",
+      "textSha256": "14494fe5abd59b40d5a8fe9a8d9a62577a4137c6762406274150a07fbdf41189",
+      "textSha256Matches": true,
+      "maxAbsoluteDifference": 0,
+      "cosineDistanceStoredToFresh": -2.220446049250313e-16
+    },
+    {
+      "id": 76,
+      "sourceId": "pt:305:76b50b3787486ad7",
+      "textSha256": "76b50b3787486ad737ecf906e48a84037e52691971617c48f5e87f78966f1c4b",
+      "textSha256Matches": true,
+      "maxAbsoluteDifference": 0,
+      "cosineDistanceStoredToFresh": 2.220446049250313e-16
+    },
+    {
+      "id": 100,
+      "sourceId": "pt:320:9e69e3c5e7456ba8",
+      "textSha256": "9e69e3c5e7456ba8e410721e2399c15e03350ab28f3cfc5c5658db6ae8f51a0f",
+      "textSha256Matches": true,
+      "maxAbsoluteDifference": 0,
+      "cosineDistanceStoredToFresh": 0
+    }
+  ],
+  "h2": [
+    {
+      "query": "en-01",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 4.0604872242333556e-8,
+      "gapBetweenKthAndNext": 0.00493059562854814,
+      "independentIds": [
+        4,
+        69,
+        44,
+        32,
+        66,
+        59,
+        64,
+        78,
+        37,
+        38
+      ],
+      "apiIds": [
+        4,
+        69,
+        44,
+        32,
+        66,
+        59,
+        64,
+        78,
+        37,
+        38
+      ]
+    },
+    {
+      "query": "en-02",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 3.2786684034391556e-8,
+      "gapBetweenKthAndNext": 0.006394679500498102,
+      "independentIds": [
+        75,
+        3,
+        26,
+        51,
+        49,
+        95,
+        41,
+        18,
+        71,
+        79
+      ],
+      "apiIds": [
+        75,
+        3,
+        26,
+        51,
+        49,
+        95,
+        41,
+        18,
+        71,
+        79
+      ]
+    },
+    {
+      "query": "en-03",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 2.6187423229906415e-8,
+      "gapBetweenKthAndNext": 0.0026265283348440027,
+      "independentIds": [
+        20,
+        51,
+        8,
+        32,
+        28,
+        35,
+        65,
+        90,
+        11,
+        30
+      ],
+      "apiIds": [
+        20,
+        51,
+        8,
+        32,
+        28,
+        35,
+        65,
+        90,
+        11,
+        30
+      ]
+    },
+    {
+      "query": "en-04",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 2.7929385804092988e-8,
+      "gapBetweenKthAndNext": 0.004552316131047784,
+      "independentIds": [
+        98,
+        90,
+        29,
+        37,
+        100,
+        51,
+        96,
+        43,
+        54,
+        92
+      ],
+      "apiIds": [
+        98,
+        90,
+        29,
+        37,
+        100,
+        51,
+        96,
+        43,
+        54,
+        92
+      ]
+    },
+    {
+      "query": "en-05",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 7.105824684217055e-8,
+      "gapBetweenKthAndNext": 0.011376357871645593,
+      "independentIds": [
+        1,
+        14,
+        12,
+        29,
+        65,
+        77,
+        37,
+        43,
+        79,
+        27
+      ],
+      "apiIds": [
+        1,
+        14,
+        12,
+        29,
+        65,
+        77,
+        37,
+        43,
+        79,
+        27
+      ]
+    },
+    {
+      "query": "en-06",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 3.0326376854183934e-8,
+      "gapBetweenKthAndNext": 0.001184056737876471,
+      "independentIds": [
+        4,
+        44,
+        64,
+        89,
+        54,
+        32,
+        37,
+        59,
+        42,
+        46
+      ],
+      "apiIds": [
+        4,
+        44,
+        64,
+        89,
+        54,
+        32,
+        37,
+        59,
+        42,
+        46
+      ]
+    },
+    {
+      "query": "en-07",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 7.178005700936296e-8,
+      "gapBetweenKthAndNext": 0.00472200028071168,
+      "independentIds": [
+        34,
+        47,
+        93,
+        55,
+        57,
+        5,
+        49,
+        48,
+        91,
+        39
+      ],
+      "apiIds": [
+        34,
+        47,
+        93,
+        55,
+        57,
+        5,
+        49,
+        48,
+        91,
+        39
+      ]
+    },
+    {
+      "query": "en-08",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 4.57028370703938e-8,
+      "gapBetweenKthAndNext": 0.016750068867325885,
+      "independentIds": [
+        67,
+        40,
+        23,
+        65,
+        42,
+        46,
+        70,
+        75,
+        44,
+        66
+      ],
+      "apiIds": [
+        67,
+        40,
+        23,
+        65,
+        42,
+        46,
+        70,
+        75,
+        44,
+        66
+      ]
+    },
+    {
+      "query": "en-09",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 4.363801942020018e-8,
+      "gapBetweenKthAndNext": 0.004030872887254455,
+      "independentIds": [
+        57,
+        38,
+        2,
+        93,
+        71,
+        39,
+        52,
+        30,
+        26,
+        28
+      ],
+      "apiIds": [
+        57,
+        38,
+        2,
+        93,
+        71,
+        39,
+        52,
+        30,
+        26,
+        28
+      ]
+    },
+    {
+      "query": "en-10",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 4.360623861998647e-8,
+      "gapBetweenKthAndNext": 0.007324234226484094,
+      "independentIds": [
+        63,
+        51,
+        5,
+        39,
+        19,
+        87,
+        97,
+        93,
+        23,
+        85
+      ],
+      "apiIds": [
+        63,
+        51,
+        5,
+        39,
+        19,
+        87,
+        97,
+        93,
+        23,
+        85
+      ]
+    },
+    {
+      "query": "pt-01",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 4.391755925592378e-8,
+      "gapBetweenKthAndNext": 0.0018187318810163333,
+      "independentIds": [
+        4,
+        44,
+        66,
+        32,
+        69,
+        64,
+        76,
+        62,
+        78,
+        54
+      ],
+      "apiIds": [
+        4,
+        44,
+        66,
+        32,
+        69,
+        64,
+        76,
+        62,
+        78,
+        54
+      ]
+    },
+    {
+      "query": "pt-02",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 2.3236364277146038e-8,
+      "gapBetweenKthAndNext": 0.012170317260928099,
+      "independentIds": [
+        26,
+        18,
+        3,
+        75,
+        36,
+        80,
+        92,
+        34,
+        24,
+        16
+      ],
+      "apiIds": [
+        26,
+        18,
+        3,
+        75,
+        36,
+        80,
+        92,
+        34,
+        24,
+        16
+      ]
+    },
+    {
+      "query": "pt-03",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 4.7520125945332836e-8,
+      "gapBetweenKthAndNext": 0.0006290516272775548,
+      "independentIds": [
+        20,
+        28,
+        32,
+        8,
+        90,
+        30,
+        64,
+        2,
+        76,
+        94
+      ],
+      "apiIds": [
+        20,
+        28,
+        32,
+        8,
+        90,
+        30,
+        64,
+        2,
+        76,
+        94
+      ]
+    },
+    {
+      "query": "pt-04",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 3.941041759603081e-8,
+      "gapBetweenKthAndNext": 0.010606956893261188,
+      "independentIds": [
+        98,
+        90,
+        100,
+        54,
+        96,
+        92,
+        16,
+        56,
+        94,
+        20
+      ],
+      "apiIds": [
+        98,
+        90,
+        100,
+        54,
+        96,
+        92,
+        16,
+        56,
+        94,
+        20
+      ]
+    },
+    {
+      "query": "pt-05",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 8.430372799850261e-8,
+      "gapBetweenKthAndNext": 0.0012992137076610621,
+      "independentIds": [
+        14,
+        12,
+        1,
+        29,
+        65,
+        92,
+        24,
+        72,
+        37,
+        58
+      ],
+      "apiIds": [
+        14,
+        12,
+        1,
+        29,
+        65,
+        92,
+        24,
+        72,
+        37,
+        58
+      ]
+    },
+    {
+      "query": "pt-06",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 5.587252904781792e-8,
+      "gapBetweenKthAndNext": 0.00300793067692795,
+      "independentIds": [
+        4,
+        64,
+        44,
+        54,
+        32,
+        89,
+        40,
+        42,
+        36,
+        46
+      ],
+      "apiIds": [
+        4,
+        64,
+        44,
+        54,
+        32,
+        89,
+        40,
+        42,
+        36,
+        46
+      ]
+    },
+    {
+      "query": "pt-07",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 1.938756422070753e-8,
+      "gapBetweenKthAndNext": 0.00548298650944723,
+      "independentIds": [
+        34,
+        48,
+        8,
+        94,
+        55,
+        74,
+        86,
+        5,
+        57,
+        4
+      ],
+      "apiIds": [
+        34,
+        48,
+        8,
+        94,
+        55,
+        74,
+        86,
+        5,
+        57,
+        4
+      ]
+    },
+    {
+      "query": "pt-08",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 3.275389703905063e-8,
+      "gapBetweenKthAndNext": 0.0028737698075436136,
+      "independentIds": [
+        40,
+        67,
+        42,
+        70,
+        46,
+        23,
+        44,
+        66,
+        65,
+        18
+      ],
+      "apiIds": [
+        40,
+        67,
+        42,
+        70,
+        46,
+        23,
+        44,
+        66,
+        65,
+        18
+      ]
+    },
+    {
+      "query": "pt-09",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 4.40123965050887e-8,
+      "gapBetweenKthAndNext": 0.003687267722073728,
+      "independentIds": [
+        38,
+        2,
+        57,
+        30,
+        28,
+        96,
+        26,
+        52,
+        32,
+        20
+      ],
+      "apiIds": [
+        38,
+        2,
+        57,
+        30,
+        28,
+        96,
+        26,
+        52,
+        32,
+        20
+      ]
+    },
+    {
+      "query": "pt-10",
+      "sameIdsInOrder": true,
+      "sameIdSet": true,
+      "maxDistanceDifference": 4.204043091426968e-8,
+      "gapBetweenKthAndNext": 0.007723659612799305,
+      "independentIds": [
+        63,
+        4,
+        62,
+        22,
+        76,
+        74,
+        38,
+        8,
+        52,
+        6
+      ],
+      "apiIds": [
+        63,
+        4,
+        62,
+        22,
+        76,
+        74,
+        38,
+        8,
+        52,
+        6
+      ]
+    }
+  ]
+}

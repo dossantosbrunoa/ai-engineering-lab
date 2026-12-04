@@ -1,0 +1,54 @@
+{
+  "exact": {
+    "apple": "above",
+    "orange": "below",
+    "fox": "above",
+    "bicycle": "left",
+    "banana": "left",
+    "hamster": "left",
+    "dog": "right",
+    "bus": "right",
+    "cat": "left",
+    "car": "right",
+    "wolf": "right"
+  },
+  "layer-2": {
+    "banana": "left",
+    "car": "right"
+  },
+  "layer-1": {
+    "banana": "left",
+    "wolf": "right",
+    "car": "right"
+  },
+  "layer-0": {
+    "banana": "below-right",
+    "orange": "below",
+    "hamster": "below-right",
+    "bus": "above-left",
+    "apple": "above",
+    "fox": "above",
+    "bicycle": "left",
+    "cat": "above",
+    "dog": "right",
+    "wolf": "left",
+    "car": "right"
+  },
+  "ivfflat": {
+    "apple": "right",
+    "banana": "left",
+    "orange": "above",
+    "hamster": "above-right",
+    "cat": "below",
+    "dog": "below",
+    "wolf": "above",
+    "fox": "above",
+    "bicycle": "above-right",
+    "car": "right",
+    "bus": "below-left",
+    "list-1": "below",
+    "list-2": "left",
+    "list-3": "right",
+    "list-4": "below"
+  }
+}

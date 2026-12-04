@@ -1,5 +1,5 @@
 # Roadmap
-v0.1.0 (LAB-001), v0.2.0 (Tokenization, released as LAB-002 and now called LAB-XXX) v0.2.1 (roadmap reorder and Tokenization corrections), v0.3.0 (LAB-002 Text Vectorization, 2026-12-02) and v0.4.0 (LAB-003 Text Embeddings, 2026-12-03) are released. LAB-002 was accepted by the maintainer on 2026-12-02 and LAB-003 on 2026-12-03, each after three independent reviews. The later labs are planned and not implemented. Each minor release delivers one lab. Lab numbers no longer match release numbers: see [Renumbering of 2026-12-01](#renumbering-of-2026-12-01).
+v0.1.0 (LAB-001), v0.2.0 (Tokenization, released as LAB-002 and now called LAB-XXX) v0.2.1 (roadmap reorder and Tokenization corrections), v0.3.0 (LAB-002 Text Vectorization, 2026-12-02), v0.4.0 (LAB-003 Text Embeddings, 2026-12-03) and v0.5.0 (LAB-004 Vector Database, 2026-12-07) are released. LAB-002 was accepted by the maintainer on 2026-12-02 and LAB-003 on 2026-12-03, each after three independent reviews, and LAB-004 on 2026-12-07 after two. The later labs are planned and not implemented. Each minor release delivers one lab. Lab numbers no longer match release numbers: see [Renumbering of 2026-12-01](#renumbering-of-2026-12-01).
 
 | Release | Lab | Practical question | Status |
 |---|---|---|---|
@@ -7,7 +7,7 @@ v0.1.0 (LAB-001), v0.2.0 (Tokenization, released as LAB-002 and now called LAB-X
 | v0.2 | LAB-XXX Tokenization | How is text split into numbered pieces before an AI model processes it? | Released in v0.2.0 (2026-11-30) as LAB-002; updated in v0.2.1 (2026-11-30). Hidden in the app from v0.3 on, with no position in the learning path yet |
 | v0.3 | LAB-002 Text Vectorization | How can texts be represented as lists of numbers based on the words they contain? | Released in v0.3.0 (2026-12-02) |
 | v0.4 | LAB-003 Text Embeddings | How can a text be represented by a list of numbers that reflects its meaning? | Released in v0.4.0 (2026-12-03) |
-| v0.5 | LAB-004 Vector Database | How can many vectors be stored and searched efficiently? | Planned |
+| v0.5 | LAB-004 Vector Database | How can many vectors be stored and searched efficiently? | Released in v0.5.0 (2026-12-07) |
 | v0.6 | LAB-005 Semantic Search | How can texts be found by meaning instead of exact words? | Planned |
 | v0.7 | LAB-006 Token Embeddings | How can a model represent each token with numbers that reflect how it is used? | Planned |
 | v0.8 | LAB-007 Language Modeling and Training | How does a model learn to predict the next token? | Planned |
@@ -49,7 +49,7 @@ Labs often build on earlier ones for motivation, but the relationships are pedag
 The roadmap does not prove that every planned lab is technically feasible with this project's constraints (local-first, no paid APIs or cloud); each one is assessed in its own `/plan-lab`. Notes for that planning:
 - Vector similarity (comparing vectors mathematically) is not part of LAB-002. The first lab that needs it must introduce it. This is expected to be LAB-003; its `/plan-lab` decides.
 - LAB-003 Text Embeddings comes before LAB-006 Token Embeddings, so it must explain text embeddings without requiring knowledge of token embeddings.
-- LAB-004 Vector Database and LAB-005 Semantic Search both involve searching vectors; their planning must define the boundary between them. A small collection can be searched by comparing the query with every vector.
+- LAB-004 Vector Database and LAB-005 Semantic Search both involve searching vectors; their planning must define the boundary between them. A small collection can be searched by comparing the query with every vector. Since the LAB-004 refinement of 2026-12-03, LAB-004 already turns a typed text into a vector and searches the stored passages, to compare how exact search, HNSW and IVFFlat find the closest vectors (recall against exact search, time, plans). LAB-005 keeps the question of relevance: whether the passages found answer what a person needs, and how to measure it.
 - **Tokens must be introduced before LAB-006 or inside it.** LAB-006 Token Embeddings needs the concept of a token. Its `/plan-lab` decides how to introduce it, including whether LAB-XXX returns first.
 - LAB-006 Token Embeddings needs an embedding table that matches the vocabulary of the tokenizer it uses. That tokenizer may not be LAB-XXX's `o200k_base`; `Microsoft.ML.Tokenizers` supports other tokenizers, so LAB-XXX does not need to change. Token embeddings and text embeddings are related but not interchangeable. The `/plan-lab` for LAB-006 also evaluates whether the topic deserves its own lab or fits better in LAB-007 or LAB-008.
 - LAB-007 Language Modeling and Training is feasible locally only at a teaching scale (very small models); its scope must be set accordingly.

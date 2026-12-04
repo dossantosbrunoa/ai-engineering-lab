@@ -1,0 +1,2998 @@
+{
+  "experiment": "EXP-005",
+  "startedAt": "2026-12-07T21:57:59.775Z",
+  "timeZone": "America/Sao_Paulo",
+  "apiUrl": "http://127.0.0.1:5081/api/labs/vector-database",
+  "k": 10,
+  "queriesSha256": "6148d3de662f9be70e6702dbb8da6f39efcd6af7f25820ff3e3a398068084984",
+  "git": {
+    "commit": "89d130c96bd4fa5670213a1b0879d186f2d1c3d9",
+    "branch": "feature/add-vector-database",
+    "workingTree": "?? docs/experiments/EXP-005/"
+  },
+  "versions": {
+    "node": "v24.22.1",
+    "os": "Windows_NT 10.0.26300 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1334U",
+    "logicalCpus": 12,
+    "totalMemoryBytes": 16849256448,
+    "docker": "29.9.3",
+    "ollama": "ollama version is 0.40.19",
+    "postgres": "18.7 (Debian 18.7-1.pgdg12+2)"
+  },
+  "statusBefore": {
+    "databaseReachable": true,
+    "databasePrepared": true,
+    "pgvectorVersion": "0.8.7",
+    "corpus": {
+      "available": true,
+      "errorCode": null,
+      "reason": null,
+      "count": 10000,
+      "sha256": "14461009155b6f521502084a708c55f0ff766be3ad4db6b87a4653c39215a663",
+      "source": "wikimedia/wikipedia",
+      "snapshot": "20231101",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
+    },
+    "targetSizes": [
+      100,
+      10000
+    ],
+    "seedRecords": 100,
+    "seedRecordsInTarget": 100,
+    "model": "embeddinggemma:300m-qat-q4_0",
+    "embeddingProfile": "title: none | text: {content}",
+    "storedModelDigest": "101341d65c2ccbf23f16650b79d30b9fca94a45ffa09a9984c600157b81a58df",
+    "indexes": [
+      {
+        "method": "hnsw",
+        "ready": true,
+        "lists": null,
+        "m": 16,
+        "efConstruction": 64,
+        "sizeBytes": 417792,
+        "buildMilliseconds": 21.973,
+        "recordCountAtBuild": 100
+      },
+      {
+        "method": "ivfflat",
+        "ready": true,
+        "lists": 4,
+        "m": null,
+        "efConstruction": null,
+        "sizeBytes": 442368,
+        "buildMilliseconds": 12.5833,
+        "recordCountAtBuild": 100
+      }
+    ],
+    "seed": {
+      "running": false,
+      "targetSize": 100,
+      "committed": 100,
+      "phase": null,
+      "indexBuilding": null,
+      "cancelRequested": false,
+      "error": null
+    }
+  },
+  "requests": [
+    {
+      "query": "en-01",
+      "configuration": "exact",
+      "request": {
+        "text": "Which is the largest country in Latin America?",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:00.634Z",
+      "elapsedMs": 68,
+      "httpStatus": 200,
+      "fullResponseSha256": "78ef27b36be33b6cf303d0d0082cede14ad62b84aa8c3e81282007b8238f86c3"
+    },
+    {
+      "query": "en-01",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "Which is the largest country in Latin America?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:00.709Z",
+      "elapsedMs": 74,
+      "httpStatus": 200,
+      "fullResponseSha256": "7371590d4700be49167d8fe18e1f956577af88dc5c98c485cb554f100d0618ca"
+    },
+    {
+      "query": "en-01",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "Which is the largest country in Latin America?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:00.792Z",
+      "elapsedMs": 81,
+      "httpStatus": 200,
+      "fullResponseSha256": "275f099cb1d245edd24e00042ec0dfce7a4abed0c1f6ab57ea2a0cf65391e90c"
+    },
+    {
+      "query": "en-01",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "Which is the largest country in Latin America?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:00.882Z",
+      "elapsedMs": 85,
+      "httpStatus": 200,
+      "fullResponseSha256": "3e98ee26a8df13f386ef6c30ecf274f3c3fd80fb442fe5eb2936f230aff36d0b"
+    },
+    {
+      "query": "en-01",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "Which is the largest country in Latin America?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:00.975Z",
+      "elapsedMs": 96,
+      "httpStatus": 200,
+      "fullResponseSha256": "2a8f23937f3910e0252265b9fe5d8f001a24f871dd9390c1d24a1c192627a9ae"
+    },
+    {
+      "query": "en-01",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "Which is the largest country in Latin America?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:01.080Z",
+      "elapsedMs": 152,
+      "httpStatus": 200,
+      "fullResponseSha256": "62aef6036639226a5b2765994d1dd7d77396481b2df1488d295e3fa216e33d1f"
+    },
+    {
+      "query": "en-01",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "Which is the largest country in Latin America?",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:01.238Z",
+      "elapsedMs": 145,
+      "httpStatus": 200,
+      "fullResponseSha256": "59eaf167961c85ad321e07ca44a3019fe810209d86bb62bbfa80fc3cb472ce15"
+    },
+    {
+      "query": "en-01",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "Which is the largest country in Latin America?",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:01.393Z",
+      "elapsedMs": 160,
+      "httpStatus": 200,
+      "fullResponseSha256": "9867016d0e0052942c847b7f2a87bc87de21f1a326d0a92ffda1a2f20c700558"
+    },
+    {
+      "query": "en-01",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "Which is the largest country in Latin America?",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:01.556Z",
+      "elapsedMs": 138,
+      "httpStatus": 200,
+      "fullResponseSha256": "e611138d1c4df8f68f045a32079950e24f3ccf467bea2e13e3485abb43ac1e96"
+    },
+    {
+      "query": "en-02",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "How do plants make energy from sunlight?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:01.706Z",
+      "elapsedMs": 132,
+      "httpStatus": 200,
+      "fullResponseSha256": "73c7334336ebc25f7942541fb768a0b124bc5a7f128770aa91017a6d914d7d1b"
+    },
+    {
+      "query": "en-02",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "How do plants make energy from sunlight?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:01.844Z",
+      "elapsedMs": 126,
+      "httpStatus": 200,
+      "fullResponseSha256": "925524b6be44bf7e92bfb733bcfd89d342c2272ded5aa6c38d5011900a672e18"
+    },
+    {
+      "query": "en-02",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "How do plants make energy from sunlight?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:01.977Z",
+      "elapsedMs": 123,
+      "httpStatus": 200,
+      "fullResponseSha256": "d2f91f590de80c6a153a085a3734be5cba523fce7175e2442d2a52e3b8f30994"
+    },
+    {
+      "query": "en-02",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "How do plants make energy from sunlight?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:02.106Z",
+      "elapsedMs": 116,
+      "httpStatus": 200,
+      "fullResponseSha256": "1d0671d7a580199bcf60da6f75c0bcdc84fa18cf23da72ad760f64accc3f3f36"
+    },
+    {
+      "query": "en-02",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "How do plants make energy from sunlight?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:02.229Z",
+      "elapsedMs": 98,
+      "httpStatus": 200,
+      "fullResponseSha256": "4d8736e23f82e6b630bb222969da57118902b9ffaf2eb6ef55835fdf5f5d41d3"
+    },
+    {
+      "query": "en-02",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "How do plants make energy from sunlight?",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:02.329Z",
+      "elapsedMs": 99,
+      "httpStatus": 200,
+      "fullResponseSha256": "edc6cb8368457517a8a7ecd76a71be2f44109f7f7e316fcc9d6f5b3e242d742c"
+    },
+    {
+      "query": "en-02",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "How do plants make energy from sunlight?",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:02.437Z",
+      "elapsedMs": 151,
+      "httpStatus": 200,
+      "fullResponseSha256": "6e03e01b291bdbe318d0bf34b74d1137a106bb14a84124a818ce7aa943635f9d"
+    },
+    {
+      "query": "en-02",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "How do plants make energy from sunlight?",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:02.592Z",
+      "elapsedMs": 218,
+      "httpStatus": 200,
+      "fullResponseSha256": "13e73b9f2795c2f3a9492bf59e1ac3c64e73ce7b71ec5614d5eae7fd553d8586"
+    },
+    {
+      "query": "en-02",
+      "configuration": "exact",
+      "request": {
+        "text": "How do plants make energy from sunlight?",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:02.820Z",
+      "elapsedMs": 152,
+      "httpStatus": 200,
+      "fullResponseSha256": "c638c2a01f90a8dadfa4d896dcff8ae375a20456de77921f0fe537a5af59120d"
+    },
+    {
+      "query": "en-03",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "history of the Roman Empire",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:02.985Z",
+      "elapsedMs": 163,
+      "httpStatus": 200,
+      "fullResponseSha256": "79ab8e73009d94b86924b64c9488a5d1483ff96edfa804299d5c0c4328779861"
+    },
+    {
+      "query": "en-03",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "history of the Roman Empire",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:03.152Z",
+      "elapsedMs": 130,
+      "httpStatus": 200,
+      "fullResponseSha256": "02e22c1352b094a537e9d1ac6a7fb388a7ef2f1d83002ac43673ad5aa7c22bf9"
+    },
+    {
+      "query": "en-03",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "history of the Roman Empire",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:03.286Z",
+      "elapsedMs": 160,
+      "httpStatus": 200,
+      "fullResponseSha256": "1f212a779712bf5a401f7b5a91f0c348ed470cde970d87cd0910f8634f2b0cfc"
+    },
+    {
+      "query": "en-03",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "history of the Roman Empire",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:03.456Z",
+      "elapsedMs": 152,
+      "httpStatus": 200,
+      "fullResponseSha256": "078f4cd0619dca7e0ab7609eec804250f176a2e8db6d628d416b2a4028712010"
+    },
+    {
+      "query": "en-03",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "history of the Roman Empire",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:03.615Z",
+      "elapsedMs": 145,
+      "httpStatus": 200,
+      "fullResponseSha256": "f11f36aea2ca72b61344440a80d83e8c01154cc2fcaadf9530e5c72c8e153813"
+    },
+    {
+      "query": "en-03",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "history of the Roman Empire",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:03.774Z",
+      "elapsedMs": 829,
+      "httpStatus": 200,
+      "fullResponseSha256": "e1a2a491c7afb1ba87b82dc5b9a0469a036eb9b10f9186da99c008e6a0701422"
+    },
+    {
+      "query": "en-03",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "history of the Roman Empire",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:04.612Z",
+      "elapsedMs": 152,
+      "httpStatus": 200,
+      "fullResponseSha256": "8c3cc2736c1637b5b5186738917327fbd748f6abb6fd5a58001c4190cb3db774"
+    },
+    {
+      "query": "en-03",
+      "configuration": "exact",
+      "request": {
+        "text": "history of the Roman Empire",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:04.775Z",
+      "elapsedMs": 156,
+      "httpStatus": 200,
+      "fullResponseSha256": "a1230faf99f24b9ae8f656eeedde851d02f153d7a65a0ea59edbd92afaf6e42a"
+    },
+    {
+      "query": "en-03",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "history of the Roman Empire",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:04.945Z",
+      "elapsedMs": 116,
+      "httpStatus": 200,
+      "fullResponseSha256": "5c2835a663cc0dfd265deb75768620caf68fa0bbf9b5334360216c9f787e3a79"
+    },
+    {
+      "query": "en-04",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "a famous painter from the Renaissance",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:05.073Z",
+      "elapsedMs": 119,
+      "httpStatus": 200,
+      "fullResponseSha256": "e9660bfbbb5715b693424cae9a8e105e9f5c11c8df20259dfed1fad7a55c9d4f"
+    },
+    {
+      "query": "en-04",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "a famous painter from the Renaissance",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:05.202Z",
+      "elapsedMs": 113,
+      "httpStatus": 200,
+      "fullResponseSha256": "1b065beff93470e4b361e0c000deb3ce50decff938124ba0e886840f11f77eab"
+    },
+    {
+      "query": "en-04",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "a famous painter from the Renaissance",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:05.322Z",
+      "elapsedMs": 115,
+      "httpStatus": 200,
+      "fullResponseSha256": "248cc689abdb0bb549d4178ed3e3ad528159c90867f5a0a270bc9910c076855b"
+    },
+    {
+      "query": "en-04",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "a famous painter from the Renaissance",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:05.448Z",
+      "elapsedMs": 98,
+      "httpStatus": 200,
+      "fullResponseSha256": "ee9ca50cba7d3c9c4eee8030962e64ba1818ff476ed4834164a1a602d56a58a3"
+    },
+    {
+      "query": "en-04",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "a famous painter from the Renaissance",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:05.557Z",
+      "elapsedMs": 109,
+      "httpStatus": 200,
+      "fullResponseSha256": "0c1ea10951a64729a32e7d2619f64355405dfe2e31823feb7808b517b6a3597b"
+    },
+    {
+      "query": "en-04",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "a famous painter from the Renaissance",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:05.677Z",
+      "elapsedMs": 106,
+      "httpStatus": 200,
+      "fullResponseSha256": "9a4e5f59a815dec0de77d9856ff9c24d635ca68fb694b25272771aa3e1405b9a"
+    },
+    {
+      "query": "en-04",
+      "configuration": "exact",
+      "request": {
+        "text": "a famous painter from the Renaissance",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:05.791Z",
+      "elapsedMs": 132,
+      "httpStatus": 200,
+      "fullResponseSha256": "8a45e58928624ee1a862ab62eea1c4e258b6d1b8046247179dad8df848fa25a0"
+    },
+    {
+      "query": "en-04",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "a famous painter from the Renaissance",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:05.935Z",
+      "elapsedMs": 103,
+      "httpStatus": 200,
+      "fullResponseSha256": "2a490999a950443f65ce362bf955759493c78a4b13724c266a114f8076047330"
+    },
+    {
+      "query": "en-04",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "a famous painter from the Renaissance",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:06.048Z",
+      "elapsedMs": 104,
+      "httpStatus": 200,
+      "fullResponseSha256": "8b7015a0568dd577bfe2bb5dac4c4bd197651af9494f79e11c5ae0b508a6a2c5"
+    },
+    {
+      "query": "en-05",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "political ideas of anarchism",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:06.163Z",
+      "elapsedMs": 104,
+      "httpStatus": 200,
+      "fullResponseSha256": "6818bffc0f5e8c1585d2458c1be9fca17d7df2ec7f000db6ef76698da860abb5"
+    },
+    {
+      "query": "en-05",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "political ideas of anarchism",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:06.275Z",
+      "elapsedMs": 101,
+      "httpStatus": 200,
+      "fullResponseSha256": "81a45dae048c13791cf3c2ef0d9f69bd98531a18b331241b636a5dd06ffc4adb"
+    },
+    {
+      "query": "en-05",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "political ideas of anarchism",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:06.386Z",
+      "elapsedMs": 97,
+      "httpStatus": 200,
+      "fullResponseSha256": "51ed76f6ce6e0b4890abd8415d07a8306a6e87fc889ebb85e55e07b2ec08cf4f"
+    },
+    {
+      "query": "en-05",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "political ideas of anarchism",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:06.492Z",
+      "elapsedMs": 109,
+      "httpStatus": 200,
+      "fullResponseSha256": "d4e69a71ed6fb0ef29469ca2d7344b039560d00774f7cc197d9d298c7395b77d"
+    },
+    {
+      "query": "en-05",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "political ideas of anarchism",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:06.613Z",
+      "elapsedMs": 110,
+      "httpStatus": 200,
+      "fullResponseSha256": "fe8ee2d4dfa776384409ef2f52834031aa94f8b43964811a657113f939885699"
+    },
+    {
+      "query": "en-05",
+      "configuration": "exact",
+      "request": {
+        "text": "political ideas of anarchism",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:06.732Z",
+      "elapsedMs": 119,
+      "httpStatus": 200,
+      "fullResponseSha256": "eb7de51935b931331191630c436c714253e9c02e6f51a6717b682848c4ef2aa3"
+    },
+    {
+      "query": "en-05",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "political ideas of anarchism",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:06.862Z",
+      "elapsedMs": 99,
+      "httpStatus": 200,
+      "fullResponseSha256": "345ca6dc2f879d605620dffdf1dd55cda55477fa37b9fe12f64072bb9146745d"
+    },
+    {
+      "query": "en-05",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "political ideas of anarchism",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:06.969Z",
+      "elapsedMs": 118,
+      "httpStatus": 200,
+      "fullResponseSha256": "34c24cc704696d970a8eea59be92343b8f34952bff36851aada7f231921d1936"
+    },
+    {
+      "query": "en-05",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "political ideas of anarchism",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:07.099Z",
+      "elapsedMs": 113,
+      "httpStatus": 200,
+      "fullResponseSha256": "ae52fc11685d4b8d187a795bd4adeae43cdc7fea36888825c33c8684d634a3e2"
+    },
+    {
+      "query": "en-06",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "mountains in South America",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:07.225Z",
+      "elapsedMs": 101,
+      "httpStatus": 200,
+      "fullResponseSha256": "09104d0a04e1716176253cbfb2c3105c4e82eefd135228bc452ab464c83291c2"
+    },
+    {
+      "query": "en-06",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "mountains in South America",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:07.341Z",
+      "elapsedMs": 105,
+      "httpStatus": 200,
+      "fullResponseSha256": "a00ad64e56c945598cd443117a4d659e3500a4aec678b8e3f7379da980ae9f99"
+    },
+    {
+      "query": "en-06",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "mountains in South America",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:07.454Z",
+      "elapsedMs": 109,
+      "httpStatus": 200,
+      "fullResponseSha256": "724d3a97674f8dd94a825c174809c58430202f7f344c921c380acc92d3b369a2"
+    },
+    {
+      "query": "en-06",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "mountains in South America",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:07.576Z",
+      "elapsedMs": 124,
+      "httpStatus": 200,
+      "fullResponseSha256": "0262afd89ddf58c00973850896233be39f60320918834572690c4cc0552ee08f"
+    },
+    {
+      "query": "en-06",
+      "configuration": "exact",
+      "request": {
+        "text": "mountains in South America",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:07.708Z",
+      "elapsedMs": 111,
+      "httpStatus": 200,
+      "fullResponseSha256": "bb9f44501c13f29e7edbfcea2f53bd561d85409517ce279cc5cf022a1c96ab7f"
+    },
+    {
+      "query": "en-06",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "mountains in South America",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:07.829Z",
+      "elapsedMs": 101,
+      "httpStatus": 200,
+      "fullResponseSha256": "9aa2ca89fc6b7523e51b1d6cff9b5e5bbc16f5190cf28628299ae036ad7a8f08"
+    },
+    {
+      "query": "en-06",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "mountains in South America",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:07.937Z",
+      "elapsedMs": 97,
+      "httpStatus": 200,
+      "fullResponseSha256": "dec176ed1174fbb7f46b5262dde9245018da036512cacd37a1f4b31ed155199a"
+    },
+    {
+      "query": "en-06",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "mountains in South America",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:08.045Z",
+      "elapsedMs": 105,
+      "httpStatus": 200,
+      "fullResponseSha256": "512b968b93d34e0d0e110cf42996c1e7bbb5b9e664f9d9828ddef5693e350d6a"
+    },
+    {
+      "query": "en-06",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "mountains in South America",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:08.158Z",
+      "elapsedMs": 136,
+      "httpStatus": 200,
+      "fullResponseSha256": "c2880bccb2ed3faac2b63dc71f2c557161e1647b02391940343135b1449f67b0"
+    },
+    {
+      "query": "en-07",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "a programming language for computers",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:08.307Z",
+      "elapsedMs": 131,
+      "httpStatus": 200,
+      "fullResponseSha256": "b331c55e657675d116e81cc6501adc9ec3e90242b95593f163b6030a2593318e"
+    },
+    {
+      "query": "en-07",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "a programming language for computers",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:08.447Z",
+      "elapsedMs": 139,
+      "httpStatus": 200,
+      "fullResponseSha256": "deb12e625df8c7ac91d8f79f147adae2fa1c345f1155b14185e6531b2e96067a"
+    },
+    {
+      "query": "en-07",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "a programming language for computers",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:08.597Z",
+      "elapsedMs": 102,
+      "httpStatus": 200,
+      "fullResponseSha256": "7d1485b0f14d600681709560d19aaf10789a18d77cb2efdeef6f5306765eb186"
+    },
+    {
+      "query": "en-07",
+      "configuration": "exact",
+      "request": {
+        "text": "a programming language for computers",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:08.707Z",
+      "elapsedMs": 100,
+      "httpStatus": 200,
+      "fullResponseSha256": "f61c62baab2e0c5b9a99b4766ad699d023db38513e3abeb3eec9c1fa4bf0734f"
+    },
+    {
+      "query": "en-07",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "a programming language for computers",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:08.817Z",
+      "elapsedMs": 103,
+      "httpStatus": 200,
+      "fullResponseSha256": "f08054e24e9ff96aa40a0cee9326c503c96ca2d3e2c51c901c643254ffd80a45"
+    },
+    {
+      "query": "en-07",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "a programming language for computers",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:08.932Z",
+      "elapsedMs": 113,
+      "httpStatus": 200,
+      "fullResponseSha256": "c77cbc2a4e2390041c24e9386f41e4d8b900232394f1287d79fc0f3240b25993"
+    },
+    {
+      "query": "en-07",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "a programming language for computers",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:09.054Z",
+      "elapsedMs": 120,
+      "httpStatus": 200,
+      "fullResponseSha256": "a6d8098481da23847e67b5c496a3b8acdc604dbd205a301e11412d0027d1883b"
+    },
+    {
+      "query": "en-07",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "a programming language for computers",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:09.187Z",
+      "elapsedMs": 123,
+      "httpStatus": 200,
+      "fullResponseSha256": "93d5d77b58e327f69ff7d8deddfe663c9556a0bbf93eb0519b5bdda67953abc9"
+    },
+    {
+      "query": "en-07",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "a programming language for computers",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:09.321Z",
+      "elapsedMs": 115,
+      "httpStatus": 200,
+      "fullResponseSha256": "294d591a16b989c22ee2e8ad8b95d2af11acb6ea8913911113fcb3989bab2226"
+    },
+    {
+      "query": "en-08",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "animals that live in the ocean",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:09.445Z",
+      "elapsedMs": 125,
+      "httpStatus": 200,
+      "fullResponseSha256": "d1adc8a3ede4ddb4d900d34844e931e4b0a29992a34578ba2be95a02ff084aa6"
+    },
+    {
+      "query": "en-08",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "animals that live in the ocean",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:09.583Z",
+      "elapsedMs": 120,
+      "httpStatus": 200,
+      "fullResponseSha256": "b1f4dabeec764246eb16acfb34b77aec6017596f7d16ddac2781f6d0ac90aba9"
+    },
+    {
+      "query": "en-08",
+      "configuration": "exact",
+      "request": {
+        "text": "animals that live in the ocean",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:09.711Z",
+      "elapsedMs": 115,
+      "httpStatus": 200,
+      "fullResponseSha256": "6cf4030b4e2f1b5a906a8372023671532f01ec3bf16a860dc54411995fe83f74"
+    },
+    {
+      "query": "en-08",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "animals that live in the ocean",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:09.839Z",
+      "elapsedMs": 119,
+      "httpStatus": 200,
+      "fullResponseSha256": "45e06fbe159611a535f749d028a70f14acd57dc5d56794e2163ea829bd68a458"
+    },
+    {
+      "query": "en-08",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "animals that live in the ocean",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:09.968Z",
+      "elapsedMs": 113,
+      "httpStatus": 200,
+      "fullResponseSha256": "df08096c84358e1d68eea571ad1efa285de85d875dfcce63aaec553a4065292d"
+    },
+    {
+      "query": "en-08",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "animals that live in the ocean",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:10.099Z",
+      "elapsedMs": 126,
+      "httpStatus": 200,
+      "fullResponseSha256": "64dd5e1c599cba0cec9dd3bfe8a0bee2dadbd6766d3e214bd6724c057a74cd20"
+    },
+    {
+      "query": "en-08",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "animals that live in the ocean",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:10.232Z",
+      "elapsedMs": 108,
+      "httpStatus": 200,
+      "fullResponseSha256": "6c4c6f73e8170ec2e426687d1dd5eb10aaee1347f978302eab949c75ebe6dec9"
+    },
+    {
+      "query": "en-08",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "animals that live in the ocean",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:10.351Z",
+      "elapsedMs": 109,
+      "httpStatus": 200,
+      "fullResponseSha256": "f3e22946e81d64a511700d262bf8bbdb2a68d16de101b48a559c06161bb41840"
+    },
+    {
+      "query": "en-08",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "animals that live in the ocean",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:10.468Z",
+      "elapsedMs": 121,
+      "httpStatus": 200,
+      "fullResponseSha256": "931dab83ca82d98087284a0863b92b70f9574bc045d531039fad3a99cf23ed5f"
+    },
+    {
+      "query": "en-09",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "an ancient civilization in Africa",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:10.604Z",
+      "elapsedMs": 104,
+      "httpStatus": 200,
+      "fullResponseSha256": "e39994b88a9dd3b705361080a13cdf78716f3d3e3a3c88028b7d9d51c03ce648"
+    },
+    {
+      "query": "en-09",
+      "configuration": "exact",
+      "request": {
+        "text": "an ancient civilization in Africa",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:10.720Z",
+      "elapsedMs": 104,
+      "httpStatus": 200,
+      "fullResponseSha256": "232cd7667d40dbacf028c06e0abc6a80ff103e121d8d5d1e12281c546703a1ec"
+    },
+    {
+      "query": "en-09",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "an ancient civilization in Africa",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:10.831Z",
+      "elapsedMs": 93,
+      "httpStatus": 200,
+      "fullResponseSha256": "ff9176bd64cf046d4b7120397a8508987a91fb6c20f4b21beb81dd03661daf44"
+    },
+    {
+      "query": "en-09",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "an ancient civilization in Africa",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:10.932Z",
+      "elapsedMs": 91,
+      "httpStatus": 200,
+      "fullResponseSha256": "e44de70b2b0b243803bef0ed84a5ec2db4db45ccc940ba70c37e5c88c3ce9f7b"
+    },
+    {
+      "query": "en-09",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "an ancient civilization in Africa",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:11.032Z",
+      "elapsedMs": 93,
+      "httpStatus": 200,
+      "fullResponseSha256": "e7634ff998c9dd7049fd0ac506f8677fb570ee3a552396ec4cd1951c664860da"
+    },
+    {
+      "query": "en-09",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "an ancient civilization in Africa",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:11.132Z",
+      "elapsedMs": 114,
+      "httpStatus": 200,
+      "fullResponseSha256": "67ab714485600489c3f3217cfabfd65ed211cd0c7cb26850750203847ffbf7fa"
+    },
+    {
+      "query": "en-09",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "an ancient civilization in Africa",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:11.257Z",
+      "elapsedMs": 109,
+      "httpStatus": 200,
+      "fullResponseSha256": "632730ce56b0b7c885b0c2f35e976896e048e86ff1742ac5426e3bfb0d94c4a8"
+    },
+    {
+      "query": "en-09",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "an ancient civilization in Africa",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:11.375Z",
+      "elapsedMs": 103,
+      "httpStatus": 200,
+      "fullResponseSha256": "bb67aac3dc14e297acf49f9d2fa83545cefdecd79657714883a021a266feb531"
+    },
+    {
+      "query": "en-09",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "an ancient civilization in Africa",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:11.484Z",
+      "elapsedMs": 99,
+      "httpStatus": 200,
+      "fullResponseSha256": "5a6e9cf3674de01b711d28eef85f035ea47b51ad4e31b1175bf6898337ec590e"
+    },
+    {
+      "query": "en-10",
+      "configuration": "exact",
+      "request": {
+        "text": "football",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:11.595Z",
+      "elapsedMs": 93,
+      "httpStatus": 200,
+      "fullResponseSha256": "3007991783b1ab74bc603fc456417fdc1a884230ff6f5cd6c9dd5bb9b4bdf092"
+    },
+    {
+      "query": "en-10",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "football",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:11.695Z",
+      "elapsedMs": 80,
+      "httpStatus": 200,
+      "fullResponseSha256": "cfd3b55fd43fefc3c2cf40350869e8c85b640fd63feaf9ac7675ea023a84db15"
+    },
+    {
+      "query": "en-10",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "football",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:11.784Z",
+      "elapsedMs": 80,
+      "httpStatus": 200,
+      "fullResponseSha256": "2546b1f4d2ff24c503c107171544121e06706e72d1e87b4df012a89d3a314348"
+    },
+    {
+      "query": "en-10",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "football",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:11.872Z",
+      "elapsedMs": 83,
+      "httpStatus": 200,
+      "fullResponseSha256": "f67421a4c65de1cbaa45f5a4a179e2e85467775c10d799b4b93a6ab054d4a723"
+    },
+    {
+      "query": "en-10",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "football",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:11.962Z",
+      "elapsedMs": 84,
+      "httpStatus": 200,
+      "fullResponseSha256": "643eb0797175930ca153f3d0afd06717962d612c017e30f1cbe509922c78afde"
+    },
+    {
+      "query": "en-10",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "football",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:12.055Z",
+      "elapsedMs": 79,
+      "httpStatus": 200,
+      "fullResponseSha256": "6db7a4d519d31c180f8cc8c7f4b9447e73225e9a35e7b5d26a0ce2d191e4d916"
+    },
+    {
+      "query": "en-10",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "football",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:12.144Z",
+      "elapsedMs": 80,
+      "httpStatus": 200,
+      "fullResponseSha256": "922b5f68f80885b4cf6644593b548d84a253a22ee1902661c9f955d7ea5e98d6"
+    },
+    {
+      "query": "en-10",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "football",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:12.231Z",
+      "elapsedMs": 76,
+      "httpStatus": 200,
+      "fullResponseSha256": "ad4cdc9fe39c051d8c7454119e17eb9da77c02db36262c15aff3b74645e8620b"
+    },
+    {
+      "query": "en-10",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "football",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:12.315Z",
+      "elapsedMs": 76,
+      "httpStatus": 200,
+      "fullResponseSha256": "ba3795a1727aab5cfd6badb35859d0e1491c487cd0e5ea7df87de930c53f81f7"
+    },
+    {
+      "query": "pt-01",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "Qual é o maior país da América Latina?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:12.397Z",
+      "elapsedMs": 81,
+      "httpStatus": 200,
+      "fullResponseSha256": "a8aea9b6fbd1ae1bc44101b334903b58ec4d8c7ec526af82ff135a2f97048886"
+    },
+    {
+      "query": "pt-01",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "Qual é o maior país da América Latina?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:12.488Z",
+      "elapsedMs": 93,
+      "httpStatus": 200,
+      "fullResponseSha256": "763b4434be411dabe461a4a956a04b4d388c6d5cf00d919afc26e44c59274389"
+    },
+    {
+      "query": "pt-01",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "Qual é o maior país da América Latina?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:12.591Z",
+      "elapsedMs": 127,
+      "httpStatus": 200,
+      "fullResponseSha256": "445659691e105c439aae05c7a4dd2fa475dd0c75b2138ba000c13808e04be767"
+    },
+    {
+      "query": "pt-01",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "Qual é o maior país da América Latina?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:12.727Z",
+      "elapsedMs": 105,
+      "httpStatus": 200,
+      "fullResponseSha256": "feda47105f55e6aa452b13493b188e7d549089b30e12c803210c3de97cabc0dc"
+    },
+    {
+      "query": "pt-01",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "Qual é o maior país da América Latina?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:12.839Z",
+      "elapsedMs": 114,
+      "httpStatus": 200,
+      "fullResponseSha256": "bf017f617cee5e10b8c703f41a81d51ad4c086df8aa4d29a8dcf5428ac6d9be9"
+    },
+    {
+      "query": "pt-01",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "Qual é o maior país da América Latina?",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:12.964Z",
+      "elapsedMs": 107,
+      "httpStatus": 200,
+      "fullResponseSha256": "84739f891e086b19bcace6852cc80d4ac6ed2cc505a4e8b0b102719b77dc99e9"
+    },
+    {
+      "query": "pt-01",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "Qual é o maior país da América Latina?",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:13.080Z",
+      "elapsedMs": 101,
+      "httpStatus": 200,
+      "fullResponseSha256": "5bda0053e956aab91b0237ddcef50227f78d2050888357fa3df9e0fbc201320e"
+    },
+    {
+      "query": "pt-01",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "Qual é o maior país da América Latina?",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:13.191Z",
+      "elapsedMs": 106,
+      "httpStatus": 200,
+      "fullResponseSha256": "a0a2dcc8a31f66a931a3e43eb6b97a21994053b5d776bf542be82efa3c349eb5"
+    },
+    {
+      "query": "pt-01",
+      "configuration": "exact",
+      "request": {
+        "text": "Qual é o maior país da América Latina?",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:13.308Z",
+      "elapsedMs": 106,
+      "httpStatus": 200,
+      "fullResponseSha256": "9d43c3b6d081086528d18d6f2cae6190802f661006c9267bd82ffdd916cbff4e"
+    },
+    {
+      "query": "pt-02",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "Como as plantas produzem energia a partir da luz do sol?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:13.425Z",
+      "elapsedMs": 101,
+      "httpStatus": 200,
+      "fullResponseSha256": "c8678c46ccfbc47fd6607147dc79e0c9789b0c07cf7b141991986983e78a2be9"
+    },
+    {
+      "query": "pt-02",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "Como as plantas produzem energia a partir da luz do sol?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:13.534Z",
+      "elapsedMs": 110,
+      "httpStatus": 200,
+      "fullResponseSha256": "c3e52027fc4d97604486717bf7665022904a6e3875843c85409d2e12ff741872"
+    },
+    {
+      "query": "pt-02",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "Como as plantas produzem energia a partir da luz do sol?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:13.650Z",
+      "elapsedMs": 116,
+      "httpStatus": 200,
+      "fullResponseSha256": "6e812b669e92f0e3b04d0b08e6d8ef4c1e26a5fa4c82d14ac16a5399cbefab23"
+    },
+    {
+      "query": "pt-02",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "Como as plantas produzem energia a partir da luz do sol?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:13.774Z",
+      "elapsedMs": 103,
+      "httpStatus": 200,
+      "fullResponseSha256": "aa7a2a638d3df16cb031e7b9313d09eecd08ff150936a99851fa981c8ec24c3f"
+    },
+    {
+      "query": "pt-02",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "Como as plantas produzem energia a partir da luz do sol?",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:13.883Z",
+      "elapsedMs": 109,
+      "httpStatus": 200,
+      "fullResponseSha256": "a9eca91cbc1185fe19ca82c03cc0f64e7a91829b65541f69d5ed079a50714216"
+    },
+    {
+      "query": "pt-02",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "Como as plantas produzem energia a partir da luz do sol?",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:14.002Z",
+      "elapsedMs": 108,
+      "httpStatus": 200,
+      "fullResponseSha256": "def8e4407fe642f4ea8f05d6bc3cc9268a618814fa663d80091ac9b3029f0dde"
+    },
+    {
+      "query": "pt-02",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "Como as plantas produzem energia a partir da luz do sol?",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:14.117Z",
+      "elapsedMs": 101,
+      "httpStatus": 200,
+      "fullResponseSha256": "e41af7991017cb91f73cd577975cda67cb172518476eb5890df440ab25f3447f"
+    },
+    {
+      "query": "pt-02",
+      "configuration": "exact",
+      "request": {
+        "text": "Como as plantas produzem energia a partir da luz do sol?",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:14.232Z",
+      "elapsedMs": 111,
+      "httpStatus": 200,
+      "fullResponseSha256": "bf114787b84e413abc735b3a662ad3b9d605245f76c468708685c832675d1854"
+    },
+    {
+      "query": "pt-02",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "Como as plantas produzem energia a partir da luz do sol?",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:14.349Z",
+      "elapsedMs": 96,
+      "httpStatus": 200,
+      "fullResponseSha256": "6767ba00d59d479afc9346ff18a8528a9780c58c227a31f88f0eddf873cdb072"
+    },
+    {
+      "query": "pt-03",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "história do Império Romano",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:14.456Z",
+      "elapsedMs": 92,
+      "httpStatus": 200,
+      "fullResponseSha256": "94dbdc339d42d0327b1726df070209cd6c845a1c349ef722a81816fbf70cc574"
+    },
+    {
+      "query": "pt-03",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "história do Império Romano",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:14.556Z",
+      "elapsedMs": 106,
+      "httpStatus": 200,
+      "fullResponseSha256": "3a223fa8855ade0c15a10b3aba51f717d4fcb1485004d56a4ac576d559fa77f8"
+    },
+    {
+      "query": "pt-03",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "história do Império Romano",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:14.675Z",
+      "elapsedMs": 104,
+      "httpStatus": 200,
+      "fullResponseSha256": "ed414297d0d3863d0e2e841ef6252232f8fa42fb782d9cdaa7729c624359f9f4"
+    },
+    {
+      "query": "pt-03",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "história do Império Romano",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:14.785Z",
+      "elapsedMs": 93,
+      "httpStatus": 200,
+      "fullResponseSha256": "e9730b5afe3228d6344a3b5a96eb09383b1752ae943efc26f6f420663298cf54"
+    },
+    {
+      "query": "pt-03",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "história do Império Romano",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:14.887Z",
+      "elapsedMs": 97,
+      "httpStatus": 200,
+      "fullResponseSha256": "01706fea583f751167ea8703a8ebd0b877a13b11333a8d06ff06f34bb118dd01"
+    },
+    {
+      "query": "pt-03",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "história do Império Romano",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:14.992Z",
+      "elapsedMs": 97,
+      "httpStatus": 200,
+      "fullResponseSha256": "5534f92a0049216a9bec9a3b81f9d8fe391030eafa10ca14938c2b6cc2bb4975"
+    },
+    {
+      "query": "pt-03",
+      "configuration": "exact",
+      "request": {
+        "text": "história do Império Romano",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:15.101Z",
+      "elapsedMs": 106,
+      "httpStatus": 200,
+      "fullResponseSha256": "1266861c300a7d45338805134139764d26e30ec7e6975833a27fa7f4b3a81e65"
+    },
+    {
+      "query": "pt-03",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "história do Império Romano",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:15.216Z",
+      "elapsedMs": 88,
+      "httpStatus": 200,
+      "fullResponseSha256": "5b5a774f8e4427a99efe8dc6a327f92e9933a3feb5a2af5968ff073384a5147f"
+    },
+    {
+      "query": "pt-03",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "história do Império Romano",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:15.313Z",
+      "elapsedMs": 108,
+      "httpStatus": 200,
+      "fullResponseSha256": "151dc29ab069e3e6b7eb4624686763c12dde6b84ea67f8b37c8a5b59e250afe6"
+    },
+    {
+      "query": "pt-04",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "um pintor famoso do Renascimento",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:15.428Z",
+      "elapsedMs": 89,
+      "httpStatus": 200,
+      "fullResponseSha256": "3b90b055affce012fae6bf6c31f2b44514672175d545b07bebaab93c0b72d014"
+    },
+    {
+      "query": "pt-04",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "um pintor famoso do Renascimento",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:15.527Z",
+      "elapsedMs": 99,
+      "httpStatus": 200,
+      "fullResponseSha256": "90363c1616056bf201da79b5387db78673a70fce7d8d94deeb21fc35e800b259"
+    },
+    {
+      "query": "pt-04",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "um pintor famoso do Renascimento",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:15.634Z",
+      "elapsedMs": 97,
+      "httpStatus": 200,
+      "fullResponseSha256": "4c281da7084adaf630c239e6fb76e1d8a3cd3584cf1335345cb333500b81a62d"
+    },
+    {
+      "query": "pt-04",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "um pintor famoso do Renascimento",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:15.741Z",
+      "elapsedMs": 102,
+      "httpStatus": 200,
+      "fullResponseSha256": "2e34169a35bc128aa622d6d1dc5e3c1da30c6dcbdb9b05b7a0434e90029465ec"
+    },
+    {
+      "query": "pt-04",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "um pintor famoso do Renascimento",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:15.851Z",
+      "elapsedMs": 101,
+      "httpStatus": 200,
+      "fullResponseSha256": "edfd50be9ca80f40bd313f02f0c734338d8b087fe97f1f89661a96df33398382"
+    },
+    {
+      "query": "pt-04",
+      "configuration": "exact",
+      "request": {
+        "text": "um pintor famoso do Renascimento",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:15.962Z",
+      "elapsedMs": 97,
+      "httpStatus": 200,
+      "fullResponseSha256": "74441c618e4e9c6b3d07fd856a97b9ad09295db89534c0cc51e08c02ce03dc0e"
+    },
+    {
+      "query": "pt-04",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "um pintor famoso do Renascimento",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:16.065Z",
+      "elapsedMs": 92,
+      "httpStatus": 200,
+      "fullResponseSha256": "1a84b9509628fb27432f64e097b75bae63906bcbaf6c24287327def211a8cd9c"
+    },
+    {
+      "query": "pt-04",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "um pintor famoso do Renascimento",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:16.166Z",
+      "elapsedMs": 272,
+      "httpStatus": 200,
+      "fullResponseSha256": "f8de3f3ba90f731aca9c02820ad502683a73dae476dde3a0e13e26744e6478a1"
+    },
+    {
+      "query": "pt-04",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "um pintor famoso do Renascimento",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:16.449Z",
+      "elapsedMs": 97,
+      "httpStatus": 200,
+      "fullResponseSha256": "da457387be5c2a4fad97b4e527d0a3661342a1dd368724cbcbca05c298447443"
+    },
+    {
+      "query": "pt-05",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "ideias políticas do anarquismo",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:16.555Z",
+      "elapsedMs": 102,
+      "httpStatus": 200,
+      "fullResponseSha256": "cf19cbc87a77d3e5365945cca113c846248532bf9c75f609f9866ba4362df9fe"
+    },
+    {
+      "query": "pt-05",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "ideias políticas do anarquismo",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:16.667Z",
+      "elapsedMs": 101,
+      "httpStatus": 200,
+      "fullResponseSha256": "64a17a068e9d9c2f166c57aa7b2ab0303fa12680bdad6b9fc66bbde2a9af96d5"
+    },
+    {
+      "query": "pt-05",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "ideias políticas do anarquismo",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:16.774Z",
+      "elapsedMs": 102,
+      "httpStatus": 200,
+      "fullResponseSha256": "234f16ea6eadb4b4b1602ff27d8ef532a1364d645c39b6646f1a42aef8812feb"
+    },
+    {
+      "query": "pt-05",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "ideias políticas do anarquismo",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:16.884Z",
+      "elapsedMs": 109,
+      "httpStatus": 200,
+      "fullResponseSha256": "b0fd57f62a6e85899bf1951215a70a7ebff7111e73ac30e4f47d0d579898571a"
+    },
+    {
+      "query": "pt-05",
+      "configuration": "exact",
+      "request": {
+        "text": "ideias políticas do anarquismo",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:17.003Z",
+      "elapsedMs": 121,
+      "httpStatus": 200,
+      "fullResponseSha256": "955bf6972e8131752c6eda8950393d487301bdf847a346e61a1f3923844784f9"
+    },
+    {
+      "query": "pt-05",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "ideias políticas do anarquismo",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:17.133Z",
+      "elapsedMs": 103,
+      "httpStatus": 200,
+      "fullResponseSha256": "ae73ac2612ad488cab5a1df42a6b727159b78c6de3763feb3f66c83dc4ebaa34"
+    },
+    {
+      "query": "pt-05",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "ideias políticas do anarquismo",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:17.245Z",
+      "elapsedMs": 94,
+      "httpStatus": 200,
+      "fullResponseSha256": "9a13b073977dea039415d44853fce6709bff39edb175cde7307cf81cb52a4565"
+    },
+    {
+      "query": "pt-05",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "ideias políticas do anarquismo",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:17.347Z",
+      "elapsedMs": 91,
+      "httpStatus": 200,
+      "fullResponseSha256": "4cde160777ddf18d6c403cea225879f3c5c1015a87c5c318cc8ebae02e60a71c"
+    },
+    {
+      "query": "pt-05",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "ideias políticas do anarquismo",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:17.447Z",
+      "elapsedMs": 93,
+      "httpStatus": 200,
+      "fullResponseSha256": "36e942ef2f40659df3c8fdcd6c0025266a51a6096675619badad5a1bb2a14866"
+    },
+    {
+      "query": "pt-06",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "montanhas na América do Sul",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:17.547Z",
+      "elapsedMs": 89,
+      "httpStatus": 200,
+      "fullResponseSha256": "d1cb86b32b11da9b66f19f33d7973b42596d01222e9cdd020d2ba9ec10b9736f"
+    },
+    {
+      "query": "pt-06",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "montanhas na América do Sul",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:17.647Z",
+      "elapsedMs": 96,
+      "httpStatus": 200,
+      "fullResponseSha256": "f1115276fa467df9e89c63020b9409bf5c2945538100619cefddbe5cf1edf3d7"
+    },
+    {
+      "query": "pt-06",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "montanhas na América do Sul",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:17.752Z",
+      "elapsedMs": 96,
+      "httpStatus": 200,
+      "fullResponseSha256": "8585884050f8f1c70f564497a4106971bfb904b5ac50a39bdc9c38351e861246"
+    },
+    {
+      "query": "pt-06",
+      "configuration": "exact",
+      "request": {
+        "text": "montanhas na América do Sul",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:17.861Z",
+      "elapsedMs": 97,
+      "httpStatus": 200,
+      "fullResponseSha256": "1b3d6acb76c0706db4c82b40e3a14f71070e9a54382808d4562933aff474d716"
+    },
+    {
+      "query": "pt-06",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "montanhas na América do Sul",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:17.966Z",
+      "elapsedMs": 88,
+      "httpStatus": 200,
+      "fullResponseSha256": "24c164c3de74d17f90b03a45cf7716582c314a8f36b73409a9facfb05c34cd42"
+    },
+    {
+      "query": "pt-06",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "montanhas na América do Sul",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:18.065Z",
+      "elapsedMs": 93,
+      "httpStatus": 200,
+      "fullResponseSha256": "c256ac6de75bc774c67bf6d9ed61fea02cd69da128f35934b3f009e60cbdba78"
+    },
+    {
+      "query": "pt-06",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "montanhas na América do Sul",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:18.167Z",
+      "elapsedMs": 119,
+      "httpStatus": 200,
+      "fullResponseSha256": "00c86430d69e49bcdfb1928a2cebf409dd3f7e9f9466ccd470480a8582a0aa4c"
+    },
+    {
+      "query": "pt-06",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "montanhas na América do Sul",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:18.301Z",
+      "elapsedMs": 130,
+      "httpStatus": 200,
+      "fullResponseSha256": "7c2d456643f5f0a3f486c252ffedc47f2a706cb691dfbdbe1f4855bf9e10d622"
+    },
+    {
+      "query": "pt-06",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "montanhas na América do Sul",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:18.448Z",
+      "elapsedMs": 116,
+      "httpStatus": 200,
+      "fullResponseSha256": "05e6992b9d83d6bb98af0e1fd189d0df3d04eadd1b01e8a50e8450040dd0643b"
+    },
+    {
+      "query": "pt-07",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "uma linguagem de programação",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:18.575Z",
+      "elapsedMs": 120,
+      "httpStatus": 200,
+      "fullResponseSha256": "498fefb280ce5c0a0f0588d0b9bf269da56f81de95becada674cd33a8f347f34"
+    },
+    {
+      "query": "pt-07",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "uma linguagem de programação",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:18.704Z",
+      "elapsedMs": 110,
+      "httpStatus": 200,
+      "fullResponseSha256": "3651100fe680e62d17097552ee229dfeea509ddbb62a27f3c95d3222dec51b7d"
+    },
+    {
+      "query": "pt-07",
+      "configuration": "exact",
+      "request": {
+        "text": "uma linguagem de programação",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:18.826Z",
+      "elapsedMs": 105,
+      "httpStatus": 200,
+      "fullResponseSha256": "ebd6f2abac1a0cd5d2a2e2d65c7650b3c0e5210f478d8fb2074a37295075c656"
+    },
+    {
+      "query": "pt-07",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "uma linguagem de programação",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:18.939Z",
+      "elapsedMs": 105,
+      "httpStatus": 200,
+      "fullResponseSha256": "eebe4ecaa5e4edc3ed6fdd36fb0fb3da27b3fdde705d553c5eb65050bc96d89e"
+    },
+    {
+      "query": "pt-07",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "uma linguagem de programação",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:19.055Z",
+      "elapsedMs": 100,
+      "httpStatus": 200,
+      "fullResponseSha256": "a6a6449611cbccdc8105703d2a545d3e23fc9b9bdce1bc4a5c511229c2ca2e0d"
+    },
+    {
+      "query": "pt-07",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "uma linguagem de programação",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:19.162Z",
+      "elapsedMs": 94,
+      "httpStatus": 200,
+      "fullResponseSha256": "0a201be9e4792574eccdc0ab516e661fd41507de4ad24c445eeb97bef6fe2118"
+    },
+    {
+      "query": "pt-07",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "uma linguagem de programação",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:19.265Z",
+      "elapsedMs": 91,
+      "httpStatus": 200,
+      "fullResponseSha256": "70ba67d62d337e59145cc15f6b6251b7f4ba80af6af4093b706e572dea88af4b"
+    },
+    {
+      "query": "pt-07",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "uma linguagem de programação",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:19.366Z",
+      "elapsedMs": 89,
+      "httpStatus": 200,
+      "fullResponseSha256": "3a5b074d0044e4100f705cf7dcc9cb12022b1fb9ee85ead16e11bacede45618d"
+    },
+    {
+      "query": "pt-07",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "uma linguagem de programação",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:19.467Z",
+      "elapsedMs": 92,
+      "httpStatus": 200,
+      "fullResponseSha256": "a543305a1fe6bf6a14aeb1f7f50e11b87c75aabec58239c23ca0c3983855ffd0"
+    },
+    {
+      "query": "pt-08",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "animais que vivem no oceano",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:19.566Z",
+      "elapsedMs": 90,
+      "httpStatus": 200,
+      "fullResponseSha256": "a16546ffd298d402146fdedf2300cdb68a7c92326b5dabacbda379511f65cf02"
+    },
+    {
+      "query": "pt-08",
+      "configuration": "exact",
+      "request": {
+        "text": "animais que vivem no oceano",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:19.666Z",
+      "elapsedMs": 98,
+      "httpStatus": 200,
+      "fullResponseSha256": "eb02a4a0e1664e3fdaacfe731fc38c6a718e9ffc84dba2253364e946316c45a8"
+    },
+    {
+      "query": "pt-08",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "animais que vivem no oceano",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:19.772Z",
+      "elapsedMs": 90,
+      "httpStatus": 200,
+      "fullResponseSha256": "10116d1ffd2534922d57fea1ef20321deb119f5ecc591f394b7ced66a40021fa"
+    },
+    {
+      "query": "pt-08",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "animais que vivem no oceano",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:19.872Z",
+      "elapsedMs": 88,
+      "httpStatus": 200,
+      "fullResponseSha256": "75223c3863d0a19d16eeaa337bde64482588db8b277d2e2ddb5d670daa2889c0"
+    },
+    {
+      "query": "pt-08",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "animais que vivem no oceano",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:19.969Z",
+      "elapsedMs": 90,
+      "httpStatus": 200,
+      "fullResponseSha256": "207af9213d21f9f5ae3099c9a4d43a34dba20cc134a95fcba01d04a186254350"
+    },
+    {
+      "query": "pt-08",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "animais que vivem no oceano",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:20.069Z",
+      "elapsedMs": 86,
+      "httpStatus": 200,
+      "fullResponseSha256": "f1581dd3003cbbc2a5bf1712668dfae346154757f99d320c37eaf0772149d221"
+    },
+    {
+      "query": "pt-08",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "animais que vivem no oceano",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:20.163Z",
+      "elapsedMs": 92,
+      "httpStatus": 200,
+      "fullResponseSha256": "643ac7c5ed9088d9c683fbd8047c7a1f7a5cce6a7460b3158a9234bad8b3e4ed"
+    },
+    {
+      "query": "pt-08",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "animais que vivem no oceano",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:20.265Z",
+      "elapsedMs": 81,
+      "httpStatus": 200,
+      "fullResponseSha256": "44af89b217253a27e1f43d9613bdd08e358452e2c3ef893d791149a556afce18"
+    },
+    {
+      "query": "pt-08",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "animais que vivem no oceano",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:20.352Z",
+      "elapsedMs": 84,
+      "httpStatus": 200,
+      "fullResponseSha256": "0e00853a29f4b39d364cf876f969cd944a9f55459a61f0c6271c4e879a6f5925"
+    },
+    {
+      "query": "pt-09",
+      "configuration": "exact",
+      "request": {
+        "text": "uma civilização antiga na África",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:20.446Z",
+      "elapsedMs": 116,
+      "httpStatus": 200,
+      "fullResponseSha256": "1d575498836021b658e620aab8012e1861f65d759632aa062972200ee7a6ea13"
+    },
+    {
+      "query": "pt-09",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "uma civilização antiga na África",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:20.569Z",
+      "elapsedMs": 98,
+      "httpStatus": 200,
+      "fullResponseSha256": "0e812f65fcf62d8179c88cc01e75cf7e1f73607673dd1b624aaf7e4e6d5f52d6"
+    },
+    {
+      "query": "pt-09",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "uma civilização antiga na África",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:20.677Z",
+      "elapsedMs": 96,
+      "httpStatus": 200,
+      "fullResponseSha256": "2c1b4f740f89d9598b9d6ca728b74383c336c16a0602fd1f39b4d390e6642e21"
+    },
+    {
+      "query": "pt-09",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "uma civilização antiga na África",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:20.783Z",
+      "elapsedMs": 97,
+      "httpStatus": 200,
+      "fullResponseSha256": "7e28c60cc62db0efe1c8f618cf2c6b087032bee20339cee1a537652dd54738e9"
+    },
+    {
+      "query": "pt-09",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "uma civilização antiga na África",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:20.889Z",
+      "elapsedMs": 91,
+      "httpStatus": 200,
+      "fullResponseSha256": "185ee2e62280a3bc646e0d55ee23e523896dfe815f111929b9c444a6ecbd5feb"
+    },
+    {
+      "query": "pt-09",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "uma civilização antiga na África",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:20.988Z",
+      "elapsedMs": 99,
+      "httpStatus": 200,
+      "fullResponseSha256": "e7fe858e81d9203032e12e20989e0eb354659a63416f9303dc64435d066d2e5a"
+    },
+    {
+      "query": "pt-09",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "uma civilização antiga na África",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:21.096Z",
+      "elapsedMs": 102,
+      "httpStatus": 200,
+      "fullResponseSha256": "4d3d24726b2bf5dbcd3a29322a1ae4822b57f61cd3915492e15f43b16cb02c28"
+    },
+    {
+      "query": "pt-09",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "uma civilização antiga na África",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:21.208Z",
+      "elapsedMs": 123,
+      "httpStatus": 200,
+      "fullResponseSha256": "e931d4e29c70a53ee52a5379225c1eb53264ac8c1784c11f7a9af063ff7ef6e5"
+    },
+    {
+      "query": "pt-09",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "uma civilização antiga na África",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:21.347Z",
+      "elapsedMs": 135,
+      "httpStatus": 200,
+      "fullResponseSha256": "1442993ca6d501fb5a98f5d2444c12fd74fe6092f1dc0421ec1ac35f85b970ce"
+    },
+    {
+      "query": "pt-10",
+      "configuration": "hnsw-ef10",
+      "request": {
+        "text": "futebol",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 10
+      },
+      "sentAt": "2026-12-07T21:58:21.495Z",
+      "elapsedMs": 105,
+      "httpStatus": 200,
+      "fullResponseSha256": "b306c64b433ea74c1db58a41dd83418a28961ece992af53d74e7828e9666f95e"
+    },
+    {
+      "query": "pt-10",
+      "configuration": "hnsw-ef20",
+      "request": {
+        "text": "futebol",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 20
+      },
+      "sentAt": "2026-12-07T21:58:21.608Z",
+      "elapsedMs": 97,
+      "httpStatus": 200,
+      "fullResponseSha256": "fd05976fa6ed5a6f8b8e9e074acabcd9e64c585cdf2646ac6fb2ff30e1374f5a"
+    },
+    {
+      "query": "pt-10",
+      "configuration": "hnsw-ef40",
+      "request": {
+        "text": "futebol",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 40
+      },
+      "sentAt": "2026-12-07T21:58:21.716Z",
+      "elapsedMs": 173,
+      "httpStatus": 200,
+      "fullResponseSha256": "ee6bc1a63e7aee5a8c166785cbdcb9c70bb88b612b205acc4ca9a685bbcf2140"
+    },
+    {
+      "query": "pt-10",
+      "configuration": "hnsw-ef100",
+      "request": {
+        "text": "futebol",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 100
+      },
+      "sentAt": "2026-12-07T21:58:21.898Z",
+      "elapsedMs": 94,
+      "httpStatus": 200,
+      "fullResponseSha256": "4c69cca6c90fc4ebb9d68c4a8a2615a4fab60e8578186bf0a094d54837c78166"
+    },
+    {
+      "query": "pt-10",
+      "configuration": "hnsw-ef200",
+      "request": {
+        "text": "futebol",
+        "k": 10,
+        "methods": [
+          "hnsw"
+        ],
+        "efSearch": 200
+      },
+      "sentAt": "2026-12-07T21:58:22.003Z",
+      "elapsedMs": 96,
+      "httpStatus": 200,
+      "fullResponseSha256": "b25516ceece7f7336b17ee848530da33a15e59270aa94e3b76b9a483310d5083"
+    },
+    {
+      "query": "pt-10",
+      "configuration": "ivfflat-p1",
+      "request": {
+        "text": "futebol",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 1
+      },
+      "sentAt": "2026-12-07T21:58:22.111Z",
+      "elapsedMs": 93,
+      "httpStatus": 200,
+      "fullResponseSha256": "867db1d191ca255b48bcf01af37e18a56d48a7ce1d38be5fa41a8ba9759d6c91"
+    },
+    {
+      "query": "pt-10",
+      "configuration": "ivfflat-p2",
+      "request": {
+        "text": "futebol",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 2
+      },
+      "sentAt": "2026-12-07T21:58:22.215Z",
+      "elapsedMs": 88,
+      "httpStatus": 200,
+      "fullResponseSha256": "93584e07b1a4dfd1bfd645218186aa086dbcf3b32ba03f7d8d7221d9c558570a"
+    },
+    {
+      "query": "pt-10",
+      "configuration": "ivfflat-p4",
+      "request": {
+        "text": "futebol",
+        "k": 10,
+        "methods": [
+          "ivfflat"
+        ],
+        "probes": 4
+      },
+      "sentAt": "2026-12-07T21:58:22.311Z",
+      "elapsedMs": 95,
+      "httpStatus": 200,
+      "fullResponseSha256": "52e6ad0ee9d9f0259b71d4d69aa77eeb6a595538fc958b746ba5e44e24893db9"
+    },
+    {
+      "query": "pt-10",
+      "configuration": "exact",
+      "request": {
+        "text": "futebol",
+        "k": 10,
+        "methods": [
+          "exact"
+        ]
+      },
+      "sentAt": "2026-12-07T21:58:22.418Z",
+      "elapsedMs": 95,
+      "httpStatus": 200,
+      "fullResponseSha256": "f4e60d7f218091108cfc381bd7586e737beb931eb86aaeace544f68392e82240"
+    }
+  ],
+  "statusAfter": {
+    "databaseReachable": true,
+    "databasePrepared": true,
+    "pgvectorVersion": "0.8.7",
+    "corpus": {
+      "available": true,
+      "errorCode": null,
+      "reason": null,
+      "count": 10000,
+      "sha256": "14461009155b6f521502084a708c55f0ff766be3ad4db6b87a4653c39215a663",
+      "source": "wikimedia/wikipedia",
+      "snapshot": "20231101",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
+    },
+    "targetSizes": [
+      100,
+      10000
+    ],
+    "seedRecords": 100,
+    "seedRecordsInTarget": 100,
+    "model": "embeddinggemma:300m-qat-q4_0",
+    "embeddingProfile": "title: none | text: {content}",
+    "storedModelDigest": "101341d65c2ccbf23f16650b79d30b9fca94a45ffa09a9984c600157b81a58df",
+    "indexes": [
+      {
+        "method": "hnsw",
+        "ready": true,
+        "lists": null,
+        "m": 16,
+        "efConstruction": 64,
+        "sizeBytes": 417792,
+        "buildMilliseconds": 21.973,
+        "recordCountAtBuild": 100
+      },
+      {
+        "method": "ivfflat",
+        "ready": true,
+        "lists": 4,
+        "m": null,
+        "efConstruction": null,
+        "sizeBytes": 442368,
+        "buildMilliseconds": 12.5833,
+        "recordCountAtBuild": 100
+      }
+    ],
+    "seed": {
+      "running": false,
+      "targetSize": 100,
+      "committed": 100,
+      "phase": null,
+      "indexBuilding": null,
+      "cancelRequested": false,
+      "error": null
+    }
+  },
+  "ollamaPs": "NAME                            ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nembeddinggemma:300m-qat-q4_0    101341d65c2c    309 MB    100% CPU     2048       llamacpp    4 minutes from now",
+  "finishedAt": "2026-12-07T21:58:23.484Z",
+  "failures": 0
+}

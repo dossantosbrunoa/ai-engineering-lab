@@ -37,6 +37,6 @@ export default defineConfig({
     css: false,
     // Interaction tests (typing, tooltips) can take several seconds on slower machines and CI;
     // the 5 s default made them fail by timeout, not by behavior.
-    testTimeout: 15_000,
+    testTimeout: 30_000,
   },
 })

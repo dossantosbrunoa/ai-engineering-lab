@@ -1,0 +1,152 @@
+{
+  "k": 10,
+  "records": 100,
+  "queryProfile": "task: search result | query: {content}",
+  "exactNeighbors": [
+    {
+      "rank": 1,
+      "id": 4,
+      "sourceId": "pt:223:f10ef85f8c838299",
+      "distance": 0.6147811872027862
+    },
+    {
+      "rank": 2,
+      "id": 64,
+      "sourceId": "pt:298:2174a8349145001f",
+      "distance": 0.7273065149784088
+    },
+    {
+      "rank": 3,
+      "id": 44,
+      "sourceId": "pt:269:bc3771cdc073a015",
+      "distance": 0.745429531012205
+    },
+    {
+      "rank": 4,
+      "id": 54,
+      "sourceId": "pt:276:cc32ef71310df35f",
+      "distance": 0.7490755915641785
+    },
+    {
+      "rank": 5,
+      "id": 32,
+      "sourceId": "pt:255:ed0e2ef9a6d10b3d",
+      "distance": 0.7768348024389026
+    },
+    {
+      "rank": 6,
+      "id": 89,
+      "sourceId": "en:651:0e2a46e5b3ecabf0",
+      "distance": 0.8104999598860643
+    },
+    {
+      "rank": 7,
+      "id": 40,
+      "sourceId": "pt:266:d0ae01673adc1766",
+      "distance": 0.8274405639530049
+    },
+    {
+      "rank": 8,
+      "id": 42,
+      "sourceId": "pt:268:0d1f7daff4d4b550",
+      "distance": 0.8298216313123703
+    },
+    {
+      "rank": 9,
+      "id": 36,
+      "sourceId": "pt:259:26e7a12a945f81fa",
+      "distance": 0.8415449479925463
+    },
+    {
+      "rank": 10,
+      "id": 46,
+      "sourceId": "pt:270:7903ae441a20ab2a",
+      "distance": 0.8417676796636189
+    }
+  ],
+  "methods": [
+    {
+      "method": "hnsw",
+      "methodUsed": "hnswIndex",
+      "planMatches": true,
+      "results": [
+        {
+          "rank": 1,
+          "id": 4,
+          "sourceId": "pt:223:f10ef85f8c838299",
+          "distance": 0.6147811872027862
+        },
+        {
+          "rank": 2,
+          "id": 64,
+          "sourceId": "pt:298:2174a8349145001f",
+          "distance": 0.7273065149784088
+        },
+        {
+          "rank": 3,
+          "id": 44,
+          "sourceId": "pt:269:bc3771cdc073a015",
+          "distance": 0.745429531012205
+        },
+        {
+          "rank": 4,
+          "id": 54,
+          "sourceId": "pt:276:cc32ef71310df35f",
+          "distance": 0.7490755915641785
+        },
+        {
+          "rank": 5,
+          "id": 32,
+          "sourceId": "pt:255:ed0e2ef9a6d10b3d",
+          "distance": 0.7768348024389026
+        },
+        {
+          "rank": 6,
+          "id": 89,
+          "sourceId": "en:651:0e2a46e5b3ecabf0",
+          "distance": 0.8104999598860643
+        },
+        {
+          "rank": 7,
+          "id": 40,
+          "sourceId": "pt:266:d0ae01673adc1766",
+          "distance": 0.8274405639530049
+        },
+        {
+          "rank": 8,
+          "id": 42,
+          "sourceId": "pt:268:0d1f7daff4d4b550",
+          "distance": 0.8298216313123703
+        },
+        {
+          "rank": 9,
+          "id": 36,
+          "sourceId": "pt:259:26e7a12a945f81fa",
+          "distance": 0.8415449479925463
+        },
+        {
+          "rank": 10,
+          "id": 46,
+          "sourceId": "pt:270:7903ae441a20ab2a",
+          "distance": 0.8417676796636189
+        }
+      ],
+      "medianMilliseconds": 1.6201,
+      "timedRunsMilliseconds": [
+        1.6201,
+        1.1778,
+        0.8657,
+        1.8337,
+        1.9853
+      ],
+      "recall": 1,
+      "missedExactIds": [],
+      "boundaryTie": false,
+      "settings": {
+        "efSearch": 20,
+        "m": 16,
+        "efConstruction": 64
+      }
+    }
+  ]
+}

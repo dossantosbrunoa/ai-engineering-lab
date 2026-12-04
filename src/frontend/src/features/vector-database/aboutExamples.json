@@ -1,0 +1,347 @@
+{
+  "plane": {
+    "minX": 0,
+    "maxX": 110,
+    "minY": 0,
+    "maxY": 90
+  },
+  "query": {
+    "id": "puppy",
+    "position": [
+      66,
+      48
+    ]
+  },
+  "k": 3,
+  "words": [
+    {
+      "id": "apple",
+      "position": [
+        8,
+        71
+      ],
+      "list": 1,
+      "layer": 0
+    },
+    {
+      "id": "banana",
+      "position": [
+        17,
+        60
+      ],
+      "list": 1,
+      "layer": 2
+    },
+    {
+      "id": "orange",
+      "position": [
+        9,
+        31
+      ],
+      "list": 1,
+      "layer": 0
+    },
+    {
+      "id": "hamster",
+      "position": [
+        42,
+        26
+      ],
+      "list": 2,
+      "layer": 0
+    },
+    {
+      "id": "cat",
+      "position": [
+        53,
+        67
+      ],
+      "list": 2,
+      "layer": 0
+    },
+    {
+      "id": "dog",
+      "position": [
+        75,
+        45
+      ],
+      "list": 2,
+      "layer": 0
+    },
+    {
+      "id": "wolf",
+      "position": [
+        71,
+        69
+      ],
+      "list": 3,
+      "layer": 1
+    },
+    {
+      "id": "fox",
+      "position": [
+        102,
+        82
+      ],
+      "list": 3,
+      "layer": 0
+    },
+    {
+      "id": "bicycle",
+      "position": [
+        31,
+        5
+      ],
+      "list": 4,
+      "layer": 0
+    },
+    {
+      "id": "car",
+      "position": [
+        87,
+        8
+      ],
+      "list": 4,
+      "layer": 2
+    },
+    {
+      "id": "bus",
+      "position": [
+        83,
+        17
+      ],
+      "list": 4,
+      "layer": 0
+    }
+  ],
+  "exact": {
+    "order": [
+      "dog",
+      "wolf",
+      "cat",
+      "hamster",
+      "bus",
+      "car",
+      "fox",
+      "banana",
+      "bicycle",
+      "orange",
+      "apple"
+    ],
+    "comparisons": 11
+  },
+  "hnsw": {
+    "entryPoint": "banana",
+    "searchEffort": 3,
+    "links": [
+      {
+        "layer": 2,
+        "pairs": [
+          [
+            "banana",
+            "car"
+          ]
+        ]
+      },
+      {
+        "layer": 1,
+        "pairs": [
+          [
+            "banana",
+            "car"
+          ],
+          [
+            "banana",
+            "wolf"
+          ],
+          [
+            "car",
+            "wolf"
+          ]
+        ]
+      },
+      {
+        "layer": 0,
+        "pairs": [
+          [
+            "apple",
+            "banana"
+          ],
+          [
+            "apple",
+            "orange"
+          ],
+          [
+            "banana",
+            "orange"
+          ],
+          [
+            "banana",
+            "cat"
+          ],
+          [
+            "orange",
+            "hamster"
+          ],
+          [
+            "hamster",
+            "cat"
+          ],
+          [
+            "hamster",
+            "dog"
+          ],
+          [
+            "cat",
+            "dog"
+          ],
+          [
+            "dog",
+            "wolf"
+          ],
+          [
+            "wolf",
+            "fox"
+          ],
+          [
+            "fox",
+            "car"
+          ],
+          [
+            "hamster",
+            "bicycle"
+          ],
+          [
+            "bicycle",
+            "car"
+          ],
+          [
+            "car",
+            "bus"
+          ],
+          [
+            "bicycle",
+            "bus"
+          ]
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "layer": 2,
+        "path": [
+          "banana",
+          "car"
+        ],
+        "alsoCompared": []
+      },
+      {
+        "layer": 1,
+        "path": [
+          "car",
+          "wolf"
+        ],
+        "alsoCompared": []
+      },
+      {
+        "layer": 0,
+        "path": [
+          "wolf",
+          "dog",
+          "cat"
+        ],
+        "alsoCompared": [
+          "fox",
+          "hamster"
+        ]
+      }
+    ],
+    "found": [
+      "dog",
+      "wolf",
+      "cat"
+    ],
+    "comparisons": 7
+  },
+  "ivfflat": {
+    "centers": [
+      {
+        "list": 1,
+        "position": [
+          11.333333,
+          54.0
+        ],
+        "radius": [
+          14,
+          32
+        ]
+      },
+      {
+        "list": 2,
+        "position": [
+          56.666667,
+          46.0
+        ],
+        "radius": [
+          29,
+          24
+        ]
+      },
+      {
+        "list": 3,
+        "position": [
+          86.5,
+          75.5
+        ],
+        "radius": [
+          32,
+          8
+        ]
+      },
+      {
+        "list": 4,
+        "position": [
+          67.0,
+          10.0
+        ],
+        "radius": [
+          43,
+          10
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "probes": 1,
+        "lists": [
+          2
+        ],
+        "found": [
+          "dog",
+          "cat",
+          "hamster"
+        ],
+        "missed": [
+          "wolf"
+        ],
+        "recall": 0.6667,
+        "comparisons": 7
+      },
+      {
+        "probes": 2,
+        "lists": [
+          2,
+          3
+        ],
+        "found": [
+          "dog",
+          "wolf",
+          "cat"
+        ],
+        "missed": [],
+        "recall": 1,
+        "comparisons": 9
+      }
+    ]
+  }
+}
