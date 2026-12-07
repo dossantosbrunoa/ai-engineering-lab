@@ -1,0 +1,958 @@
+{
+  "experiment": "EXP-005",
+  "generatedAt": "2026-12-07T21:59:14.857Z",
+  "sizes": {
+    "size-100": {
+      "records": 100,
+      "corpusSha256": "14461009155b6f521502084a708c55f0ff766be3ad4db6b87a4653c39215a663",
+      "modelDigest": "101341d65c2ccbf23f16650b79d30b9fca94a45ffa09a9984c600157b81a58df",
+      "indexes": [
+        {
+          "method": "hnsw",
+          "ready": true,
+          "lists": null,
+          "m": 16,
+          "efConstruction": 64,
+          "sizeBytes": 417792,
+          "buildMilliseconds": 21.973,
+          "recordCountAtBuild": 100
+        },
+        {
+          "method": "ivfflat",
+          "ready": true,
+          "lists": 4,
+          "m": null,
+          "efConstruction": null,
+          "sizeBytes": 442368,
+          "buildMilliseconds": 12.5833,
+          "recordCountAtBuild": 100
+        }
+      ],
+      "run1": {
+        "exact": {
+          "requests": 20,
+          "records": [
+            100
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "sequentialScan": 20
+          },
+          "recall": null,
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 3.093,
+          "p95OfTimedRunsMs": 6.143,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef10": {
+          "requests": 20,
+          "records": [
+            100
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 1.916,
+          "p95OfTimedRunsMs": 3.564,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef20": {
+          "requests": 20,
+          "records": [
+            100
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 1.816,
+          "p95OfTimedRunsMs": 2.917,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef40": {
+          "requests": 20,
+          "records": [
+            100
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 1.894,
+          "p95OfTimedRunsMs": 3.734,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef100": {
+          "requests": 20,
+          "records": [
+            100
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 2.028,
+          "p95OfTimedRunsMs": 4.857,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef200": {
+          "requests": 20,
+          "records": [
+            100
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 1.713,
+          "p95OfTimedRunsMs": 3.458,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "ivfflat-p1": {
+          "requests": 20,
+          "records": [
+            100
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "ivfflatIndex": 20
+          },
+          "recall": {
+            "mean": 0.61,
+            "min": 0.2,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 19,
+          "medianOfMediansMs": 1.74,
+          "p95OfTimedRunsMs": 3.14,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "ivfflat-p2": {
+          "requests": 20,
+          "records": [
+            100
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "ivfflatIndex": 20
+          },
+          "recall": {
+            "mean": 0.79,
+            "min": 0.2,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 12,
+          "medianOfMediansMs": 1.706,
+          "p95OfTimedRunsMs": 2.878,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "ivfflat-p4": {
+          "requests": 20,
+          "records": [
+            100
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "ivfflatIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 1.839,
+          "p95OfTimedRunsMs": 3.307,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        }
+      },
+      "run2": {
+        "exact": {
+          "requests": 20,
+          "records": [
+            100
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "sequentialScan": 20
+          },
+          "recall": null,
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 2.721,
+          "p95OfTimedRunsMs": 3.75,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef10": {
+          "requests": 20,
+          "records": [
+            100
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 1.647,
+          "p95OfTimedRunsMs": 2.384,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef20": {
+          "requests": 20,
+          "records": [
+            100
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 1.838,
+          "p95OfTimedRunsMs": 2.9,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef40": {
+          "requests": 20,
+          "records": [
+            100
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 1.868,
+          "p95OfTimedRunsMs": 2.73,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef100": {
+          "requests": 20,
+          "records": [
+            100
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 2.213,
+          "p95OfTimedRunsMs": 3.318,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef200": {
+          "requests": 20,
+          "records": [
+            100
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 2.285,
+          "p95OfTimedRunsMs": 3.422,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "ivfflat-p1": {
+          "requests": 20,
+          "records": [
+            100
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "ivfflatIndex": 20
+          },
+          "recall": {
+            "mean": 0.61,
+            "min": 0.2,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 19,
+          "medianOfMediansMs": 1.784,
+          "p95OfTimedRunsMs": 2.667,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "ivfflat-p2": {
+          "requests": 20,
+          "records": [
+            100
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "ivfflatIndex": 20
+          },
+          "recall": {
+            "mean": 0.79,
+            "min": 0.2,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 12,
+          "medianOfMediansMs": 1.66,
+          "p95OfTimedRunsMs": 3.088,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "ivfflat-p4": {
+          "requests": 20,
+          "records": [
+            100
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "ivfflatIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 1.954,
+          "p95OfTimedRunsMs": 3.028,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        }
+      },
+      "run1VersusRun2": {
+        "requestsCompared": 180,
+        "sameIdsInSameOrder": 180,
+        "differences": []
+      },
+      "trends": {
+        "run1": {
+          "hnsw": {
+            "levels": [
+              "hnsw-ef10",
+              "hnsw-ef20",
+              "hnsw-ef40",
+              "hnsw-ef100",
+              "hnsw-ef200"
+            ],
+            "queries": 20,
+            "queriesWhereRecallDecreasesAtSomeStep": 0,
+            "queriesWhereMedianTimeDecreasesAtSomeStep": 20
+          },
+          "ivfflat": {
+            "levels": [
+              "ivfflat-p1",
+              "ivfflat-p2",
+              "ivfflat-p4"
+            ],
+            "queries": 20,
+            "queriesWhereRecallDecreasesAtSomeStep": 0,
+            "queriesWhereMedianTimeDecreasesAtSomeStep": 13
+          }
+        },
+        "run2": {
+          "hnsw": {
+            "levels": [
+              "hnsw-ef10",
+              "hnsw-ef20",
+              "hnsw-ef40",
+              "hnsw-ef100",
+              "hnsw-ef200"
+            ],
+            "queries": 20,
+            "queriesWhereRecallDecreasesAtSomeStep": 0,
+            "queriesWhereMedianTimeDecreasesAtSomeStep": 18
+          },
+          "ivfflat": {
+            "levels": [
+              "ivfflat-p1",
+              "ivfflat-p2",
+              "ivfflat-p4"
+            ],
+            "queries": 20,
+            "queriesWhereRecallDecreasesAtSomeStep": 0,
+            "queriesWhereMedianTimeDecreasesAtSomeStep": 13
+          }
+        }
+      }
+    },
+    "size-10000": {
+      "records": 10000,
+      "corpusSha256": "14461009155b6f521502084a708c55f0ff766be3ad4db6b87a4653c39215a663",
+      "modelDigest": "101341d65c2ccbf23f16650b79d30b9fca94a45ffa09a9984c600157b81a58df",
+      "indexes": [
+        {
+          "method": "hnsw",
+          "ready": true,
+          "lists": null,
+          "m": 16,
+          "efConstruction": 64,
+          "sizeBytes": 40968192,
+          "buildMilliseconds": 10366.9615,
+          "recordCountAtBuild": 10000
+        },
+        {
+          "method": "ivfflat",
+          "ready": true,
+          "lists": 10,
+          "m": null,
+          "efConstruction": null,
+          "sizeBytes": 41025536,
+          "buildMilliseconds": 1021.48,
+          "recordCountAtBuild": 10000
+        }
+      ],
+      "run1": {
+        "exact": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "sequentialScan": 20
+          },
+          "recall": null,
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 61.235,
+          "p95OfTimedRunsMs": 124.469,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef10": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 0.97,
+            "min": 0.8,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 4,
+          "medianOfMediansMs": 2.131,
+          "p95OfTimedRunsMs": 12.206,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef20": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 0.98,
+            "min": 0.8,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 3,
+          "medianOfMediansMs": 2.284,
+          "p95OfTimedRunsMs": 13.891,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef40": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 3.392,
+          "p95OfTimedRunsMs": 8.655,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef100": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 4.408,
+          "p95OfTimedRunsMs": 11.301,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef200": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 6.081,
+          "p95OfTimedRunsMs": 16.486,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "ivfflat-p1": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "ivfflatIndex": 20
+          },
+          "recall": {
+            "mean": 0.56,
+            "min": 0.1,
+            "max": 0.9,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 20,
+          "medianOfMediansMs": 4.146,
+          "p95OfTimedRunsMs": 15.553,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "ivfflat-p2": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "ivfflatIndex": 20
+          },
+          "recall": {
+            "mean": 0.755,
+            "min": 0.1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 15,
+          "medianOfMediansMs": 5.241,
+          "p95OfTimedRunsMs": 16.647,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "ivfflat-p4": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "ivfflatIndex": 20
+          },
+          "recall": {
+            "mean": 0.9,
+            "min": 0.4,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 9,
+          "medianOfMediansMs": 10.57,
+          "p95OfTimedRunsMs": 22.608,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "ivfflat-p10": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "ivfflatIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 21.614,
+          "p95OfTimedRunsMs": 71.461,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        }
+      },
+      "run2": {
+        "exact": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "sequentialScan": 20
+          },
+          "recall": null,
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 38.94,
+          "p95OfTimedRunsMs": 64.525,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef10": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 0.97,
+            "min": 0.8,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 4,
+          "medianOfMediansMs": 1.241,
+          "p95OfTimedRunsMs": 2.001,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef20": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 0.98,
+            "min": 0.8,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 3,
+          "medianOfMediansMs": 1.371,
+          "p95OfTimedRunsMs": 2.38,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef40": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 1.601,
+          "p95OfTimedRunsMs": 2.557,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef100": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 2.07,
+          "p95OfTimedRunsMs": 3.604,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "hnsw-ef200": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "hnswIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 3.455,
+          "p95OfTimedRunsMs": 6.591,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "ivfflat-p1": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "ivfflatIndex": 20
+          },
+          "recall": {
+            "mean": 0.56,
+            "min": 0.1,
+            "max": 0.9,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 20,
+          "medianOfMediansMs": 2.099,
+          "p95OfTimedRunsMs": 4.72,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "ivfflat-p2": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "ivfflatIndex": 20
+          },
+          "recall": {
+            "mean": 0.755,
+            "min": 0.1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 15,
+          "medianOfMediansMs": 3.152,
+          "p95OfTimedRunsMs": 5.912,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "ivfflat-p4": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "ivfflatIndex": 20
+          },
+          "recall": {
+            "mean": 0.9,
+            "min": 0.4,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 9,
+          "medianOfMediansMs": 5.931,
+          "p95OfTimedRunsMs": 12.005,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        },
+        "ivfflat-p10": {
+          "requests": 20,
+          "records": [
+            10000
+          ],
+          "planMatches": 20,
+          "methodUsed": {
+            "ivfflatIndex": 20
+          },
+          "recall": {
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "queries": 20
+          },
+          "queriesWithRecallBelow1": 0,
+          "medianOfMediansMs": 16.72,
+          "p95OfTimedRunsMs": 24.206,
+          "timedRuns": 100,
+          "boundaryTies": 0
+        }
+      },
+      "run1VersusRun2": {
+        "requestsCompared": 200,
+        "sameIdsInSameOrder": 200,
+        "differences": []
+      },
+      "trends": {
+        "run1": {
+          "hnsw": {
+            "levels": [
+              "hnsw-ef10",
+              "hnsw-ef20",
+              "hnsw-ef40",
+              "hnsw-ef100",
+              "hnsw-ef200"
+            ],
+            "queries": 20,
+            "queriesWhereRecallDecreasesAtSomeStep": 0,
+            "queriesWhereMedianTimeDecreasesAtSomeStep": 17
+          },
+          "ivfflat": {
+            "levels": [
+              "ivfflat-p1",
+              "ivfflat-p2",
+              "ivfflat-p4",
+              "ivfflat-p10"
+            ],
+            "queries": 20,
+            "queriesWhereRecallDecreasesAtSomeStep": 0,
+            "queriesWhereMedianTimeDecreasesAtSomeStep": 9
+          }
+        },
+        "run2": {
+          "hnsw": {
+            "levels": [
+              "hnsw-ef10",
+              "hnsw-ef20",
+              "hnsw-ef40",
+              "hnsw-ef100",
+              "hnsw-ef200"
+            ],
+            "queries": 20,
+            "queriesWhereRecallDecreasesAtSomeStep": 0,
+            "queriesWhereMedianTimeDecreasesAtSomeStep": 16
+          },
+          "ivfflat": {
+            "levels": [
+              "ivfflat-p1",
+              "ivfflat-p2",
+              "ivfflat-p4",
+              "ivfflat-p10"
+            ],
+            "queries": 20,
+            "queriesWhereRecallDecreasesAtSomeStep": 0,
+            "queriesWhereMedianTimeDecreasesAtSomeStep": 5
+          }
+        }
+      }
+    }
+  }
+}

@@ -27,6 +27,13 @@ public static class LabProblems
     public static IResult Upstream(int status, string title, LabError error) =>
         Create(UpstreamType, status, title, [error]);
 
+    /// <summary>
+    /// The request is valid but cannot run in the current state, for example before the database is prepared or
+    /// while another operation runs (409).
+    /// </summary>
+    public static IResult Conflict(string title, LabError error) =>
+        Create(ValidationType, StatusCodes.Status409Conflict, title, [error]);
+
     /// <summary>An unexpected failure. Never include exception details or the learner's text.</summary>
     public static IResult ServerError(string title, LabError error) =>
         Create(ServerType, StatusCodes.Status500InternalServerError, title, [error]);
