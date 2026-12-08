@@ -27,6 +27,12 @@ The script always selects 10,000 passages (5,000 per language) and writes `corpu
 
 To freeze a reviewed version, reuse the pinned revision and package lock and verify that the SHA-256 matches. Add its license and attribution files only if option 1 is approved in the release review; then remove the `corpus.jsonl` and `manifest.json` rules from `.gitignore` in that same reviewed change. Manifest must contain actual counts, SHA-256, provenance and reviewed status; update after curation. Never silently replace a published corpus version. With option 2, nothing from the corpus is published, and README documents how to reproduce it. No embeddings belong in this corpus.
 
+Known properties of the 10,000-record corpus (counted on 2026-12-07 from the local corpus with SHA-256 `14461009…`, during the cross-lab review refinement of LAB-004; the corpus was not regenerated):
+- **Bias by size.** 95 of the first 100 titles start with "A", but only 1,719 of the 10,000 (about 17%). The manifest's `known_bias` text ("mostly titles starting with "A"") describes the first 100; it is kept because it is written by the script, whose SHA-256 the manifest records.
+- **One paragraph per article.** The rest of each article is not in the corpus, and the selected paragraph is not always the one that defines the subject. For example, none of the first 100 is about Brazil as a country, and a word search of the 10,000 found no passage that states directly that Brazil is the largest country in Latin America (a word search can miss other wordings).
+- **Residual extraction damage.** The filters do not catch every gap left by the source's template removal: a conservative text search found at least 39 passages with a missing number or name (none in the first 100). This is a lower bound, not a review.
+- **Two languages in one collection.** A search in one language can return passages in the other.
+
 ## Application contract
 
 Each line is a JSON object: id, language (`en` or `pt`), title, source_url, article_id, text, text_sha256. Manifest records source and immutable revision. Source identity is stable for a frozen corpus; seed uses ordered prefixes and unique corpus version + source ID + embedding identity. The backend reads only a validated local corpus, from the folder configured as `VectorDatabase:CorpusDirectory` (read-only mount in Compose, see [ADR-007](../../docs/decisions/ADR-007.md)); user input follows the same embedding profile. Corpus version/checksum reported in experiment.

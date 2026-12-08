@@ -6,6 +6,17 @@ Each section summarizes the state a release delivered, not every intermediate st
 
 ## Unreleased
 
+## v0.5.1 — 2026-12-07
+
+Educational refinement of LAB-001 to LAB-004 ([release notes](docs/releases/v0.5.1.md)).
+
+- Cross-lab educational refinement (2026-12-07), after a read-only review of LAB-001 to LAB-004; About texts and documentation only, in both languages. No application code, algorithm, corpus, model, embedding instruction or experiment parameter changed.
+  - LAB-004: the Latin America example now says what the 100 and the 10,000 passages contain and what the EXP-005 searches returned, and separates coverage, semantic relatedness, relevance and question answering; a search returns up to K passages with no minimum closeness; the collection is one paragraph per article, with a bias, a few damaged passages and two languages; the model card's title and question instructions are not used and their effect was not measured; values are not comparable with LAB-003. New Microsoft Learn and model card sources.
+  - LAB-003: the opposites example follows the EXP-004 results; the guided comparison uses pairs that share a text and adds negation and word order; a high value means related, not the same meaning; values depend on the model, instruction and texts; closeness is not relevance. A new test checks the samples named in the text.
+  - LAB-001: overlap and cuts inside words, sentence boundaries (punctuation and blank lines) and the relative size of sentence chunks.
+  - LAB-002: raw TF and no normalization; n-grams can cross the end of a sentence.
+  - EXP-004 and EXP-005: dated clarifications, kept apart from the original records.
+
 ## v0.5.0 — 2026-12-07
 
 LAB-004 Vector Database ([release notes](docs/releases/v0.5.0.md)).

@@ -94,6 +94,22 @@ describe('TextEmbeddingsLabPage — educational text', () => {
     expect([...Object.values(introduction), usage, conclusion]).toEqual(specAbout(language))
   })
 
+  it.each(['en-US', 'pt-BR'] as const)(
+    'names existing samples in the conclusion, and the pairs it suggests comparing share their first text (%s)',
+    (language) => {
+      const { about: copy, samples: labels } = resources[language]
+      for (const id of ['related-word', 'animal', 'unrelated', 'antonym', 'negation', 'order'] as const) {
+        expect(copy.conclusion).toContain(`“${labels[id]}”`)
+      }
+      // The guided comparison relies on a common text ("Dog" / "Cachorro"); a changed sample file must not break it silently.
+      const anchors = (['related-word', 'animal', 'unrelated'] as const).map(
+        (id) => samplesFor(language).find((sample) => sample.id === id)!.textA,
+      )
+      expect(new Set(anchors).size).toBe(1)
+      expect(copy.conclusion).toContain(`“${anchors[0]}”`)
+    },
+  )
+
   it.each([
     ['en-US', 'How can a text be represented by a list of numbers that reflects its meaning?'],
     ['pt-BR', 'Como um texto pode ser representado por uma lista de números que reflete seu significado?'],
