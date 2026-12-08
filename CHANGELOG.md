@@ -6,6 +6,12 @@ Each section summarizes the state a release delivered, not every intermediate st
 
 ## Unreleased
 
+## v0.5.2 — 2026-12-08
+
+LAB-004 renamed to Vector Search ([release notes](docs/releases/v0.5.2.md)).
+
+- LAB-004 renamed from Vector Database to Vector Search (2026-12-08), to prepare the planning of LAB-005 Semantic Search. The title, subtitle, side menu, home card and About text make vector search the subject, with the vector database and vector indexes as concepts it covers; the conclusion separates the lab's recall (agreement with exact search) from relevance and leads to LAB-005. The LAB-003 conclusion names the next lab. The roadmap updates the LAB-004 and LAB-005 questions and records the approved conceptual direction of LAB-005 (query rewriting, retrieval with EmbeddingGemma and pgvector, semantic reranking, relevance evaluation), whose feasibility is still to be assessed. The technical identifiers were renamed too: the route `/labs/vector-search`, the API path `/api/labs/vector-search/*`, the backend slice, namespace and classes `VectorSearch*` (the search class `VectorSearch` became `NearestNeighborSearch`), the configuration section `VectorSearch` and its `VectorSearch__*` environment variables, the EF Core migration `InitialVectorSearch`, the Compose volume `vector-search-data`, the frontend folder and translation namespace, `datasets/vector-search` and the files of the specification and of EXP-005. **Breaking for existing local setups:** a lab database prepared before must be reset (the migration ID changed), and local overrides of the `VectorDatabase` section must use `VectorSearch`. The tables, algorithms, corpus, model and experiment results did not change; the EXP-005 scripts use the new names and the experiment gets a dated note. See [Renaming of LAB-004](docs/roadmap.md#renaming-of-lab-004-on-2026-12-08).
+
 ## v0.5.1 — 2026-12-07
 
 Educational refinement of LAB-001 to LAB-004 ([release notes](docs/releases/v0.5.1.md)).
@@ -27,7 +33,7 @@ LAB-004 Vector Database ([release notes](docs/releases/v0.5.0.md)).
   - `datasets/vector-database/prepare_corpus.mjs` generates the fixed corpus from a pinned Hugging Face revision, with deterministic quality filters, and records its provenance in `manifest.json`. The `ai` Compose profile gains a `postgres` service (`pgvector/pgvector:0.8.7-pg18`, `127.0.0.1:55432`) and mounts the corpus folder read-only into the API. The frontend image copies only the sample folders it imports.
   - Tests for the API, the corpus reader, the Ollama client (test double), the search metrics, the figures and the page in both languages; three opt-in tests run the slice against a real PostgreSQL when `AI_LAB_POSTGRES_URL` is set.
   - Shared: `LabProblems` gains `Conflict`; the Vitest time limit per test is 30 s.
-- [EXP-005](docs/experiments/EXP-005-vector-database.md) was executed on 2026-12-07 with the LAB-004 API, the real model and 100 and 10,000 passages.
+- [EXP-005](docs/experiments/EXP-005-vector-search.md) was executed on 2026-12-07 with the LAB-004 API, the real model and 100 and 10,000 passages.
 - Corpus distribution (maintainer decision, 2026-12-07): only the script and its configuration are distributed; each learner generates the corpus locally, and nothing from it is published.
 - LAB-003: the test of a run cancelled by the learner now cancels only after the request reaches the Ollama test double, instead of after a fixed 200 ms, which could fail on a slow start of the test server. The LAB-003 code is unchanged.
 - Frontend lock file: `minimatch` 11.0.9 → 11.0.11 (`npm audit fix`, low-severity advisory [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w) in a development dependency of the `shadcn` CLI).

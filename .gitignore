@@ -11,8 +11,8 @@ TestResults/
 .claude/settings.local.json
 CLAUDE.local.md
 # LAB-004: generated Wikipedia-derived corpora stay local until the licensing review approves redistribution
-datasets/vector-database/corpus.jsonl
-datasets/vector-database/manifest.json
+datasets/vector-search/corpus.jsonl
+datasets/vector-search/manifest.json
 .obsidian/
 **/.obsidian/
 *.user
