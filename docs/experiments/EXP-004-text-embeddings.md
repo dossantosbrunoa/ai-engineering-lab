@@ -2,6 +2,8 @@
 
 ## Status
 
+*(Clarification added on 2026-12-07, cross-lab review: the paragraph below is the status at planning time and is kept as written. The protocol was executed on 2026-12-03; see the paragraph after it. No measurement or result of this record was changed.)*
+
 Proposed protocol, 2026-12-02. Target release `v0.4.0`. Not executed. Run only after LAB-003 implementation, manual acceptance and independent review, following `docs/development-workflow.md`. Planning baseline: v0.3.0 archive commit `fc665cb685e6a10c9b7b0a3e042f95f64dbfc854`. EXP-002 remains linked to LAB-XXX and EXP-003 to LAB-002. Confirm the final approved lab contract and freeze this protocol before any semantic runs. Never change hypotheses retrospectively.
 
 **Frozen and executed on 2026-12-03** (`/run-experiment EXP-004`), after LAB-003 was accepted by the maintainer and reviewed three times. Before the runs, the protocol was checked against the accepted lab (case IDs, the shared anchors of H2 and H3, 18 cases per locale, input preparation) and needed no change; the dataset hashes and the model digest were frozen in the runner. The protocol, hypotheses and margin were not changed before or after execution. Both runs completed: 72 of 72 requests returned HTTP 200, with no contract problem. H1, H2 and H3 were supported for these cases; the two runs returned identical scores and vectors. See [Raw results](#raw-results) and [Findings](#findings).
