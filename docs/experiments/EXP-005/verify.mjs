@@ -10,7 +10,7 @@
 // exact search the API returned in a run (result-<query>-exact.json).
 //
 // Usage (from the repository root): node docs/experiments/EXP-005/verify.mjs <run folder> <output file> [--restart]
-// The passages are read from the local corpus (datasets/vector-database/corpus.jsonl); no text is written to the
+// The passages are read from the local corpus (datasets/vector-search/corpus.jsonl); no text is written to the
 // output, only IDs, hashes, distances and differences.
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -108,7 +108,7 @@ if (flag === '--restart') {
 
 // ---- H1 (a): 5 passages spread over the collection, embedded again one per call ----
 const corpus = new Map(
-  readFileSync(join(root, 'datasets/vector-database/corpus.jsonl'), 'utf8')
+  readFileSync(join(root, 'datasets/vector-search/corpus.jsonl'), 'utf8')
     .split('\n')
     .filter(Boolean)
     .map((line) => JSON.parse(line))

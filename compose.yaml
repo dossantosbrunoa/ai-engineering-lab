@@ -13,12 +13,12 @@ services:
       TextEmbeddings__OllamaBaseUrl: http://ollama:11434
       # LAB-004. Reachable only when the optional "ai" profile runs the postgres and ollama services below. There is
       # no depends_on, so the API and the other labs start without them. Fixed local credentials, not secrets (ADR-008).
-      VectorDatabase__ConnectionString: Host=postgres;Port=5432;Database=ai_lab;Username=ai_lab;Password=ai_lab_local;Timeout=5;Command Timeout=50
-      VectorDatabase__OllamaBaseUrl: http://ollama:11434
-      VectorDatabase__CorpusDirectory: /datasets/vector-database
+      VectorSearch__ConnectionString: Host=postgres;Port=5432;Database=ai_lab;Username=ai_lab;Password=ai_lab_local;Timeout=5;Command Timeout=50
+      VectorSearch__OllamaBaseUrl: http://ollama:11434
+      VectorSearch__CorpusDirectory: /datasets/vector-search
     # LAB-004 reads its locally generated corpus at runtime, read-only (ADR-007). The folder is ignored by Git.
     volumes:
-      - ./datasets/vector-database:/datasets/vector-database:ro
+      - ./datasets/vector-search:/datasets/vector-search:ro
     # Not published to the host; the web container reaches it on the internal network.
     expose:
       - "8080"
@@ -48,7 +48,7 @@ services:
     restart: unless-stopped
 
   # Optional, for LAB-004 only (same "ai" profile as ollama). PostgreSQL with the pgvector extension.
-  # The lab's data is kept in the vector-db-data volume; removing that volume resets the lab database.
+  # The lab's data is kept in the vector-search-data volume; removing that volume resets the lab database.
   # Published on 127.0.0.1:55432 only, so an API run on the host can reach it without clashing with a local PostgreSQL.
   # Fixed local development credentials, not secrets: loopback only, lab data only (ADR-008). Never reuse them.
   postgres:
@@ -61,9 +61,9 @@ services:
     ports:
       - "127.0.0.1:55432:5432"
     volumes:
-      - vector-db-data:/var/lib/postgresql
+      - vector-search-data:/var/lib/postgresql
     restart: unless-stopped
 
 volumes:
   ollama-models:
-  vector-db-data:
+  vector-search-data:

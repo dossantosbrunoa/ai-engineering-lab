@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here, '../../..')
-const api = `${process.env.API_URL ?? 'http://127.0.0.1:8080'}/api/labs/vector-database`
+const api = `${process.env.API_URL ?? 'http://127.0.0.1:8080'}/api/labs/vector-search`
 const k = 10
 const efSearchLevels = [10, 20, 40, 100, 200]
 // IVFFlat lists searched: 1, 2, 4, and every list of the index (4 or 10). The last one checks every vector.

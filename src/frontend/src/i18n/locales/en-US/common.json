@@ -10,7 +10,7 @@
     "tokenization": "Tokenization",
     "vectorization": "Text Vectorization",
     "textEmbeddings": "Text Embeddings",
-    "vectorDatabase": "Vector Database",
+    "vectorSearch": "Vector Search",
     "groups": {
       "general": "General",
       "labs": "Labs"
@@ -51,9 +51,9 @@
           "title": "LAB-003 — Text Embeddings",
           "description": "Represent texts as lists of numbers that reflect their meaning, and compare two texts with cosine similarity."
         },
-        "vectorDatabase": {
-          "title": "LAB-004 — Vector Database",
-          "description": "Store many embeddings in PostgreSQL with pgvector, and compare exact search with the HNSW and IVFFlat indexes."
+        "vectorSearch": {
+          "title": "LAB-004 — Vector Search",
+          "description": "Find the embeddings closest to a text among many stored in PostgreSQL with pgvector, and compare exact search with the HNSW and IVFFlat indexes."
         }
       }
     }
