@@ -1,0 +1,253 @@
+{
+  "title": "LAB-005 — Hybrid Search",
+  "subtitle": "Como combinar a busca por palavras e a busca por significado para encontrar trechos relevantes?",
+  "about": {
+    "introduction": "Quando buscamos em uma coleção de textos, normalmente queremos mais do que trechos sobre o mesmo assunto: queremos os trechos que ajudam naquilo que procuramos. Eles são chamados de trechos relevantes. No LAB-004, a busca vetorial encontrou os trechos cujos embeddings estavam mais próximos do embedding do texto da busca, o que já encontra trechos relacionados em significado. Mas próximo em significado nem sempre é o que procuramos. Uma busca por “Quais planetas não têm luas?” pode trazer trechos sobre as luas de Júpiter e Saturno, porque eles falam de luas. Em uma coleção de notícias, por exemplo, uma busca pelo nome completo de uma pessoa pode colocar o trecho que a cita abaixo de trechos sobre outras pessoas com papéis parecidos. E um código como “E104” diz pouco sobre significado, então o trecho que o contém pode não se destacar. Métodos de busca clássicos comparam as próprias palavras; eles são chamados de métodos lexicais. Neste lab, fazemos três buscas na mesma coleção, lexical, vetorial (a busca exata do LAB-004) e híbrida, e comparamos os trechos que cada uma encontra, para ver o que cada método encontra e deixa de fora, e como duas listas de resultados podem ser combinadas em uma só.",
+    "advantages": "Vantagens:",
+    "disadvantages": "Desvantagens:",
+    "lexical": {
+      "description": "encontra trechos que contêm pelo menos uma palavra da busca e dá uma pontuação a cada trecho. O BM25 é uma fórmula clássica com as mesmas ideias do TF-IDF do LAB-002: uma palavra conta mais quando aparece mais vezes no trecho (TF) e quando menos trechos da coleção a contêm (IDF). As palavras são extraídas como no LAB-002: maiúsculas e minúsculas são ignoradas, os acentos são mantidos e a pontuação separa as palavras. Estas são as fórmulas usadas aqui:",
+      "explanation": "O BM25 tem a sua própria fórmula de IDF, diferente da do LAB-002; ln é o logaritmo natural. N é o número de trechos da coleção, DF é o número de trechos que contêm a palavra, e tamanho é o número de palavras do trecho. A pontuação de um trecho é a soma das pontuações das diferentes palavras da busca que ele contém. Duas configurações, fixas neste lab, controlam a fórmula. k1 = {{k1}} controla quanto as repetições acrescentam: em um trecho de tamanho médio, uma palavra que aparece uma vez dá cerca de {{one}} × IDF, três vezes cerca de {{three}} × IDF e dez vezes cerca de {{ten}} × IDF, nunca mais do que o IDF. b = {{b}} controla quanto o tamanho de um trecho afeta a sua pontuação: com 0, o tamanho não tem efeito; com 1, a contagem de cada palavra é totalmente ajustada ao tamanho do trecho. Esta é a forma usada pelo Apache Lucene, uma biblioteca de busca de código aberto; a forma anterior do Lucene também multiplicava por (k1 + 1), o que deixava os valores maiores, mas mantinha a mesma ordem.",
+      "advantages": "encontra nomes, códigos, números e palavras raras exatamente como foram escritos, não precisa de um modelo de IA, e cada pontuação pode ser explicada pelas palavras encontradas.",
+      "disadvantages": "compara apenas as palavras exatas que foram digitadas: um sinônimo ou outra forma da mesma palavra (“baleia” e “baleias”) é outra palavra, e uma palavra sem o seu acento também. Nomes e números escritos da mesma forma nos dois idiomas (como “Voyager 2”) coincidem, mas muitos nomes mudam (“Neptune” e “Netuno”). Uma pergunta no outro idioma normalmente só compartilha com um trecho palavras muito frequentes (como “a” ou “no”, escritas da mesma forma em inglês e em português), e um trecho pode aparecer na lista apenas por causa delas."
+    },
+    "hybrid": {
+      "description": "combina em uma só a lista lexical acima e a lista da busca vetorial, a busca exata do LAB-004, que ordena os trechos pela distância de cosseno entre os embeddings. As pontuações delas não podem simplesmente ser somadas: uma pontuação BM25 maior é melhor, uma distância de cosseno menor é melhor, e elas usam escalas diferentes. A Reciprocal Rank Fusion (RRF, fusão pela posição recíproca; recíproco quer dizer 1 dividido por um número) é uma entre várias formas de combiná-las; ela usa apenas a posição de cada trecho em cada lista, contada a partir de 1. Cada método primeiro lista os seus 20 melhores trechos, ou menos, e cada trecho recebe este valor de cada lista em que aparece, e os valores são somados:",
+      "explanation": "60 é uma constante muito usada com esta fórmula. Uma constante maior reduz o peso das primeiras posições de uma só lista. Um trecho encontrado pelos dois métodos recebe dois valores, por isso tende a subir; um trecho encontrado por apenas um recebe um.",
+      "advantages": "não precisa de pontuações comparáveis nem de outro modelo, e pode manter trechos que apenas um dos métodos encontra.",
+      "disadvantages": "ignora o tamanho da diferença entre duas pontuações; um trecho no topo de apenas uma lista pode ficar abaixo de um trecho que está no meio das duas; e não encontra um trecho que nenhum dos métodos listou."
+    },
+    "usage": "Imagine uma aplicação que responde perguntas sobre longos manuais de produtos extraídos de arquivos PDF ou Word. Os manuais são divididos em trechos, e cada trecho é armazenado com o seu embedding, como no LAB-004. Quando alguém busca um código de erro como “E104”, a busca lexical encontra o trecho que o contém, enquanto uma busca por “a tela fica preta” pode encontrar um trecho sobre um visor que não liga, escrito com outras palavras. Uma busca híbrida faz as duas e combina as suas listas antes que os trechos sejam mostrados ou usados pela aplicação. Aqui, usamos uma coleção de trechos curtos da Wikipedia em inglês e português sobre dez assuntos. Os embeddings são criados pelo EmbeddingGemma, por meio do Ollama no seu computador, com as mesmas instruções do LAB-004, e são armazenados no PostgreSQL com o pgvector. A busca lexical é uma implementação simplificada: ela lê todos os trechos a cada busca e calcula o BM25 no código do lab, enquanto mecanismos de busca preparam antes um índice das palavras; outras ferramentas podem dar valores diferentes. Mudar o texto da busca antes de buscar, escolher entre os resultados com outro modelo e escrever uma resposta a partir deles são assuntos posteriores, fora deste lab.",
+    "conclusion": "Nenhum método é o melhor para todas as buscas. Experimente, por exemplo, um nome ou número exato, uma pergunta com outras palavras e uma pergunta no outro idioma da coleção, e compare as três listas. Para as buscas de exemplo, o projeto julgou antes quais trechos são relevantes, em qualquer um dos idiomas; por isso, o lab também mostra três medidas para cada método, em que K é o número de resultados mostrados. A precisão em K é a parte dos K resultados que é relevante. O recall em K é a parte dos trechos julgados relevantes para o exemplo que aparece entre os K resultados; ele não é o recall do LAB-004, que comparava cada método com a busca exata. A posição recíproca (em inglês, reciprocal rank: 1 dividido pela posição do primeiro trecho relevante, ou 0 se nenhum estiver entre os K) mostra quão cedo aparece um trecho relevante. Trechos julgados parcialmente relevantes são marcados, mas não são contados. Para os seus próprios textos não existe esse julgamento; por isso, leia os trechos você mesmo. A busca híbrida pode encontrar mais trechos relevantes do que cada método sozinho, mas nada garante que ela se saia melhor do que o melhor dos dois. As medidas descrevem esta pequena coleção e estes exemplos, e os tempos descrevem este computador; eles não mostram que um método é sempre melhor. As palavras são extraídas de forma simplificada, sem juntar formas da mesma palavra nem ignorar palavras comuns, e a relevância dos exemplos é um julgamento do próprio projeto. Uma busca também pode não encontrar nada relevante, porque a coleção pode não conter a resposta.",
+    "recap": "Com este lab, encerramos o primeiro módulo, <b>Recuperação de Informações</b>. Dividimos textos em trechos (Chunking), representamos os textos pelas palavras que contêm (Text Vectorization) e pelo seu significado (Text Embeddings), encontramos os vetores mais próximos (Vector Search) e combinamos a busca por palavras e por significado (Hybrid Search). Até aqui, usamos modelos de IA sem olhar dentro deles. O próximo módulo, <b>Fundamentos dos Modelos de Linguagem</b>, deve explorar como os modelos de linguagem processam textos, representam informações internamente e produzem suas saídas: como dividem o texto nos pedaços que processam, como representam cada pedaço como um vetor, como aprendem a prever texto e como geram respostas. A sequência desse módulo ainda é provisória.",
+    "formulas": {
+      "wordScore": "pontuação da palavra",
+      "length": "tamanho",
+      "averageLength": "tamanho médio",
+      "rrfScore": "pontuação RRF",
+      "position": "posição"
+    }
+  },
+  "figure": {
+    "label": "Exemplo fixo, não é resultado da sua busca",
+    "description": "Duas listas combinadas com a RRF. Lista lexical: {{lexical}}. Lista vetorial: {{vector}}. Lista combinada: {{combined}}.",
+    "lexical": "Lista lexical",
+    "vector": "Lista vetorial",
+    "combined": "Lista combinada (pontuação RRF)",
+    "position": "Posição {{position}}"
+  },
+  "labels": {
+    "methods": {
+      "lexical": "Busca lexical (BM25)",
+      "vector": "Busca vetorial",
+      "hybrid": "Busca híbrida (RRF)"
+    },
+    "sections": {
+      "collection": "Coleção",
+      "search": "Busca"
+    },
+    "k": "Resultados (K)"
+  },
+  "collection": {
+    "prepareHelp": "O banco de dados está acessível, mas ainda não tem as tabelas do lab. Prepará-lo cria as tabelas; nenhum texto é carregado.",
+    "prepare": "Preparar banco de dados",
+    "preparing": "Preparando…",
+    "progress": "{{committed}} de {{target}} trechos de exemplo carregados.",
+    "seed": "Carregar trechos de exemplo",
+    "seedResume": "Continuar carregando",
+    "seeding": "Carregando em segundo plano: {{committed}} de {{target}} trechos de exemplo…",
+    "cancel": "Cancelar",
+    "cancelling": "Parando a carga…",
+    "seedHelp": "A carga roda em segundo plano, na API: os trechos são transformados em embeddings no seu computador, em lotes, e cada lote é gravado assim que fica pronto. No computador de desenvolvimento, a coleção inteira levou cerca de 7 minutos; o seu pode ser mais lento. Você pode fechar esta página e voltar depois, ou cancelar: os trechos já gravados são mantidos, e a carga continua de onde parou. Enquanto ela roda, a busca fica indisponível. Uma carga no LAB-004 usa o mesmo modelo e pode deixar as buscas deste lab lentas ou fazê-las falhar; aguarde o fim dela."
+  },
+  "dependencies": {
+    "databaseUnavailable": "O banco de dados do lab não está acessível. Inicie o PostgreSQL como descrito no README (seção “PostgreSQL for LAB-004”; o LAB-005 usa o mesmo banco) e verifique novamente.",
+    "corpusMissing": "Os trechos de exemplo não foram encontrados neste computador. Gere-os uma vez com os passos abaixo.",
+    "corpusInvalid": "Os trechos de exemplo deste computador não podem ser usados: {{reason}}. Gere-os de novo com os passos abaixo.",
+    "corpusReasons": {
+      "manifest": "o manifest.json não pode ser lido ou não tem os campos obrigatórios",
+      "checksum": "um checksum SHA-256 não confere",
+      "line": "uma linha do corpus.jsonl não é um registro válido",
+      "language": "um registro tem idioma diferente de en ou pt",
+      "duplicate": "o ID de um registro se repete",
+      "count": "o número de registros difere do manifesto ou é menor que 20"
+    },
+    "recheck": "Verificar novamente",
+    "corpusSteps": {
+      "title": "Como gerar os trechos de exemplo",
+      "node": "Instale o Node.js 24, a versão indicada no arquivo .nvmrc do repositório.",
+      "install": "Na pasta raiz do repositório, instale as dependências do script:",
+      "generate": "Gere os trechos a partir de revisões fixas de artigos da Wikipedia. O script precisa de internet na primeira vez e pode levar alguns minutos:",
+      "done": "Quando ele terminar, clique em “Verificar novamente”; não é preciso reiniciar a API nem o Docker Compose. Os arquivos gerados ficam só no seu computador: o Git os ignora."
+    }
+  },
+  "search": {
+    "text": "Seu texto",
+    "textHelp": "Uma palavra ou uma frase, em qualquer idioma. Ela é transformada em embedding para a busca vetorial, dividida em palavras para a busca lexical e não é armazenada.",
+    "textHelpButton": "Ajuda sobre Seu texto",
+    "length": "{{length}} de {{max}} caracteres",
+    "run": "Buscar",
+    "running": "Buscando…",
+    "empty": "Digite um texto ou escolha um exemplo e pressione Buscar para ver as três listas.",
+    "examples": "Buscas de exemplo",
+    "exampleOption": "{{text}} ({{category}})",
+    "chooseExample": "Escolha um exemplo",
+    "editedExample": "As medidas só aparecem para uma busca de exemplo sem alterações.",
+    "categories": {
+      "exact": "Nome ou número exato",
+      "otherWords": "Outras palavras",
+      "otherLanguage": "Outro idioma",
+      "nameAndOtherWords": "Nome e outras palavras",
+      "noRelevant": "Nenhum trecho relevante"
+    },
+    "examplesUnavailable": "As buscas de exemplo não estão disponíveis: {{reason}} A busca continua funcionando.",
+    "examplesReasons": {
+      "missing": "o arquivo não existe.",
+      "invalid": "o arquivo não é válido.",
+      "corpusMismatch": "o arquivo foi julgado para outra coleção.",
+      "unknownPassage": "o arquivo cita um trecho que não está armazenado.",
+      "collectionNotReady": "a coleção ainda não foi totalmente carregada."
+    }
+  },
+  "results": {
+    "announce": "Busca concluída.",
+    "tabsLabel": "Resultados por método",
+    "tableCaption": "Trechos encontrados — {{method}}",
+    "columns": {
+      "position": "Posição",
+      "article": "Artigo",
+      "bm25": "Pontuação BM25",
+      "distance": "Distância de cosseno",
+      "rrf": "Pontuação RRF",
+      "inLexical": "Na lexical",
+      "inVector": "Na vetorial",
+      "judgment": "Julgamento"
+    },
+    "notAmong20": "Não está entre os 20 primeiros",
+    "judgments": {
+      "relevant": "Relevante",
+      "partial": "Parcialmente relevante"
+    },
+    "lexicalNote_one": "Apenas um trecho contém palavras da sua busca.",
+    "lexicalNote_other": "Apenas {{count}} trechos contêm palavras da sua busca.",
+    "lexicalNoMatch": "Nenhum trecho contém palavras da sua busca.",
+    "lexicalNoWords": "A sua busca não tem palavras que a busca lexical possa comparar.",
+    "measures": {
+      "caption": "Somente para este exemplo; um exemplo não mostra qual método é melhor.",
+      "method": "Método",
+      "precision": "Precisão em K",
+      "recall": "Recall em K",
+      "reciprocalRank": "Posição recíproca",
+      "notApplicable": "Não se aplica",
+      "noRelevant": "O projeto julgou que nenhum trecho da coleção é relevante para este exemplo."
+    },
+    "times": {
+      "lexical": "Busca lexical",
+      "embedding": "Criação do embedding",
+      "vector": "Busca vetorial",
+      "fusion": "Fusão",
+      "value": "{{value}} ms"
+    },
+    "attribution": "Os resultados são trechos de artigos da Wikipedia: cada título leva à revisão do artigo usada aqui, e cada trecho é um parágrafo dela, sem as marcas de nota de rodapé e com espaços normalizados.",
+    "hint": "Aponte para um título, ou chegue até ele pelo teclado, para ver o trecho, o idioma, o assunto e o ID do registro.",
+    "details": {
+      "excerpt": "Trecho",
+      "language": "Idioma",
+      "subject": "Assunto",
+      "id": "ID do registro",
+      "matched": "Palavras da busca encontradas"
+    },
+    "languages": {
+      "en": "inglês",
+      "pt": "português"
+    },
+    "themes": {
+      "geography": "Geografia",
+      "computer-science": "Ciência da computação",
+      "astronomy": "Astronomia",
+      "biology": "Biologia",
+      "history": "História",
+      "energy": "Energia",
+      "physics": "Física",
+      "chemistry": "Química",
+      "mathematics": "Matemática",
+      "engineering": "Engenharia"
+    },
+    "metrics": {
+      "explain": "O que é {{label}}?",
+      "bm25": "A soma das pontuações das palavras da busca encontradas neste trecho. Só ordena os trechos desta busca; não é uma porcentagem.",
+      "distance": "Quão diferentes são as direções dos dois vetores. 0 significa a mesma direção; valores menores indicam vetores mais próximos.",
+      "rrf": "A soma de 1 / (60 + posição) nas listas em que o trecho está entre os 20 primeiros. Só ordena os trechos desta busca.",
+      "rank": "Onde este método colocou o trecho. Um traço indica que ele não está entre os 20 primeiros do método.",
+      "judgment": "O julgamento do projeto sobre este trecho para esta busca de exemplo. Só foram julgados trechos de um assunto, aquele de que o exemplo trata; trechos de outros assuntos contam como não relevantes, mesmo quando ajudariam. Só “Relevante” conta nas medidas.",
+      "precision": "Trechos relevantes entre os K mostrados, divididos por K. Resultados que faltam contam como não relevantes; por isso, não chega a 1 quando há menos de K trechos relevantes.",
+      "recall": "Trechos relevantes entre os K mostrados, divididos por todos os trechos julgados relevantes para este exemplo.",
+      "reciprocalRank": "1 dividido pela posição do primeiro trecho relevante entre os K mostrados; 0 quando nenhum deles é relevante.",
+      "times": "Uma execução neste computador; os tempos variam de uma execução para outra."
+    },
+    "summary": {
+      "title": "Coleção e configurações",
+      "passages": "Trechos na coleção",
+      "k1": "BM25 k1",
+      "b": "BM25 b",
+      "candidates": "Candidatos por método",
+      "constant": "Constante da RRF",
+      "notInCollection": "Palavras fora da coleção",
+      "times": "Tempos",
+      "help": {
+        "passages": "Quantos trechos estão gravados na coleção que as três buscas consultam.",
+        "k1": "Controla quanto as repetições de uma palavra no trecho aumentam a pontuação. Fixo neste lab.",
+        "b": "Controla quanto o tamanho do trecho afeta a pontuação: 0 sem efeito, 1 ajuste total. Fixo neste lab.",
+        "candidates": "Quantos dos primeiros resultados de cada busca, lexical e vetorial, entram na fusão.",
+        "rrfConstant": "O número somado à posição na fórmula da RRF. Quanto maior, mais próximos ficam os valores dados às primeiras posições, e o topo de uma só lista pesa menos.",
+        "notInCollection": "Palavras da sua busca que não aparecem em nenhum trecho; não ajudam a busca lexical.",
+        "lexical": "Tempo para ler os trechos, extrair as palavras, calcular o BM25 e ordenar.",
+        "embedding": "Tempo da chamada ao Ollama que transforma o seu texto em embedding.",
+        "vector": "Tempo para executar a consulta no PostgreSQL e ler as linhas.",
+        "fusion": "Tempo para combinar as duas listas com a RRF, em memória."
+      }
+    },
+    "outdated": "Este resultado é de uma busca anterior; pressione Buscar para atualizar."
+  },
+  "errors": {
+    "invalidRequest": "Não foi possível ler a solicitação. Recarregue a página e tente novamente.",
+    "textRequired": "Escreva uma palavra ou uma frase para buscar.",
+    "textTooLong": "O texto tem {{actual}} caracteres; o limite é {{maxLength}}.",
+    "invalidText": "O texto contém um caractere inválido. Remova-o e tente novamente.",
+    "kOutOfRange": "Escolha 5 ou 10 resultados.",
+    "databaseNotPrepared": "O banco de dados ainda não foi preparado. Pressione “Preparar banco de dados”.",
+    "corpusMissing": "Os trechos de exemplo não foram encontrados neste computador. Veja o README.",
+    "corpusInvalid": "Os trechos de exemplo não podem ser usados: {{reason}}. Veja o README.",
+    "corpusMismatch": "Os trechos de exemplo armazenados vêm de outra versão do corpus ou do modelo de embedding. Redefina o banco deste lab como descrito no README.",
+    "collectionChanged": "A coleção mudou enquanto você buscava. Pressione Buscar de novo.",
+    "collectionIncomplete": "Apenas {{stored}} dos {{expected}} trechos de exemplo estão carregados. Continue carregando para buscar.",
+    "embeddingModelChanged": "O modelo de embedding mudou (armazenado {{storedDigest}}, agora {{currentDigest}}). Vetores de modelos diferentes não podem ser misturados; redefina o banco deste lab como descrito no README.",
+    "operationBusy": "Outra operação ainda está em andamento. Aguarde o fim dela.",
+    "databaseUnavailable": "O banco de dados do lab não está acessível. Veja o README.",
+    "databaseTimeout": "O banco de dados não respondeu a tempo. Tente novamente.",
+    "serviceUnavailable": "O Ollama não está acessível. Inicie-o como descrito no README.",
+    "modelNotAvailable": "O modelo {{model}} não está disponível no Ollama. Baixe-o como descrito no README.",
+    "timeout": "A criação do embedding do seu texto demorou demais. Outro lab pode estar carregando trechos com o mesmo modelo; tente de novo mais tarde.",
+    "invalidResponse": "O Ollama retornou uma resposta inesperada.",
+    "embeddingFailed": "O Ollama não conseguiu criar os embeddings.",
+    "failed": "A operação falhou. Tente novamente.",
+    "networkError": "A API não está acessível. Ela está em execução?",
+    "unknownError": "Aconteceu algo inesperado (status {{status}}).",
+    "lexicalNotAlone": "Os resultados lexicais não são mostrados sozinhos, porque cada busca executa os três métodos juntos."
+  },
+  "underTheHood": {
+    "intro": "Estes arquivos do backend implementam o lab. A busca lexical e a fusão rodam no código da API; a busca vetorial roda no PostgreSQL com o pgvector.",
+    "files": {
+      "migration": "Cria o esquema hybrid_search com a tabela de trechos, o seu ID de origem único e a tabela da coleção, de uma linha só.",
+      "collection": "Preparação do banco, status, as verificações antes da carga, a linha da coleção, a carga em lotes (ON CONFLICT DO NOTHING) e o embedding do texto da busca, que não é armazenado.",
+      "seedJob": "Executa a carga em segundo plano, uma de cada vez, guarda o progresso na memória e a cancela quando pedido.",
+      "corpus": "Lê e valida o corpus local e o seu manifesto.",
+      "ollama": "Envia os textos ao Ollama com a instrução de documento ou a de busca e lê o digest do modelo.",
+      "lexical": "A extração de palavras (a política do LAB-002), as estatísticas e a pontuação do BM25 e a ordem dos empates.",
+      "fusion": "A Reciprocal Rank Fusion dos 20 primeiros de cada lista e as suas regras de desempate.",
+      "search": "A ordem de uma busca: verificações, leitura lexical, embedding, o SQL da busca vetorial exata, fusão, exemplos e tempos.",
+      "measures": "Precisão em K, recall em K e posição recíproca.",
+      "examples": "Lê e valida as buscas de exemplo e os seus julgamentos."
+    }
+  }
+}

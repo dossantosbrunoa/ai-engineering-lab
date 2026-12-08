@@ -14,7 +14,7 @@ import {
   SidebarRail,
 } from '@/components/ui/sidebar'
 import { ApiStatus } from './ApiStatus'
-import { labs } from './labs'
+import { modulesWithLabs } from './labs'
 
 /**
  * Side menu. On desktop it collapses to icons (labels become tooltips); on small
@@ -57,24 +57,36 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroup>
 
-          <SidebarGroup>
-            <SidebarGroupLabel>{t('nav.groups.labs')}</SidebarGroupLabel>
-            <SidebarMenu>
-              {labs.map((lab) => {
-                const Icon = lab.icon
-                return (
-                  <SidebarMenuItem key={lab.id}>
-                    <SidebarMenuButton asChild isActive={pathname.startsWith(lab.path)} tooltip={t(`nav.${lab.id}`)}>
-                      <NavLink to={lab.path}>
-                        <Icon aria-hidden="true" />
-                        <span>{t(`nav.${lab.id}`)}</span>
-                      </NavLink>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                )
-              })}
-            </SidebarMenu>
-          </SidebarGroup>
+          {/* One group per module that has visible labs; an upcoming module appears only on the home page. */}
+          {modulesWithLabs
+            .filter((module) => module.labs.length > 0)
+            .map((module) => (
+              <SidebarGroup key={module.id} role="group" aria-labelledby={`nav-module-${module.id}`}>
+                {/* Module names can be longer than the menu is wide: they wrap instead of being cut. Collapsed to
+                    icons, the label keeps the fixed height its hiding animation expects. */}
+                <SidebarGroupLabel
+                  id={`nav-module-${module.id}`}
+                  className="h-auto min-h-8 py-1.5 leading-snug group-data-[collapsible=icon]:h-8 group-data-[collapsible=icon]:overflow-hidden"
+                >
+                  {t(`modules.${module.id}.title`)}
+                </SidebarGroupLabel>
+                <SidebarMenu>
+                  {module.labs.map((lab) => {
+                    const Icon = lab.icon
+                    return (
+                      <SidebarMenuItem key={lab.id}>
+                        <SidebarMenuButton asChild isActive={pathname.startsWith(lab.path)} tooltip={t(`nav.${lab.id}`)}>
+                          <NavLink to={lab.path}>
+                            <Icon aria-hidden="true" />
+                            <span>{t(`nav.${lab.id}`)}</span>
+                          </NavLink>
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                    )
+                  })}
+                </SidebarMenu>
+              </SidebarGroup>
+            ))}
         </nav>
       </SidebarContent>
 

@@ -1,0 +1,253 @@
+{
+  "title": "LAB-005 — Hybrid Search",
+  "subtitle": "How can searching by words and searching by meaning be combined to find relevant passages?",
+  "about": {
+    "introduction": "When we search a collection of texts, we usually want more than passages about the same subject: we want the passages that help with what we are looking for. These are called relevant passages. In LAB-004, vector search found the passages whose embeddings were closest to the embedding of the search text, which already finds passages related in meaning. But close in meaning is not always what we are looking for. A search for “Which planets have no moons?” can bring passages about the moons of Jupiter and Saturn, because they talk about moons. In a collection of news articles, for example, a search for a person's full name can place the passage that names that person below passages about other people with similar roles. And a code such as “E104” says little about meaning, so the passage that contains it may not stand out. Classical search methods compare the words themselves; they are called lexical methods. In this lab, we run three searches on the same collection, lexical, vector (the exact search of LAB-004) and hybrid, and compare the passages each one finds, to see what each method finds and misses, and how two lists of results can be combined into one.",
+    "advantages": "Advantages:",
+    "disadvantages": "Disadvantages:",
+    "lexical": {
+      "description": "finds passages that contain at least one word of the search, and gives each passage a score. BM25 is a classical formula with the same ideas as TF-IDF in LAB-002: a word counts more when it appears more times in the passage (TF), and when fewer passages of the collection contain it (IDF). Words are extracted as in LAB-002: letter case is ignored, accents are kept, and punctuation separates words. These are the formulas used here:",
+      "explanation": "BM25 has its own IDF formula, different from the one in LAB-002; ln is the natural logarithm. N is the number of passages in the collection, DF is the number of passages that contain the word, and length is the number of words in the passage. A passage's score is the sum of the scores of the different words of the search that it contains. Two settings, fixed in this lab, control the formula. k1 = {{k1}} controls how much repetitions add: in a passage of average length, a word that appears once gives about {{one}} × IDF, three times about {{three}} × IDF and ten times about {{ten}} × IDF, never more than IDF. b = {{b}} controls how much the length of a passage affects its score: with 0, length has no effect; with 1, the count of each word is fully adjusted for the passage's length. This is the form used by Apache Lucene, an open-source search library; Lucene's earlier form also multiplied by (k1 + 1), which made the values larger but kept the same order.",
+      "advantages": "it finds names, codes, numbers and rare words exactly as they were written, needs no AI model, and each score can be explained by the words found.",
+      "disadvantages": "it compares only the exact words typed: a synonym or another form of the same word (“whale” and “whales”) is a different word, and so is a word without its accent. Names and numbers written the same way in both languages (such as “Voyager 2”) match, but many names change (“Neptune” and “Netuno”). A question in the other language usually shares only common words with a passage (such as “a” or “no”, spelled the same in English and Portuguese), and a passage can be listed only because of such words."
+    },
+    "hybrid": {
+      "description": "combines into one the lexical list above and the list of the vector search, the exact search of LAB-004, which orders the passages by the cosine distance between embeddings. Their scores cannot simply be added: a higher BM25 score is better, a lower cosine distance is better, and they use different scales. Reciprocal Rank Fusion (RRF; reciprocal means 1 divided by a number) is one of several ways to combine them; it uses only each passage's position in each list, counted from 1. Each method first lists its 20 best passages, or fewer, and each passage receives this value from each list where it appears, and the values are added:",
+      "explanation": "60 is a constant commonly used with this formula. A larger constant reduces how much the first positions of a single list weigh. A passage found by both methods receives two values, so it tends to rise; a passage found by only one receives one.",
+      "advantages": "it needs no comparable scores and no extra model, and it can keep passages that only one of the methods finds.",
+      "disadvantages": "it ignores how large the difference between two scores is; a passage at the top of only one list can be placed below a passage that is in the middle of both; and it cannot find a passage that neither method listed."
+    },
+    "usage": "Imagine an application that answers questions about long product manuals extracted from PDF or Word files. The manuals are split into passages, and each passage is stored with its embedding, as in LAB-004. When someone searches for an error code such as “E104”, the lexical search finds the passage that contains it, while a search for “the screen stays black” can find a passage about a display that does not turn on, written in other words. A hybrid search runs both and combines their lists before the passages are shown or used by the application. Here, we use a collection of short Wikipedia passages in English and Portuguese about ten subjects. The embeddings are created by EmbeddingGemma, through Ollama on your computer, with the same instructions as in LAB-004, and are stored in PostgreSQL with pgvector. The lexical search is a simplified implementation: it reads every passage on each search and calculates BM25 in the lab's code, while search engines prepare an index of the words in advance; other tools can give different values. Changing the search text before searching, choosing among the results with another model and writing an answer from them are later topics, not covered by this lab.",
+    "conclusion": "No method is best for every search. Try, for example, an exact name or number, a question in other words and a question in the other language of the collection, and compare the three lists. For the example searches, the project judged beforehand which passages are relevant, in either language, so the lab also shows three measures for each method, where K is the number of results shown. Precision at K is the share of the K results that are relevant. Recall at K is the share of the passages judged relevant for the example that appear among the K results; it is not the recall of LAB-004, which compared each method with exact search. Reciprocal rank (1 divided by the position of the first relevant passage, or 0 if none is among the K) shows how early a relevant passage appears. Passages judged partially relevant are marked but not counted. For your own texts there is no such judgment, so read the passages yourself. Hybrid search can find more relevant passages than either method alone, but nothing guarantees that it does better than the better of the two. The measures describe this small collection and these examples, and the times describe this computer; they do not show that one method is always better. The words are extracted in a simplified way, without combining forms of the same word or ignoring common words, and the relevance of the examples is the project's own judgment. A search can also find nothing relevant, because the collection may not contain the answer.",
+    "recap": "With this lab, we close the first module, <b>Information Retrieval</b>. We split texts into passages (Chunking), represented them by the words they contain (Text Vectorization) and by their meaning (Text Embeddings), found the closest vectors (Vector Search) and combined searching by words and by meaning (Hybrid Search). So far, we have used AI models without looking inside them. The next module, <b>Language Model Foundations</b>, is planned to explore how language models process text, represent information internally and produce outputs: how they split text into the pieces they process, how they represent each piece as a vector, how they learn to predict text and how they generate answers. Its sequence is still provisional.",
+    "formulas": {
+      "wordScore": "word score",
+      "length": "length",
+      "averageLength": "average length",
+      "rrfScore": "RRF score",
+      "position": "position"
+    }
+  },
+  "figure": {
+    "label": "Fixed example, not a result of your search",
+    "description": "Two lists combined with RRF. Lexical list: {{lexical}}. Vector list: {{vector}}. Combined list: {{combined}}.",
+    "lexical": "Lexical list",
+    "vector": "Vector list",
+    "combined": "Combined list (RRF score)",
+    "position": "Position {{position}}"
+  },
+  "labels": {
+    "methods": {
+      "lexical": "Lexical search (BM25)",
+      "vector": "Vector search",
+      "hybrid": "Hybrid search (RRF)"
+    },
+    "sections": {
+      "collection": "Collection",
+      "search": "Search"
+    },
+    "k": "Results (K)"
+  },
+  "collection": {
+    "prepareHelp": "The database is reachable but does not have the lab's tables yet. Preparing it creates them; it does not load any text.",
+    "prepare": "Prepare database",
+    "preparing": "Preparing…",
+    "progress": "{{committed}} of {{target}} sample passages loaded.",
+    "seed": "Load sample passages",
+    "seedResume": "Continue loading",
+    "seeding": "Loading in the background: {{committed}} of {{target}} sample passages…",
+    "cancel": "Cancel",
+    "cancelling": "Stopping the loading…",
+    "seedHelp": "The loading runs in the background, in the API: the passages are turned into embeddings on your computer, in batches, and each batch is saved as soon as it is ready. On the development computer, the whole collection took about 7 minutes; yours may be slower. You can close this page and come back later, or cancel: the passages already saved are kept, and the loading continues where it stopped. While it runs, search is unavailable. A loading in LAB-004 uses the same model and can make this lab's searches slow or fail; wait for it to finish."
+  },
+  "dependencies": {
+    "databaseUnavailable": "The lab database is not reachable. Start PostgreSQL as described in README (section “PostgreSQL for LAB-004”; LAB-005 uses the same database), then check again.",
+    "corpusMissing": "The sample passages were not found on this computer. Generate them once with the steps below.",
+    "corpusInvalid": "The sample passages on this computer cannot be used: {{reason}}. Generate them again with the steps below.",
+    "corpusReasons": {
+      "manifest": "manifest.json cannot be read or lacks required fields",
+      "checksum": "a SHA-256 checksum does not match",
+      "line": "a line of corpus.jsonl is not a valid record",
+      "language": "a record has a language other than en or pt",
+      "duplicate": "a record ID is repeated",
+      "count": "the number of records differs from the manifest or is below 20"
+    },
+    "recheck": "Check again",
+    "corpusSteps": {
+      "title": "How to generate the sample passages",
+      "node": "Install Node.js 24, the version given in the repository’s .nvmrc file.",
+      "install": "In the repository’s root folder, install the script’s dependencies:",
+      "generate": "Generate the passages from fixed revisions of Wikipedia articles. The script needs internet access the first time and can take a few minutes:",
+      "done": "When it finishes, select “Check again”; there is no need to restart the API or Docker Compose. The generated files stay on your computer only: Git ignores them."
+    }
+  },
+  "search": {
+    "text": "Your text",
+    "textHelp": "A word or a sentence in any language. It is turned into an embedding for the vector search, split into words for the lexical search, and is not stored.",
+    "textHelpButton": "Help for Your text",
+    "length": "{{length}} of {{max}} characters",
+    "run": "Search",
+    "running": "Searching…",
+    "empty": "Type a text or choose an example, then press Search to see the three lists.",
+    "examples": "Example searches",
+    "exampleOption": "{{text}} ({{category}})",
+    "chooseExample": "Choose an example",
+    "editedExample": "The measures appear only for an unedited example search.",
+    "categories": {
+      "exact": "Exact name or number",
+      "otherWords": "Other words",
+      "otherLanguage": "Other language",
+      "nameAndOtherWords": "Name and other words",
+      "noRelevant": "No relevant passage"
+    },
+    "examplesUnavailable": "The example searches are not available: {{reason}} The search still works.",
+    "examplesReasons": {
+      "missing": "the file is missing.",
+      "invalid": "the file is not valid.",
+      "corpusMismatch": "the file was judged for another collection.",
+      "unknownPassage": "the file names a passage that is not stored.",
+      "collectionNotReady": "the collection is not fully loaded yet."
+    }
+  },
+  "results": {
+    "announce": "Search complete.",
+    "tabsLabel": "Results by method",
+    "tableCaption": "Passages found — {{method}}",
+    "columns": {
+      "position": "Position",
+      "article": "Article",
+      "bm25": "BM25 score",
+      "distance": "Cosine distance",
+      "rrf": "RRF score",
+      "inLexical": "In lexical",
+      "inVector": "In vector",
+      "judgment": "Judgment"
+    },
+    "notAmong20": "Not among the first 20",
+    "judgments": {
+      "relevant": "Relevant",
+      "partial": "Partially relevant"
+    },
+    "lexicalNote_one": "Only one passage contains words of your search.",
+    "lexicalNote_other": "Only {{count}} passages contain words of your search.",
+    "lexicalNoMatch": "No passage contains words of your search.",
+    "lexicalNoWords": "Your search has no words that the lexical search can compare.",
+    "measures": {
+      "caption": "For this example only; one example does not show which method is better.",
+      "method": "Method",
+      "precision": "Precision at K",
+      "recall": "Recall at K",
+      "reciprocalRank": "Reciprocal rank",
+      "notApplicable": "Not applicable",
+      "noRelevant": "The project judged that no passage of the collection is relevant for this example."
+    },
+    "times": {
+      "lexical": "Lexical search",
+      "embedding": "Creating the embedding",
+      "vector": "Vector search",
+      "fusion": "Fusion",
+      "value": "{{value}} ms"
+    },
+    "attribution": "The results are excerpts of Wikipedia articles: each title links to the article's revision used here, and each excerpt is one paragraph of it, with footnote markers removed and whitespace normalized.",
+    "hint": "Point at a title, or move to it with the keyboard, to see its excerpt, language, subject and record ID.",
+    "details": {
+      "excerpt": "Excerpt",
+      "language": "Language",
+      "subject": "Subject",
+      "id": "Record ID",
+      "matched": "Search words found"
+    },
+    "languages": {
+      "en": "English",
+      "pt": "Portuguese"
+    },
+    "themes": {
+      "geography": "Geography",
+      "computer-science": "Computer science",
+      "astronomy": "Astronomy",
+      "biology": "Biology",
+      "history": "History",
+      "energy": "Energy",
+      "physics": "Physics",
+      "chemistry": "Chemistry",
+      "mathematics": "Mathematics",
+      "engineering": "Engineering"
+    },
+    "metrics": {
+      "explain": "What is {{label}}?",
+      "bm25": "The sum of the scores of the search words found in this passage. It only orders the passages of this search; it is not a percentage.",
+      "distance": "How far apart the directions of the two vectors are. 0 means the same direction; smaller values mean closer vectors.",
+      "rrf": "The sum of 1 / (60 + position) over the lists where the passage is among the first 20. It only orders the passages of this search.",
+      "rank": "Where this method placed the passage. A dash means it is not among the method's first 20.",
+      "judgment": "The project's judgment of this passage for this example search. Only passages of one subject, the one the example is about, were judged; passages of other subjects count as not relevant, even when they would help. Only “Relevant” counts in the measures.",
+      "precision": "Relevant passages among the K shown, divided by K. Missing results count as not relevant, so it cannot reach 1 when fewer than K passages are relevant.",
+      "recall": "Relevant passages among the K shown, divided by all the passages judged relevant for this example.",
+      "reciprocalRank": "1 divided by the position of the first relevant passage among the K shown; 0 when none of them is relevant.",
+      "times": "One run on this computer; times vary from run to run."
+    },
+    "summary": {
+      "title": "Collection and settings",
+      "passages": "Passages in the collection",
+      "k1": "BM25 k1",
+      "b": "BM25 b",
+      "candidates": "Candidates per method",
+      "constant": "RRF constant",
+      "notInCollection": "Words not in the collection",
+      "times": "Times",
+      "help": {
+        "passages": "How many passages are stored in the collection that the three searches look through.",
+        "k1": "Controls how much repeating a word in a passage increases its score. Fixed in this lab.",
+        "b": "Controls how much a passage's length affects its score: 0 no effect, 1 full adjustment. Fixed in this lab.",
+        "candidates": "How many of the first results of each search, lexical and vector, go into the fusion.",
+        "rrfConstant": "The number added to the position in the RRF formula. The larger it is, the closer the values given to the first positions, so a top position in one list counts less.",
+        "notInCollection": "Words of your search that appear in no passage; they do not help the lexical search.",
+        "lexical": "Time to read the passages, extract the words, compute BM25 and sort.",
+        "embedding": "Time of the Ollama call that turns your text into an embedding.",
+        "vector": "Time to run the PostgreSQL query and read its rows.",
+        "fusion": "Time to combine the two lists with RRF, in memory."
+      }
+    },
+    "outdated": "This result is from an earlier search; press Search to update it."
+  },
+  "errors": {
+    "invalidRequest": "The request could not be read. Reload the page and try again.",
+    "textRequired": "Write a word or a sentence to search for.",
+    "textTooLong": "The text has {{actual}} characters; the limit is {{maxLength}}.",
+    "invalidText": "The text contains an invalid character. Remove it and try again.",
+    "kOutOfRange": "Choose 5 or 10 results.",
+    "databaseNotPrepared": "The database is not prepared yet. Press “Prepare database”.",
+    "corpusMissing": "The sample passages were not found on this computer. See README.",
+    "corpusInvalid": "The sample passages cannot be used: {{reason}}. See README.",
+    "corpusMismatch": "The stored sample passages come from another version of the corpus or of the embedding model. Reset this lab's database as described in README.",
+    "collectionChanged": "The collection changed while you were searching. Press Search again.",
+    "collectionIncomplete": "Only {{stored}} of the {{expected}} sample passages are loaded. Continue loading to search.",
+    "embeddingModelChanged": "The embedding model changed (stored {{storedDigest}}, now {{currentDigest}}). Vectors of different models cannot be mixed; reset this lab's database as described in README.",
+    "operationBusy": "Another operation is still running. Wait for it to finish.",
+    "databaseUnavailable": "The lab database is not reachable. See README.",
+    "databaseTimeout": "The database did not answer in time. Try again.",
+    "serviceUnavailable": "Ollama is not reachable. Start it as described in README.",
+    "modelNotAvailable": "The model {{model}} is not available in Ollama. Download it as described in README.",
+    "timeout": "Creating the embedding of your text took too long. Another lab may be loading passages with the same model; try again later.",
+    "invalidResponse": "Ollama returned an unexpected answer.",
+    "embeddingFailed": "Ollama could not create the embeddings.",
+    "failed": "The operation failed. Try again.",
+    "networkError": "The API is not reachable. Is it running?",
+    "unknownError": "Something unexpected happened (status {{status}}).",
+    "lexicalNotAlone": "The lexical results are not shown alone, because each search runs the three methods together."
+  },
+  "underTheHood": {
+    "intro": "These backend files implement the lab. The lexical search and the fusion run in the API's code; the vector search runs in PostgreSQL with pgvector.",
+    "files": {
+      "migration": "Creates the hybrid_search schema with the passages table, its unique source ID and the one-row collection table.",
+      "collection": "Database preparation, status, the checks before loading, the collection row, the loading in batches (ON CONFLICT DO NOTHING) and the embedding of the search text, which is not stored.",
+      "seedJob": "Runs the loading in the background, one at a time, keeps its progress in memory and cancels it when asked.",
+      "corpus": "Reads and validates the local corpus and its manifest.",
+      "ollama": "Sends the texts to Ollama with the document instruction or the search instruction and reads the model digest.",
+      "lexical": "Word extraction (LAB-002's policy), the BM25 statistics and score, and the order of ties.",
+      "fusion": "Reciprocal Rank Fusion of the first 20 of each list, and its tie rules.",
+      "search": "The order of one search: checks, lexical read, embedding, the exact vector search SQL, fusion, examples and times.",
+      "measures": "Precision at K, recall at K and reciprocal rank.",
+      "examples": "Reads and validates the example searches and their judgments."
+    }
+  }
+}

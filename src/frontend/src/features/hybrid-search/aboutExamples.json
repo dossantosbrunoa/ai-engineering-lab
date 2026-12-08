@@ -1,0 +1,73 @@
+{
+  "rrf": {
+    "constant": 60,
+    "lexical": [
+      "A",
+      "B",
+      "C"
+    ],
+    "vector": [
+      "C",
+      "A",
+      "D"
+    ],
+    "combined": [
+      {
+        "id": "A",
+        "lexicalRank": 1,
+        "vectorRank": 2,
+        "denominators": [
+          61,
+          62
+        ],
+        "score": 0.0325
+      },
+      {
+        "id": "C",
+        "lexicalRank": 3,
+        "vectorRank": 1,
+        "denominators": [
+          63,
+          61
+        ],
+        "score": 0.0323
+      },
+      {
+        "id": "B",
+        "lexicalRank": 2,
+        "vectorRank": null,
+        "denominators": [
+          62
+        ],
+        "score": 0.0161
+      },
+      {
+        "id": "D",
+        "lexicalRank": null,
+        "vectorRank": 3,
+        "denominators": [
+          63
+        ],
+        "score": 0.0159
+      }
+    ]
+  },
+  "saturation": {
+    "k1": 1.2,
+    "b": 0.75,
+    "values": [
+      {
+        "termFrequency": 1,
+        "factor": 0.45
+      },
+      {
+        "termFrequency": 3,
+        "factor": 0.71
+      },
+      {
+        "termFrequency": 10,
+        "factor": 0.89
+      }
+    ]
+  }
+}

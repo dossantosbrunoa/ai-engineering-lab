@@ -16,9 +16,15 @@ services:
       VectorSearch__ConnectionString: Host=postgres;Port=5432;Database=ai_lab;Username=ai_lab;Password=ai_lab_local;Timeout=5;Command Timeout=50
       VectorSearch__OllamaBaseUrl: http://ollama:11434
       VectorSearch__CorpusDirectory: /datasets/vector-search
-    # LAB-004 reads its locally generated corpus at runtime, read-only (ADR-007). The folder is ignored by Git.
+      # LAB-005. The same postgres (its own schema, hybrid_search) and ollama services, also optional.
+      HybridSearch__ConnectionString: Host=postgres;Port=5432;Database=ai_lab;Username=ai_lab;Password=ai_lab_local;Timeout=5;Command Timeout=50
+      HybridSearch__OllamaBaseUrl: http://ollama:11434
+      HybridSearch__CorpusDirectory: /datasets/hybrid-search
+    # LAB-004 and LAB-005 read their locally generated corpora at runtime, read-only (ADR-007). The generated files are
+    # ignored by Git.
     volumes:
       - ./datasets/vector-search:/datasets/vector-search:ro
+      - ./datasets/hybrid-search:/datasets/hybrid-search:ro
     # Not published to the host; the web container reaches it on the internal network.
     expose:
       - "8080"
@@ -37,7 +43,7 @@ services:
       - "127.0.0.1:8080:80"
     restart: unless-stopped
 
-  # Optional, for LAB-003 and LAB-004: docker compose --profile ai up -d --build
+  # Optional, for LAB-003, LAB-004 and LAB-005: docker compose --profile ai up -d --build
   # Then download the model once: docker compose exec ollama ollama pull embeddinggemma:300m-qat-q4_0
   # No port is published; only the api container reaches it on the internal network.
   ollama:
@@ -47,8 +53,9 @@ services:
       - ollama-models:/root/.ollama
     restart: unless-stopped
 
-  # Optional, for LAB-004 only (same "ai" profile as ollama). PostgreSQL with the pgvector extension.
-  # The lab's data is kept in the vector-search-data volume; removing that volume resets the lab database.
+  # Optional, for LAB-004 and LAB-005 (same "ai" profile as ollama). PostgreSQL with the pgvector extension, one database:
+  # LAB-004 uses the public schema and LAB-005 its own schema, hybrid_search. Both are kept in the vector-search-data
+  # volume; removing that volume resets both labs (README explains how to reset LAB-005 only).
   # Published on 127.0.0.1:55432 only, so an API run on the host can reach it without clashing with a local PostgreSQL.
   # Fixed local development credentials, not secrets: loopback only, lab data only (ADR-008). Never reuse them.
   postgres:

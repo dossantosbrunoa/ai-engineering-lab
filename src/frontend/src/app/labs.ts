@@ -1,10 +1,31 @@
-import { Binary, Compass, Database, Scissors, Table2, type LucideIcon } from 'lucide-react'
+import { Binary, Compass, Database, Merge, Scissors, Table2, type LucideIcon } from 'lucide-react'
+
+/** Translation keys modules.<id>.* in the common namespace. */
+export type ModuleId = 'informationRetrieval' | 'languageModelFoundations'
+
+export interface ModuleEntry {
+  id: ModuleId
+  /** An upcoming module is listed on the home page with its description only: it has no labs, links or routes yet. */
+  upcoming?: true
+}
+
+/**
+ * Thematic modules, in order (docs/roadmap.md, "Modules"). They group the learning path only: they have no routes
+ * and do not affect release versions. A module's labs come from its labs' `module` property, so there is still one
+ * list of labs.
+ */
+export const modules: readonly ModuleEntry[] = [
+  { id: 'informationRetrieval' },
+  { id: 'languageModelFoundations', upcoming: true },
+]
 
 export interface LabEntry {
   /** Translation keys home.labs.items.<id>.* and nav.<id> in the common namespace. */
-  id: 'chunking' | 'tokenization' | 'vectorization' | 'textEmbeddings' | 'vectorSearch'
+  id: 'chunking' | 'tokenization' | 'vectorization' | 'textEmbeddings' | 'vectorSearch' | 'hybridSearch'
   path: string
   icon: LucideIcon
+  /** The module the lab belongs to. A hidden lab has none until it has a position in the learning path. */
+  module?: ModuleId
   /**
    * A hidden lab has no menu entry, home page card or route. Its page, API, translations and tests stay in the
    * repository, so it can be shown again by removing this property.
@@ -13,13 +34,20 @@ export interface LabEntry {
 }
 
 const allLabs: readonly LabEntry[] = [
-  { id: 'chunking', path: '/labs/chunking', icon: Scissors },
-  { id: 'vectorization', path: '/labs/vectorization', icon: Table2 },
-  { id: 'textEmbeddings', path: '/labs/text-embeddings', icon: Compass },
-  { id: 'vectorSearch', path: '/labs/vector-search', icon: Database },
+  { id: 'chunking', module: 'informationRetrieval', path: '/labs/chunking', icon: Scissors },
+  { id: 'vectorization', module: 'informationRetrieval', path: '/labs/vectorization', icon: Table2 },
+  { id: 'textEmbeddings', module: 'informationRetrieval', path: '/labs/text-embeddings', icon: Compass },
+  { id: 'vectorSearch', module: 'informationRetrieval', path: '/labs/vector-search', icon: Database },
+  { id: 'hybridSearch', module: 'informationRetrieval', path: '/labs/hybrid-search', icon: Merge },
   // LAB-XXX has no position in the learning path yet (docs/roadmap.md, "Renumbering of 2026-12-01").
   { id: 'tokenization', path: '/labs/tokenization', icon: Binary, hidden: true },
 ]
 
 /** The visible labs, in order: the single list used by the side menu, the home page and the routes. */
 export const labs = allLabs.filter((lab) => !lab.hidden)
+
+/** Every module with its visible labs, in the order of `labs`. Used by the side menu and the home page. */
+export const modulesWithLabs = modules.map((module) => ({
+  ...module,
+  labs: labs.filter((lab) => lab.module === module.id),
+}))

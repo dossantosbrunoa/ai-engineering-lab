@@ -3,6 +3,7 @@ import type enUSChunking from './locales/en-US/chunking.json'
 import type enUSCommon from './locales/en-US/common.json'
 import type enUSTextEmbeddings from './locales/en-US/textEmbeddings.json'
 import type enUSTokenization from './locales/en-US/tokenization.json'
+import type enUSHybridSearch from './locales/en-US/hybridSearch.json'
 import type enUSVectorSearch from './locales/en-US/vectorSearch.json'
 import type enUSVectorization from './locales/en-US/vectorization.json'
 
@@ -17,6 +18,7 @@ declare module 'i18next' {
       vectorization: typeof enUSVectorization
       textEmbeddings: typeof enUSTextEmbeddings
       vectorSearch: typeof enUSVectorSearch
+      hybridSearch: typeof enUSHybridSearch
     }
     returnNull: false
   }

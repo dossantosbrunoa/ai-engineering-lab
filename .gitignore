@@ -13,6 +13,10 @@ CLAUDE.local.md
 # LAB-004: generated Wikipedia-derived corpora stay local until the licensing review approves redistribution
 datasets/vector-search/corpus.jsonl
 datasets/vector-search/manifest.json
+datasets/hybrid-search/corpus.jsonl
+datasets/hybrid-search/manifest.json
+# LAB-005: local cache of the Wikipedia revision HTML used to regenerate the corpus
+datasets/hybrid-search/raw/
 .obsidian/
 **/.obsidian/
 *.user
