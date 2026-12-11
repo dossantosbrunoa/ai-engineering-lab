@@ -13,7 +13,7 @@ Checked on 2026-12-01: the complete frontend and backend suites passed, includin
 Before showing it again:
 - Give it a number and update its title and references.
 - Review the About text in both languages. The introduction says "In the previous lab, we split long texts…" and the conclusion says "The next lab will show…". These sentences described the order of the labs in v0.2, so they may not be true for the new position.
-- Remove `hidden: true` from its entry in `src/frontend/src/app/labs.ts`, and update the tests in `src/frontend/src/app/App.test.tsx` that check that it is hidden.
+- Remove `hidden: true` from its entry in `src/frontend/src/app/labs.ts`, give it a `module` (since 2026-12-08, Tokenization is intended to open Module 02 — Language Model Foundations, a provisional sequence; see the [roadmap](../roadmap.md#modules)), and update the tests in `src/frontend/src/app/App.test.tsx` and `src/frontend/src/app/modules.test.tsx` that check that it is hidden.
 
 ### Approval and release
 

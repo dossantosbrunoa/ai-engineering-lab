@@ -4,6 +4,7 @@ import { ChunkingLabPage } from '@/features/chunking/ChunkingLabPage'
 import { HomePage } from '@/features/home/HomePage'
 import { TextEmbeddingsLabPage } from '@/features/text-embeddings/TextEmbeddingsLabPage'
 import { TokenizationLabPage } from '@/features/tokenization/TokenizationLabPage'
+import { HybridSearchLabPage } from '@/features/hybrid-search/HybridSearchLabPage'
 import { VectorSearchLabPage } from '@/features/vector-search/VectorSearchLabPage'
 import { VectorizationLabPage } from '@/features/vectorization/VectorizationLabPage'
 import { AppShell } from './AppShell'
@@ -16,6 +17,7 @@ const pages: Record<LabEntry['id'], ReactElement> = {
   vectorization: <VectorizationLabPage />,
   textEmbeddings: <TextEmbeddingsLabPage />,
   vectorSearch: <VectorSearchLabPage />,
+  hybridSearch: <HybridSearchLabPage />,
 }
 
 // One route per visible lab (labs.ts). The address of a hidden lab shows the not-found page.

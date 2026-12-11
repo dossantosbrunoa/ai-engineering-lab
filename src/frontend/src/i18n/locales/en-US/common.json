@@ -11,9 +11,9 @@
     "vectorization": "Text Vectorization",
     "textEmbeddings": "Text Embeddings",
     "vectorSearch": "Vector Search",
+    "hybridSearch": "Hybrid Search",
     "groups": {
-      "general": "General",
-      "labs": "Labs"
+      "general": "General"
     },
     "sidebar": {
       "toggle": "Collapse or expand the side menu (Ctrl+B)",
@@ -33,7 +33,6 @@
     "title": "Learn AI Engineering by running real experiments",
     "intro": "AI Engineering Lab is a personal learning journey into AI Engineering, shared publicly with software engineers who are also new to AI. Each lab explains one concept and lets you run, on your own inputs, code that applies it; the page shows the results and points to that code in the backend.",
     "labs": {
-      "title": "Labs",
       "items": {
         "chunking": {
           "title": "LAB-001 — Introduction to Chunking",
@@ -54,8 +53,23 @@
         "vectorSearch": {
           "title": "LAB-004 — Vector Search",
           "description": "Find the embeddings closest to a text among many stored in PostgreSQL with pgvector, and compare exact search with the HNSW and IVFFlat indexes."
+        },
+        "hybridSearch": {
+          "title": "LAB-005 — Hybrid Search",
+          "description": "Combine a search by words with a search by meaning, and compare the lexical, vector and combined lists on example searches judged in advance."
         }
       }
+    }
+  },
+  "modules": {
+    "upcoming": "Upcoming",
+    "informationRetrieval": {
+      "title": "Module 01 — Information Retrieval",
+      "description": "Explore how to prepare, represent and retrieve text, from chunking to hybrid search."
+    },
+    "languageModelFoundations": {
+      "title": "Module 02 — Language Model Foundations",
+      "description": "Explore how language models process text, represent information internally and produce outputs."
     }
   },
   "labLayout": {

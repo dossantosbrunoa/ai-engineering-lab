@@ -11,9 +11,9 @@
     "vectorization": "Text Vectorization",
     "textEmbeddings": "Text Embeddings",
     "vectorSearch": "Vector Search",
+    "hybridSearch": "Hybrid Search",
     "groups": {
-      "general": "Geral",
-      "labs": "Labs"
+      "general": "Geral"
     },
     "sidebar": {
       "toggle": "Recolher ou expandir o menu lateral (Ctrl+B)",
@@ -33,7 +33,6 @@
     "title": "Aprenda Engenharia de IA executando experimentos reais",
     "intro": "O AI Engineering Lab é uma jornada pessoal de aprendizado em Engenharia de IA, compartilhada publicamente com pessoas desenvolvedoras que também estão começando em IA. Cada lab explica um conceito e permite executar, com suas próprias entradas, um código que o aplica; a página mostra os resultados e indica onde esse código está no backend.",
     "labs": {
-      "title": "Labs",
       "items": {
         "chunking": {
           "title": "LAB-001 — Introdução ao Chunking",
@@ -54,8 +53,23 @@
         "vectorSearch": {
           "title": "LAB-004 — Vector Search",
           "description": "Encontre, entre muitos embeddings armazenados no PostgreSQL com pgvector, os mais próximos de um texto e compare a busca exata com os índices HNSW e IVFFlat."
+        },
+        "hybridSearch": {
+          "title": "LAB-005 — Hybrid Search",
+          "description": "Combine uma busca por palavras com uma busca por significado, e compare as listas lexical, vetorial e combinada em buscas de exemplo julgadas previamente."
         }
       }
+    }
+  },
+  "modules": {
+    "upcoming": "Em breve",
+    "informationRetrieval": {
+      "title": "Módulo 01 — Recuperação de Informações",
+      "description": "Explore como preparar, representar e recuperar textos, da divisão em fragmentos à busca híbrida."
+    },
+    "languageModelFoundations": {
+      "title": "Módulo 02 — Fundamentos dos Modelos de Linguagem",
+      "description": "Explore como modelos de linguagem processam textos, representam informações internamente e produzem suas saídas."
     }
   },
   "labLayout": {

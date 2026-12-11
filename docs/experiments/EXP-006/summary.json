@@ -1,0 +1,2145 @@
+{
+  "problems": [],
+  "hypotheses": {
+    "h1": {
+      "examples": 6,
+      "lexicalAtLeastVector": 6,
+      "supported": true
+    },
+    "h2": {
+      "examples": 10,
+      "vectorAtLeastLexical": 10,
+      "supported": true
+    },
+    "h3": {
+      "examples": 18,
+      "meanRecallAt10": {
+        "lexical": 0.6462962962962963,
+        "vector": 0.9833333333333333,
+        "hybrid": 0.9222222222222223
+      },
+      "hybridMeanAtLeastLower": true,
+      "examplesBelowBetter": [
+        "en-05",
+        "pt-08"
+      ],
+      "supported": true
+    },
+    "h4": {
+      "searches": 40,
+      "listsDiffering": [],
+      "measuresDiffering": [],
+      "supported": true
+    }
+  },
+  "otherSubjects": {
+    "5": {
+      "lexical": {
+        "examples": 18,
+        "total": 23,
+        "ofPositions": 90,
+        "examplesWithAny": 11
+      },
+      "vector": {
+        "examples": 18,
+        "total": 19,
+        "ofPositions": 90,
+        "examplesWithAny": 10
+      },
+      "hybrid": {
+        "examples": 18,
+        "total": 21,
+        "ofPositions": 90,
+        "examplesWithAny": 9
+      }
+    },
+    "10": {
+      "lexical": {
+        "examples": 18,
+        "total": 57,
+        "ofPositions": 180,
+        "examplesWithAny": 13
+      },
+      "vector": {
+        "examples": 18,
+        "total": 56,
+        "ofPositions": 180,
+        "examplesWithAny": 13
+      },
+      "hybrid": {
+        "examples": 18,
+        "total": 60,
+        "ofPositions": 180,
+        "examplesWithAny": 15
+      }
+    }
+  },
+  "timings": {
+    "lexical": {
+      "searches": 80,
+      "median": 223.2821,
+      "min": 38.7105,
+      "max": 3694.1541
+    },
+    "embedding": {
+      "searches": 80,
+      "median": 1144.3922,
+      "min": 154.8544,
+      "max": 16532.478
+    },
+    "vector": {
+      "searches": 80,
+      "median": 26.90385,
+      "min": 9.2116,
+      "max": 830.3883
+    },
+    "fusion": {
+      "searches": 80,
+      "median": 0.4355,
+      "min": 0.0793,
+      "max": 17.1289
+    }
+  },
+  "records": [
+    {
+      "exampleId": "en-01",
+      "language": "en",
+      "category": "exact",
+      "k": 5,
+      "subject": "astronomy",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 1,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "vector": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 2
+        },
+        "hybrid": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 2
+        }
+      },
+      "timings": [
+        {
+          "lexical": 3694.1541,
+          "embedding": 16532.478,
+          "vector": 830.3883,
+          "fusion": 17.1289
+        },
+        {
+          "lexical": 186.4533,
+          "embedding": 4704.672,
+          "vector": 48.3108,
+          "fusion": 0.3326
+        }
+      ]
+    },
+    {
+      "exampleId": "en-01",
+      "language": "en",
+      "category": "exact",
+      "k": 10,
+      "subject": "astronomy",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 1,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "vector": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 6
+        },
+        "hybrid": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 6
+        }
+      },
+      "timings": [
+        {
+          "lexical": 564.6025,
+          "embedding": 1161.1304,
+          "vector": 25.6298,
+          "fusion": 0.7705
+        },
+        {
+          "lexical": 261.3052,
+          "embedding": 2450.5566,
+          "vector": 23.5119,
+          "fusion": 0.2251
+        }
+      ]
+    },
+    {
+      "exampleId": "en-02",
+      "language": "en",
+      "category": "exact",
+      "k": 5,
+      "subject": "energy",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 3
+        },
+        "vector": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 4
+        },
+        "hybrid": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 4
+        }
+      },
+      "timings": [
+        {
+          "lexical": 885.8905,
+          "embedding": 216.8729,
+          "vector": 13.479,
+          "fusion": 2.8071
+        },
+        {
+          "lexical": 148.9492,
+          "embedding": 1081.8561,
+          "vector": 23.9365,
+          "fusion": 0.351
+        }
+      ]
+    },
+    {
+      "exampleId": "en-02",
+      "language": "en",
+      "category": "exact",
+      "k": 10,
+      "subject": "energy",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 8
+        },
+        "vector": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 8
+        },
+        "hybrid": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 8
+        }
+      },
+      "timings": [
+        {
+          "lexical": 738.2139,
+          "embedding": 1285.6414,
+          "vector": 15.5136,
+          "fusion": 0.6174
+        },
+        {
+          "lexical": 196.9247,
+          "embedding": 914.2541,
+          "vector": 9.3835,
+          "fusion": 0.679
+        }
+      ]
+    },
+    {
+      "exampleId": "en-03",
+      "language": "en",
+      "category": "exact",
+      "k": 5,
+      "subject": "computer-science",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 1,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "vector": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 4
+        },
+        "hybrid": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 4
+        }
+      },
+      "timings": [
+        {
+          "lexical": 891.3197,
+          "embedding": 1724.0974,
+          "vector": 60.8552,
+          "fusion": 0.1413
+        },
+        {
+          "lexical": 60.9856,
+          "embedding": 177.6444,
+          "vector": 31.9888,
+          "fusion": 0.3834
+        }
+      ]
+    },
+    {
+      "exampleId": "en-03",
+      "language": "en",
+      "category": "exact",
+      "k": 10,
+      "subject": "computer-science",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 1,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "vector": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 9
+        },
+        "hybrid": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 9
+        }
+      },
+      "timings": [
+        {
+          "lexical": 966.2646,
+          "embedding": 913.3334,
+          "vector": 71.1867,
+          "fusion": 0.389
+        },
+        {
+          "lexical": 513.9311,
+          "embedding": 317.2423,
+          "vector": 27.2567,
+          "fusion": 0.0793
+        }
+      ]
+    },
+    {
+      "exampleId": "en-04",
+      "language": "en",
+      "category": "other-words",
+      "k": 5,
+      "subject": "astronomy",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 0.25,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "vector": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "hybrid": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 0.5,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        }
+      },
+      "timings": [
+        {
+          "lexical": 2480.5216,
+          "embedding": 4122.6836,
+          "vector": 68.6361,
+          "fusion": 1.0032
+        },
+        {
+          "lexical": 74.9285,
+          "embedding": 1043.7166,
+          "vector": 22.4617,
+          "fusion": 0.43
+        }
+      ]
+    },
+    {
+      "exampleId": "en-04",
+      "language": "en",
+      "category": "other-words",
+      "k": 10,
+      "subject": "astronomy",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 0.25,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "vector": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "hybrid": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 0.5,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        }
+      },
+      "timings": [
+        {
+          "lexical": 621.0392,
+          "embedding": 4012.0456,
+          "vector": 37.1264,
+          "fusion": 1.7892
+        },
+        {
+          "lexical": 145.9908,
+          "embedding": 1416.2068,
+          "vector": 17.0263,
+          "fusion": 0.4961
+        }
+      ]
+    },
+    {
+      "exampleId": "en-05",
+      "language": "en",
+      "category": "other-words",
+      "k": 5,
+      "subject": "computer-science",
+      "relevantCount": 10,
+      "methods": {
+        "lexical": {
+          "precision": 0.4,
+          "recall": 0.2,
+          "reciprocalRank": 0.25,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "vector": {
+          "precision": 0.8,
+          "recall": 0.4,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "hybrid": {
+          "precision": 0.6,
+          "recall": 0.3,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        }
+      },
+      "timings": [
+        {
+          "lexical": 129.6416,
+          "embedding": 1814.4938,
+          "vector": 62.529,
+          "fusion": 0.8793
+        },
+        {
+          "lexical": 159.4194,
+          "embedding": 944.022,
+          "vector": 34.6943,
+          "fusion": 0.7022
+        }
+      ]
+    },
+    {
+      "exampleId": "en-05",
+      "language": "en",
+      "category": "other-words",
+      "k": 10,
+      "subject": "computer-science",
+      "relevantCount": 10,
+      "methods": {
+        "lexical": {
+          "precision": 0.3,
+          "recall": 0.3,
+          "reciprocalRank": 0.25,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 2
+        },
+        "vector": {
+          "precision": 0.7,
+          "recall": 0.7,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "hybrid": {
+          "precision": 0.6,
+          "recall": 0.6,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        }
+      },
+      "timings": [
+        {
+          "lexical": 447.0928,
+          "embedding": 1471.0241,
+          "vector": 9.3108,
+          "fusion": 0.2482
+        },
+        {
+          "lexical": 227.2484,
+          "embedding": 1147.2405,
+          "vector": 87.2362,
+          "fusion": 0.5659
+        }
+      ]
+    },
+    {
+      "exampleId": "en-06",
+      "language": "en",
+      "category": "other-words",
+      "k": 5,
+      "subject": "physics",
+      "relevantCount": 3,
+      "methods": {
+        "lexical": {
+          "precision": 0.2,
+          "recall": 0.3333333333333333,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 3
+        },
+        "vector": {
+          "precision": 0.6,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "hybrid": {
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        }
+      },
+      "timings": [
+        {
+          "lexical": 190.3124,
+          "embedding": 2027.6422,
+          "vector": 85.5801,
+          "fusion": 1.0632
+        },
+        {
+          "lexical": 156.4583,
+          "embedding": 324.1097,
+          "vector": 20.4907,
+          "fusion": 0.3066
+        }
+      ]
+    },
+    {
+      "exampleId": "en-06",
+      "language": "en",
+      "category": "other-words",
+      "k": 10,
+      "subject": "physics",
+      "relevantCount": 3,
+      "methods": {
+        "lexical": {
+          "precision": 0.1,
+          "recall": 0.3333333333333333,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 7
+        },
+        "vector": {
+          "precision": 0.3,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        },
+        "hybrid": {
+          "precision": 0.3,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 2
+        }
+      },
+      "timings": [
+        {
+          "lexical": 395.5645,
+          "embedding": 1904.4873,
+          "vector": 34.0535,
+          "fusion": 0.7693
+        },
+        {
+          "lexical": 1091.6019,
+          "embedding": 798.0575,
+          "vector": 23.8357,
+          "fusion": 0.3764
+        }
+      ]
+    },
+    {
+      "exampleId": "en-07",
+      "language": "en",
+      "category": "other-language",
+      "k": 5,
+      "subject": "computer-science",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0,
+          "recall": 0,
+          "reciprocalRank": 0,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        },
+        "vector": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "hybrid": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 0.25,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        }
+      },
+      "timings": [
+        {
+          "lexical": 368.4827,
+          "embedding": 1184.6349,
+          "vector": 54.6175,
+          "fusion": 0.989
+        },
+        {
+          "lexical": 433.0811,
+          "embedding": 955.6921,
+          "vector": 26.3213,
+          "fusion": 0.441
+        }
+      ]
+    },
+    {
+      "exampleId": "en-07",
+      "language": "en",
+      "category": "other-language",
+      "k": 10,
+      "subject": "computer-science",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0,
+          "recall": 0,
+          "reciprocalRank": 0,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 6
+        },
+        "vector": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "hybrid": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 0.25,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        }
+      },
+      "timings": [
+        {
+          "lexical": 169.2745,
+          "embedding": 329.6817,
+          "vector": 48.7681,
+          "fusion": 0.9932
+        },
+        {
+          "lexical": 516.3358,
+          "embedding": 1728.9164,
+          "vector": 32.1075,
+          "fusion": 0.3629
+        }
+      ]
+    },
+    {
+      "exampleId": "en-08",
+      "language": "en",
+      "category": "other-language",
+      "k": 5,
+      "subject": "energy",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0,
+          "recall": 0,
+          "reciprocalRank": 0,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 2
+        },
+        "vector": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "hybrid": {
+          "precision": 0,
+          "recall": 0,
+          "reciprocalRank": 0,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        }
+      },
+      "timings": [
+        {
+          "lexical": 182.145,
+          "embedding": 306.5238,
+          "vector": 32.9453,
+          "fusion": 0.5054
+        },
+        {
+          "lexical": 87.4495,
+          "embedding": 293.2482,
+          "vector": 48.2164,
+          "fusion": 0.3563
+        }
+      ]
+    },
+    {
+      "exampleId": "en-08",
+      "language": "en",
+      "category": "other-language",
+      "k": 10,
+      "subject": "energy",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0,
+          "recall": 0,
+          "reciprocalRank": 0,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 2
+        },
+        "vector": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        },
+        "hybrid": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 0.14285714285714285,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 3
+        }
+      },
+      "timings": [
+        {
+          "lexical": 564.7457,
+          "embedding": 378.532,
+          "vector": 26.1858,
+          "fusion": 0.5624
+        },
+        {
+          "lexical": 227.1565,
+          "embedding": 320.1768,
+          "vector": 11.9503,
+          "fusion": 0.1441
+        }
+      ]
+    },
+    {
+      "exampleId": "en-09",
+      "language": "en",
+      "category": "name-and-other-words",
+      "k": 5,
+      "subject": "astronomy",
+      "relevantCount": 2,
+      "methods": {
+        "lexical": {
+          "precision": 0.2,
+          "recall": 0.5,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "vector": {
+          "precision": 0.4,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "hybrid": {
+          "precision": 0.2,
+          "recall": 0.5,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        }
+      },
+      "timings": [
+        {
+          "lexical": 636.176,
+          "embedding": 1767.7171,
+          "vector": 47.6766,
+          "fusion": 0.4999
+        },
+        {
+          "lexical": 108.69,
+          "embedding": 911.4672,
+          "vector": 16.5483,
+          "fusion": 0.3432
+        }
+      ]
+    },
+    {
+      "exampleId": "en-09",
+      "language": "en",
+      "category": "name-and-other-words",
+      "k": 10,
+      "subject": "astronomy",
+      "relevantCount": 2,
+      "methods": {
+        "lexical": {
+          "precision": 0.1,
+          "recall": 0.5,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        },
+        "vector": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "hybrid": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        }
+      },
+      "timings": [
+        {
+          "lexical": 554.2064,
+          "embedding": 503.8466,
+          "vector": 29.6312,
+          "fusion": 0.4771
+        },
+        {
+          "lexical": 47.7753,
+          "embedding": 185.3608,
+          "vector": 19.0371,
+          "fusion": 0.7021
+        }
+      ]
+    },
+    {
+      "exampleId": "en-10",
+      "language": "en",
+      "category": "no-relevant",
+      "k": 5,
+      "subject": null,
+      "relevantCount": 0,
+      "methods": {
+        "lexical": {
+          "precision": 0,
+          "recall": null,
+          "reciprocalRank": null,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": null
+        },
+        "vector": {
+          "precision": 0,
+          "recall": null,
+          "reciprocalRank": null,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": null
+        },
+        "hybrid": {
+          "precision": 0,
+          "recall": null,
+          "reciprocalRank": null,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": null
+        }
+      },
+      "timings": [
+        {
+          "lexical": 661.6452,
+          "embedding": 1538.1125,
+          "vector": 81.1296,
+          "fusion": 0.5037
+        },
+        {
+          "lexical": 362.5565,
+          "embedding": 1084.3669,
+          "vector": 29.5227,
+          "fusion": 0.7753
+        }
+      ]
+    },
+    {
+      "exampleId": "en-10",
+      "language": "en",
+      "category": "no-relevant",
+      "k": 10,
+      "subject": null,
+      "relevantCount": 0,
+      "methods": {
+        "lexical": {
+          "precision": 0,
+          "recall": null,
+          "reciprocalRank": null,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": null
+        },
+        "vector": {
+          "precision": 0,
+          "recall": null,
+          "reciprocalRank": null,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": null
+        },
+        "hybrid": {
+          "precision": 0,
+          "recall": null,
+          "reciprocalRank": null,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": null
+        }
+      },
+      "timings": [
+        {
+          "lexical": 328.3754,
+          "embedding": 1109.0437,
+          "vector": 42.3051,
+          "fusion": 0.1912
+        },
+        {
+          "lexical": 134.6317,
+          "embedding": 1109.0231,
+          "vector": 52.6341,
+          "fusion": 0.4085
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-01",
+      "language": "pt",
+      "category": "exact",
+      "k": 5,
+      "subject": "energy",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 1,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "vector": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        },
+        "hybrid": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        }
+      },
+      "timings": [
+        {
+          "lexical": 149.9379,
+          "embedding": 1055.7627,
+          "vector": 13.5152,
+          "fusion": 0.2871
+        },
+        {
+          "lexical": 196.8517,
+          "embedding": 464.9342,
+          "vector": 31.5187,
+          "fusion": 0.1931
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-01",
+      "language": "pt",
+      "category": "exact",
+      "k": 10,
+      "subject": "energy",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 1,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "vector": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        },
+        "hybrid": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        }
+      },
+      "timings": [
+        {
+          "lexical": 79.3265,
+          "embedding": 3484.9724,
+          "vector": 84.1403,
+          "fusion": 0.3055
+        },
+        {
+          "lexical": 185.8236,
+          "embedding": 970.5353,
+          "vector": 33.3622,
+          "fusion": 0.5673
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-02",
+      "language": "pt",
+      "category": "exact",
+      "k": 5,
+      "subject": "computer-science",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 1,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "vector": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        },
+        "hybrid": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        }
+      },
+      "timings": [
+        {
+          "lexical": 436.6359,
+          "embedding": 6250.5702,
+          "vector": 150.0026,
+          "fusion": 0.2672
+        },
+        {
+          "lexical": 280.3446,
+          "embedding": 1584.9515,
+          "vector": 59.2729,
+          "fusion": 0.3235
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-02",
+      "language": "pt",
+      "category": "exact",
+      "k": 10,
+      "subject": "computer-science",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 1,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "vector": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 4
+        },
+        "hybrid": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 4
+        }
+      },
+      "timings": [
+        {
+          "lexical": 610.7029,
+          "embedding": 2605.0627,
+          "vector": 45.2187,
+          "fusion": 0.4554
+        },
+        {
+          "lexical": 145.4579,
+          "embedding": 1382.6186,
+          "vector": 22.1213,
+          "fusion": 0.2083
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-03",
+      "language": "pt",
+      "category": "exact",
+      "k": 5,
+      "subject": "astronomy",
+      "relevantCount": 2,
+      "methods": {
+        "lexical": {
+          "precision": 0.4,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        },
+        "vector": {
+          "precision": 0.4,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "hybrid": {
+          "precision": 0.4,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        }
+      },
+      "timings": [
+        {
+          "lexical": 81.7927,
+          "embedding": 199.9526,
+          "vector": 19.0924,
+          "fusion": 0.1702
+        },
+        {
+          "lexical": 159.5997,
+          "embedding": 1113.4879,
+          "vector": 13.3557,
+          "fusion": 0.4513
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-03",
+      "language": "pt",
+      "category": "exact",
+      "k": 10,
+      "subject": "astronomy",
+      "relevantCount": 2,
+      "methods": {
+        "lexical": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 4
+        },
+        "vector": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        },
+        "hybrid": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        }
+      },
+      "timings": [
+        {
+          "lexical": 81.4526,
+          "embedding": 235.574,
+          "vector": 24.0742,
+          "fusion": 0.3812
+        },
+        {
+          "lexical": 107.8424,
+          "embedding": 1017.8131,
+          "vector": 22.4222,
+          "fusion": 0.1127
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-04",
+      "language": "pt",
+      "category": "other-words",
+      "k": 5,
+      "subject": "physics",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 4
+        },
+        "vector": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 3
+        },
+        "hybrid": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 4
+        }
+      },
+      "timings": [
+        {
+          "lexical": 663.087,
+          "embedding": 1274.7105,
+          "vector": 17.5317,
+          "fusion": 0.5323
+        },
+        {
+          "lexical": 133.9507,
+          "embedding": 1124.7258,
+          "vector": 20.9687,
+          "fusion": 0.4249
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-04",
+      "language": "pt",
+      "category": "other-words",
+      "k": 10,
+      "subject": "physics",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 7
+        },
+        "vector": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 8
+        },
+        "hybrid": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 8
+        }
+      },
+      "timings": [
+        {
+          "lexical": 114.206,
+          "embedding": 2056.1477,
+          "vector": 23.3502,
+          "fusion": 0.5424
+        },
+        {
+          "lexical": 116.7168,
+          "embedding": 1025.5088,
+          "vector": 21.1577,
+          "fusion": 0.7689
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-05",
+      "language": "pt",
+      "category": "other-words",
+      "k": 5,
+      "subject": "energy",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 0.3333333333333333,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        },
+        "vector": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 0.3333333333333333,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        },
+        "hybrid": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 0.5,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        }
+      },
+      "timings": [
+        {
+          "lexical": 296.8185,
+          "embedding": 1977.3601,
+          "vector": 25.9297,
+          "fusion": 0.6779
+        },
+        {
+          "lexical": 254.5141,
+          "embedding": 2158.3365,
+          "vector": 43.9233,
+          "fusion": 0.9052
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-05",
+      "language": "pt",
+      "category": "other-words",
+      "k": 10,
+      "subject": "energy",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 0.3333333333333333,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 4
+        },
+        "vector": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 0.3333333333333333,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 3
+        },
+        "hybrid": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 0.5,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 3
+        }
+      },
+      "timings": [
+        {
+          "lexical": 112.3007,
+          "embedding": 287.0384,
+          "vector": 27.5723,
+          "fusion": 0.5
+        },
+        {
+          "lexical": 162.8241,
+          "embedding": 1090.6341,
+          "vector": 20.8214,
+          "fusion": 0.2071
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-06",
+      "language": "pt",
+      "category": "other-words",
+      "k": 5,
+      "subject": "computer-science",
+      "relevantCount": 2,
+      "methods": {
+        "lexical": {
+          "precision": 0.2,
+          "recall": 0.5,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 2
+        },
+        "vector": {
+          "precision": 0.4,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "hybrid": {
+          "precision": 0.2,
+          "recall": 0.5,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        }
+      },
+      "timings": [
+        {
+          "lexical": 341.1356,
+          "embedding": 2602.9884,
+          "vector": 13.873,
+          "fusion": 0.6487
+        },
+        {
+          "lexical": 335.8888,
+          "embedding": 1974.7225,
+          "vector": 9.2116,
+          "fusion": 0.3255
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-06",
+      "language": "pt",
+      "category": "other-words",
+      "k": 10,
+      "subject": "computer-science",
+      "relevantCount": 2,
+      "methods": {
+        "lexical": {
+          "precision": 0.1,
+          "recall": 0.5,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 3
+        },
+        "vector": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 0
+        },
+        "hybrid": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        }
+      },
+      "timings": [
+        {
+          "lexical": 363.7671,
+          "embedding": 2030.7759,
+          "vector": 51.4252,
+          "fusion": 0.2183
+        },
+        {
+          "lexical": 83.5789,
+          "embedding": 1191.5274,
+          "vector": 26.6099,
+          "fusion": 0.3601
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-07",
+      "language": "pt",
+      "category": "other-language",
+      "k": 5,
+      "subject": "energy",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0,
+          "recall": 0,
+          "reciprocalRank": 0,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 3
+        },
+        "vector": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 0.5,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        },
+        "hybrid": {
+          "precision": 0,
+          "recall": 0,
+          "reciprocalRank": 0,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 3
+        }
+      },
+      "timings": [
+        {
+          "lexical": 101.3679,
+          "embedding": 3286.4133,
+          "vector": 24.5997,
+          "fusion": 0.5397
+        },
+        {
+          "lexical": 521.6557,
+          "embedding": 628.8045,
+          "vector": 21.9266,
+          "fusion": 0.5567
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-07",
+      "language": "pt",
+      "category": "other-language",
+      "k": 10,
+      "subject": "energy",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0,
+          "recall": 0,
+          "reciprocalRank": 0,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 7
+        },
+        "vector": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 0.5,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 6
+        },
+        "hybrid": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 0.14285714285714285,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 5
+        }
+      },
+      "timings": [
+        {
+          "lexical": 442.1102,
+          "embedding": 3542.8493,
+          "vector": 102.5139,
+          "fusion": 0.2587
+        },
+        {
+          "lexical": 264.4897,
+          "embedding": 2030.9452,
+          "vector": 76.4021,
+          "fusion": 0.4004
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-08",
+      "language": "pt",
+      "category": "other-language",
+      "k": 5,
+      "subject": "astronomy",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0,
+          "recall": 0,
+          "reciprocalRank": 0,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        },
+        "vector": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        },
+        "hybrid": {
+          "precision": 0,
+          "recall": 0,
+          "reciprocalRank": 0,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        }
+      },
+      "timings": [
+        {
+          "lexical": 67.1015,
+          "embedding": 1846.3741,
+          "vector": 17.1883,
+          "fusion": 0.4734
+        },
+        {
+          "lexical": 219.4077,
+          "embedding": 2277.966,
+          "vector": 31.1296,
+          "fusion": 0.1454
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-08",
+      "language": "pt",
+      "category": "other-language",
+      "k": 10,
+      "subject": "astronomy",
+      "relevantCount": 1,
+      "methods": {
+        "lexical": {
+          "precision": 0,
+          "recall": 0,
+          "reciprocalRank": 0,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 2
+        },
+        "vector": {
+          "precision": 0.1,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 4
+        },
+        "hybrid": {
+          "precision": 0,
+          "recall": 0,
+          "reciprocalRank": 0,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 4
+        }
+      },
+      "timings": [
+        {
+          "lexical": 144.123,
+          "embedding": 1805.3044,
+          "vector": 124.8732,
+          "fusion": 0.2275
+        },
+        {
+          "lexical": 38.7105,
+          "embedding": 154.8544,
+          "vector": 14.5108,
+          "fusion": 0.1529
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-09",
+      "language": "pt",
+      "category": "name-and-other-words",
+      "k": 5,
+      "subject": "physics",
+      "relevantCount": 2,
+      "methods": {
+        "lexical": {
+          "precision": 0.4,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 2
+        },
+        "vector": {
+          "precision": 0.4,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        },
+        "hybrid": {
+          "precision": 0.4,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 1
+        }
+      },
+      "timings": [
+        {
+          "lexical": 534.7368,
+          "embedding": 434.627,
+          "vector": 25.3431,
+          "fusion": 1.0295
+        },
+        {
+          "lexical": 152.3511,
+          "embedding": 1017.6729,
+          "vector": 27.1978,
+          "fusion": 0.4623
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-09",
+      "language": "pt",
+      "category": "name-and-other-words",
+      "k": 10,
+      "subject": "physics",
+      "relevantCount": 2,
+      "methods": {
+        "lexical": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 4
+        },
+        "vector": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 4
+        },
+        "hybrid": {
+          "precision": 0.2,
+          "recall": 1,
+          "reciprocalRank": 1,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": 4
+        }
+      },
+      "timings": [
+        {
+          "lexical": 599.8524,
+          "embedding": 512.3899,
+          "vector": 22.671,
+          "fusion": 0.3865
+        },
+        {
+          "lexical": 274.4091,
+          "embedding": 926.2612,
+          "vector": 16.8421,
+          "fusion": 0.0856
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-10",
+      "language": "pt",
+      "category": "no-relevant",
+      "k": 5,
+      "subject": null,
+      "relevantCount": 0,
+      "methods": {
+        "lexical": {
+          "precision": 0,
+          "recall": null,
+          "reciprocalRank": null,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": null
+        },
+        "vector": {
+          "precision": 0,
+          "recall": null,
+          "reciprocalRank": null,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": null
+        },
+        "hybrid": {
+          "precision": 0,
+          "recall": null,
+          "reciprocalRank": null,
+          "listLength": 5,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": null
+        }
+      },
+      "timings": [
+        {
+          "lexical": 91.0338,
+          "embedding": 1529.3174,
+          "vector": 40.3873,
+          "fusion": 0.7317
+        },
+        {
+          "lexical": 98.1646,
+          "embedding": 1141.5439,
+          "vector": 17.7493,
+          "fusion": 0.4106
+        }
+      ]
+    },
+    {
+      "exampleId": "pt-10",
+      "language": "pt",
+      "category": "no-relevant",
+      "k": 10,
+      "subject": null,
+      "relevantCount": 0,
+      "methods": {
+        "lexical": {
+          "precision": 0,
+          "recall": null,
+          "reciprocalRank": null,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": null
+        },
+        "vector": {
+          "precision": 0,
+          "recall": null,
+          "reciprocalRank": null,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": null
+        },
+        "hybrid": {
+          "precision": 0,
+          "recall": null,
+          "reciprocalRank": null,
+          "listLength": 10,
+          "sameListInRun2": true,
+          "sameMeasuresInRun2": true,
+          "otherSubject": null
+        }
+      },
+      "timings": [
+        {
+          "lexical": 357.5277,
+          "embedding": 2258.4927,
+          "vector": 35.7348,
+          "fusion": 0.5993
+        },
+        {
+          "lexical": 120.0636,
+          "embedding": 1373.5237,
+          "vector": 26.5202,
+          "fusion": 0.3392
+        }
+      ]
+    }
+  ]
+}

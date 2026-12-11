@@ -1,0 +1,2002 @@
+[
+  {
+    "theme": "geography",
+    "language": "en",
+    "title": "Brazil",
+    "max_passages": 3,
+    "page_id": 3383,
+    "revision_id": 1265969125,
+    "revision_timestamp": "2024-12-29T13:25:06Z",
+    "revision_sha1": "73391362395b59aa4272a207c355b965e18f3d90"
+  },
+  {
+    "theme": "geography",
+    "language": "en",
+    "title": "Argentina",
+    "max_passages": 3,
+    "page_id": 18951905,
+    "revision_id": 1266452925,
+    "revision_timestamp": "2024-12-31T18:02:48Z",
+    "revision_sha1": "39d75014c58a1ac6d850771ce18d3edc22d68ec8"
+  },
+  {
+    "theme": "geography",
+    "language": "en",
+    "title": "Latin America",
+    "max_passages": 3,
+    "page_id": 18524,
+    "revision_id": 1266104835,
+    "revision_timestamp": "2024-12-30T03:36:32Z",
+    "revision_sha1": "b8beecc266d759a2c6c4497627d3d6590819640f"
+  },
+  {
+    "theme": "geography",
+    "language": "en",
+    "title": "South America",
+    "max_passages": 3,
+    "page_id": 26769,
+    "revision_id": 1266493749,
+    "revision_timestamp": "2024-12-31T22:26:46Z",
+    "revision_sha1": "a9e93a7e6bf4576fd0e59e4a8a9576aeeec43d6c"
+  },
+  {
+    "theme": "geography",
+    "language": "en",
+    "title": "List of countries and dependencies by area",
+    "max_passages": 3,
+    "page_id": 3989609,
+    "revision_id": 1265400529,
+    "revision_timestamp": "2024-12-26T19:16:25Z",
+    "revision_sha1": "f7466380a45e0ef360aef894ce483b7e3f55e6c2"
+  },
+  {
+    "theme": "geography",
+    "language": "en",
+    "title": "Mexico",
+    "max_passages": 3,
+    "page_id": 3966054,
+    "revision_id": 1266487583,
+    "revision_timestamp": "2024-12-31T21:40:49Z",
+    "revision_sha1": "c73f887b3f1fb49ab9a8ae9462d69dec3abdb6e7"
+  },
+  {
+    "theme": "geography",
+    "language": "en",
+    "title": "Uruguay",
+    "max_passages": 3,
+    "page_id": 31843,
+    "revision_id": 1266439035,
+    "revision_timestamp": "2024-12-31T16:33:12Z",
+    "revision_sha1": "8762a7178c3d6167ec32a42326a591ef1cf7e250"
+  },
+  {
+    "theme": "geography",
+    "language": "en",
+    "title": "Suriname",
+    "max_passages": 3,
+    "page_id": 26828,
+    "revision_id": 1265948823,
+    "revision_timestamp": "2024-12-29T10:55:35Z",
+    "revision_sha1": "b9fb1386ad0e4dff6b1394c7ad00088c03af255b"
+  },
+  {
+    "theme": "geography",
+    "language": "en",
+    "title": "Geography of Brazil",
+    "max_passages": 3,
+    "page_id": 3631,
+    "revision_id": 1261113592,
+    "revision_timestamp": "2024-12-04T09:04:15Z",
+    "revision_sha1": "d9bf3d23b9d8a3474e845ef8bea58ecc3b07e234"
+  },
+  {
+    "theme": "geography",
+    "language": "en",
+    "title": "World population",
+    "max_passages": 3,
+    "page_id": 19017269,
+    "revision_id": 1265644292,
+    "revision_timestamp": "2024-12-27T23:30:53Z",
+    "revision_sha1": "0fee0e10674ab9a8dc6c9918653a0656829d0a65"
+  },
+  {
+    "theme": "geography",
+    "language": "pt",
+    "title": "Brasil",
+    "max_passages": 3,
+    "page_id": 404,
+    "revision_id": 69250600,
+    "revision_timestamp": "2024-12-28T14:16:57Z",
+    "revision_sha1": "e602fea39da3f0cece1ee4914ee5e0fbb1c60c8d"
+  },
+  {
+    "theme": "geography",
+    "language": "pt",
+    "title": "Argentina",
+    "max_passages": 3,
+    "page_id": 255,
+    "revision_id": 69126162,
+    "revision_timestamp": "2024-12-06T05:29:11Z",
+    "revision_sha1": "3c147ecc38440363a799569ce285b8b95fc6d720"
+  },
+  {
+    "theme": "geography",
+    "language": "pt",
+    "title": "América Latina",
+    "max_passages": 3,
+    "page_id": 223,
+    "revision_id": 68767493,
+    "revision_timestamp": "2024-10-06T17:10:07Z",
+    "revision_sha1": "70cc5ad8592f8f54b618ab555165a69a0a18be88"
+  },
+  {
+    "theme": "geography",
+    "language": "pt",
+    "title": "América do Sul",
+    "max_passages": 3,
+    "page_id": 2744,
+    "revision_id": 69243423,
+    "revision_timestamp": "2024-12-27T02:01:10Z",
+    "revision_sha1": "b2a13a7e3a05aad7067294ebeb1c36dacb9dc465"
+  },
+  {
+    "theme": "geography",
+    "language": "pt",
+    "title": "Lista de Estados por área territorial",
+    "max_passages": 3,
+    "page_id": 11372,
+    "revision_id": 69252317,
+    "revision_timestamp": "2024-12-28T19:32:43Z",
+    "revision_sha1": "0d557f6f5b3121400b60346bd2881dfd8e9f85ee"
+  },
+  {
+    "theme": "geography",
+    "language": "pt",
+    "title": "México",
+    "max_passages": 3,
+    "page_id": 1274,
+    "revision_id": 69088608,
+    "revision_timestamp": "2024-11-29T18:46:25Z",
+    "revision_sha1": "11f0fcbd64a7d76835d4ebbc1557d8ed1485529e"
+  },
+  {
+    "theme": "geography",
+    "language": "pt",
+    "title": "Uruguai",
+    "max_passages": 3,
+    "page_id": 1873,
+    "revision_id": 68744639,
+    "revision_timestamp": "2024-10-02T16:09:38Z",
+    "revision_sha1": "5940d5e0b53e9290a8e74efcf307abe4dfb001c6"
+  },
+  {
+    "theme": "geography",
+    "language": "pt",
+    "title": "Suriname",
+    "max_passages": 3,
+    "page_id": 1772,
+    "revision_id": 69075496,
+    "revision_timestamp": "2024-11-27T13:11:13Z",
+    "revision_sha1": "1d2deb091dea511d53ecd4224399b1b00a1dd93e"
+  },
+  {
+    "theme": "geography",
+    "language": "pt",
+    "title": "Geografia do Brasil",
+    "max_passages": 3,
+    "page_id": 406,
+    "revision_id": 69024541,
+    "revision_timestamp": "2024-11-19T19:34:17Z",
+    "revision_sha1": "f2d432d1b04d371fd0919ed13524ba3362d5afc5"
+  },
+  {
+    "theme": "geography",
+    "language": "pt",
+    "title": "População",
+    "max_passages": 3,
+    "page_id": 7706,
+    "revision_id": 68651815,
+    "revision_timestamp": "2024-09-18T15:10:41Z",
+    "revision_sha1": "cc698b8018b0cc2134712e2a78b74419c409e035"
+  },
+  {
+    "theme": "computer-science",
+    "language": "en",
+    "title": "Thread (computing)",
+    "max_passages": 3,
+    "page_id": 45303,
+    "revision_id": 1264827543,
+    "revision_timestamp": "2024-12-23T19:07:59Z",
+    "revision_sha1": "9881b8f80d6d190742d8355dc6c3b61a708844d5"
+  },
+  {
+    "theme": "computer-science",
+    "language": "en",
+    "title": "Multithreading (computer architecture)",
+    "max_passages": 3,
+    "page_id": 10520679,
+    "revision_id": 1258337602,
+    "revision_timestamp": "2024-11-19T04:04:25Z",
+    "revision_sha1": "071bd6278964f32bfad679241eca565873908dd9"
+  },
+  {
+    "theme": "computer-science",
+    "language": "en",
+    "title": "Mutual exclusion",
+    "max_passages": 3,
+    "page_id": 36827,
+    "revision_id": 1241510192,
+    "revision_timestamp": "2024-08-21T15:38:19Z",
+    "revision_sha1": "3e18048e89042384058493a8dc0e700cc6f7398f"
+  },
+  {
+    "theme": "computer-science",
+    "language": "en",
+    "title": "Lock (computer science)",
+    "max_passages": 3,
+    "page_id": 244593,
+    "revision_id": 1259919049,
+    "revision_timestamp": "2024-11-27T20:27:59Z",
+    "revision_sha1": "0b18fc084e6fc9999909df213100ef66cae76e9c"
+  },
+  {
+    "theme": "computer-science",
+    "language": "en",
+    "title": "Semaphore (programming)",
+    "max_passages": 3,
+    "page_id": 164557,
+    "revision_id": 1263187389,
+    "revision_timestamp": "2024-12-15T05:26:43Z",
+    "revision_sha1": "17906001b4127839924723f3c888c218f927c41d"
+  },
+  {
+    "theme": "computer-science",
+    "language": "en",
+    "title": "Critical section",
+    "max_passages": 3,
+    "page_id": 638312,
+    "revision_id": 1218466090,
+    "revision_timestamp": "2024-04-11T21:38:29Z",
+    "revision_sha1": "10839ee41bb231ec45934d2e956cbf2993d57cea"
+  },
+  {
+    "theme": "computer-science",
+    "language": "en",
+    "title": "Race condition",
+    "max_passages": 3,
+    "page_id": 475952,
+    "revision_id": 1253911210,
+    "revision_timestamp": "2024-10-28T14:46:54Z",
+    "revision_sha1": "c0bb21050b43dc10cc3b0e79e886f012a6f5edc4"
+  },
+  {
+    "theme": "computer-science",
+    "language": "en",
+    "title": "Deadlock (computer science)",
+    "max_passages": 3,
+    "page_id": 105181,
+    "revision_id": 1245842329,
+    "revision_timestamp": "2024-09-15T13:29:44Z",
+    "revision_sha1": "f5a9d68abc479bedb58ed120913ad9da468c4c65"
+  },
+  {
+    "theme": "computer-science",
+    "language": "en",
+    "title": "Concurrent computing",
+    "max_passages": 3,
+    "page_id": 2581605,
+    "revision_id": 1265589266,
+    "revision_timestamp": "2024-12-27T17:27:09Z",
+    "revision_sha1": "57abb6b78289fe03975292d4e07135b54b7aa762"
+  },
+  {
+    "theme": "computer-science",
+    "language": "en",
+    "title": "Parallel computing",
+    "max_passages": 3,
+    "page_id": 145162,
+    "revision_id": 1261755733,
+    "revision_timestamp": "2024-12-07T20:40:59Z",
+    "revision_sha1": "88e2aa156273999dfee778c040cc9eb3c66c6590"
+  },
+  {
+    "theme": "computer-science",
+    "language": "pt",
+    "title": "Thread (computação)",
+    "max_passages": 3,
+    "page_id": 45702,
+    "revision_id": 67706163,
+    "revision_timestamp": "2024-03-30T03:46:03Z",
+    "revision_sha1": "502c6ca7f83c6a5a66c5000e06d3edd4a1e98c6d"
+  },
+  {
+    "theme": "computer-science",
+    "language": "pt",
+    "title": "Multitarefa",
+    "max_passages": 3,
+    "page_id": 1234,
+    "revision_id": 67319447,
+    "revision_timestamp": "2024-01-17T23:40:03Z",
+    "revision_sha1": "49725d3f9128cd2355c04b5de83d73f16369d911"
+  },
+  {
+    "theme": "computer-science",
+    "language": "pt",
+    "title": "Exclusão mútua",
+    "max_passages": 3,
+    "page_id": 562357,
+    "revision_id": 48153835,
+    "revision_timestamp": "2017-03-02T12:23:41Z",
+    "revision_sha1": "849269cd87c8b0fd48b6b4ac18d3112bad8edb5e"
+  },
+  {
+    "theme": "computer-science",
+    "language": "pt",
+    "title": "Programação concorrente",
+    "max_passages": 3,
+    "page_id": 345380,
+    "revision_id": 66709437,
+    "revision_timestamp": "2023-10-03T19:49:35Z",
+    "revision_sha1": "b31099c2b145cbfd4afccd76f6030361ffe0f28e"
+  },
+  {
+    "theme": "computer-science",
+    "language": "pt",
+    "title": "Inanição (computação)",
+    "max_passages": 3,
+    "page_id": 155334,
+    "revision_id": 53727903,
+    "revision_timestamp": "2018-12-01T14:59:48Z",
+    "revision_sha1": "583aa196dea926ddb87c5f68f49d581d936835a8"
+  },
+  {
+    "theme": "computer-science",
+    "language": "pt",
+    "title": "Região crítica",
+    "max_passages": 3,
+    "page_id": 1851898,
+    "revision_id": 57349799,
+    "revision_timestamp": "2020-02-04T15:15:40Z",
+    "revision_sha1": "297aa45a69cd64037acd474a6b4284385da04379"
+  },
+  {
+    "theme": "computer-science",
+    "language": "pt",
+    "title": "Condição de corrida",
+    "max_passages": 3,
+    "page_id": 1851134,
+    "revision_id": 63330123,
+    "revision_timestamp": "2022-04-04T23:47:34Z",
+    "revision_sha1": "5bc4c4db9627b2834a1ff2aa2ee8a6e70fc86145"
+  },
+  {
+    "theme": "computer-science",
+    "language": "pt",
+    "title": "Deadlock",
+    "max_passages": 3,
+    "page_id": 41436,
+    "revision_id": 54997312,
+    "revision_timestamp": "2019-04-30T17:52:24Z",
+    "revision_sha1": "e723e92390f7697bc096a8eb55fe23c2721c2878"
+  },
+  {
+    "theme": "computer-science",
+    "language": "pt",
+    "title": "Concorrência (ciência da computação)",
+    "max_passages": 3,
+    "page_id": 944461,
+    "revision_id": 57331543,
+    "revision_timestamp": "2020-02-02T02:05:10Z",
+    "revision_sha1": "293e12a47418232c4a1dfe463e601d032a10b892"
+  },
+  {
+    "theme": "computer-science",
+    "language": "pt",
+    "title": "Computação paralela",
+    "max_passages": 3,
+    "page_id": 165509,
+    "revision_id": 61608327,
+    "revision_timestamp": "2021-07-13T22:11:19Z",
+    "revision_sha1": "dc4550c1398545b012d45bde3048259856150c61"
+  },
+  {
+    "theme": "astronomy",
+    "language": "en",
+    "title": "Solar System",
+    "max_passages": 3,
+    "page_id": 26903,
+    "revision_id": 1266362795,
+    "revision_timestamp": "2024-12-31T06:50:25Z",
+    "revision_sha1": "a510bd856070d6e063a09fe73c6df93ba8b50348"
+  },
+  {
+    "theme": "astronomy",
+    "language": "en",
+    "title": "Planet",
+    "max_passages": 3,
+    "page_id": 22915,
+    "revision_id": 1262390610,
+    "revision_timestamp": "2024-12-11T04:08:35Z",
+    "revision_sha1": "5ce6874bd17a41e5cc1bd6f1bbf9669da5187302"
+  },
+  {
+    "theme": "astronomy",
+    "language": "en",
+    "title": "Mercury (planet)",
+    "max_passages": 3,
+    "page_id": 19694,
+    "revision_id": 1261380519,
+    "revision_timestamp": "2024-12-05T20:20:09Z",
+    "revision_sha1": "8e3fa56cee0b7bfe468929e6bf43c601804a4881"
+  },
+  {
+    "theme": "astronomy",
+    "language": "en",
+    "title": "Venus",
+    "max_passages": 3,
+    "page_id": 32745,
+    "revision_id": 1264769660,
+    "revision_timestamp": "2024-12-23T12:11:40Z",
+    "revision_sha1": "3dffd792cc37358b3204ef8280c57cea663967b8"
+  },
+  {
+    "theme": "astronomy",
+    "language": "en",
+    "title": "Earth",
+    "max_passages": 3,
+    "page_id": 9228,
+    "revision_id": 1266166274,
+    "revision_timestamp": "2024-12-30T11:13:55Z",
+    "revision_sha1": "2f9158ee6b9bc9c59405d5ec009dd61ccaf48bb9"
+  },
+  {
+    "theme": "astronomy",
+    "language": "en",
+    "title": "Mars",
+    "max_passages": 3,
+    "page_id": 14640471,
+    "revision_id": 1265682220,
+    "revision_timestamp": "2024-12-28T03:52:06Z",
+    "revision_sha1": "6ae548ab58aec01080d2d06462f8f927bbcbb711"
+  },
+  {
+    "theme": "astronomy",
+    "language": "en",
+    "title": "Jupiter",
+    "max_passages": 3,
+    "page_id": 38930,
+    "revision_id": 1263942791,
+    "revision_timestamp": "2024-12-19T14:26:47Z",
+    "revision_sha1": "0913b44803fef0fc9a7a05196a6db1c257d96eef"
+  },
+  {
+    "theme": "astronomy",
+    "language": "en",
+    "title": "Saturn",
+    "max_passages": 3,
+    "page_id": 44474,
+    "revision_id": 1266119451,
+    "revision_timestamp": "2024-12-30T05:19:27Z",
+    "revision_sha1": "a4d95b557db4dc342a59e1cdfffc42d41b96277f"
+  },
+  {
+    "theme": "astronomy",
+    "language": "en",
+    "title": "Uranus",
+    "max_passages": 3,
+    "page_id": 44475,
+    "revision_id": 1265894506,
+    "revision_timestamp": "2024-12-29T04:36:20Z",
+    "revision_sha1": "1cc354183b55fe246fb1d652108aa81c44e8b073"
+  },
+  {
+    "theme": "astronomy",
+    "language": "en",
+    "title": "Neptune",
+    "max_passages": 3,
+    "page_id": 19003265,
+    "revision_id": 1264631781,
+    "revision_timestamp": "2024-12-22T18:35:09Z",
+    "revision_sha1": "f21a889b13192f6086f8cc8704b47a33e56d8405"
+  },
+  {
+    "theme": "astronomy",
+    "language": "pt",
+    "title": "Sistema Solar",
+    "max_passages": 3,
+    "page_id": 1723,
+    "revision_id": 69032120,
+    "revision_timestamp": "2024-11-20T19:43:00Z",
+    "revision_sha1": "5263f6bb5d7b1342e34369568522d40237fe9d43"
+  },
+  {
+    "theme": "astronomy",
+    "language": "pt",
+    "title": "Planeta",
+    "max_passages": 3,
+    "page_id": 1410,
+    "revision_id": 68784990,
+    "revision_timestamp": "2024-10-09T02:03:40Z",
+    "revision_sha1": "479212d2445923369d92e39cf891cdd5b33645d2"
+  },
+  {
+    "theme": "astronomy",
+    "language": "pt",
+    "title": "Mercúrio (planeta)",
+    "max_passages": 3,
+    "page_id": 1214,
+    "revision_id": 69085711,
+    "revision_timestamp": "2024-11-29T01:42:28Z",
+    "revision_sha1": "5d4d058209c096a75a858830c6165a896464755c"
+  },
+  {
+    "theme": "astronomy",
+    "language": "pt",
+    "title": "Vénus (planeta)",
+    "max_passages": 3,
+    "page_id": 1893,
+    "revision_id": 69123660,
+    "revision_timestamp": "2024-12-05T21:09:16Z",
+    "revision_sha1": "7873927ccbd550f1846f80a1b9cd5cd3fbca2576"
+  },
+  {
+    "theme": "astronomy",
+    "language": "pt",
+    "title": "Terra",
+    "max_passages": 3,
+    "page_id": 1800,
+    "revision_id": 68785071,
+    "revision_timestamp": "2024-10-09T02:12:14Z",
+    "revision_sha1": "68b1d32c6d55d49f6dddb06eb4c2d2c9e206de4c"
+  },
+  {
+    "theme": "astronomy",
+    "language": "pt",
+    "title": "Marte (planeta)",
+    "max_passages": 3,
+    "page_id": 1212,
+    "revision_id": 69168612,
+    "revision_timestamp": "2024-12-13T15:07:15Z",
+    "revision_sha1": "133d78e2df1412ccb00138c52aa0a15e74ce7ec8"
+  },
+  {
+    "theme": "astronomy",
+    "language": "pt",
+    "title": "Júpiter (planeta)",
+    "max_passages": 3,
+    "page_id": 9889,
+    "revision_id": 68999174,
+    "revision_timestamp": "2024-11-15T00:38:22Z",
+    "revision_sha1": "c4b5613f234f947908f25cceb6e4df2033fa5dc0"
+  },
+  {
+    "theme": "astronomy",
+    "language": "pt",
+    "title": "Saturno (planeta)",
+    "max_passages": 3,
+    "page_id": 1724,
+    "revision_id": 68686313,
+    "revision_timestamp": "2024-09-24T00:36:30Z",
+    "revision_sha1": "dbc4aac3b4ef8eed4d11f786a8f0fde39e6525f4"
+  },
+  {
+    "theme": "astronomy",
+    "language": "pt",
+    "title": "Urano (planeta)",
+    "max_passages": 3,
+    "page_id": 4081,
+    "revision_id": 68533579,
+    "revision_timestamp": "2024-08-29T12:16:50Z",
+    "revision_sha1": "7561f3d0f0a4d224662dfbe9e569ef5840cd2db1"
+  },
+  {
+    "theme": "astronomy",
+    "language": "pt",
+    "title": "Netuno",
+    "max_passages": 3,
+    "page_id": 1334,
+    "revision_id": 69095334,
+    "revision_timestamp": "2024-12-01T01:56:53Z",
+    "revision_sha1": "cac0b947e225c6131aeb8dde86d4e81abae9f783"
+  },
+  {
+    "theme": "biology",
+    "language": "en",
+    "title": "Mammal",
+    "max_passages": 3,
+    "page_id": 18838,
+    "revision_id": 1266275103,
+    "revision_timestamp": "2024-12-30T22:22:36Z",
+    "revision_sha1": "7e9b7ea69d09f5cd682040bdfe8621cb62a1d646"
+  },
+  {
+    "theme": "biology",
+    "language": "en",
+    "title": "Whale",
+    "max_passages": 3,
+    "page_id": 33777,
+    "revision_id": 1266275076,
+    "revision_timestamp": "2024-12-30T22:22:37Z",
+    "revision_sha1": "37b49bf9dcac0f65a637856ab9f02f73bbc93662"
+  },
+  {
+    "theme": "biology",
+    "language": "en",
+    "title": "Dolphin",
+    "max_passages": 3,
+    "page_id": 9061,
+    "revision_id": 1262466122,
+    "revision_timestamp": "2024-12-11T15:48:36Z",
+    "revision_sha1": "fd5be4e46cd28d008c3f7afd22693b98b2390e75"
+  },
+  {
+    "theme": "biology",
+    "language": "en",
+    "title": "Shark",
+    "max_passages": 3,
+    "page_id": 43617,
+    "revision_id": 1264246676,
+    "revision_timestamp": "2024-12-21T06:21:02Z",
+    "revision_sha1": "37fb3ca99740ede5f9f2bf92e143fd2bbb08929e"
+  },
+  {
+    "theme": "biology",
+    "language": "en",
+    "title": "Fish",
+    "max_passages": 3,
+    "page_id": 4699587,
+    "revision_id": 1260613703,
+    "revision_timestamp": "2024-12-01T18:49:00Z",
+    "revision_sha1": "d9111bb8d90800b3bb6656b7350fe8161d4b1ce7"
+  },
+  {
+    "theme": "biology",
+    "language": "en",
+    "title": "Vertebrate",
+    "max_passages": 3,
+    "page_id": 36856,
+    "revision_id": 1266212000,
+    "revision_timestamp": "2024-12-30T16:28:03Z",
+    "revision_sha1": "af9bf18da36fee594fdeefaa962f09553f327443"
+  },
+  {
+    "theme": "biology",
+    "language": "en",
+    "title": "Reptile",
+    "max_passages": 3,
+    "page_id": 25409,
+    "revision_id": 1265961384,
+    "revision_timestamp": "2024-12-29T12:30:20Z",
+    "revision_sha1": "b959e3f5da40297b5a6fb4051e491b2a43ba02ba"
+  },
+  {
+    "theme": "biology",
+    "language": "en",
+    "title": "Amphibian",
+    "max_passages": 3,
+    "page_id": 621,
+    "revision_id": 1265734778,
+    "revision_timestamp": "2024-12-28T11:11:32Z",
+    "revision_sha1": "f5ff1b9b1fc8f40f8233bfda4b667b271ddeedc9"
+  },
+  {
+    "theme": "biology",
+    "language": "en",
+    "title": "Bird",
+    "max_passages": 3,
+    "page_id": 3410,
+    "revision_id": 1266416926,
+    "revision_timestamp": "2024-12-31T14:14:06Z",
+    "revision_sha1": "7144d3fd50a0f711071844369699b6b9d89d7fd3"
+  },
+  {
+    "theme": "biology",
+    "language": "en",
+    "title": "Taxonomy (biology)",
+    "max_passages": 3,
+    "page_id": 30463,
+    "revision_id": 1262084695,
+    "revision_timestamp": "2024-12-09T14:44:40Z",
+    "revision_sha1": "18daf7dd92c5071898086d76dff9d78eafbd292b"
+  },
+  {
+    "theme": "biology",
+    "language": "pt",
+    "title": "Mamíferos",
+    "max_passages": 3,
+    "page_id": 1222,
+    "revision_id": 69115760,
+    "revision_timestamp": "2024-12-04T13:34:05Z",
+    "revision_sha1": "5828e44e884988979962a89e039f18015d56211b"
+  },
+  {
+    "theme": "biology",
+    "language": "pt",
+    "title": "Misticetos",
+    "max_passages": 3,
+    "page_id": 15940,
+    "revision_id": 68991033,
+    "revision_timestamp": "2024-11-13T17:03:57Z",
+    "revision_sha1": "80a161e603bfe6cfc5c3b6a3a02360a5038e557c"
+  },
+  {
+    "theme": "biology",
+    "language": "pt",
+    "title": "Golfinho",
+    "max_passages": 3,
+    "page_id": 15722,
+    "revision_id": 69017346,
+    "revision_timestamp": "2024-11-18T13:48:30Z",
+    "revision_sha1": "a9a3755794f51172136c37b0282ec8daa805a077"
+  },
+  {
+    "theme": "biology",
+    "language": "pt",
+    "title": "Tubarão",
+    "max_passages": 3,
+    "page_id": 10823,
+    "revision_id": 68653079,
+    "revision_timestamp": "2024-09-18T20:05:27Z",
+    "revision_sha1": "9623ca0eb907e25c66c7480afa87378a32b80a5e"
+  },
+  {
+    "theme": "biology",
+    "language": "pt",
+    "title": "Peixe",
+    "max_passages": 3,
+    "page_id": 1589,
+    "revision_id": 69155897,
+    "revision_timestamp": "2024-12-11T15:17:56Z",
+    "revision_sha1": "f52ff31583e6b761a169a5997ba5766cb72c6520"
+  },
+  {
+    "theme": "biology",
+    "language": "pt",
+    "title": "Vertebrados",
+    "max_passages": 3,
+    "page_id": 13234,
+    "revision_id": 67959939,
+    "revision_timestamp": "2024-05-17T10:59:23Z",
+    "revision_sha1": "be84d680d51c39b535d9a6371e820fd13cbce6db"
+  },
+  {
+    "theme": "biology",
+    "language": "pt",
+    "title": "Répteis",
+    "max_passages": 3,
+    "page_id": 20480,
+    "revision_id": 68844876,
+    "revision_timestamp": "2024-10-19T03:35:02Z",
+    "revision_sha1": "6f425e82dbfbbba5a9f98cabcc35dc534b586821"
+  },
+  {
+    "theme": "biology",
+    "language": "pt",
+    "title": "Anfíbios",
+    "max_passages": 3,
+    "page_id": 36533,
+    "revision_id": 69245886,
+    "revision_timestamp": "2024-12-27T16:32:28Z",
+    "revision_sha1": "ae47f33cb4fc6e714861d291d82de5193f43d402"
+  },
+  {
+    "theme": "biology",
+    "language": "pt",
+    "title": "Aves",
+    "max_passages": 3,
+    "page_id": 266,
+    "revision_id": 68836344,
+    "revision_timestamp": "2024-10-17T18:06:51Z",
+    "revision_sha1": "4ad23cbafcc2d2d363180fb0c35a74eab3c962b6"
+  },
+  {
+    "theme": "biology",
+    "language": "pt",
+    "title": "Taxonomia",
+    "max_passages": 3,
+    "page_id": 4040406,
+    "revision_id": 68933144,
+    "revision_timestamp": "2024-11-03T19:18:29Z",
+    "revision_sha1": "3de44dbf2e18977f2c6f8f7e94cd4d2667ba151a"
+  },
+  {
+    "theme": "history",
+    "language": "en",
+    "title": "Industrial Revolution",
+    "max_passages": 3,
+    "page_id": 14914,
+    "revision_id": 1264245669,
+    "revision_timestamp": "2024-12-21T06:14:08Z",
+    "revision_sha1": "d18ff7f1fe89071cd85b232515fed77bef8bfc78"
+  },
+  {
+    "theme": "history",
+    "language": "en",
+    "title": "Steam engine",
+    "max_passages": 3,
+    "page_id": 27692,
+    "revision_id": 1264199386,
+    "revision_timestamp": "2024-12-21T01:12:44Z",
+    "revision_sha1": "9d8f30d67d2cc263e3d5ed998c1882bf16c4a7a1"
+  },
+  {
+    "theme": "history",
+    "language": "en",
+    "title": "Industrialisation",
+    "max_passages": 3,
+    "page_id": 210545,
+    "revision_id": 1246653085,
+    "revision_timestamp": "2024-09-20T07:28:17Z",
+    "revision_sha1": "2ed40e784d205a0343a61a7d96bf75a70a2a3935"
+  },
+  {
+    "theme": "history",
+    "language": "en",
+    "title": "Textile industry",
+    "max_passages": 3,
+    "page_id": 1943311,
+    "revision_id": 1264401023,
+    "revision_timestamp": "2024-12-21T21:36:13Z",
+    "revision_sha1": "da001e42e25caab83a65ff69cd8a26b00d2d41c2"
+  },
+  {
+    "theme": "history",
+    "language": "en",
+    "title": "Factory system",
+    "max_passages": 3,
+    "page_id": 1428809,
+    "revision_id": 1260490779,
+    "revision_timestamp": "2024-12-01T01:40:49Z",
+    "revision_sha1": "512f1b03c8fd27aaeaa722f2fbb35d17237306d3"
+  },
+  {
+    "theme": "history",
+    "language": "en",
+    "title": "Coal",
+    "max_passages": 3,
+    "page_id": 5987,
+    "revision_id": 1265692518,
+    "revision_timestamp": "2024-12-28T05:15:51Z",
+    "revision_sha1": "d89a631f61a6f3947df509f6990a8826c016768d"
+  },
+  {
+    "theme": "history",
+    "language": "en",
+    "title": "Rail transport",
+    "max_passages": 3,
+    "page_id": 25715,
+    "revision_id": 1264400974,
+    "revision_timestamp": "2024-12-21T21:35:59Z",
+    "revision_sha1": "1e2d11ba3e8717179d0cec0d23f2aad3c5274486"
+  },
+  {
+    "theme": "history",
+    "language": "en",
+    "title": "Urbanization",
+    "max_passages": 3,
+    "page_id": 56114,
+    "revision_id": 1265940079,
+    "revision_timestamp": "2024-12-29T09:51:29Z",
+    "revision_sha1": "c08a1b8c6c440a3c31063513d098534527479e52"
+  },
+  {
+    "theme": "history",
+    "language": "en",
+    "title": "Mechanization",
+    "max_passages": 3,
+    "page_id": 173366,
+    "revision_id": 1266409445,
+    "revision_timestamp": "2024-12-31T13:15:38Z",
+    "revision_sha1": "6af5bf6806e94b9f1397a921e575452bbf6cd21c"
+  },
+  {
+    "theme": "history",
+    "language": "en",
+    "title": "Economic history",
+    "max_passages": 3,
+    "page_id": 45633,
+    "revision_id": 1261442546,
+    "revision_timestamp": "2024-12-06T03:36:14Z",
+    "revision_sha1": "c63907c215079e37eca12d7bf16a03e3e859f701"
+  },
+  {
+    "theme": "history",
+    "language": "pt",
+    "title": "Revolução Industrial",
+    "max_passages": 3,
+    "page_id": 1671,
+    "revision_id": 69161764,
+    "revision_timestamp": "2024-12-12T13:58:25Z",
+    "revision_sha1": "25935c5297a886828d569a3a062620fa17f20d0b"
+  },
+  {
+    "theme": "history",
+    "language": "pt",
+    "title": "Motor a vapor",
+    "max_passages": 3,
+    "page_id": 40657,
+    "revision_id": 68938266,
+    "revision_timestamp": "2024-11-04T17:29:51Z",
+    "revision_sha1": "c0fdd97f70ede81fb6a9dbf7c3b337ab501a32e0"
+  },
+  {
+    "theme": "history",
+    "language": "pt",
+    "title": "Industrialização",
+    "max_passages": 3,
+    "page_id": 92921,
+    "revision_id": 68169926,
+    "revision_timestamp": "2024-06-23T22:52:45Z",
+    "revision_sha1": "18af8bdf97d5d25fc24562d0bc2cc0abea0fa581"
+  },
+  {
+    "theme": "history",
+    "language": "pt",
+    "title": "Indústria têxtil",
+    "max_passages": 3,
+    "page_id": 219502,
+    "revision_id": 69092158,
+    "revision_timestamp": "2024-11-30T14:18:48Z",
+    "revision_sha1": "5f9f7045c7842425607c9dc81490f6ecf46a0418"
+  },
+  {
+    "theme": "history",
+    "language": "pt",
+    "title": "Produção em massa",
+    "max_passages": 3,
+    "page_id": 367612,
+    "revision_id": 68911288,
+    "revision_timestamp": "2024-10-30T16:54:18Z",
+    "revision_sha1": "1721fbfd2c0174d98f995ebd89bd934b9f9342bd"
+  },
+  {
+    "theme": "history",
+    "language": "pt",
+    "title": "Carvão mineral",
+    "max_passages": 3,
+    "page_id": 548,
+    "revision_id": 68617212,
+    "revision_timestamp": "2024-09-12T08:45:55Z",
+    "revision_sha1": "f9d55ddb8010bcc68ff7023570323a31b27e4a0a"
+  },
+  {
+    "theme": "history",
+    "language": "pt",
+    "title": "Transporte ferroviário",
+    "max_passages": 3,
+    "page_id": 97572,
+    "revision_id": 68234089,
+    "revision_timestamp": "2024-07-05T22:07:57Z",
+    "revision_sha1": "c67ec4699ec1673a207860969c9d66323f4d66d2"
+  },
+  {
+    "theme": "history",
+    "language": "pt",
+    "title": "Urbanização",
+    "max_passages": 3,
+    "page_id": 113325,
+    "revision_id": 67359588,
+    "revision_timestamp": "2024-01-24T20:37:46Z",
+    "revision_sha1": "0fb505e1b7f926ec71cd8029de7d7fe137c99a45"
+  },
+  {
+    "theme": "history",
+    "language": "pt",
+    "title": "Mecanização",
+    "max_passages": 3,
+    "page_id": 164506,
+    "revision_id": 67892406,
+    "revision_timestamp": "2024-05-04T23:02:36Z",
+    "revision_sha1": "562c62a61966daa28e81628f235c80e04ccded26"
+  },
+  {
+    "theme": "history",
+    "language": "pt",
+    "title": "História do pensamento económico",
+    "max_passages": 3,
+    "page_id": 2678,
+    "revision_id": 69160170,
+    "revision_timestamp": "2024-12-12T02:36:09Z",
+    "revision_sha1": "a8ddfe2e48ebc8a5ce747fc9396377a7d931adab"
+  },
+  {
+    "theme": "energy",
+    "language": "en",
+    "title": "Nuclear power",
+    "max_passages": 3,
+    "page_id": 22153,
+    "revision_id": 1264933694,
+    "revision_timestamp": "2024-12-24T06:44:04Z",
+    "revision_sha1": "70e034d875a010966573307fab1f2c1140489139"
+  },
+  {
+    "theme": "energy",
+    "language": "en",
+    "title": "Nuclear fission",
+    "max_passages": 3,
+    "page_id": 22054,
+    "revision_id": 1265556495,
+    "revision_timestamp": "2024-12-27T13:50:14Z",
+    "revision_sha1": "594867590251406fb10106571344dd78d6958df0"
+  },
+  {
+    "theme": "energy",
+    "language": "en",
+    "title": "Nuclear fusion",
+    "max_passages": 3,
+    "page_id": 21544,
+    "revision_id": 1264257255,
+    "revision_timestamp": "2024-12-21T07:13:14Z",
+    "revision_sha1": "699f20f83fdf8388b2f11388cc10cf70262cd579"
+  },
+  {
+    "theme": "energy",
+    "language": "en",
+    "title": "Renewable energy",
+    "max_passages": 3,
+    "page_id": 25784,
+    "revision_id": 1266185282,
+    "revision_timestamp": "2024-12-30T13:33:56Z",
+    "revision_sha1": "74712dd8a154d31a0ebbbe631b9d5cc5bda52c64"
+  },
+  {
+    "theme": "energy",
+    "language": "en",
+    "title": "Solar power",
+    "max_passages": 3,
+    "page_id": 13690575,
+    "revision_id": 1265938360,
+    "revision_timestamp": "2024-12-29T09:36:48Z",
+    "revision_sha1": "256ef976c7eb84354e7cdc7bd1592aa873f25e94"
+  },
+  {
+    "theme": "energy",
+    "language": "en",
+    "title": "Wind power",
+    "max_passages": 3,
+    "page_id": 277289,
+    "revision_id": 1265938541,
+    "revision_timestamp": "2024-12-29T09:38:10Z",
+    "revision_sha1": "b1199407c4f408f1cd765b7ba46a4dc3677914b1"
+  },
+  {
+    "theme": "energy",
+    "language": "en",
+    "title": "Hydroelectricity",
+    "max_passages": 3,
+    "page_id": 381399,
+    "revision_id": 1263710558,
+    "revision_timestamp": "2024-12-18T05:29:20Z",
+    "revision_sha1": "01718434918a7c743a582d02aecf76c6e83f1b15"
+  },
+  {
+    "theme": "energy",
+    "language": "en",
+    "title": "Fossil fuel",
+    "max_passages": 3,
+    "page_id": 48146,
+    "revision_id": 1263641111,
+    "revision_timestamp": "2024-12-17T21:01:44Z",
+    "revision_sha1": "d31ab562f0d969bf21808b077232f3bd6f49fe54"
+  },
+  {
+    "theme": "energy",
+    "language": "en",
+    "title": "Nuclear reactor",
+    "max_passages": 3,
+    "page_id": 22151,
+    "revision_id": 1266493023,
+    "revision_timestamp": "2024-12-31T22:21:28Z",
+    "revision_sha1": "6b5d1baa1ace248113e06b7e957488e67b4038fc"
+  },
+  {
+    "theme": "energy",
+    "language": "en",
+    "title": "Electricity generation",
+    "max_passages": 3,
+    "page_id": 9540,
+    "revision_id": 1260682877,
+    "revision_timestamp": "2024-12-02T02:01:18Z",
+    "revision_sha1": "320715f5a6a1f8c4fe046c201d5f95fdf36e3e46"
+  },
+  {
+    "theme": "energy",
+    "language": "pt",
+    "title": "Energia nuclear",
+    "max_passages": 3,
+    "page_id": 42108,
+    "revision_id": 68784697,
+    "revision_timestamp": "2024-10-09T01:27:38Z",
+    "revision_sha1": "090abfb16785fa878dab57c01b771417820f1a67"
+  },
+  {
+    "theme": "energy",
+    "language": "pt",
+    "title": "Fissão nuclear",
+    "max_passages": 3,
+    "page_id": 44080,
+    "revision_id": 64347353,
+    "revision_timestamp": "2022-09-06T01:30:21Z",
+    "revision_sha1": "12f68a67cfb0342f86c5b851f5ae371a596667df"
+  },
+  {
+    "theme": "energy",
+    "language": "pt",
+    "title": "Fusão nuclear",
+    "max_passages": 3,
+    "page_id": 41661,
+    "revision_id": 68591878,
+    "revision_timestamp": "2024-09-07T14:58:31Z",
+    "revision_sha1": "5331ccc2d7e3d1891b9bf72c97e278b447d0f261"
+  },
+  {
+    "theme": "energy",
+    "language": "pt",
+    "title": "Energia renovável",
+    "max_passages": 3,
+    "page_id": 12286,
+    "revision_id": 67981394,
+    "revision_timestamp": "2024-05-21T11:39:26Z",
+    "revision_sha1": "c633a54441db21299fec06171c1a10f4dddf479d"
+  },
+  {
+    "theme": "energy",
+    "language": "pt",
+    "title": "Energia solar",
+    "max_passages": 3,
+    "page_id": 18599,
+    "revision_id": 69181784,
+    "revision_timestamp": "2024-12-15T20:27:52Z",
+    "revision_sha1": "90bb6b79da30cac6d1285156ec95a5736b941cf9"
+  },
+  {
+    "theme": "energy",
+    "language": "pt",
+    "title": "Energia eólica",
+    "max_passages": 3,
+    "page_id": 12265,
+    "revision_id": 69030920,
+    "revision_timestamp": "2024-11-20T16:44:44Z",
+    "revision_sha1": "f08a3ed652fe97a46ee9029dffa088c1c24f1598"
+  },
+  {
+    "theme": "energy",
+    "language": "pt",
+    "title": "Energia hidráulica",
+    "max_passages": 3,
+    "page_id": 40402,
+    "revision_id": 68784694,
+    "revision_timestamp": "2024-10-09T01:27:11Z",
+    "revision_sha1": "f11023e4f3fefe3608a6df37a3e05002e798cfb5"
+  },
+  {
+    "theme": "energy",
+    "language": "pt",
+    "title": "Combustível fóssil",
+    "max_passages": 3,
+    "page_id": 567,
+    "revision_id": 68295067,
+    "revision_timestamp": "2024-07-17T00:47:13Z",
+    "revision_sha1": "879e017bf3de53bd83593387fc42f32b1b64a4a9"
+  },
+  {
+    "theme": "energy",
+    "language": "pt",
+    "title": "Reator nuclear",
+    "max_passages": 3,
+    "page_id": 40777,
+    "revision_id": 68991677,
+    "revision_timestamp": "2024-11-13T19:13:35Z",
+    "revision_sha1": "4e913849901493a0effbc9eb0e33079b56780b8e"
+  },
+  {
+    "theme": "energy",
+    "language": "pt",
+    "title": "Geração de eletricidade",
+    "max_passages": 3,
+    "page_id": 170289,
+    "revision_id": 66213391,
+    "revision_timestamp": "2023-07-07T17:50:01Z",
+    "revision_sha1": "996d162d51e6a614ca3c3c25817467de661e393d"
+  },
+  {
+    "theme": "physics",
+    "language": "en",
+    "title": "Mass",
+    "max_passages": 3,
+    "page_id": 19048,
+    "revision_id": 1246057780,
+    "revision_timestamp": "2024-09-16T17:05:37Z",
+    "revision_sha1": "f1a23a5f43cc2f9def7908beabc0e13703e2903d"
+  },
+  {
+    "theme": "physics",
+    "language": "en",
+    "title": "Weight",
+    "max_passages": 3,
+    "page_id": 33931,
+    "revision_id": 1262636878,
+    "revision_timestamp": "2024-12-12T12:18:09Z",
+    "revision_sha1": "0d4dfba0d46d98f0faf6f6dad768194c180af321"
+  },
+  {
+    "theme": "physics",
+    "language": "en",
+    "title": "Gravity",
+    "max_passages": 3,
+    "page_id": 38579,
+    "revision_id": 1263963975,
+    "revision_timestamp": "2024-12-19T16:48:24Z",
+    "revision_sha1": "13cf46df106d9ca02b5dac279a2a947ebbd1d7b3"
+  },
+  {
+    "theme": "physics",
+    "language": "en",
+    "title": "Force",
+    "max_passages": 3,
+    "page_id": 10902,
+    "revision_id": 1266476862,
+    "revision_timestamp": "2024-12-31T20:34:20Z",
+    "revision_sha1": "874198d9cc99752f50b88eb49584345fb70eb1d9"
+  },
+  {
+    "theme": "physics",
+    "language": "en",
+    "title": "Acceleration",
+    "max_passages": 3,
+    "page_id": 2443,
+    "revision_id": 1263929115,
+    "revision_timestamp": "2024-12-19T12:52:53Z",
+    "revision_sha1": "3b8486d07e914444a1a9b78516d9ca65805c5a3d"
+  },
+  {
+    "theme": "physics",
+    "language": "en",
+    "title": "Velocity",
+    "max_passages": 3,
+    "page_id": 20491903,
+    "revision_id": 1241913199,
+    "revision_timestamp": "2024-08-23T21:24:01Z",
+    "revision_sha1": "c64d5de2af494814bab6849f205238fef4f1675c"
+  },
+  {
+    "theme": "physics",
+    "language": "en",
+    "title": "Momentum",
+    "max_passages": 3,
+    "page_id": 20431,
+    "revision_id": 1261961373,
+    "revision_timestamp": "2024-12-08T22:21:46Z",
+    "revision_sha1": "282c474f5705c1abe8850dbc01bbfd7b573acfbe"
+  },
+  {
+    "theme": "physics",
+    "language": "en",
+    "title": "Energy",
+    "max_passages": 3,
+    "page_id": 9649,
+    "revision_id": 1265965012,
+    "revision_timestamp": "2024-12-29T12:54:27Z",
+    "revision_sha1": "ee82b9eb00f77f95090a0dd9564db62f7061d034"
+  },
+  {
+    "theme": "physics",
+    "language": "en",
+    "title": "Newton's laws of motion",
+    "max_passages": 3,
+    "page_id": 55212,
+    "revision_id": 1264699008,
+    "revision_timestamp": "2024-12-23T02:31:39Z",
+    "revision_sha1": "22d5f899779d01ad4d0adbe4e925483ed05b86f9"
+  },
+  {
+    "theme": "physics",
+    "language": "en",
+    "title": "Friction",
+    "max_passages": 3,
+    "page_id": 11062,
+    "revision_id": 1256099766,
+    "revision_timestamp": "2024-11-08T05:44:20Z",
+    "revision_sha1": "1497151b6b7fbc2ffc4a23daccbc959de94e0cef"
+  },
+  {
+    "theme": "physics",
+    "language": "pt",
+    "title": "Massa",
+    "max_passages": 3,
+    "page_id": 1258,
+    "revision_id": 69225852,
+    "revision_timestamp": "2024-12-23T14:12:47Z",
+    "revision_sha1": "14504a9249d268a7cd7fceab480a75143f795fd2"
+  },
+  {
+    "theme": "physics",
+    "language": "pt",
+    "title": "Peso",
+    "max_passages": 3,
+    "page_id": 8853,
+    "revision_id": 59371409,
+    "revision_timestamp": "2020-09-17T16:11:47Z",
+    "revision_sha1": "3d794f59ca6d8ad5d6548ff89ffa90fae4af656e"
+  },
+  {
+    "theme": "physics",
+    "language": "pt",
+    "title": "Gravidade",
+    "max_passages": 3,
+    "page_id": 9859,
+    "revision_id": 68342917,
+    "revision_timestamp": "2024-07-27T07:20:44Z",
+    "revision_sha1": "0c29071fcca50abe98137011095e3d04e9a3d1d5"
+  },
+  {
+    "theme": "physics",
+    "language": "pt",
+    "title": "Força",
+    "max_passages": 3,
+    "page_id": 22715,
+    "revision_id": 59909519,
+    "revision_timestamp": "2020-11-30T13:35:56Z",
+    "revision_sha1": "ea56ef4535879821d277c129cd7b18c5cf5cb925"
+  },
+  {
+    "theme": "physics",
+    "language": "pt",
+    "title": "Aceleração",
+    "max_passages": 3,
+    "page_id": 342,
+    "revision_id": 67312667,
+    "revision_timestamp": "2024-01-16T20:48:39Z",
+    "revision_sha1": "3c4eebbf3c678e2672682173fa72215ed0317bb4"
+  },
+  {
+    "theme": "physics",
+    "language": "pt",
+    "title": "Velocidade",
+    "max_passages": 3,
+    "page_id": 1899,
+    "revision_id": 69201081,
+    "revision_timestamp": "2024-12-19T00:17:27Z",
+    "revision_sha1": "2fc0a8bffa3f144f2dc9b489cfd81c369f829a46"
+  },
+  {
+    "theme": "physics",
+    "language": "pt",
+    "title": "Momento linear",
+    "max_passages": 3,
+    "page_id": 29546,
+    "revision_id": 67952341,
+    "revision_timestamp": "2024-05-15T23:20:18Z",
+    "revision_sha1": "d60e477051db37656d6b1a0be2ca86aa86d226fa"
+  },
+  {
+    "theme": "physics",
+    "language": "pt",
+    "title": "Energia",
+    "max_passages": 3,
+    "page_id": 19828,
+    "revision_id": 68338637,
+    "revision_timestamp": "2024-07-26T03:06:17Z",
+    "revision_sha1": "500718b3653092bd5d0ad5441cccc92d453f55f6"
+  },
+  {
+    "theme": "physics",
+    "language": "pt",
+    "title": "Leis de Newton",
+    "max_passages": 3,
+    "page_id": 22724,
+    "revision_id": 68334302,
+    "revision_timestamp": "2024-07-25T07:11:47Z",
+    "revision_sha1": "e22ded51b290b9368a5ef92c98df67c8577f569f"
+  },
+  {
+    "theme": "physics",
+    "language": "pt",
+    "title": "Atrito",
+    "max_passages": 3,
+    "page_id": 97504,
+    "revision_id": 68335071,
+    "revision_timestamp": "2024-07-25T12:52:03Z",
+    "revision_sha1": "563ac6454f40be20b9ef2b75172e5e35597aefcd"
+  },
+  {
+    "theme": "chemistry",
+    "language": "en",
+    "title": "Chemical element",
+    "max_passages": 3,
+    "page_id": 5659,
+    "revision_id": 1257321246,
+    "revision_timestamp": "2024-11-14T09:18:05Z",
+    "revision_sha1": "48fd365fb503490832934ac783c6266d491b1996"
+  },
+  {
+    "theme": "chemistry",
+    "language": "en",
+    "title": "Chemical compound",
+    "max_passages": 3,
+    "page_id": 21347411,
+    "revision_id": 1257232454,
+    "revision_timestamp": "2024-11-13T22:21:14Z",
+    "revision_sha1": "8b8b210de2181b40403cbae6004346bc54f38170"
+  },
+  {
+    "theme": "chemistry",
+    "language": "en",
+    "title": "Molecule",
+    "max_passages": 3,
+    "page_id": 19555,
+    "revision_id": 1256812177,
+    "revision_timestamp": "2024-11-11T18:12:21Z",
+    "revision_sha1": "5ba505bb97248ad1b43c18ad49f7cf06d2678f0e"
+  },
+  {
+    "theme": "chemistry",
+    "language": "en",
+    "title": "Atom",
+    "max_passages": 3,
+    "page_id": 902,
+    "revision_id": 1266478640,
+    "revision_timestamp": "2024-12-31T20:44:54Z",
+    "revision_sha1": "b6ab730bc7fd94ae5249505b1e3a5d16b87a8f60"
+  },
+  {
+    "theme": "chemistry",
+    "language": "en",
+    "title": "Chemical reaction",
+    "max_passages": 3,
+    "page_id": 6271,
+    "revision_id": 1251037145,
+    "revision_timestamp": "2024-10-14T01:08:55Z",
+    "revision_sha1": "9c9a411e3a439e856e21345eedca447cee083d45"
+  },
+  {
+    "theme": "chemistry",
+    "language": "en",
+    "title": "Acid",
+    "max_passages": 3,
+    "page_id": 656,
+    "revision_id": 1265067658,
+    "revision_timestamp": "2024-12-24T22:53:29Z",
+    "revision_sha1": "ed609c64b6fbd5b21a4fbb5ce465c43800071f08"
+  },
+  {
+    "theme": "chemistry",
+    "language": "en",
+    "title": "Base (chemistry)",
+    "max_passages": 3,
+    "page_id": 140459,
+    "revision_id": 1239252899,
+    "revision_timestamp": "2024-08-08T06:18:15Z",
+    "revision_sha1": "65855bd38034f9806bd1ef7814c59e1eb3920b9f"
+  },
+  {
+    "theme": "chemistry",
+    "language": "en",
+    "title": "Catalysis",
+    "max_passages": 3,
+    "page_id": 5914,
+    "revision_id": 1261035267,
+    "revision_timestamp": "2024-12-03T22:25:45Z",
+    "revision_sha1": "85581e64389df7056aa0730cd9b7f01cea0dae1f"
+  },
+  {
+    "theme": "chemistry",
+    "language": "en",
+    "title": "Redox",
+    "max_passages": 3,
+    "page_id": 66313,
+    "revision_id": 1264228112,
+    "revision_timestamp": "2024-12-21T04:02:27Z",
+    "revision_sha1": "f7bdcc45a3b132781219208307aafd01194c7fc9"
+  },
+  {
+    "theme": "chemistry",
+    "language": "en",
+    "title": "Periodic table",
+    "max_passages": 3,
+    "page_id": 23053,
+    "revision_id": 1265028581,
+    "revision_timestamp": "2024-12-24T18:30:01Z",
+    "revision_sha1": "038d575febbbc8ef36048ca2c7110adec451cc4b"
+  },
+  {
+    "theme": "chemistry",
+    "language": "pt",
+    "title": "Elemento (química)",
+    "max_passages": 3,
+    "page_id": 5504101,
+    "revision_id": 68305260,
+    "revision_timestamp": "2024-07-19T00:34:02Z",
+    "revision_sha1": "e6229329cdb58adede84edb0401f29132e3b086b"
+  },
+  {
+    "theme": "chemistry",
+    "language": "pt",
+    "title": "Composto químico",
+    "max_passages": 3,
+    "page_id": 6483,
+    "revision_id": 63613570,
+    "revision_timestamp": "2022-05-18T06:42:27Z",
+    "revision_sha1": "5feaa426382852d4601ae92e9038d21bf0bea355"
+  },
+  {
+    "theme": "chemistry",
+    "language": "pt",
+    "title": "Molécula",
+    "max_passages": 3,
+    "page_id": 23805,
+    "revision_id": 68291668,
+    "revision_timestamp": "2024-07-16T14:44:02Z",
+    "revision_sha1": "c26511982b89859afcb103e374f8c84b034c188d"
+  },
+  {
+    "theme": "chemistry",
+    "language": "pt",
+    "title": "Átomo",
+    "max_passages": 3,
+    "page_id": 14202,
+    "revision_id": 68962763,
+    "revision_timestamp": "2024-11-08T17:51:22Z",
+    "revision_sha1": "e43fa1ee49d7d357830f87da86ebf0a8bd92867d"
+  },
+  {
+    "theme": "chemistry",
+    "language": "pt",
+    "title": "Reação química",
+    "max_passages": 3,
+    "page_id": 7170,
+    "revision_id": 68165670,
+    "revision_timestamp": "2024-06-23T00:06:55Z",
+    "revision_sha1": "e1e24026ef784405b70dcefeff9cf9788325cbdf"
+  },
+  {
+    "theme": "chemistry",
+    "language": "pt",
+    "title": "Ácido",
+    "max_passages": 3,
+    "page_id": 16367,
+    "revision_id": 68190745,
+    "revision_timestamp": "2024-06-27T19:01:41Z",
+    "revision_sha1": "3a5e959ddbb097d2be3fcfa182ed79a8f587d3eb"
+  },
+  {
+    "theme": "chemistry",
+    "language": "pt",
+    "title": "Base (química)",
+    "max_passages": 3,
+    "page_id": 41682,
+    "revision_id": 68190769,
+    "revision_timestamp": "2024-06-27T19:06:42Z",
+    "revision_sha1": "76134ca8f1fb0da02fa9a0b6816a0dc7b99e225f"
+  },
+  {
+    "theme": "chemistry",
+    "language": "pt",
+    "title": "Catálise",
+    "max_passages": 3,
+    "page_id": 34035,
+    "revision_id": 68695015,
+    "revision_timestamp": "2024-09-24T22:27:56Z",
+    "revision_sha1": "c0226211a74c001c33198631e42a530c99064a49"
+  },
+  {
+    "theme": "chemistry",
+    "language": "pt",
+    "title": "Oxirredução",
+    "max_passages": 3,
+    "page_id": 36564,
+    "revision_id": 67941421,
+    "revision_timestamp": "2024-05-14T00:44:04Z",
+    "revision_sha1": "53090ae88fa294687478fae5cc7d7c347f0a2c2c"
+  },
+  {
+    "theme": "chemistry",
+    "language": "pt",
+    "title": "Tabela periódica",
+    "max_passages": 3,
+    "page_id": 1833,
+    "revision_id": 68795425,
+    "revision_timestamp": "2024-10-10T16:44:45Z",
+    "revision_sha1": "fa49961f38ec83373a191aeaa6b7e10172788754"
+  },
+  {
+    "theme": "mathematics",
+    "language": "en",
+    "title": "Probability",
+    "max_passages": 3,
+    "page_id": 22934,
+    "revision_id": 1266447051,
+    "revision_timestamp": "2024-12-31T17:20:12Z",
+    "revision_sha1": "2010a21e9ee36df5a3aa7fb1d00c02c161696974"
+  },
+  {
+    "theme": "mathematics",
+    "language": "en",
+    "title": "Statistics",
+    "max_passages": 3,
+    "page_id": 26685,
+    "revision_id": 1266218133,
+    "revision_timestamp": "2024-12-30T17:05:22Z",
+    "revision_sha1": "95e356578223bbe7c950340fb924bf50dca258c3"
+  },
+  {
+    "theme": "mathematics",
+    "language": "en",
+    "title": "Average",
+    "max_passages": 3,
+    "page_id": 60167,
+    "revision_id": 1265785940,
+    "revision_timestamp": "2024-12-28T17:27:46Z",
+    "revision_sha1": "3d5f428385432bb8b943b342f80dc9cbfe6af124"
+  },
+  {
+    "theme": "mathematics",
+    "language": "en",
+    "title": "Median",
+    "max_passages": 3,
+    "page_id": 18837,
+    "revision_id": 1258943119,
+    "revision_timestamp": "2024-11-22T14:03:40Z",
+    "revision_sha1": "47b72207b17dc529e8d407994f903fb29ba37207"
+  },
+  {
+    "theme": "mathematics",
+    "language": "en",
+    "title": "Variance",
+    "max_passages": 3,
+    "page_id": 32344,
+    "revision_id": 1264758978,
+    "revision_timestamp": "2024-12-23T10:32:12Z",
+    "revision_sha1": "456f2d1cec0fa2566162c6c1796f32650b5d8151"
+  },
+  {
+    "theme": "mathematics",
+    "language": "en",
+    "title": "Geometry",
+    "max_passages": 3,
+    "page_id": 18973446,
+    "revision_id": 1262575143,
+    "revision_timestamp": "2024-12-12T02:51:17Z",
+    "revision_sha1": "764006735cc2e6952bd07de520997ad9d2d07d75"
+  },
+  {
+    "theme": "mathematics",
+    "language": "en",
+    "title": "Triangle",
+    "max_passages": 3,
+    "page_id": 30654,
+    "revision_id": 1263322837,
+    "revision_timestamp": "2024-12-16T00:47:14Z",
+    "revision_sha1": "069d924530df3ed842dcfeb51fe345d0f614d7a0"
+  },
+  {
+    "theme": "mathematics",
+    "language": "en",
+    "title": "Circle",
+    "max_passages": 3,
+    "page_id": 6220,
+    "revision_id": 1260577342,
+    "revision_timestamp": "2024-12-01T15:02:30Z",
+    "revision_sha1": "394798f1edb2793818a530fff8959a71a8d2da04"
+  },
+  {
+    "theme": "mathematics",
+    "language": "en",
+    "title": "Correlation",
+    "max_passages": 3,
+    "page_id": 157057,
+    "revision_id": 1263032908,
+    "revision_timestamp": "2024-12-14T08:44:20Z",
+    "revision_sha1": "dc4d429a208532a696e2e041809535d4bd54b2bf"
+  },
+  {
+    "theme": "mathematics",
+    "language": "en",
+    "title": "Regression analysis",
+    "max_passages": 3,
+    "page_id": 826997,
+    "revision_id": 1264435080,
+    "revision_timestamp": "2024-12-22T00:19:30Z",
+    "revision_sha1": "8755b4b37114cfa1c709b63c338177abd8d0ff29"
+  },
+  {
+    "theme": "mathematics",
+    "language": "pt",
+    "title": "Probabilidade",
+    "max_passages": 3,
+    "page_id": 7933,
+    "revision_id": 68532514,
+    "revision_timestamp": "2024-08-29T02:55:30Z",
+    "revision_sha1": "0eb61d9d9b09ce419794b35689aae772942068c0"
+  },
+  {
+    "theme": "mathematics",
+    "language": "pt",
+    "title": "Estatística",
+    "max_passages": 3,
+    "page_id": 776,
+    "revision_id": 68356466,
+    "revision_timestamp": "2024-07-30T14:03:05Z",
+    "revision_sha1": "9ce184cfc03122db03d713386de26e79e1c5bea1"
+  },
+  {
+    "theme": "mathematics",
+    "language": "pt",
+    "title": "Média",
+    "max_passages": 3,
+    "page_id": 169628,
+    "revision_id": 66054811,
+    "revision_timestamp": "2023-06-13T22:59:06Z",
+    "revision_sha1": "06ad5962bf63113458645b95adcbb216df5493c9"
+  },
+  {
+    "theme": "mathematics",
+    "language": "pt",
+    "title": "Mediana (estatística)",
+    "max_passages": 3,
+    "page_id": 54754,
+    "revision_id": 66078571,
+    "revision_timestamp": "2023-06-18T13:21:11Z",
+    "revision_sha1": "64b5e4931d7158879d9bcf3ab2b70b2470b4c8c4"
+  },
+  {
+    "theme": "mathematics",
+    "language": "pt",
+    "title": "Variância",
+    "max_passages": 3,
+    "page_id": 54307,
+    "revision_id": 65746243,
+    "revision_timestamp": "2023-04-24T04:08:38Z",
+    "revision_sha1": "351a4feb3e91cd8c7d93e392405802a7560768b2"
+  },
+  {
+    "theme": "mathematics",
+    "language": "pt",
+    "title": "Geometria",
+    "max_passages": 3,
+    "page_id": 10277,
+    "revision_id": 68369135,
+    "revision_timestamp": "2024-08-01T22:19:20Z",
+    "revision_sha1": "cd96b3b1afc3d59c635a92f8d71915b2dcb2ab89"
+  },
+  {
+    "theme": "mathematics",
+    "language": "pt",
+    "title": "Triângulo",
+    "max_passages": 3,
+    "page_id": 41528,
+    "revision_id": 68620024,
+    "revision_timestamp": "2024-09-12T21:26:33Z",
+    "revision_sha1": "97393fc1ec80925d03c7540efdcaa25a0c15b874"
+  },
+  {
+    "theme": "mathematics",
+    "language": "pt",
+    "title": "Círculo",
+    "max_passages": 3,
+    "page_id": 18594,
+    "revision_id": 69057706,
+    "revision_timestamp": "2024-11-25T00:03:12Z",
+    "revision_sha1": "9655edbca4e8e3c117bdd561e81dd3e781eea01f"
+  },
+  {
+    "theme": "mathematics",
+    "language": "pt",
+    "title": "Correlação",
+    "max_passages": 3,
+    "page_id": 894694,
+    "revision_id": 68094435,
+    "revision_timestamp": "2024-06-09T19:19:10Z",
+    "revision_sha1": "6266316dc6adee860e4d18a6f3c52fd49cddddc6"
+  },
+  {
+    "theme": "mathematics",
+    "language": "pt",
+    "title": "Regressão linear",
+    "max_passages": 3,
+    "page_id": 481681,
+    "revision_id": 68709601,
+    "revision_timestamp": "2024-09-26T17:47:32Z",
+    "revision_sha1": "070ff65a02e07c1b18e71acb0ce1c9a03b54b13e"
+  },
+  {
+    "theme": "engineering",
+    "language": "en",
+    "title": "Engine",
+    "max_passages": 3,
+    "page_id": 9640,
+    "revision_id": 1265726839,
+    "revision_timestamp": "2024-12-28T10:03:51Z",
+    "revision_sha1": "0533901529cc1ff5dcf56b0445c2e06dce89f1e1"
+  },
+  {
+    "theme": "engineering",
+    "language": "en",
+    "title": "Heat engine",
+    "max_passages": 3,
+    "page_id": 13654,
+    "revision_id": 1258901719,
+    "revision_timestamp": "2024-11-22T07:28:15Z",
+    "revision_sha1": "6521df242409a9c994b92e1597eb824731c9a29e"
+  },
+  {
+    "theme": "engineering",
+    "language": "en",
+    "title": "Internal combustion engine",
+    "max_passages": 3,
+    "page_id": 41228673,
+    "revision_id": 1263020735,
+    "revision_timestamp": "2024-12-14T06:26:43Z",
+    "revision_sha1": "adc2c6d42e19520413011597638d2af5b67a5f0b"
+  },
+  {
+    "theme": "engineering",
+    "language": "en",
+    "title": "Electric motor",
+    "max_passages": 3,
+    "page_id": 76086,
+    "revision_id": 1265541777,
+    "revision_timestamp": "2024-12-27T12:07:24Z",
+    "revision_sha1": "97be42d5a1cae27c3b4538de25feb5f492adeb4d"
+  },
+  {
+    "theme": "engineering",
+    "language": "en",
+    "title": "Gear",
+    "max_passages": 3,
+    "page_id": 82916,
+    "revision_id": 1266280824,
+    "revision_timestamp": "2024-12-30T22:52:14Z",
+    "revision_sha1": "6af8e79c5141b6194bd1dc210473ed333762c2d7"
+  },
+  {
+    "theme": "engineering",
+    "language": "en",
+    "title": "Pulley",
+    "max_passages": 3,
+    "page_id": 23889,
+    "revision_id": 1265467984,
+    "revision_timestamp": "2024-12-27T02:43:42Z",
+    "revision_sha1": "34684dd02e3dc7e15fed32eb8f734caf4687bee6"
+  },
+  {
+    "theme": "engineering",
+    "language": "en",
+    "title": "Lever",
+    "max_passages": 3,
+    "page_id": 38857,
+    "revision_id": 1261821001,
+    "revision_timestamp": "2024-12-08T03:33:55Z",
+    "revision_sha1": "5059998ac7c8de2525fd4e7ad34b62ef6ae445b5"
+  },
+  {
+    "theme": "engineering",
+    "language": "en",
+    "title": "Turbine",
+    "max_passages": 3,
+    "page_id": 30848,
+    "revision_id": 1254476987,
+    "revision_timestamp": "2024-10-31T04:36:20Z",
+    "revision_sha1": "3cb967a4d726ad74685b0af5beee7633bb4676cc"
+  },
+  {
+    "theme": "engineering",
+    "language": "en",
+    "title": "Pump",
+    "max_passages": 3,
+    "page_id": 23617,
+    "revision_id": 1264318291,
+    "revision_timestamp": "2024-12-21T13:51:36Z",
+    "revision_sha1": "9ea8c73f5525ade4c7c96c632ed7ffd1807e28a5"
+  },
+  {
+    "theme": "engineering",
+    "language": "en",
+    "title": "Mechanical engineering",
+    "max_passages": 3,
+    "page_id": 19528,
+    "revision_id": 1263062039,
+    "revision_timestamp": "2024-12-14T13:50:07Z",
+    "revision_sha1": "07ef2f3098f9939e4f942f5ad1e700a681968ee6"
+  },
+  {
+    "theme": "engineering",
+    "language": "pt",
+    "title": "Motor",
+    "max_passages": 3,
+    "page_id": 73202,
+    "revision_id": 68668793,
+    "revision_timestamp": "2024-09-21T12:19:11Z",
+    "revision_sha1": "a4b706466fd8f8071950749dbec8760ae355bba2"
+  },
+  {
+    "theme": "engineering",
+    "language": "pt",
+    "title": "Máquina térmica",
+    "max_passages": 3,
+    "page_id": 115426,
+    "revision_id": 69206064,
+    "revision_timestamp": "2024-12-19T22:19:52Z",
+    "revision_sha1": "a24a0f0fadd2bd9dd22187a32be4edce0385748a"
+  },
+  {
+    "theme": "engineering",
+    "language": "pt",
+    "title": "Motor de combustão interna",
+    "max_passages": 3,
+    "page_id": 26813,
+    "revision_id": 66741999,
+    "revision_timestamp": "2023-10-09T21:33:28Z",
+    "revision_sha1": "8efbee685e4be4eb6755b292c90598d0bf591596"
+  },
+  {
+    "theme": "engineering",
+    "language": "pt",
+    "title": "Motor elétrico",
+    "max_passages": 3,
+    "page_id": 107545,
+    "revision_id": 67998771,
+    "revision_timestamp": "2024-05-24T10:35:07Z",
+    "revision_sha1": "a1e1c4ec3089087f33093ca8532941d29551f90d"
+  },
+  {
+    "theme": "engineering",
+    "language": "pt",
+    "title": "Engrenagem",
+    "max_passages": 3,
+    "page_id": 38154,
+    "revision_id": 66658547,
+    "revision_timestamp": "2023-09-24T17:28:35Z",
+    "revision_sha1": "1dec3b40fe16d2befdd62a3245f6f199635d8c26"
+  },
+  {
+    "theme": "engineering",
+    "language": "pt",
+    "title": "Polia",
+    "max_passages": 3,
+    "page_id": 79725,
+    "revision_id": 68634765,
+    "revision_timestamp": "2024-09-16T00:51:19Z",
+    "revision_sha1": "84113210dd423e906b71f33d5b2ed8f096b78796"
+  },
+  {
+    "theme": "engineering",
+    "language": "pt",
+    "title": "Compressor",
+    "max_passages": 3,
+    "page_id": 40413,
+    "revision_id": 68390847,
+    "revision_timestamp": "2024-08-06T13:57:25Z",
+    "revision_sha1": "e6f6c06481628c7a184da09184ec9e7db727199d"
+  },
+  {
+    "theme": "engineering",
+    "language": "pt",
+    "title": "Turbina a vapor",
+    "max_passages": 3,
+    "page_id": 64314,
+    "revision_id": 65332492,
+    "revision_timestamp": "2023-02-19T13:04:55Z",
+    "revision_sha1": "99d6d7f1018b586da59f5394e8851b50ee137cf8"
+  },
+  {
+    "theme": "engineering",
+    "language": "pt",
+    "title": "Bomba hidráulica",
+    "max_passages": 3,
+    "page_id": 2127256,
+    "revision_id": 68516427,
+    "revision_timestamp": "2024-08-26T13:48:43Z",
+    "revision_sha1": "70e67bbe640bef3acc0839846776ccfe5f1f4db5"
+  },
+  {
+    "theme": "engineering",
+    "language": "pt",
+    "title": "Engenharia mecânica",
+    "max_passages": 3,
+    "page_id": 10159,
+    "revision_id": 68912884,
+    "revision_timestamp": "2024-10-30T21:46:16Z",
+    "revision_sha1": "b0ecce011cf90e9484a1c8b1973e0a7c30eadd94"
+  }
+]

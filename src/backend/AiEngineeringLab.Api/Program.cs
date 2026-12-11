@@ -1,5 +1,6 @@
 using AiEngineeringLab.Api.Features.Chunking;
 using AiEngineeringLab.Api.Features.Health;
+using AiEngineeringLab.Api.Features.HybridSearch;
 using AiEngineeringLab.Api.Features.TextEmbeddings;
 using AiEngineeringLab.Api.Features.Tokenization;
 using AiEngineeringLab.Api.Features.VectorSearch;
@@ -11,6 +12,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddTextEmbeddings(builder.Configuration);
 // LAB-004 uses a local PostgreSQL with pgvector and Ollama. Neither is contacted at startup either.
 builder.Services.AddVectorSearch(builder.Configuration);
+// LAB-005 uses the same PostgreSQL (its own schema) and Ollama. Neither is contacted at startup either.
+builder.Services.AddHybridSearch(builder.Configuration);
 
 var app = builder.Build();
 
@@ -21,6 +24,7 @@ app.MapTokenizationEndpoints();
 app.MapVectorizationEndpoints();
 app.MapTextEmbeddingsEndpoints();
 app.MapVectorSearchEndpoints();
+app.MapHybridSearchEndpoints();
 
 app.Run();
 

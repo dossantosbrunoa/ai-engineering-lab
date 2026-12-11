@@ -1,0 +1,407 @@
+{
+  "corpus_sha256": "350fa3f999b8701db9522c71f33941b124c038f121da8fdf7be1198228b42430",
+  "examples": [
+    {
+      "id": "en-01",
+      "text": "Caloris Planitia",
+      "language": "en",
+      "category": "exact",
+      "judgments": [
+        {
+          "source_id": "en:19694:0:e9c463b5ca2de6b7",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "id": "en-02",
+      "text": "Chicago Pile-1",
+      "language": "en",
+      "category": "exact",
+      "judgments": [
+        {
+          "source_id": "en:22151:1:330045a69438da46",
+          "grade": 2
+        },
+        {
+          "source_id": "pt:42108:11:4a2d030294bba954",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "id": "en-03",
+      "text": "Heisenbug",
+      "language": "en",
+      "category": "exact",
+      "judgments": [
+        {
+          "source_id": "en:475952:16:7b9f9941b3752628",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "id": "en-04",
+      "text": "How long does a day last on the planet closest to the Sun, compared with its year?",
+      "language": "en",
+      "category": "other-words",
+      "judgments": [
+        {
+          "source_id": "en:19694:1:5d7c9527659ce8c0",
+          "grade": 2
+        },
+        {
+          "source_id": "pt:1214:0:b18143d58ed0c315",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "id": "en-05",
+      "text": "How can I stop two parts of a program from changing the same data at the same time?",
+      "language": "en",
+      "category": "other-words",
+      "judgments": [
+        {
+          "source_id": "en:36827:1:b57e51819acbf238",
+          "grade": 2
+        },
+        {
+          "source_id": "en:36827:6:3f29c7c62ffad6df",
+          "grade": 2
+        },
+        {
+          "source_id": "en:638312:0:b680345c4d151ee4",
+          "grade": 2
+        },
+        {
+          "source_id": "en:638312:4:10ccec53d6497161",
+          "grade": 2
+        },
+        {
+          "source_id": "en:638312:5:f8220d767d839cd2",
+          "grade": 2
+        },
+        {
+          "source_id": "pt:1851898:0:30cc0cc2eeed0cfc",
+          "grade": 2
+        },
+        {
+          "source_id": "pt:1851898:1:82638d1dd31dd222",
+          "grade": 2
+        },
+        {
+          "source_id": "pt:1851898:4:72185c9e6a9bf5dc",
+          "grade": 2
+        },
+        {
+          "source_id": "pt:345380:10:88f360e5e86e93a7",
+          "grade": 2
+        },
+        {
+          "source_id": "pt:1851134:5:7454a3f396cffc5e",
+          "grade": 2
+        },
+        {
+          "source_id": "en:36827:3:dd1308ec0eb201d3",
+          "grade": 1
+        },
+        {
+          "source_id": "en:244593:3:cb34d5ab65d0975b",
+          "grade": 1
+        },
+        {
+          "source_id": "en:244593:15:c74814f7cc812f76",
+          "grade": 1
+        },
+        {
+          "source_id": "en:244593:17:1e84db6c5c1b0ee5",
+          "grade": 1
+        },
+        {
+          "source_id": "en:164557:6:92c6b98100225972",
+          "grade": 1
+        },
+        {
+          "source_id": "en:164557:12:4c404b53beb145db",
+          "grade": 1
+        },
+        {
+          "source_id": "en:475952:20:9c4f08ab330f2115",
+          "grade": 1
+        },
+        {
+          "source_id": "pt:345380:7:ab70296d2da23848",
+          "grade": 1
+        },
+        {
+          "source_id": "pt:562357:3:b332b2ae645685b0",
+          "grade": 1
+        },
+        {
+          "source_id": "pt:944461:1:67fcbb5238720433",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "id": "en-06",
+      "text": "Why does an astronaut weigh less on the Moon even though the amount of matter in the body stays the same?",
+      "language": "en",
+      "category": "other-words",
+      "judgments": [
+        {
+          "source_id": "en:19048:1:599e2ae178a4424f",
+          "grade": 2
+        },
+        {
+          "source_id": "en:33931:2:e19adaf4713185bd",
+          "grade": 2
+        },
+        {
+          "source_id": "pt:1258:0:5b05f6df9a08df05",
+          "grade": 2
+        },
+        {
+          "source_id": "en:33931:1:ff50a1e14ba4496c",
+          "grade": 1
+        },
+        {
+          "source_id": "en:55212:5:9e712f30dba8d3e7",
+          "grade": 1
+        },
+        {
+          "source_id": "pt:9859:1:ecb01ec4cffed15a",
+          "grade": 1
+        },
+        {
+          "source_id": "pt:8853:11:45c051ebe2715be8",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "id": "en-07",
+      "text": "What happens to a print job with a very large file if the system always serves the smallest file first?",
+      "language": "en",
+      "category": "other-language",
+      "judgments": [
+        {
+          "source_id": "pt:155334:3:ccfa6e64fd2a64fe",
+          "grade": 2
+        },
+        {
+          "source_id": "pt:155334:0:52489e9c2c7ee74a",
+          "grade": 1
+        },
+        {
+          "source_id": "pt:155334:7:48923e3e9f74af7d",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "id": "en-08",
+      "text": "How much electricity does one pound of uranium produce compared with one pound of coal?",
+      "language": "en",
+      "category": "other-language",
+      "judgments": [
+        {
+          "source_id": "pt:44080:14:3fcf7d213d07488c",
+          "grade": 2
+        },
+        {
+          "source_id": "en:22151:0:d5b8094ceda90e28",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "id": "en-09",
+      "text": "Which planet visited by Voyager 2 has the fastest winds?",
+      "language": "en",
+      "category": "name-and-other-words",
+      "judgments": [
+        {
+          "source_id": "en:19003265:3:512a40de256b23e0",
+          "grade": 2
+        },
+        {
+          "source_id": "pt:1334:2:d19ac6768be57ee1",
+          "grade": 2
+        },
+        {
+          "source_id": "en:19003265:2:8bac74e31f0c8dcf",
+          "grade": 1
+        },
+        {
+          "source_id": "pt:1334:4:e296f9666107d912",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "id": "en-10",
+      "text": "In which year did the first crewed mission land on Mars?",
+      "language": "en",
+      "category": "no-relevant",
+      "judgments": []
+    },
+    {
+      "id": "pt-01",
+      "text": "ITER",
+      "language": "pt",
+      "category": "exact",
+      "judgments": [
+        {
+          "source_id": "pt:41661:0:eb45c7d6c4218d3a",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "id": "pt-02",
+      "text": "TSR",
+      "language": "pt",
+      "category": "exact",
+      "judgments": [
+        {
+          "source_id": "pt:1234:7:749be0b46444bc67",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "id": "pt-03",
+      "text": "224,7 dias",
+      "language": "pt",
+      "category": "exact",
+      "judgments": [
+        {
+          "source_id": "pt:1893:1:88400cc0b606b8fd",
+          "grade": 2
+        },
+        {
+          "source_id": "en:32745:2:620a30daacaba4e2",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "id": "pt-04",
+      "text": "O que faz um veículo parar quando as rodas ficam bloqueadas numa freada?",
+      "language": "pt",
+      "category": "other-words",
+      "judgments": [
+        {
+          "source_id": "pt:97504:19:f93d37b0e375a422",
+          "grade": 2
+        },
+        {
+          "source_id": "pt:97504:17:64fb5114c61bd9ca",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "id": "pt-05",
+      "text": "Como a água guardada por uma barragem vira eletricidade?",
+      "language": "pt",
+      "category": "other-words",
+      "judgments": [
+        {
+          "source_id": "pt:40402:0:a8c1120b8de02af9",
+          "grade": 2
+        },
+        {
+          "source_id": "pt:40402:3:c44eccbd37503e70",
+          "grade": 1
+        },
+        {
+          "source_id": "pt:40402:4:caf26b35528c12f4",
+          "grade": 1
+        },
+        {
+          "source_id": "en:381399:0:8152fe45cbef8988",
+          "grade": 1
+        },
+        {
+          "source_id": "en:9540:1:c225bf655b4515d6",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "id": "pt-06",
+      "text": "Por que um processo de baixa prioridade pode ficar esperando para sempre?",
+      "language": "pt",
+      "category": "other-words",
+      "judgments": [
+        {
+          "source_id": "pt:155334:0:52489e9c2c7ee74a",
+          "grade": 2
+        },
+        {
+          "source_id": "pt:155334:3:ccfa6e64fd2a64fe",
+          "grade": 2
+        },
+        {
+          "source_id": "pt:155334:7:48923e3e9f74af7d",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "id": "pt-07",
+      "text": "Quem descobriu a fissão espontânea, e em que ano?",
+      "language": "pt",
+      "category": "other-language",
+      "judgments": [
+        {
+          "source_id": "en:22054:4:447ac0476f1366ae",
+          "grade": 2
+        },
+        {
+          "source_id": "pt:44080:8:e2385e95c576269a",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "id": "pt-08",
+      "text": "Qual é a temperatura média da superfície da Terra?",
+      "language": "pt",
+      "category": "other-language",
+      "judgments": [
+        {
+          "source_id": "en:9228:1:2825d4f338cec7a6",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "id": "pt-09",
+      "text": "Quais fatores Coulomb estudou para explicar o atrito?",
+      "language": "pt",
+      "category": "name-and-other-words",
+      "judgments": [
+        {
+          "source_id": "pt:97504:8:2ef2f3c34187a0a1",
+          "grade": 2
+        },
+        {
+          "source_id": "en:11062:6:bbe36ffc0dd985fd",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "id": "pt-10",
+      "text": "Qual é a potência instalada da usina de Itaipu?",
+      "language": "pt",
+      "category": "no-relevant",
+      "judgments": []
+    }
+  ]
+}

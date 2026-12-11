@@ -103,16 +103,19 @@ describe('App shell and home page', () => {
   })
 
   it.each([
-    ['en-US', 'Labs', /How every lab works/],
-    ['pt-BR', 'Labs', /Como cada lab funciona/],
-  ] as const)('shows only the introduction and the list of labs on the home page (%s)', (language, labsHeading, removedSection) => {
+    ['en-US', ['Module 01 — Information Retrieval', 'Module 02 — Language Model Foundations'], /How every lab works/],
+    ['pt-BR', ['Módulo 01 — Recuperação de Informações', 'Módulo 02 — Fundamentos dos Modelos de Linguagem'], /Como cada lab funciona/],
+  ] as const)('shows only the introduction and the modules on the home page (%s)', (language, moduleHeadings, removedSection) => {
     stubBrowserLanguages(language)
 
     renderWithProviders(<App />)
 
-    // The "How every lab works" section was removed (2026-11-26): the introduction already says what a lab offers.
+    // The "How every lab works" section was removed (2026-11-26), and the "Labs" heading gave way to the modules (2026-12-08).
     const main = within(screen.getByRole('main'))
-    expect(main.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual([labsHeading])
+    const headings = main.getAllByRole('heading', { level: 2 })
+    expect(headings).toHaveLength(moduleHeadings.length)
+    for (const [index, heading] of moduleHeadings.entries()) expect(headings[index]).toHaveTextContent(heading)
+    expect(main.queryByRole('heading', { level: 2, name: 'Labs' })).not.toBeInTheDocument()
     expect(main.queryByText(removedSection)).not.toBeInTheDocument()
   })
 
@@ -146,7 +149,8 @@ describe('App shell and home page', () => {
 
     const nav = screen.getByRole('navigation', { name: 'Navegação principal' })
     expect(within(nav).getByText('Geral')).toBeInTheDocument()
-    expect(within(nav).getByText('Labs')).toBeInTheDocument()
+    expect(within(nav).getByText('Módulo 01 — Recuperação de Informações')).toBeInTheDocument()
+    expect(within(nav).queryByText('Labs')).not.toBeInTheDocument()
     expect(within(nav).getByRole('link', { name: 'Introdução ao Chunking' })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('button', { name: 'Recolher ou expandir o menu lateral (Ctrl+B)' })).toBeInTheDocument()
     // The first banner is the application top bar (page title); the lab page has its own <header> inside <article>.
@@ -157,16 +161,16 @@ describe('App shell and home page', () => {
     [
       'en-US',
       'Main navigation',
-      ['Introduction to Chunking', 'Text Vectorization', 'Text Embeddings', 'Vector Search'],
-      ['LAB-001 — Introduction to Chunking', 'LAB-002 — Text Vectorization', 'LAB-003 — Text Embeddings', 'LAB-004 — Vector Search'],
+      ['Introduction to Chunking', 'Text Vectorization', 'Text Embeddings', 'Vector Search', 'Hybrid Search'],
+      ['LAB-001 — Introduction to Chunking', 'LAB-002 — Text Vectorization', 'LAB-003 — Text Embeddings', 'LAB-004 — Vector Search', 'LAB-005 — Hybrid Search'],
     ],
     [
       'pt-BR',
       'Navegação principal',
-      ['Introdução ao Chunking', 'Text Vectorization', 'Text Embeddings', 'Vector Search'],
-      ['LAB-001 — Introdução ao Chunking', 'LAB-002 — Text Vectorization', 'LAB-003 — Text Embeddings', 'LAB-004 — Vector Search'],
+      ['Introdução ao Chunking', 'Text Vectorization', 'Text Embeddings', 'Vector Search', 'Hybrid Search'],
+      ['LAB-001 — Introdução ao Chunking', 'LAB-002 — Text Vectorization', 'LAB-003 — Text Embeddings', 'LAB-004 — Vector Search', 'LAB-005 — Hybrid Search'],
     ],
-  ] as const)('shows only LAB-001 to LAB-004, in this order, in the menu and on the home page (%s)', (language, navigation, names, titles) => {
+  ] as const)('shows only LAB-001 to LAB-005, in this order, in the menu and on the home page (%s)', (language, navigation, names, titles) => {
     stubBrowserLanguages(language)
 
     renderWithProviders(<App />)
@@ -178,7 +182,7 @@ describe('App shell and home page', () => {
     expect(menu.map((link) => link.textContent)).toEqual(names)
     for (const [index, title] of titles.entries()) expect(cards[index]).toHaveAccessibleName(title)
     for (const links of [menu, cards]) {
-      expect(links.map((link) => link.getAttribute('href'))).toEqual(['/labs/chunking', '/labs/vectorization', '/labs/text-embeddings', '/labs/vector-search'])
+      expect(links.map((link) => link.getAttribute('href'))).toEqual(['/labs/chunking', '/labs/vectorization', '/labs/text-embeddings', '/labs/vector-search', '/labs/hybrid-search'])
     }
     expect(document.body).not.toHaveTextContent(/LAB-XXX|Tokeni[sz]a/i)
   })

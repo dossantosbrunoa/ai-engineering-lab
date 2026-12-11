@@ -380,7 +380,7 @@ Environment: Windows 11, .NET SDK 10.0.402 (the planning probe reported runtime 
 - LAB-001 — Introduction to Chunking is the previous lab, and its conclusion leads to this one. It is not required: a text does not have to be split before it is represented as a vector. This lab does not mention LAB-001 in its introduction, because the maintainer removed that link.
 - No knowledge of tokens, embeddings, vector similarity, neural networks or retrieval is required. Here, a document is one input text, which can be a chunk of a longer file. LAB-XXX Tokenization is hidden and is not a prerequisite. This lab extracts words instead of using that lab's `o200k_base` tokenizer or its IDs.
 
-The roadmap places this lab at the end of **Text Processing Foundations**, followed by LAB-003 Text Embeddings, LAB-004 Vector Search and LAB-005 Semantic Search. LAB-006 Token Embeddings belongs to the later Language Model Foundations group. These are teaching groups, not application modules.
+The roadmap places this lab at the end of **Text Processing Foundations**, followed by LAB-003 Text Embeddings, LAB-004 Vector Search and LAB-005 Semantic Search. LAB-006 Token Embeddings belongs to the later Language Model Foundations group. These are teaching groups, not application modules. *(2026-12-08: the groups were replaced by thematic modules, and this lab now belongs to Module 01 — Information Retrieval; see the [roadmap](../roadmap.md#modules). The sentences above record the grouping of 2026-11-30. Also on 2026-12-08, LAB-005 changed from Semantic Search to Hybrid Search, which is expected to bring back the lexical representations of this lab; see the [roadmap](../roadmap.md#scope-revision-of-lab-005-on-2026-12-08).)*
 
 ## Subtitle (beginner UI copy)
 

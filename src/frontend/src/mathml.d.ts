@@ -13,6 +13,10 @@ declare module 'react' {
       mn: MathMLProps
       mo: MathMLProps
       mtext: MathMLProps
+      /** An identifier (a variable such as N or b), in italics. */
+      mi: MathMLProps
+      /** A base with a subscript, as in k1. */
+      msub: MathMLProps
     }
   }
 }

@@ -1,7 +1,7 @@
 # AI Engineering Lab
 A personal learning journey into AI Engineering, shared publicly as local-first interactive experiments with reproducible results. It is written for software engineers who are also new to AI.
 
-**Status:** v0.5.2 released (2026-12-08). The app shows [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) (released in v0.1.0, 2026-11-26; updated in v0.3.0), which was accepted by the maintainer after review and refinement, and [LAB-002 Text Vectorization](docs/labs/LAB-002-text-vectorization.md) (released in v0.3.0, 2026-12-02), which was accepted by the maintainer after three independent reviews. [LAB-XXX Tokenization](docs/labs/LAB-XXX-tokenization.md) was accepted and released in v0.2.0 (2026-11-30) as LAB-002, and updated in v0.2.1 (2026-11-30). Since v0.3.0 it is hidden in the app, because its topic will be covered later; its code and API are unchanged except for names and references, and one test check changed when the "Real measurement" note was removed from all labs. [LAB-003 Text Embeddings](docs/labs/LAB-003-text-embeddings.md) (released in v0.4.0, 2026-12-03) was accepted by the maintainer after three independent reviews; it needs a local Ollama (see below). [LAB-004 Vector Search](docs/labs/LAB-004-vector-search.md) (released in v0.5.0, 2026-12-07, as LAB-004 Vector Database; renamed to Vector Search in v0.5.2, 2026-12-08, see the [roadmap](docs/roadmap.md#renaming-of-lab-004-on-2026-12-08)) was accepted by the maintainer after two independent reviews; it needs PostgreSQL, Ollama and a locally generated corpus (see below). v0.5.1 (2026-12-07) refined the educational text of LAB-001 to LAB-004 after a cross-lab review; no application code changed ([release notes](docs/releases/v0.5.1.md)). v0.5.2 (2026-12-08) renamed LAB-004 to Vector Search, with its route, API path, configuration section and database migration; a lab database prepared before must be reset ([release notes](docs/releases/v0.5.2.md)). See the [renumbering](docs/roadmap.md#renumbering-of-2026-12-01), the [changelog](CHANGELOG.md) and the [roadmap](docs/roadmap.md).
+**Status:** v0.6.0 released (2026-12-11). The app shows [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) (released in v0.1.0, 2026-11-26; updated in v0.3.0), which was accepted by the maintainer after review and refinement, and [LAB-002 Text Vectorization](docs/labs/LAB-002-text-vectorization.md) (released in v0.3.0, 2026-12-02), which was accepted by the maintainer after three independent reviews. [LAB-XXX Tokenization](docs/labs/LAB-XXX-tokenization.md) was accepted and released in v0.2.0 (2026-11-30) as LAB-002, and updated in v0.2.1 (2026-11-30). Since v0.3.0 it is hidden in the app, because its topic will be covered later; its code and API are unchanged except for names and references, and one test check changed when the "Real measurement" note was removed from all labs. [LAB-003 Text Embeddings](docs/labs/LAB-003-text-embeddings.md) (released in v0.4.0, 2026-12-03) was accepted by the maintainer after three independent reviews; it needs a local Ollama (see below). [LAB-004 Vector Search](docs/labs/LAB-004-vector-search.md) (released in v0.5.0, 2026-12-07, as LAB-004 Vector Database; renamed to Vector Search in v0.5.2, 2026-12-08, see the [roadmap](docs/roadmap.md#renaming-of-lab-004-on-2026-12-08)) was accepted by the maintainer after two independent reviews; it needs PostgreSQL, Ollama and a locally generated corpus (see below). v0.5.1 (2026-12-07) refined the educational text of LAB-001 to LAB-004 after a cross-lab review; no application code changed ([release notes](docs/releases/v0.5.1.md)). v0.5.2 (2026-12-08) renamed LAB-004 to Vector Search, with its route, API path, configuration section and database migration; a lab database prepared before must be reset ([release notes](docs/releases/v0.5.2.md)). [LAB-005 Hybrid Search](docs/labs/LAB-005-hybrid-search.md) (released in v0.6.0, 2026-12-11) was accepted by the maintainer after four independent reviews and closes Module 01 — Information Retrieval; it needs PostgreSQL, Ollama and a locally generated corpus (see below) ([release notes](docs/releases/v0.6.0.md)). See the [renumbering](docs/roadmap.md#renumbering-of-2026-12-01), the [changelog](CHANGELOG.md) and the [roadmap](docs/roadmap.md).
 
 ## Labs
 | Lab | Question | Status | URL (local / Docker) |
@@ -10,6 +10,7 @@ A personal learning journey into AI Engineering, shared publicly as local-first 
 | [LAB-002 Text Vectorization](docs/labs/LAB-002-text-vectorization.md) | How can texts be represented as lists of numbers based on the words they contain? Simplified implementations of Bag of Words, word N-grams and TF-IDF; no AI model runs. | Released in v0.3.0 (2026-12-02); updated in v0.5.1 (2026-12-07) | `http://127.0.0.1:5173/labs/vectorization` / `http://127.0.0.1:8080/labs/vectorization` |
 | [LAB-003 Text Embeddings](docs/labs/LAB-003-text-embeddings.md) | How can a text be represented by a list of numbers that reflects its meaning? A real local embedding model (EmbeddingGemma through Ollama) and cosine similarity between two texts. Needs Ollama (see below). | Released in v0.4.0 (2026-12-03); updated in v0.5.1 (2026-12-07) | `http://127.0.0.1:5173/labs/text-embeddings` / `http://127.0.0.1:8080/labs/text-embeddings` |
 | [LAB-004 Vector Search](docs/labs/LAB-004-vector-search.md) | How can the vectors closest to a given vector be found efficiently among many stored ones? 100 or 10,000 Wikipedia passages embedded locally, stored in PostgreSQL with pgvector, and searched for a text you type with exact search, HNSW and IVFFlat. Needs PostgreSQL, Ollama and a locally generated corpus (see below). | Released in v0.5.0 (2026-12-07) as Vector Database; updated in v0.5.1 (2026-12-07); renamed to Vector Search in v0.5.2 (2026-12-08) | `http://127.0.0.1:5173/labs/vector-search` / `http://127.0.0.1:8080/labs/vector-search` |
+| [LAB-005 Hybrid Search](docs/labs/LAB-005-hybrid-search.md) | How can searching by words and searching by meaning be combined to find relevant passages? Lexical search (BM25), exact vector search and hybrid search (RRF) over 573 bilingual Wikipedia passages, with judged example searches. Needs PostgreSQL, Ollama and a locally generated corpus (see below). | Released in v0.6.0 (2026-12-11) | `http://127.0.0.1:5173/labs/hybrid-search` / `http://127.0.0.1:8080/labs/hybrid-search` |
 | [LAB-XXX Tokenization](docs/labs/LAB-XXX-tokenization.md) | How is text split into numbered pieces before an AI model processes it? One fixed local tokenizer (`Microsoft.ML.Tokenizers` 3.0.0, `o200k_base`); no AI model runs. | Released in v0.2.0 (2026-11-30) as LAB-002; updated in v0.2.1 (2026-11-30); hidden in the app since v0.3.0 (2026-12-02) | Not in the app; its API (`POST /api/labs/tokenization/run`) still works |
 
 ## Requirements
@@ -17,9 +18,9 @@ A personal learning journey into AI Engineering, shared publicly as local-first 
 |---|---|---|
 | .NET SDK | 10.0.402 or a later 10.0 feature band (pinned in `global.json`) | API and backend tests |
 | Node.js | 24 (see `.nvmrc`) with npm 11 | Frontend |
-| Ollama 0.11.10 or later (optional) | Native install, or the `ai` Compose profile below | LAB-003 and LAB-004 only; the other labs work without it |
-| PostgreSQL with pgvector (optional) | The `ai` Compose profile below (`pgvector/pgvector:0.8.7-pg18`) | LAB-004 only |
-| Node.js 24 for the corpus script (optional) | Same as the frontend | Preparing the LAB-004 corpus once |
+| Ollama 0.11.10 or later (optional) | Native install, or the `ai` Compose profile below | LAB-003, LAB-004 and LAB-005 only; the other labs work without it |
+| PostgreSQL with pgvector (optional) | The `ai` Compose profile below (`pgvector/pgvector:0.8.7-pg18`) | LAB-004 and LAB-005 only |
+| Node.js 24 for the corpus script (optional) | Same as the frontend | Preparing the LAB-004 and LAB-005 corpora once |
 | Docker Desktop (optional) | Docker Compose 2.17 or later (needed for `additional_contexts`) | Running everything with one command |
 
 Claude Code is **not** required to build, run or test the project.
@@ -85,13 +86,36 @@ The script always generates 10,000 passages and writes `corpus.jsonl` and `manif
 
 **Loading the passages.** In the lab, choose the size and press "Load sample passages". The API loads them in the background ([ADR-009](docs/decisions/ADR-009.md)): it embeds 32 passages per Ollama call (`embeddinggemma:300m-qat-q4_0`, document instruction `title: none | text:`), stores each batch as soon as it is ready and, after the last passages, builds the HNSW and IVFFlat indexes. The page shows the progress; you can close it and come back, or cancel and continue later from the stored passages. Search is unavailable while the loading runs. The progress is kept only in the API's memory: stopping the API stops the loading, and the stored passages stay. On the development computer (CPU only, Compose, 2026-12-06), Ollama took about 2 to 5 seconds per passage, with large differences between runs; at that pace, 10,000 passages take roughly 6 to 14 hours (an extrapolation, not a measurement). Building HNSW on 10,000 random vectors took about 27 seconds and IVFFlat (10 lists) about 2 seconds (one observation each). Speed depends on your computer. The batch size and time limits are the `VectorSearch` options `SeedBatchSize`, `SeedTimeout` and `IndexBuildTimeout`.
 
+## LAB-005: database, corpus and example searches
+LAB-005 uses the same PostgreSQL and Ollama as LAB-004 (see above), with its own settings section `HybridSearch` in `appsettings.json` (Compose: `HybridSearch__*` variables). Everything it stores lives in its own PostgreSQL schema, `hybrid_search`, including its migration history; LAB-004's tables are never read or changed.
+
+**Prepare the database.** In the lab, press "Prepare database": the API applies only LAB-005's migrations, in the schema `hybrid_search`. Preparing LAB-004 and LAB-005 in either order keeps both migration histories. To create a new migration (maintainers only): `dotnet tool restore` and `dotnet ef migrations add <Name> --project src/backend/AiEngineeringLab.Api --context HybridSearchDbContext --output-dir Features/HybridSearch/Migrations`. Preparing both labs at the same moment can fail once (both create the `vector` extension); press "Prepare database" again.
+
+**Reset LAB-005 only.** Drop its schema; LAB-004's data stays:
+```bash
+docker compose exec postgres psql -U ai_lab -d ai_lab -c "DROP SCHEMA hybrid_search CASCADE;"
+```
+With PostgreSQL started on the host instead, run the same `DROP SCHEMA hybrid_search CASCADE;` with `psql` against `127.0.0.1:55432`. Removing the `vector-search-data` volume (see above) resets **both** labs. Reset is needed when the lab reports `CORPUS_MISMATCH` or `EMBEDDING_MODEL_CHANGED`.
+
+### Corpus for LAB-005
+LAB-005 searches 573 short passages from 200 Wikipedia articles (100 English, 100 Portuguese, ten subjects), each article pinned to one revision ([datasets/hybrid-search/README.md](datasets/hybrid-search/README.md)). Generate them once; the files stay local and are ignored by Git:
+```bash
+npm --prefix datasets/hybrid-search ci
+node datasets/hybrid-search/prepare_corpus.mjs
+```
+The script needs internet access the first time: it downloads the HTML of the pinned revisions into `datasets/hybrid-search/raw/` (about 90 MB, ignored by Git), then writes `corpus.jsonl` and `manifest.json`. It refuses to overwrite them. With the same `raw/` folder, `node datasets/hybrid-search/prepare_corpus.mjs --offline` regenerates the same `corpus.jsonl` without network access. The corpus generated on 2026-12-09 has the SHA-256 `350fa3f999b8701db9522c71f33941b124c038f121da8fdf7be1198228b42430`. The API reads the folder configured as `HybridSearch:CorpusDirectory` (host default: `datasets/hybrid-search`); Compose mounts it read-only ([ADR-007](docs/decisions/ADR-007.md)). Details and the self-test: [datasets/hybrid-search/SETUP.md](datasets/hybrid-search/SETUP.md).
+
+**Example searches.** `datasets/hybrid-search/evaluation_queries.json` (committed; no Wikipedia text) holds 20 example searches and the project's relevance judgments, frozen for the corpus above. They were judged in one step, over the passages of each example's subject; the second step of the specification (pooling the methods' results) was waived by the maintainer on 2026-12-11. The API reads it from the same folder on every status and search request. If it is missing, invalid, judged for another corpus, or names a passage that is not stored, the lab says why, and the search still works without measures.
+
+**Loading.** After "Prepare database", press "Load sample passages": the API embeds every passage in the background, in batches of 32 (about 7 minutes on the development computer). It can be cancelled and continued; the search appears when every passage is stored. A loading in LAB-004 and a search in LAB-005 use the same Ollama, and there is no lock shared between labs: while LAB-004 loads, a LAB-005 search can fail with `EMBEDDING_TIMEOUT`; while LAB-005 loads, LAB-004's timed searches run on a busy computer. Wait for one loading to finish before using the other lab.
+
 ## Run with Docker Compose
 ```bash
 docker compose up --build
 ```
 Open `http://127.0.0.1:8080`. Stop with `docker compose down`. Only the web container is published, and only on `127.0.0.1`; the API is reachable through the web container at `/api`.
 
-To use LAB-003 or LAB-004 in Compose, start the optional `ai` profile, which adds an `ollama` service (image `ollama/ollama:0.40.19`, models kept in the `ollama-models` volume, no port published) and a `postgres` service for LAB-004 (see above), then download the model once:
+To use LAB-003, LAB-004 or LAB-005 in Compose, start the optional `ai` profile, which adds an `ollama` service (image `ollama/ollama:0.40.19`, models kept in the `ollama-models` volume, no port published) and a `postgres` service for LAB-004 (see above), then download the model once:
 ```bash
 docker compose --profile ai up --build
 docker compose exec ollama ollama pull embeddinggemma:300m-qat-q4_0
@@ -121,7 +145,7 @@ AI_LAB_OLLAMA_URL=http://127.0.0.1:11434 dotnet test src/backend/AiEngineeringLa
 ```
 (PowerShell: `$env:AI_LAB_OLLAMA_URL='http://127.0.0.1:11434'; dotnet test src/backend/AiEngineeringLab.slnx --filter Category=Ollama`.)
 
-The LAB-004 backend tests never need PostgreSQL or Ollama: the database address points to a closed port and Ollama is a test double. Three opt-in tests run the whole slice against a real PostgreSQL with pgvector (it creates and drops its own temporary database, so lab data is not touched; Ollama is still a test double with invented vectors). It is skipped unless `AI_LAB_POSTGRES_URL` is set, and never runs in CI:
+The LAB-004 and LAB-005 backend tests never need PostgreSQL or Ollama: the database address points to a closed port and Ollama is a test double. Opt-in tests (three for LAB-004, four for LAB-005) run each slice against a real PostgreSQL with pgvector (it creates and drops its own temporary database, so lab data is not touched; Ollama is still a test double with invented vectors). It is skipped unless `AI_LAB_POSTGRES_URL` is set, and never runs in CI:
 ```bash
 AI_LAB_POSTGRES_URL='Host=127.0.0.1;Port=55432;Database=ai_lab;Username=ai_lab;Password=ai_lab_local' dotnet test src/backend/AiEngineeringLab.slnx --filter Category=Postgres
 ```
@@ -138,12 +162,13 @@ src/backend/AiEngineeringLab.Api      ASP.NET Core Minimal API, one folder per f
 src/backend/AiEngineeringLab.Api/Http Request reading and error responses shared by the labs
 src/backend/AiEngineeringLab.Tests    xUnit tests, mirroring the API feature folders
 src/frontend/src/app                  Application shell: routes, navigation, language selector, API status
-src/frontend/src/features             One folder per page or lab (home, chunking, tokenization, vectorization, text-embeddings, vector-search)
+src/frontend/src/features             One folder per page or lab (home, chunking, tokenization, vectorization, text-embeddings, vector-search, hybrid-search)
 src/frontend/src/lib                  Small shared helpers, such as sending lab requests and reading API errors
 src/frontend/src/components/lab-layout Shared lab layout with the mandatory educational sections
 src/frontend/src/i18n                 i18next setup and en-US / pt-BR translation files (common + one namespace per lab)
 datasets/                             Sample texts; the single source of truth for lab samples
 datasets/vector-search              LAB-004 corpus preparation script; generated corpora stay local (ignored by Git)
+datasets/hybrid-search              LAB-005 corpus scripts, article selection and example searches; generated files stay local (ignored by Git)
 ```
 
 ## Learning path
