@@ -39,8 +39,8 @@
           "description": "How to split a long text into smaller pieces in three simple ways, and what changes with each one."
         },
         "tokenization": {
-          "title": "LAB-XXX — Tokenization",
-          "description": "How text is split into numbered pieces, and how the number of pieces changes with the text."
+          "title": "LAB-006 — Tokenization",
+          "description": "How text is turned into the sequence of numbers that a language model receives, and how that sequence changes with the text."
         },
         "vectorization": {
           "title": "LAB-002 — Text Vectorization",

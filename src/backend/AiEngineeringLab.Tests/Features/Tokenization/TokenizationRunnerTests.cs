@@ -5,7 +5,7 @@ namespace AiEngineeringLab.Tests.Features.Tokenization;
 
 /// <summary>
 /// Runs the real tokenizer (Microsoft.ML.Tokenizers 3.0.0, o200k_base). Expected IDs below were observed
-/// with that package and encoding during LAB-XXX planning (docs/labs/LAB-XXX-tokenization.md, "Static samples")
+/// with that package and encoding during LAB-006 planning (then LAB-002; docs/labs/LAB-006-tokenization.md, "Static samples")
 /// and are checked again here together with invariants that do not depend on any particular ID.
 /// </summary>
 public sealed class TokenizationRunnerTests
@@ -126,7 +126,7 @@ public sealed class TokenizationRunnerTests
         Assert.Equal(expectedIds, RunOk(Sample(fileName)).Tokens.Select(t => t.Id));
     }
 
-    // Recorded in docs/labs/LAB-XXX-tokenization.md ("Static samples"). The About conclusion (p2) notes that the
+    // Recorded in docs/labs/LAB-006-tokenization.md ("Static samples"). The About conclusion (p2) notes that the
     // samples differ in several factors at once, so these counts do not show which factor causes a difference.
     [Theory]
     [InlineData("portuguese.txt", 78, 14)]
@@ -182,6 +182,62 @@ public sealed class TokenizationRunnerTests
         Assert.Equal(" program", withSpace.Value);
         Assert.Equal("program", withoutSpace.Value);
         Assert.NotEqual(withSpace.Id, withoutSpace.Id);
+    }
+
+    // ---- Examples of LAB-006 (refinement of 2026-12-12): the texts the About conclusion names, and the ` world` evidence ----
+    // Observed with the API on 2026-12-12 and recorded in docs/labs/LAB-006-tokenization.md
+    // ("Statements in the UI and where they come from"). If one of them fails, the About text must change too.
+    // The frontend test "names in the … conclusion exactly the example texts checked by the backend tests" reads this
+    // file: keep these string literals.
+
+    [Fact]
+    public void LeadingSpace_World_HasItsOwnId()
+    {
+        Assert.Equal(new[] { 2375 }, RunOk(" world").Tokens.Select(t => t.Id));
+        Assert.Equal(new[] { 24169 }, RunOk("world").Tokens.Select(t => t.Id));
+    }
+
+    [Theory]
+    [InlineData("house", new[] { 9983 })] // as in EXP-002 (en-US conclusion)
+    [InlineData("tempo", new[] { 109378 })] // pt-BR conclusion
+    [InlineData("xqzpt", new[] { 87, 80, 89, 555 })] // both conclusions
+    public void SameLength_CanProduceDifferentTokenCounts(string text, int[] expectedIds)
+    {
+        var response = RunOk(text);
+
+        Assert.Equal(5, response.Metrics.TextLength);
+        Assert.Equal(expectedIds, response.Tokens.Select(t => t.Id));
+    }
+
+    [Theory]
+    [InlineData("The dog bit the man.", "The man bit the dog.", new[] { 976, 6446, 3546, 290, 873, 13 }, new[] { 976, 873, 3546, 290, 6446, 13 })]
+    [InlineData(
+        "O cachorro mordeu o homem.",
+        "O homem mordeu o cachorro.",
+        new[] { 46, 168983, 284, 14735, 84, 293, 23806, 13 },
+        new[] { 46, 23806, 284, 14735, 84, 293, 168983, 13 })]
+    public void WordOrder_SameIds_DifferentSequence(string first, string second, int[] firstIds, int[] secondIds)
+    {
+        var a = RunOk(first).Tokens.Select(t => t.Id).ToArray();
+        var b = RunOk(second).Tokens.Select(t => t.Id).ToArray();
+
+        Assert.Equal(firstIds, a);
+        Assert.Equal(secondIds, b);
+        // The same IDs, the same number of times, in another order.
+        Assert.Equal(a.Order(), b.Order());
+        Assert.NotEqual(a, b);
+    }
+
+    [Theory]
+    [InlineData("I sat by the river bank.", "I deposited money at the bank.", " bank", 6922)] // as in LAB-003
+    [InlineData("Sentei no banco da praça.", "Depositei dinheiro no banco.", " banco", 46197)] // the pt-BR sentences of LAB-003
+    public void SameWord_DifferentMeanings_SameId(string first, string second, string word, int expectedId)
+    {
+        foreach (var text in new[] { first, second })
+        {
+            var token = Assert.Single(RunOk(text).Tokens, t => t.Value == word);
+            Assert.Equal(expectedId, token.Id);
+        }
     }
 
     // ---- Whitespace and Unicode ----

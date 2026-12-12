@@ -4,7 +4,21 @@ Each section summarizes the state a release delivered, not every intermediate st
 
 *(2026-12-01: the sections of v0.2.0 and v0.2.1 use the lab numbers of their time. Tokenization, then LAB-002, is now LAB-XXX. Text Vectorization, then LAB-003, is now LAB-002. See [Renumbering of 2026-12-01](docs/roadmap.md#renumbering-of-2026-12-01).)*
 
+*(2026-12-12: Tokenization is now LAB-006, and the planned Token Embeddings, Language Modeling and Training and Language Model Inference are LAB-007 to LAB-009. Earlier sections keep the numbers of their time. See [Renumbering of 2026-12-12](docs/roadmap.md#renumbering-of-2026-12-12).)*
+
 ## Unreleased
+
+## v0.7.0 — 2026-12-12
+
+LAB-006 Tokenization ([release notes](docs/releases/v0.7.0.md)).
+
+- LAB-006 Tokenization reintroduced as the first lab of Module 02 — Language Model Foundations (2026-12-12, four `/refine-lab` rounds and three independent reviews; accepted by the maintainer on 2026-12-12). Tokenization was released in v0.2.0 as LAB-002, updated in v0.2.1 and hidden as LAB-XXX from v0.3.0; those releases and EXP-002 remain valid.
+  - App: `src/frontend/src/app/labs.ts` puts the lab in Module 02 and no longer hides it; Module 02 is no longer "Upcoming". `/labs/tokenization`, the side menu and the home page show it as LAB-006. Module 01 is unchanged; LAB-007 to LAB-009 are planned and not shown.
+  - Educational text (en-US and pt-BR): new subtitle and About text. The lab now introduces how text becomes the ordered sequence of token IDs a language model receives (tokenizer, vocabulary and rules, IDs that carry no meaning in their value, subwords, the trade-off between vocabulary size and sequence length, tokenizer-dependent results), with an instruction sent to a language model as the example, and ends with the question of LAB-007 Token Embeddings instead of leading to Text Vectorization. The conclusion names new examples checked with the tokenizer: word order, the same word with two meanings, and a common word against random letters. The Characters tooltip refers to LAB-001 instead of "the previous lab".
+  - Unchanged: tokenizer (`Microsoft.ML.Tokenizers` 3.0.0, `o200k_base`), API contract, samples, visualization, metrics and page code.
+  - Tests: the route, Module 02 and the LAB-006 title in both languages; backend tests for the new examples.
+  - Documentation: the specification is now `docs/labs/LAB-006-tokenization.md` (was `LAB-XXX-tokenization.md`), with new sources; the roadmap gets a [Renumbering of 2026-12-12](docs/roadmap.md#renumbering-of-2026-12-12) section (Token Embeddings planned for v0.8.0, Language Modeling and Training for v0.9.0, Language Model Inference for v0.10.0); EXP-002 gets a dated note; the links of the v0.2.0 and v0.2.1 release notes follow the renamed file.
+  - Fixes of three independent reviews (2026-12-12): the About text says that the vocabulary and the rules are prepared in advance, the vocabulary usually from a collection of texts; it names the one embedding model of LAB-003 to LAB-005 and what it does; it explains the maximum number of tokens a model accepts where it is first used, names the sample of the example words, says that producing text and generating answers are planned for later labs of the module, qualifies the `bank` / `banco` example and uses the pt-BR sentences of LAB-003. The home card description follows the new subtitle. A frontend test keeps the example texts of the conclusion equal to the string literals of the backend tests, which it reads. `docs/architecture.md` describes the `hidden` and `upcoming` mechanisms as unused.
 
 ## v0.6.0 — 2026-12-11
 
