@@ -1,5 +1,7 @@
 # EXP-002 — Text Representation and Tokenization
 
+*(Note, 2026-12-12: the lab is now **LAB-006 Tokenization**, the first lab of Module 02, and is shown in the app again; see [Renumbering of 2026-12-12](../roadmap.md#renumbering-of-2026-12-12). In this record, "LAB-XXX" means that lab: only the "Related lab" link and reproduction step 3 were updated. The hypotheses, data, raw results, findings and execution date are unchanged and remain valid: the tokenizer, package, encoding and samples did not change, and `TokenizationRunnerTests` still checks the same IDs. The "Connection to the lab" paragraph describes the learning path of its time, when the next lab was Text Vectorization; LAB-006 no longer leads to it. The new LAB-006 text names further examples (word order, the same word with two meanings); they are deterministic single observations checked by tests, not part of this experiment, which was not run again.)*
+
 *(Note, 2026-12-01: the lab was LAB-002 when this experiment ran and is now LAB-XXX; Text Vectorization, then LAB-003, is now LAB-002. This document uses the new names, except in the commit record and in the statement about the roadmap of 2026-11-29. The script and the saved requests and responses did not change. The lab is hidden in the app, but its API still works. See [Renumbering of 2026-12-01](../roadmap.md#renumbering-of-2026-12-01).)*
 
 ## Status
@@ -8,7 +10,7 @@
 
 ## Related lab
 
-[LAB-XXX — Tokenization](../labs/LAB-XXX-tokenization.md), planned for `v0.2.0`. Run at the maintainer's request after the seventh `/review-lab` (2026-11-29: no high- or medium-severity findings; five low-severity findings open, none of which changes the API, the tokenizer or the samples). The maintainer accepted the lab on 2026-11-30, after this experiment was run, and deferred those findings. This investigation uses the lab's actual local backend, not mocked frontend data, and implements no later lab. Under the roadmap of 2026-11-29, LAB-003 is Classical Text Vectorization; the link is pedagogical (counting units of text), not a technical dependency.
+[LAB-006 — Tokenization](../labs/LAB-006-tokenization.md) (LAB-002 when this experiment ran), then planned for `v0.2.0`. Run at the maintainer's request after the seventh `/review-lab` (2026-11-29: no high- or medium-severity findings; five low-severity findings open, none of which changes the API, the tokenizer or the samples). The maintainer accepted the lab on 2026-11-30, after this experiment was run, and deferred those findings. This investigation uses the lab's actual local backend, not mocked frontend data, and implements no later lab. Under the roadmap of 2026-11-29, LAB-003 is Classical Text Vectorization; the link is pedagogical (counting units of text), not a technical dependency.
 
 ## Research question
 
@@ -143,7 +145,7 @@ Checked as noted (America/Sao_Paulo). They support the motivation and the interp
 
 1. From the repository root, start the API: `dotnet run --project src/backend/AiEngineeringLab.Api --launch-profile http` (listens on `http://127.0.0.1:5080`; `curl http://127.0.0.1:5080/api/health` returns `{"status":"ok"}`).
 2. In another terminal, from the repository root: `node docs/experiments/EXP-002/run.mjs` (set `API_URL` for another address). It sends the four requests, overwrites the eight `request-*.json` and `response-*.json` files and prints one summary line per case plus the A summary. Exit status 0 means every request returned HTTP 200 and the token values rebuilt each sample exactly. The output should match [Raw results](#raw-results).
-3. The lab is hidden in the app (2026-12-01), so this step works only after it is shown again or on v0.2.1. To see the same results in the UI, follow the [LAB-XXX reproduction steps](../labs/LAB-XXX-tokenization.md#reproduction): type `house`, then `xqzpt`, and press Run each time; load the Portuguese and English samples and hover over `·program` or `veloped` to see the matching IDs highlighted.
+3. To see the same results in the UI (the lab was hidden from 2026-12-01 to 2026-12-12 and is shown again as LAB-006), follow the [LAB-006 reproduction steps](../labs/LAB-006-tokenization.md#reproduction): type `house`, then `xqzpt`, and press Run each time; load the Portuguese and English samples and hover over `·program` or `veloped` to see the matching IDs highlighted.
 
 ## Publication
 

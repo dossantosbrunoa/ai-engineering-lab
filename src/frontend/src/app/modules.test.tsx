@@ -6,6 +6,7 @@ import { App } from './App'
 import { labs, modules, modulesWithLabs } from './labs'
 
 const moduleOnePaths = ['/labs/chunking', '/labs/vectorization', '/labs/text-embeddings', '/labs/vector-search', '/labs/hybrid-search']
+const moduleTwoPaths = ['/labs/tokenization']
 
 const copy = {
   'en-US': {
@@ -17,6 +18,8 @@ const copy = {
     upcoming: 'Upcoming',
     cards: ['LAB-001 — Introduction to Chunking', 'LAB-002 — Text Vectorization', 'LAB-003 — Text Embeddings', 'LAB-004 — Vector Search', 'LAB-005 — Hybrid Search'],
     links: ['Introduction to Chunking', 'Text Vectorization', 'Text Embeddings', 'Vector Search', 'Hybrid Search'],
+    moduleTwoCards: ['LAB-006 — Tokenization'],
+    moduleTwoLinks: ['Tokenization'],
   },
   'pt-BR': {
     navigation: 'Navegação principal',
@@ -28,6 +31,8 @@ const copy = {
     upcoming: 'Em breve',
     cards: ['LAB-001 — Introdução ao Chunking', 'LAB-002 — Text Vectorization', 'LAB-003 — Text Embeddings', 'LAB-004 — Vector Search', 'LAB-005 — Hybrid Search'],
     links: ['Introdução ao Chunking', 'Text Vectorization', 'Text Embeddings', 'Vector Search', 'Hybrid Search'],
+    moduleTwoCards: ['LAB-006 — Tokenização'],
+    moduleTwoLinks: ['Tokenização'],
   },
 } as const
 
@@ -41,16 +46,11 @@ describe('module registry (app/labs.ts)', () => {
     for (const lab of labs) expect(lab.module, lab.id).toBeDefined()
   })
 
-  it('puts LAB-001 to LAB-005 in Module 01, in order, and no lab in the upcoming Module 02', () => {
+  it('puts LAB-001 to LAB-005 in Module 01, in order, and LAB-006 Tokenization in Module 02', () => {
     const [informationRetrieval, languageModelFoundations] = modulesWithLabs
     expect(informationRetrieval?.labs.map((lab) => lab.path)).toEqual(moduleOnePaths)
-    expect(informationRetrieval?.upcoming).toBeUndefined()
-    expect(languageModelFoundations?.upcoming).toBe(true)
-    expect(languageModelFoundations?.labs).toEqual([])
-  })
-
-  it('keeps the hidden lab out of every module', () => {
-    expect(modulesWithLabs.flatMap((module) => module.labs).map((lab) => lab.id)).not.toContain('tokenization')
+    expect(languageModelFoundations?.labs.map((lab) => lab.path)).toEqual(moduleTwoPaths)
+    for (const module of modulesWithLabs) expect(module.upcoming, module.id).toBeUndefined()
   })
 })
 
@@ -72,23 +72,23 @@ describe('modules in the home page and the side menu', () => {
     for (const [index, title] of text.cards.entries()) expect(cards[index]).toHaveAccessibleName(title)
   })
 
-  it.each(['en-US', 'pt-BR'] as const)('shows Module 02 as upcoming, with no card, link or lab name (%s)', (language) => {
+  it.each(['en-US', 'pt-BR'] as const)('groups LAB-006 under Module 02, which is no longer upcoming (%s)', (language) => {
     stubBrowserLanguages(language)
     const text = copy[language]
 
     renderWithProviders(<App />)
 
-    const section = homeSection(new RegExp(`^${text.moduleTwo}`))
-    expect(section.getByRole('heading', { level: 2 })).toHaveTextContent(text.upcoming)
+    const section = homeSection(text.moduleTwo)
+    expect(section.getByRole('heading', { level: 2 })).toHaveTextContent(new RegExp(`^${text.moduleTwo}$`))
     expect(section.getByText(text.moduleTwoDescription)).toBeInTheDocument()
-    expect(section.queryAllByRole('link')).toEqual([])
-    expect(section.queryAllByRole('listitem')).toEqual([])
-    // Tokenization stays hidden: no preview, number or link (maintainer's decision, 2026-12-08).
-    expect(document.body).not.toHaveTextContent(/LAB-XXX|Tokeni[sz]a/i)
-    expect(document.querySelector('a[href="/labs/tokenization"]')).toBeNull()
+    expect(section.queryByText(text.upcoming)).not.toBeInTheDocument()
+    // Exactly the LAB-006 card: the later labs of Module 02 are planned, not implemented, so they have no card.
+    const cards = section.getAllByRole('link')
+    expect(cards.map((card) => card.getAttribute('href'))).toEqual(moduleTwoPaths)
+    for (const [index, title] of text.moduleTwoCards.entries()) expect(cards[index]).toHaveAccessibleName(title)
   })
 
-  it.each(['en-US', 'pt-BR'] as const)('lists the labs under the Module 01 heading in the side menu, without Module 02 (%s)', (language) => {
+  it.each(['en-US', 'pt-BR'] as const)('lists the labs under their module headings in the side menu (%s)', (language) => {
     stubBrowserLanguages(language)
     const text = copy[language]
 
@@ -98,15 +98,20 @@ describe('modules in the home page and the side menu', () => {
     const group = within(nav.getByRole('group', { name: text.moduleOne }))
     expect(group.getAllByRole('link').map((link) => link.textContent)).toEqual(text.links)
     expect(group.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(moduleOnePaths)
-    expect(nav.queryByText(text.moduleTwo)).not.toBeInTheDocument()
+    const groupTwo = within(nav.getByRole('group', { name: text.moduleTwo }))
+    expect(groupTwo.getAllByRole('link').map((link) => link.textContent)).toEqual(text.moduleTwoLinks)
+    expect(groupTwo.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(moduleTwoPaths)
   })
 
-  it.each(moduleOnePaths)('marks %s as the current page inside its module when opened directly', (path) => {
+  it.each([
+    ...moduleOnePaths.map((path) => [path, copy['en-US'].moduleOne] as const),
+    ...moduleTwoPaths.map((path) => [path, copy['en-US'].moduleTwo] as const),
+  ])('marks %s as the current page inside its module when opened directly', (path, moduleName) => {
     stubBrowserLanguages('en-US')
 
     renderWithProviders(<App />, { route: path })
 
-    const group = within(screen.getByRole('group', { name: copy['en-US'].moduleOne }))
+    const group = within(screen.getByRole('group', { name: moduleName }))
     const current = group.getAllByRole('link').filter((link) => link.getAttribute('aria-current') === 'page')
     expect(current.map((link) => link.getAttribute('href'))).toEqual([path])
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()

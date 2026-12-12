@@ -16,7 +16,7 @@ export interface ModuleEntry {
  */
 export const modules: readonly ModuleEntry[] = [
   { id: 'informationRetrieval' },
-  { id: 'languageModelFoundations', upcoming: true },
+  { id: 'languageModelFoundations' },
 ]
 
 export interface LabEntry {
@@ -39,8 +39,8 @@ const allLabs: readonly LabEntry[] = [
   { id: 'textEmbeddings', module: 'informationRetrieval', path: '/labs/text-embeddings', icon: Compass },
   { id: 'vectorSearch', module: 'informationRetrieval', path: '/labs/vector-search', icon: Database },
   { id: 'hybridSearch', module: 'informationRetrieval', path: '/labs/hybrid-search', icon: Merge },
-  // LAB-XXX has no position in the learning path yet (docs/roadmap.md, "Renumbering of 2026-12-01").
-  { id: 'tokenization', path: '/labs/tokenization', icon: Binary, hidden: true },
+  // LAB-006, hidden as LAB-XXX from 2026-12-01 to 2026-12-12 (docs/roadmap.md, "Renumbering of 2026-12-12").
+  { id: 'tokenization', module: 'languageModelFoundations', path: '/labs/tokenization', icon: Binary },
 ]
 
 /** The visible labs, in order: the single list used by the side menu, the home page and the routes. */

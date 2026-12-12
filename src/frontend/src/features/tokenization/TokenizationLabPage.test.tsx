@@ -105,7 +105,7 @@ afterEach(() => {
 
 describe('TokenizationLabPage — education', () => {
   type Language = 'en-US' | 'pt-BR'
-  const rawSpec = () => readFileSync(resolve(process.cwd(), '../../docs/labs/LAB-XXX-tokenization.md'), 'utf8').replace(/\r\n/g, '\n')
+  const rawSpec = () => readFileSync(resolve(process.cwd(), '../../docs/labs/LAB-006-tokenization.md'), 'utf8').replace(/\r\n/g, '\n')
   // The UI renders the spec's **bold** and *italic* as <strong> and <em>; textContent has no markers.
   const withoutMarkers = (text: string) => text.replace(/\*\*|\*/g, '')
 
@@ -170,8 +170,8 @@ describe('TokenizationLabPage — education', () => {
   })
 
   it.each([
-    ['en-US', 'About this lab', ['Experiment', 'Under the hood'], 'LAB-XXX — Tokenization', 'How is text split into numbered pieces before an AI model processes it?'],
-    ['pt-BR', 'Sobre este lab', ['Experimento', 'Por dentro do código'], 'LAB-XXX — Tokenização', 'Como um texto é dividido em pedaços numerados antes de ser processado por um modelo de IA?'],
+    ['en-US', 'About this lab', ['Experiment', 'Under the hood'], 'LAB-006 — Tokenization', 'How is text turned into the sequence of numbers that a language model receives?'],
+    ['pt-BR', 'Sobre este lab', ['Experimento', 'Por dentro do código'], 'LAB-006 — Tokenização', 'Como um texto é transformado na sequência de números que um modelo de linguagem recebe?'],
   ] as const)('shows the subtitle and the three-part About text verbatim from the spec in %s', (language, aboutName, headings, title, subtitle) => {
     stubBrowserLanguages(language)
 
@@ -206,6 +206,35 @@ describe('TokenizationLabPage — education', () => {
     // The About text comes before every control, and there is no optional extra block.
     expect(about.compareDocumentPosition(screen.getByRole('textbox')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(document.querySelector('details')).toBeNull()
+  })
+
+  // The conclusion names texts to try, and says what this tokenizer does with them. Those results are checked by
+  // TokenizationRunnerTests (SameLength_CanProduceDifferentTokenCounts, WordOrder_SameIds_DifferentSequence,
+  // SameWord_DifferentMeanings_SameId) with these exact texts: change the text, this list and those tests together.
+  const backendTests = () =>
+    readFileSync(resolve(process.cwd(), '../backend/AiEngineeringLab.Tests/Features/Tokenization/TokenizationRunnerTests.cs'), 'utf8')
+  it.each([
+    [
+      'en-US',
+      enUSTokenization,
+      ['“house”', '“xqzpt”', '“The dog bit the man.”', '“The man bit the dog.”', '“I sat by the river bank.”', '“I deposited money at the bank.”', '“bank”'],
+    ],
+    [
+      'pt-BR',
+      ptBRTokenization,
+      ['“tempo”', '“xqzpt”', '“O cachorro mordeu o homem.”', '“O homem mordeu o cachorro.”', '“Sentei no banco da praça.”', '“Depositei dinheiro no banco.”', '“banco”'],
+    ],
+  ] as const)('names in the %s conclusion exactly the example texts checked by the backend tests', (_language, resources, examples) => {
+    const conclusion = resources.about.conclusion.p1
+    for (const example of examples) expect(conclusion).toContain(example)
+    // No other quoted text to try: a new example needs a backend test first.
+    expect(conclusion.match(/“[^”]+”/g)).toEqual(examples)
+    // And each one is a string literal of the backend tests; the single words as the token, with the space before it.
+    const source = backendTests()
+    for (const example of examples) {
+      const text = example.slice(1, -1)
+      expect(source.includes(`"${text}"`) || source.includes(`" ${text}"`), example).toBe(true)
+    }
   })
 
   it('lists only backend files under the hood', () => {
@@ -737,7 +766,7 @@ describe('TokenizationLabPage — language switch', () => {
 
     await act(() => changeAppLanguage(i18n, 'pt-BR'))
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('LAB-XXX — Tokenização')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('LAB-006 — Tokenização')
     expect(screen.getByRole('textbox')).toHaveValue(textBefore)
     expect(tokenBoxes()).toHaveLength(14)
     expect(screen.getByTestId('stale-note')).toHaveTextContent('Exibindo os resultados da última execução.')

@@ -41,8 +41,8 @@ export function TokenizationLabPage() {
   const errorMessage = useErrorMessage()
   const ids = { text: useId(), results: useId(), samples: useId() }
 
-  // All experiment state lives here, so switching language (a re-render) never loses it. The first
-  // sample follows the language of the first visit only; a later language switch does not replace it.
+  // All experiment state lives here, so switching language (a re-render) never loses it. The initial
+  // sample follows the language when the page opens (mounts); a later language switch does not replace it.
   const [text, setText] = useState(() => initialSample(i18n.resolvedLanguage ?? i18n.language).text)
   const [isRunning, setIsRunning] = useState(false)
   const [failure, setFailure] = useState<TokenizationFailure | null>(null)
