@@ -1,0 +1,173 @@
+{
+  "title": "Token Embeddings and Contextualization",
+  "subtitle": "Does a language model represent the same token with the same numbers in every sentence?",
+  "about": {
+    "introduction": {
+      "p1": "In LAB-006, “bank” got the same ID in “I sat by the river bank.” and “I deposited money at the bank.”, although its meaning changes. A language model generates text by predicting which token comes next, based on the tokens before it. For that prediction, an ID is not enough: it only identifies a vocabulary entry and tells the model nothing about the token. The model needs numbers that it can calculate with and that take into account the sentence in which the token appears, because the words likely to come after “I deposited money at the bank” are not the same as those after “I sat by the river bank”. This lab shows how the model prepares those numbers; the prediction itself is left to the next lab.",
+      "p2": "The model does this in two steps. First, it looks up the <strong>embedding table</strong>, which has one row of numbers for each vocabulary entry: the ID says which row to read. That row is a vector, a list of numbers as in LAB-003, and is called the token’s <strong>embedding</strong>. Unlike the text embedding of LAB-003, which is a single vector for a whole text, here each token has its own. The numbers in the table were learned when the model was trained on large amounts of text, and they do not change after that; so, like a dictionary entry, the row of an ID is always the same, in any sentence. Then the model passes these vectors through a stack of <strong>layers</strong>: steps that each calculate a new vector for every token from the vectors of the previous layer, also taking into account each token’s <strong>position</strong> in the sentence, counted from 0. This lab calls the vectors that come out of a layer <strong>contextual vectors</strong>, because they come to depend on the other tokens of the sentence.",
+      "p3": "What carries information from one token to another is a step inside each layer called <strong>attention</strong>. To calculate the new vector of a token, attention examines the earlier tokens, works out how much each one should influence that token, and combines their information according to that weight. It is similar to what we do when reading: we understand a word through the words we have already read. In the figure below, to calculate the new vector of “bank” in “The savings bank closed”, the token of “savings” says more about which bank this is than “The”, so attention can give it more weight. “closed”, however, comes after “bank” and is not part of that calculation: in the kind of model used here, each token can use only itself and the tokens before it, like someone reading a text from left to right. This calculation repeats in every layer, and each layer starts from the result of the previous one."
+    },
+    "usage": {
+      "p1": "Think again of the application from LAB-006 that receives an instruction such as “Summarize this manual in three sentences”, together with text extracted from PDF or Word files. After the tokenizer produces the IDs, the model reads one row of its table for each ID and then calculates its layers, one after another. Only after the last layer does it predict the next token of the answer, a step that the next lab covers. This happens to every text the model receives, and the people who use the application never see these numbers.",
+      "p2": "This lab makes the first part of that path visible with a real model, Qwen3-0.6B-Base: a small, freely available language model (0.6B means about 0.6 billion learned numbers, called parameters), whose files you download once and which then runs on your computer. The calculation is done by code written for this lab in C#, a simplified educational reimplementation of the start of the model, not the way applications usually run models. Its results are compared in the lab’s tests with the model’s reference implementation: the model’s original code, run with the Hugging Face Transformers library. To use less memory and time, the lab runs only the first 8 of the model’s 28 layers, so the vectors after layer 8 are real intermediate results, not the model’s final representation. The lab uses Qwen’s own tokenizer, so the IDs can differ from those of LAB-006 for the same text."
+    },
+    "conclusion": {
+      "p1": "In the experiment, you choose an example or write two sentences, and <strong>Run</strong> does everything at once: it splits the sentences into tokens, compares the table rows of the selected tokens (the examples come with the same token already selected in both sentences) and, when the token is the same, shows a chart of the cosine similarity of LAB-003 between the two vectors, for the table row and after each layer. The cosine similarity goes from −1 to 1, with no unit: the closer to 1, the more similar the direction of the two vectors. A second line, <strong>Reference</strong>, compares the token with another token of sentence A, to give a sense of scale. With the examples, check three things. The table row is exactly identical in both sentences. Changing only the text before the token, such as “river” and “savings”, can make the vectors different after the layers, sometimes only slightly. And changing only the text after it changes nothing: in “We met at the bank near the river” and “We met at the bank near the office”, the vectors of “bank” stay exactly identical in every layer, because when the model calculates “bank” it has not yet seen what comes after it. The other examples show the same token at different positions, and two different tokens, which read different rows of the table.",
+      "p2": "None of these vectors is the “right” one: the table row is the same in every sentence, and the contextual vectors change with what comes before. Running more layers would show more of the model but would take more memory and time; 8 layers are enough to see the numbers change, but not to see the final representation. A higher or lower cosine similarity does not prove that two tokens have the same or a different meaning: the lab shows that the numbers change, not what they mean. With one model, short sentences and 8 of its 28 layers, this lab cannot show how meaning is organized inside a model, explain why a particular number changes, or predict what other models would do. The next lab, LAB-008 Language Model Inference, explores how a trained language model chooses and generates new tokens, one at a time."
+    }
+  },
+  "figure": {
+    "label": "Fixed example, not a result of your input",
+    "tracks": {
+      "description": "Two sentences with the same token. Step 1: in both, the token has the same ID and position. Step 2: the embedding table, drawn as a table with one row per ID; the token of both sentences reads the same row, and the other rows show only their ID. Step 3: in each sentence, the rows of all its tokens enter layer 1, drawn as an empty box, and new vectors come out. The token enters with the same vector in both sentences and can come out with different vectors. The vectors are written with symbols, not numbers.",
+      "stageToken": "1. Token and ID",
+      "stageTable": "2. Embedding table",
+      "stageLayers": "3. After the layers",
+      "sentence": "Sentence {{number}}",
+      "token": "ID {{id}} · position {{position}}",
+      "lookup": "ID {{id}} says which row to read",
+      "tableId": "ID",
+      "tableNumbers": "Numbers ({{count}} per row)",
+      "tableReadBy": "Read by",
+      "pointer": "of sentences 1 and 2",
+      "toLayers": "The rows of all the tokens of a sentence enter the layers",
+      "input": "Go in",
+      "layer": "Layer 1",
+      "output": "Come out",
+      "repeat": "In this lab, layers 2 to 8 (of the model’s 28) repeat this calculation, each one starting from what the previous one produced.",
+      "inputSame": "Going in, the vector of “{{token}}” is the same in both sentences: cosine similarity 1.",
+      "outputDiffer": "Coming out, the two vectors can differ: the cosine similarity can fall below 1.",
+      "spaceNote": "As in LAB-006, · marks a space before a token."
+    },
+    "attention": {
+      "description": "How attention calculates its part of the new vector of “bank” in “The savings bank closed”: it uses the earlier tokens and the token itself, each with a weight drawn as a box filled with a colour gradient and written as a number: The 0.10, savings 0.55 (more weight), bank 0.35 (the token itself); “closed” comes later and is not used. The weights are illustrative.",
+      "sentence": "Sentence",
+      "heading": "Attention calculates the new vector of",
+      "more": "more weight",
+      "less": "less weight",
+      "self": "the token itself",
+      "later": "comes later: not used",
+      "result": "Result: attention’s part of the new vector of",
+      "illustrative": "Illustrative weights: this lab does not measure attention.",
+      "simplified": "Simplified: the model calculates several such sets of weights in each layer (16 in this model), and a layer has other steps besides attention."
+    }
+  },
+  "examples": {
+    "label": "Example",
+    "custom": "Your own sentences",
+    "customHint": "Your own sentences: after Run, select one token in each sentence and run again.",
+    "prefix": {
+      "label": "Different text before the token",
+      "hint": "The same token at the same position, after different words. The table row is identical; after the layers, the vectors can differ."
+    },
+    "suffix": {
+      "label": "Different text only after the token",
+      "hint": "The sentences differ only after the token. Its vectors stay exactly identical in every layer."
+    },
+    "position": {
+      "label": "Same token at different positions",
+      "hint": "The token is at a different position in each sentence, and the tokens before it differ too. Both can change the numbers; this example cannot separate the two effects."
+    },
+    "different": {
+      "label": "Two different tokens",
+      "hint": "Two different tokens read different rows of the table. The layers are compared only for the same token."
+    }
+  },
+  "input": {
+    "sentenceA": "Sentence A",
+    "sentenceB": "Sentence B",
+    "count": "Tokens: {{value}} of {{max}}",
+    "countUnknown": "Tokens: — of {{max}} (Run to count)",
+    "length": "Characters: {{value}} · Lab maximum: {{max}}"
+  },
+  "run": {
+    "button": "Run",
+    "running": "Running…",
+    "stepTokenize": "Splitting the sentences into tokens…",
+    "stepCompare": "Comparing the table rows…"
+  },
+  "tokens": {
+    "identity": "Model: {{model}} (file version {{revision}}) · Tokenizer: Qwen",
+    "select": "The selected token of each sentence is marked with ✓. To compare other tokens, select one in each sentence (click, tap, or Enter on the keyboard) and select Run again.",
+    "tooltip": "ID {{id}} · position {{position}}",
+    "partial": "Contains part of a character",
+    "listLabel": "Tokens of {{sentence}}",
+    "selected": "selected",
+    "whitespace": "whitespace"
+  },
+  "compare": {
+    "heading": "Table rows of the selected tokens",
+    "preview": "First {{first}} and last {{last}} of {{count}} numbers",
+    "cosine": "Cosine similarity",
+    "identical": "Exactly identical",
+    "notIdentical": "Not identical",
+    "maxDiff": "Largest difference"
+  },
+  "layers": {
+    "running": "Running the model's layers… The first run also loads the model and can take longer.",
+    "heading": "Selected token after each layer",
+    "partial": "Partial run: 8 of 28 layers. The last vectors are intermediate, not the model's final output.",
+    "axisX": {
+      "row": "Table row",
+      "layer": "Layer {{n}}"
+    },
+    "axisY": "Cosine similarity (shown range {{min}} to 1)",
+    "same": "Same token: sentence A × sentence B",
+    "reference": "Reference: different token in sentence A ({{value}}, position {{position}})",
+    "noReference": "No reference: sentence A has no other token, apart from position 0, with a different ID.",
+    "chartLabel": "Cosine similarity of the selected token between sentence A and sentence B, for the table row and after each of the 8 layers",
+    "point": "{{state}}: cosine similarity {{value}}",
+    "pointIdentical": "exactly identical",
+    "pointDifference": "largest difference {{value}}",
+    "referencePoint": "{{state}}, reference: cosine similarity {{value}}",
+    "undefined": "not defined",
+    "referenceToken": "reference token “{{value}}”, position {{position}}"
+  },
+  "tooltip": {
+    "cosine": "Compares the direction of the two vectors, from −1 to 1. It does not measure meaning.",
+    "maxDiff": "Largest difference between corresponding numbers: {{value}}",
+    "zeroVector": "Not defined: one of the vectors has only zeros."
+  },
+  "warning": {
+    "idsDiffer": "The layers are compared only for the same token (same ID) in both sentences, so this run compared only the table rows.",
+    "positionZero": "Position 0 has nothing before it, so its vectors are the same in any sentence that starts with this token. Choose a later token.",
+    "positionsDiffer": "The token is at position {{a}} in sentence A and {{b}} in sentence B, so the tokens before it differ too. Both can change the numbers, and this comparison cannot separate them.",
+    "selectBoth": "Select one token in each sentence, then select Run again."
+  },
+  "results": {
+    "empty": "Choose an example or write two sentences, then select Run.",
+    "stale": "Showing results for the previous text. Select Run again to use the edited text.",
+    "keptPrevious": "The results below are from your last successful run.",
+    "errorsIntro": "The lab did not run:",
+    "selectionChanged": "The selection changed: the results below are for the previous tokens. Select Run to update them."
+  },
+  "underTheHood": {
+    "intro": "Every token, number and comparison on this page comes from the backend; the page only counts characters, keeps your selections, decides which of the three requests to send and draws the chart. The C# code reads the model's files and calculates the vectors itself, without an AI framework. RMSNorm, RoPE and MLP, below, are the technical names of steps inside a layer; this lab does not explain them. These are the files:",
+    "files": {
+      "tokenizer": "Builds Qwen's tokenizer (Microsoft.ML.Tokenizers) from the model folder and applies LAB-006's rule for tokens that hold part of a character",
+      "reader": "Reads the safetensors file: checks the header, then reads one row of the embedding table or one tensor at its byte offset",
+      "bf16": "Widens the stored 16-bit numbers (BF16) to 32-bit numbers (float32) for the calculation",
+      "model": "Runs layers 0 to 7 of the code (layers 1 to 8 on this page): RMSNorm, attention with the causal mask and RoPE, then the MLP",
+      "comparison": "Cosine similarity, exact identity and largest difference: calculated by the lab, not output by the model",
+      "holder": "Opens the files when first needed and loads the layers once, inside the gate that lets one calculation run at a time",
+      "service": "Tokenizes again, checks the positions, runs both sentences and chooses the reference token"
+    }
+  },
+  "errors": {
+    "invalidRequest": "Invalid request.",
+    "textRequired": "Enter a sentence.",
+    "textTooLong": "The sentence has {{actual}} characters; this lab accepts up to {{max}}.",
+    "tooManyTokens": "The sentence has {{actual}} tokens; this lab accepts up to {{max}}.",
+    "positionOutOfRange": "The selected token no longer exists. Run again.",
+    "positionZeroNotAllowed": "Position 0 cannot be used to run the layers.",
+    "tokenIdsDiffer": "The selected tokens have different IDs ({{idA}} and {{idB}}).",
+    "modelFilesMissing": "The model files are missing. Follow the steps in the README to download them, then try again.",
+    "modelFilesInvalid": "The model files are invalid ({{reason}}). Download them again with the README steps.",
+    "operationBusy": "The model is already running for another request. Try again in a moment.",
+    "computationTimeout": "The calculation took longer than {{seconds}} s and was stopped.",
+    "failed": "The lab could not complete the calculation.",
+    "networkError": "Could not reach the local API. Try again.",
+    "unknownError": "Unexpected response from the API (HTTP status {{status}}). Check that the API is running.",
+    "field": "{{field}}: {{message}}"
+  }
+}

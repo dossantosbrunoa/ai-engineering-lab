@@ -161,7 +161,7 @@ describe('App shell and home page', () => {
     [
       'en-US',
       'Main navigation',
-      ['Introduction to Chunking', 'Text Vectorization', 'Text Embeddings', 'Vector Search', 'Hybrid Search', 'Tokenization'],
+      ['Introduction to Chunking', 'Text Vectorization', 'Text Embeddings', 'Vector Search', 'Hybrid Search', 'Tokenization', 'Token Embeddings and Contextualization'],
       [
         'LAB-001 — Introduction to Chunking',
         'LAB-002 — Text Vectorization',
@@ -169,12 +169,13 @@ describe('App shell and home page', () => {
         'LAB-004 — Vector Search',
         'LAB-005 — Hybrid Search',
         'LAB-006 — Tokenization',
+        'LAB-007 — Token Embeddings and Contextualization',
       ],
     ],
     [
       'pt-BR',
       'Navegação principal',
-      ['Introdução ao Chunking', 'Text Vectorization', 'Text Embeddings', 'Vector Search', 'Hybrid Search', 'Tokenização'],
+      ['Introdução ao Chunking', 'Text Vectorization', 'Text Embeddings', 'Vector Search', 'Hybrid Search', 'Tokenização', 'Token Embeddings and Contextualization'],
       [
         'LAB-001 — Introdução ao Chunking',
         'LAB-002 — Text Vectorization',
@@ -182,9 +183,10 @@ describe('App shell and home page', () => {
         'LAB-004 — Vector Search',
         'LAB-005 — Hybrid Search',
         'LAB-006 — Tokenização',
+        'LAB-007 — Token Embeddings and Contextualization',
       ],
     ],
-  ] as const)('shows only LAB-001 to LAB-006, in this order, in the menu and on the home page (%s)', (language, navigation, names, titles) => {
+  ] as const)('shows only LAB-001 to LAB-007, in this order, in the menu and on the home page (%s)', (language, navigation, names, titles) => {
     stubBrowserLanguages(language)
 
     renderWithProviders(<App />)
@@ -195,7 +197,7 @@ describe('App shell and home page', () => {
     const cards = labLinks(screen.getByRole('main'))
     expect(menu.map((link) => link.textContent)).toEqual(names)
     for (const [index, title] of titles.entries()) expect(cards[index]).toHaveAccessibleName(title)
-    // Exactly these labs: the later labs of Module 02 are planned, not implemented, so they have no card or link.
+    // Exactly these labs: LAB-008 is planned, not implemented, so it has no card or link.
     for (const links of [menu, cards]) {
       expect(links.map((link) => link.getAttribute('href'))).toEqual([
         '/labs/chunking',
@@ -204,6 +206,7 @@ describe('App shell and home page', () => {
         '/labs/vector-search',
         '/labs/hybrid-search',
         '/labs/tokenization',
+        '/labs/token-embeddings',
       ])
     }
   })
@@ -218,6 +221,21 @@ describe('App shell and home page', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument()
     expect(within(screen.getByRole('navigation', { name: navigation })).getByRole('link', { name: link })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
+  })
+
+  it.each([
+    ['en-US', 'Main navigation'],
+    ['pt-BR', 'Navegação principal'],
+  ] as const)('opens LAB-007 Token Embeddings and Contextualization at its address (%s)', (language, navigation) => {
+    stubBrowserLanguages(language)
+
+    renderWithProviders(<App />, { route: '/labs/token-embeddings' })
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Token Embeddings and Contextualization' })).toBeInTheDocument()
+    expect(within(screen.getByRole('navigation', { name: navigation })).getByRole('link', { name: 'Token Embeddings and Contextualization' })).toHaveAttribute(
       'aria-current',
       'page',
     )

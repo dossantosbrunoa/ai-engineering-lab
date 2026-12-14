@@ -20,3 +20,8 @@ datasets/hybrid-search/raw/
 .obsidian/
 **/.obsidian/
 *.user
+# LAB-007: Qwen3-0.6B-Base files downloaded by models/qwen3-0.6b-base/prepare_model.mjs (ADR-010)
+models/qwen3-0.6b-base/*
+!models/qwen3-0.6b-base/README.md
+!models/qwen3-0.6b-base/manifest.json
+!models/qwen3-0.6b-base/prepare_model.mjs

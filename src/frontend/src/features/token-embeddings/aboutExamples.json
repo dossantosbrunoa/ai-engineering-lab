@@ -1,0 +1,48 @@
+{
+  "dimension": 1024,
+  "lastId": 151668,
+  "examples": {
+    "en-US": {
+      "sentences": ["The river bank", "The savings bank"],
+      "token": " bank",
+      "id": 6073,
+      "position": 2,
+      "tokens": [
+        ["The", " river", " bank"],
+        ["The", " savings", " bank"]
+      ],
+      "attention": {
+        "tokens": ["The", " savings", " bank", " closed"],
+        "highlight": [1],
+        "weights": [0.1, 0.55, 0.35]
+      },
+      "experiments": [
+        { "key": "prefix", "sentences": ["The river bank", "The savings bank"], "positions": [2, 2] },
+        { "key": "suffix", "sentences": ["We met at the bank near the river", "We met at the bank near the office"], "positions": [4, 4] },
+        { "key": "position", "sentences": ["The bank", "Yesterday the savings bank"], "positions": [1, 3] },
+        { "key": "different", "sentences": ["The savings bank", "The savings office"], "positions": [2, 2] }
+      ]
+    },
+    "pt-BR": {
+      "sentences": ["O encosto do banco", "O gerente do banco"],
+      "token": " banco",
+      "id": 52465,
+      "position": 4,
+      "tokens": [
+        ["O", " enc", "osto", " do", " banco"],
+        ["O", " ger", "ente", " do", " banco"]
+      ],
+      "attention": {
+        "tokens": ["O", " ger", "ente", " do", " banco", " sa", "iu"],
+        "highlight": [1, 2],
+        "weights": [0.05, 0.3, 0.3, 0.05, 0.3]
+      },
+      "experiments": [
+        { "key": "prefix", "sentences": ["O encosto do banco", "O gerente do banco"], "positions": [4, 4] },
+        { "key": "suffix", "sentences": ["Sentei no banco da praça", "Sentei no banco da agência"], "positions": [4, 4] },
+        { "key": "position", "sentences": ["O banco", "Ontem o gerente do banco"], "positions": [1, 6] },
+        { "key": "different", "sentences": ["O gerente do banco", "O gerente do hotel"], "positions": [4, 4] }
+      ]
+    }
+  }
+}

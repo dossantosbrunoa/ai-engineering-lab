@@ -20,7 +20,8 @@
       "title": "Menu lateral",
       "description": "Navegação entre as páginas e os labs."
     },
-    "skipToContent": "Pular para o conteúdo principal"
+    "skipToContent": "Pular para o conteúdo principal",
+    "tokenEmbeddings": "Token Embeddings and Contextualization"
   },
   "language": {
     "label": "Idioma",
@@ -57,6 +58,10 @@
         "hybridSearch": {
           "title": "LAB-005 — Hybrid Search",
           "description": "Combine uma busca por palavras com uma busca por significado, e compare as listas lexical, vetorial e combinada em buscas de exemplo julgadas previamente."
+        },
+        "tokenEmbeddings": {
+          "title": "LAB-007 — Token Embeddings and Contextualization",
+          "description": "Veja a linha de números que cada ID de token seleciona em um modelo de linguagem, e como os números do mesmo token mudam nas primeiras camadas de acordo com as palavras que vêm antes dele."
         }
       }
     }

@@ -1,0 +1,95 @@
+{
+  "startedAt": "2026-12-15T14:56:25.219Z",
+  "caseId": "EN-I1",
+  "status": 200,
+  "wallMs": 15306,
+  "body": {
+    "model": {
+      "name": "Qwen3-0.6B-Base",
+      "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "layersRun": 8,
+      "layersTotal": 28,
+      "dimension": 1024
+    },
+    "tokenA": {
+      "position": 5,
+      "id": 6073,
+      "value": " bank"
+    },
+    "tokenB": {
+      "position": 5,
+      "id": 6073,
+      "value": " bank"
+    },
+    "reference": {
+      "position": 4,
+      "id": 279,
+      "value": " the"
+    },
+    "states": [
+      {
+        "state": 0,
+        "cosine": 1,
+        "exactlyIdentical": true,
+        "maxAbsDifference": 0,
+        "referenceCosine": -0.043858415573312305
+      },
+      {
+        "state": 1,
+        "cosine": 1,
+        "exactlyIdentical": true,
+        "maxAbsDifference": 0,
+        "referenceCosine": 0.23058325480841185
+      },
+      {
+        "state": 2,
+        "cosine": 1,
+        "exactlyIdentical": true,
+        "maxAbsDifference": 0,
+        "referenceCosine": 0.38746559734220826
+      },
+      {
+        "state": 3,
+        "cosine": 1,
+        "exactlyIdentical": true,
+        "maxAbsDifference": 0,
+        "referenceCosine": 0.3574474234596786
+      },
+      {
+        "state": 4,
+        "cosine": 1,
+        "exactlyIdentical": true,
+        "maxAbsDifference": 0,
+        "referenceCosine": 0.41516987817608253
+      },
+      {
+        "state": 5,
+        "cosine": 0.9999999999999999,
+        "exactlyIdentical": true,
+        "maxAbsDifference": 0,
+        "referenceCosine": 0.3765849365483544
+      },
+      {
+        "state": 6,
+        "cosine": 1,
+        "exactlyIdentical": true,
+        "maxAbsDifference": 0,
+        "referenceCosine": 0.36836162521636046
+      },
+      {
+        "state": 7,
+        "cosine": 1,
+        "exactlyIdentical": true,
+        "maxAbsDifference": 0,
+        "referenceCosine": 0.3504299948035892
+      },
+      {
+        "state": 8,
+        "cosine": 1,
+        "exactlyIdentical": true,
+        "maxAbsDifference": 0,
+        "referenceCosine": 0.2404502155586937
+      }
+    ]
+  }
+}

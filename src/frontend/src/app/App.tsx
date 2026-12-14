@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router'
 import { ChunkingLabPage } from '@/features/chunking/ChunkingLabPage'
 import { HomePage } from '@/features/home/HomePage'
 import { TextEmbeddingsLabPage } from '@/features/text-embeddings/TextEmbeddingsLabPage'
+import { TokenEmbeddingsLabPage } from '@/features/token-embeddings/TokenEmbeddingsLabPage'
 import { TokenizationLabPage } from '@/features/tokenization/TokenizationLabPage'
 import { HybridSearchLabPage } from '@/features/hybrid-search/HybridSearchLabPage'
 import { VectorSearchLabPage } from '@/features/vector-search/VectorSearchLabPage'
@@ -18,6 +19,7 @@ const pages: Record<LabEntry['id'], ReactElement> = {
   textEmbeddings: <TextEmbeddingsLabPage />,
   vectorSearch: <VectorSearchLabPage />,
   hybridSearch: <HybridSearchLabPage />,
+  tokenEmbeddings: <TokenEmbeddingsLabPage />,
 }
 
 // One route per visible lab (labs.ts). The address of a hidden lab shows the not-found page.

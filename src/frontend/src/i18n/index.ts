@@ -4,6 +4,7 @@ import { initReactI18next } from 'react-i18next'
 import enUSChunking from './locales/en-US/chunking.json'
 import enUSCommon from './locales/en-US/common.json'
 import enUSTextEmbeddings from './locales/en-US/textEmbeddings.json'
+import enUSTokenEmbeddings from './locales/en-US/tokenEmbeddings.json'
 import enUSTokenization from './locales/en-US/tokenization.json'
 import enUSHybridSearch from './locales/en-US/hybridSearch.json'
 import enUSVectorSearch from './locales/en-US/vectorSearch.json'
@@ -11,6 +12,7 @@ import enUSVectorization from './locales/en-US/vectorization.json'
 import ptBRChunking from './locales/pt-BR/chunking.json'
 import ptBRCommon from './locales/pt-BR/common.json'
 import ptBRTextEmbeddings from './locales/pt-BR/textEmbeddings.json'
+import ptBRTokenEmbeddings from './locales/pt-BR/tokenEmbeddings.json'
 import ptBRTokenization from './locales/pt-BR/tokenization.json'
 import ptBRHybridSearch from './locales/pt-BR/hybridSearch.json'
 import ptBRVectorSearch from './locales/pt-BR/vectorSearch.json'
@@ -35,6 +37,7 @@ export const resources = {
     textEmbeddings: enUSTextEmbeddings,
     vectorSearch: enUSVectorSearch,
     hybridSearch: enUSHybridSearch,
+    tokenEmbeddings: enUSTokenEmbeddings,
   },
   'pt-BR': {
     common: ptBRCommon,
@@ -44,6 +47,7 @@ export const resources = {
     textEmbeddings: ptBRTextEmbeddings,
     vectorSearch: ptBRVectorSearch,
     hybridSearch: ptBRHybridSearch,
+    tokenEmbeddings: ptBRTokenEmbeddings,
   },
 } as const
 

@@ -2,6 +2,7 @@ using AiEngineeringLab.Api.Features.Chunking;
 using AiEngineeringLab.Api.Features.Health;
 using AiEngineeringLab.Api.Features.HybridSearch;
 using AiEngineeringLab.Api.Features.TextEmbeddings;
+using AiEngineeringLab.Api.Features.TokenEmbeddings;
 using AiEngineeringLab.Api.Features.Tokenization;
 using AiEngineeringLab.Api.Features.VectorSearch;
 using AiEngineeringLab.Api.Features.Vectorization;
@@ -14,6 +15,8 @@ builder.Services.AddTextEmbeddings(builder.Configuration);
 builder.Services.AddVectorSearch(builder.Configuration);
 // LAB-005 uses the same PostgreSQL (its own schema) and Ollama. Neither is contacted at startup either.
 builder.Services.AddHybridSearch(builder.Configuration);
+// LAB-007 reads the Qwen3-0.6B-Base files from a local folder (ADR-010). Nothing is read at startup either.
+builder.Services.AddTokenEmbeddings(builder.Configuration);
 
 var app = builder.Build();
 
@@ -25,6 +28,7 @@ app.MapVectorizationEndpoints();
 app.MapTextEmbeddingsEndpoints();
 app.MapVectorSearchEndpoints();
 app.MapHybridSearchEndpoints();
+app.MapTokenEmbeddingsEndpoints();
 
 app.Run();
 

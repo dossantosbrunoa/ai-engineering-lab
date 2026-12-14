@@ -1,0 +1,135 @@
+{
+ "python": "3.12.16",
+ "torch": "2.15.0+cpu",
+ "transformers": "4.57.6",
+ "tokenizers": "0.22.2",
+ "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+ "states": 9,
+ "hiddenSize": 1024,
+ "layout": "for each case: states 0..8, each positions x hiddenSize, little-endian float32; offset in floats",
+ "cases": [
+  {
+   "text": "The river bank",
+   "ids": [
+    785,
+    14796,
+    6073
+   ],
+   "offset": 0
+  },
+  {
+   "text": "The savings bank",
+   "ids": [
+    785,
+    18986,
+    6073
+   ],
+   "offset": 27648
+  },
+  {
+   "text": "O encosto do banco",
+   "ids": [
+    46,
+    3209,
+    35790,
+    653,
+    52465
+   ],
+   "offset": 55296
+  },
+  {
+   "text": "O gerente do banco",
+   "ids": [
+    46,
+    17239,
+    6817,
+    653,
+    52465
+   ],
+   "offset": 101376
+  },
+  {
+   "text": "The capital of France is",
+   "ids": [
+    785,
+    6722,
+    315,
+    9625,
+    374
+   ],
+   "offset": 147456
+  },
+  {
+   "text": "Depositei dinheiro no",
+   "ids": [
+    7839,
+    87742,
+    72,
+    96487,
+    902
+   ],
+   "offset": 193536
+  },
+  {
+   "text": "def add(a, b):\n    return",
+   "ids": [
+    750,
+    912,
+    2877,
+    11,
+    293,
+    982,
+    262,
+    470
+   ],
+   "offset": 239616
+  },
+  {
+   "text": "Tokenização divide o texto em tokens; tokenization splits text into",
+   "ids": [
+    3323,
+    47376,
+    21749,
+    297,
+    32025,
+    976,
+    11211,
+    26,
+    3950,
+    2022,
+    40467,
+    1467,
+    1119
+   ],
+   "offset": 313344
+  },
+  {
+   "text": "The client walked to the bank today.",
+   "ids": [
+    785,
+    2943,
+    14858,
+    311,
+    279,
+    6073,
+    3351,
+    13
+   ],
+   "offset": 433152
+  },
+  {
+   "text": "The client walked to the bank yesterday.",
+   "ids": [
+    785,
+    2943,
+    14858,
+    311,
+    279,
+    6073,
+    13671,
+    13
+   ],
+   "offset": 506880
+  }
+ ]
+}
