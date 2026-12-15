@@ -1,0 +1,12 @@
+{
+  "frozenAt": "2026-12-15T14:55:12.592Z",
+  "fixture": {
+    "file": "fixture.json",
+    "sha256": "898fc7668aa04c51f2f7d5d70b3f7f2e8c2e6ab6e7881d614b07724e1d869644"
+  },
+  "resolved": {
+    "file": "resolved.json",
+    "sha256": "41f8e4de3aa0bdf6fdb57310ffaef62b12ec5c2875ae450d4a13a5f26c925045"
+  },
+  "invalidCases": []
+}

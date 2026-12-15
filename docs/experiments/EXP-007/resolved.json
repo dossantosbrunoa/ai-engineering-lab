@@ -1,0 +1,1520 @@
+{
+  "fixtureSha256": "898fc7668aa04c51f2f7d5d70b3f7f2e8c2e6ab6e7881d614b07724e1d869644",
+  "cases": [
+    {
+      "id": "EN-L1",
+      "group": "changed-prefix",
+      "kind": "layers",
+      "valid": true,
+      "problems": [],
+      "model": {
+        "name": "Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "layersRun": 8,
+        "layersTotal": 28,
+        "dimension": 1024
+      },
+      "a": {
+        "text": "The client walked to the bank today.",
+        "tokenCount": 8,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 785,
+            "value": "The"
+          },
+          {
+            "position": 1,
+            "id": 2943,
+            "value": " client"
+          },
+          {
+            "position": 2,
+            "id": 14858,
+            "value": " walked"
+          },
+          {
+            "position": 3,
+            "id": 311,
+            "value": " to"
+          },
+          {
+            "position": 4,
+            "id": 279,
+            "value": " the"
+          },
+          {
+            "position": 5,
+            "id": 6073,
+            "value": " bank"
+          },
+          {
+            "position": 6,
+            "id": 3351,
+            "value": " today"
+          },
+          {
+            "position": 7,
+            "id": 13,
+            "value": "."
+          }
+        ],
+        "target": {
+          "position": 5,
+          "id": 6073,
+          "value": " bank"
+        }
+      },
+      "b": {
+        "text": "The tourist walked to the bank today.",
+        "tokenCount": 8,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 785,
+            "value": "The"
+          },
+          {
+            "position": 1,
+            "id": 29970,
+            "value": " tourist"
+          },
+          {
+            "position": 2,
+            "id": 14858,
+            "value": " walked"
+          },
+          {
+            "position": 3,
+            "id": 311,
+            "value": " to"
+          },
+          {
+            "position": 4,
+            "id": 279,
+            "value": " the"
+          },
+          {
+            "position": 5,
+            "id": 6073,
+            "value": " bank"
+          },
+          {
+            "position": 6,
+            "id": 3351,
+            "value": " today"
+          },
+          {
+            "position": 7,
+            "id": 13,
+            "value": "."
+          }
+        ],
+        "target": {
+          "position": 5,
+          "id": 6073,
+          "value": " bank"
+        }
+      }
+    },
+    {
+      "id": "PT-L1",
+      "group": "changed-prefix",
+      "kind": "layers",
+      "valid": true,
+      "problems": [],
+      "model": {
+        "name": "Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "layersRun": 8,
+        "layersTotal": 28,
+        "dimension": 1024
+      },
+      "a": {
+        "text": "O cliente chegou ao banco cedo.",
+        "tokenCount": 9,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 46,
+            "value": "O"
+          },
+          {
+            "position": 1,
+            "id": 26629,
+            "value": " cliente"
+          },
+          {
+            "position": 2,
+            "id": 96940,
+            "value": " cheg"
+          },
+          {
+            "position": 3,
+            "id": 283,
+            "value": "ou"
+          },
+          {
+            "position": 4,
+            "id": 14845,
+            "value": " ao"
+          },
+          {
+            "position": 5,
+            "id": 52465,
+            "value": " banco"
+          },
+          {
+            "position": 6,
+            "id": 272,
+            "value": " c"
+          },
+          {
+            "position": 7,
+            "id": 65881,
+            "value": "edo"
+          },
+          {
+            "position": 8,
+            "id": 13,
+            "value": "."
+          }
+        ],
+        "target": {
+          "position": 5,
+          "id": 52465,
+          "value": " banco"
+        }
+      },
+      "b": {
+        "text": "O médico chegou ao banco cedo.",
+        "tokenCount": 9,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 46,
+            "value": "O"
+          },
+          {
+            "position": 1,
+            "id": 132744,
+            "value": " médico"
+          },
+          {
+            "position": 2,
+            "id": 96940,
+            "value": " cheg"
+          },
+          {
+            "position": 3,
+            "id": 283,
+            "value": "ou"
+          },
+          {
+            "position": 4,
+            "id": 14845,
+            "value": " ao"
+          },
+          {
+            "position": 5,
+            "id": 52465,
+            "value": " banco"
+          },
+          {
+            "position": 6,
+            "id": 272,
+            "value": " c"
+          },
+          {
+            "position": 7,
+            "id": 65881,
+            "value": "edo"
+          },
+          {
+            "position": 8,
+            "id": 13,
+            "value": "."
+          }
+        ],
+        "target": {
+          "position": 5,
+          "id": 52465,
+          "value": " banco"
+        }
+      }
+    },
+    {
+      "id": "EN-W1",
+      "group": "changed-prefix",
+      "kind": "layers",
+      "valid": true,
+      "problems": [],
+      "model": {
+        "name": "Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "layersRun": 8,
+        "layersTotal": 28,
+        "dimension": 1024
+      },
+      "a": {
+        "text": "My laptop got a virus",
+        "tokenCount": 5,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 5050,
+            "value": "My"
+          },
+          {
+            "position": 1,
+            "id": 20638,
+            "value": " laptop"
+          },
+          {
+            "position": 2,
+            "id": 2684,
+            "value": " got"
+          },
+          {
+            "position": 3,
+            "id": 264,
+            "value": " a"
+          },
+          {
+            "position": 4,
+            "id": 16770,
+            "value": " virus"
+          }
+        ],
+        "target": {
+          "position": 4,
+          "id": 16770,
+          "value": " virus"
+        }
+      },
+      "b": {
+        "text": "My son got a virus",
+        "tokenCount": 5,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 5050,
+            "value": "My"
+          },
+          {
+            "position": 1,
+            "id": 4438,
+            "value": " son"
+          },
+          {
+            "position": 2,
+            "id": 2684,
+            "value": " got"
+          },
+          {
+            "position": 3,
+            "id": 264,
+            "value": " a"
+          },
+          {
+            "position": 4,
+            "id": 16770,
+            "value": " virus"
+          }
+        ],
+        "target": {
+          "position": 4,
+          "id": 16770,
+          "value": " virus"
+        }
+      }
+    },
+    {
+      "id": "PT-W1",
+      "group": "changed-prefix",
+      "kind": "layers",
+      "valid": true,
+      "problems": [],
+      "model": {
+        "name": "Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "layersRun": 8,
+        "layersTotal": 28,
+        "dimension": 1024
+      },
+      "a": {
+        "text": "O cofre do banco",
+        "tokenCount": 5,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 46,
+            "value": "O"
+          },
+          {
+            "position": 1,
+            "id": 68803,
+            "value": " cof"
+          },
+          {
+            "position": 2,
+            "id": 265,
+            "value": "re"
+          },
+          {
+            "position": 3,
+            "id": 653,
+            "value": " do"
+          },
+          {
+            "position": 4,
+            "id": 52465,
+            "value": " banco"
+          }
+        ],
+        "target": {
+          "position": 4,
+          "id": 52465,
+          "value": " banco"
+        }
+      },
+      "b": {
+        "text": "O encosto do banco",
+        "tokenCount": 5,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 46,
+            "value": "O"
+          },
+          {
+            "position": 1,
+            "id": 3209,
+            "value": " enc"
+          },
+          {
+            "position": 2,
+            "id": 35790,
+            "value": "osto"
+          },
+          {
+            "position": 3,
+            "id": 653,
+            "value": " do"
+          },
+          {
+            "position": 4,
+            "id": 52465,
+            "value": " banco"
+          }
+        ],
+        "target": {
+          "position": 4,
+          "id": 52465,
+          "value": " banco"
+        }
+      }
+    },
+    {
+      "id": "PT-W2",
+      "group": "changed-prefix",
+      "kind": "layers",
+      "valid": true,
+      "problems": [],
+      "model": {
+        "name": "Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "layersRun": 8,
+        "layersTotal": 28,
+        "dimension": 1024
+      },
+      "a": {
+        "text": "Meu notebook pegou um vírus",
+        "tokenCount": 8,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 7823,
+            "value": "Me"
+          },
+          {
+            "position": 1,
+            "id": 84,
+            "value": "u"
+          },
+          {
+            "position": 2,
+            "id": 37166,
+            "value": " notebook"
+          },
+          {
+            "position": 3,
+            "id": 30687,
+            "value": " peg"
+          },
+          {
+            "position": 4,
+            "id": 283,
+            "value": "ou"
+          },
+          {
+            "position": 5,
+            "id": 4443,
+            "value": " um"
+          },
+          {
+            "position": 6,
+            "id": 30544,
+            "value": " ví"
+          },
+          {
+            "position": 7,
+            "id": 20341,
+            "value": "rus"
+          }
+        ],
+        "target": {
+          "position": 7,
+          "id": 20341,
+          "value": "rus"
+        }
+      },
+      "b": {
+        "text": "Meu filho pegou um vírus",
+        "tokenCount": 8,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 7823,
+            "value": "Me"
+          },
+          {
+            "position": 1,
+            "id": 84,
+            "value": "u"
+          },
+          {
+            "position": 2,
+            "id": 91521,
+            "value": " filho"
+          },
+          {
+            "position": 3,
+            "id": 30687,
+            "value": " peg"
+          },
+          {
+            "position": 4,
+            "id": 283,
+            "value": "ou"
+          },
+          {
+            "position": 5,
+            "id": 4443,
+            "value": " um"
+          },
+          {
+            "position": 6,
+            "id": 30544,
+            "value": " ví"
+          },
+          {
+            "position": 7,
+            "id": 20341,
+            "value": "rus"
+          }
+        ],
+        "target": {
+          "position": 7,
+          "id": 20341,
+          "value": "rus"
+        }
+      }
+    },
+    {
+      "id": "EN-R1",
+      "group": "changed-suffix",
+      "kind": "layers",
+      "valid": true,
+      "problems": [],
+      "model": {
+        "name": "Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "layersRun": 8,
+        "layersTotal": 28,
+        "dimension": 1024
+      },
+      "a": {
+        "text": "The client walked to the bank today.",
+        "tokenCount": 8,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 785,
+            "value": "The"
+          },
+          {
+            "position": 1,
+            "id": 2943,
+            "value": " client"
+          },
+          {
+            "position": 2,
+            "id": 14858,
+            "value": " walked"
+          },
+          {
+            "position": 3,
+            "id": 311,
+            "value": " to"
+          },
+          {
+            "position": 4,
+            "id": 279,
+            "value": " the"
+          },
+          {
+            "position": 5,
+            "id": 6073,
+            "value": " bank"
+          },
+          {
+            "position": 6,
+            "id": 3351,
+            "value": " today"
+          },
+          {
+            "position": 7,
+            "id": 13,
+            "value": "."
+          }
+        ],
+        "target": {
+          "position": 5,
+          "id": 6073,
+          "value": " bank"
+        }
+      },
+      "b": {
+        "text": "The client walked to the bank yesterday.",
+        "tokenCount": 8,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 785,
+            "value": "The"
+          },
+          {
+            "position": 1,
+            "id": 2943,
+            "value": " client"
+          },
+          {
+            "position": 2,
+            "id": 14858,
+            "value": " walked"
+          },
+          {
+            "position": 3,
+            "id": 311,
+            "value": " to"
+          },
+          {
+            "position": 4,
+            "id": 279,
+            "value": " the"
+          },
+          {
+            "position": 5,
+            "id": 6073,
+            "value": " bank"
+          },
+          {
+            "position": 6,
+            "id": 13671,
+            "value": " yesterday"
+          },
+          {
+            "position": 7,
+            "id": 13,
+            "value": "."
+          }
+        ],
+        "target": {
+          "position": 5,
+          "id": 6073,
+          "value": " bank"
+        }
+      }
+    },
+    {
+      "id": "PT-R1",
+      "group": "changed-suffix",
+      "kind": "layers",
+      "valid": true,
+      "problems": [],
+      "model": {
+        "name": "Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "layersRun": 8,
+        "layersTotal": 28,
+        "dimension": 1024
+      },
+      "a": {
+        "text": "O cliente chegou ao banco cedo.",
+        "tokenCount": 9,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 46,
+            "value": "O"
+          },
+          {
+            "position": 1,
+            "id": 26629,
+            "value": " cliente"
+          },
+          {
+            "position": 2,
+            "id": 96940,
+            "value": " cheg"
+          },
+          {
+            "position": 3,
+            "id": 283,
+            "value": "ou"
+          },
+          {
+            "position": 4,
+            "id": 14845,
+            "value": " ao"
+          },
+          {
+            "position": 5,
+            "id": 52465,
+            "value": " banco"
+          },
+          {
+            "position": 6,
+            "id": 272,
+            "value": " c"
+          },
+          {
+            "position": 7,
+            "id": 65881,
+            "value": "edo"
+          },
+          {
+            "position": 8,
+            "id": 13,
+            "value": "."
+          }
+        ],
+        "target": {
+          "position": 5,
+          "id": 52465,
+          "value": " banco"
+        }
+      },
+      "b": {
+        "text": "O cliente chegou ao banco ontem.",
+        "tokenCount": 9,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 46,
+            "value": "O"
+          },
+          {
+            "position": 1,
+            "id": 26629,
+            "value": " cliente"
+          },
+          {
+            "position": 2,
+            "id": 96940,
+            "value": " cheg"
+          },
+          {
+            "position": 3,
+            "id": 283,
+            "value": "ou"
+          },
+          {
+            "position": 4,
+            "id": 14845,
+            "value": " ao"
+          },
+          {
+            "position": 5,
+            "id": 52465,
+            "value": " banco"
+          },
+          {
+            "position": 6,
+            "id": 389,
+            "value": " on"
+          },
+          {
+            "position": 7,
+            "id": 870,
+            "value": "tem"
+          },
+          {
+            "position": 8,
+            "id": 13,
+            "value": "."
+          }
+        ],
+        "target": {
+          "position": 5,
+          "id": 52465,
+          "value": " banco"
+        }
+      }
+    },
+    {
+      "id": "EN-I1",
+      "group": "identical",
+      "kind": "layers",
+      "valid": true,
+      "problems": [],
+      "model": {
+        "name": "Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "layersRun": 8,
+        "layersTotal": 28,
+        "dimension": 1024
+      },
+      "a": {
+        "text": "The client walked to the bank today.",
+        "tokenCount": 8,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 785,
+            "value": "The"
+          },
+          {
+            "position": 1,
+            "id": 2943,
+            "value": " client"
+          },
+          {
+            "position": 2,
+            "id": 14858,
+            "value": " walked"
+          },
+          {
+            "position": 3,
+            "id": 311,
+            "value": " to"
+          },
+          {
+            "position": 4,
+            "id": 279,
+            "value": " the"
+          },
+          {
+            "position": 5,
+            "id": 6073,
+            "value": " bank"
+          },
+          {
+            "position": 6,
+            "id": 3351,
+            "value": " today"
+          },
+          {
+            "position": 7,
+            "id": 13,
+            "value": "."
+          }
+        ],
+        "target": {
+          "position": 5,
+          "id": 6073,
+          "value": " bank"
+        }
+      },
+      "b": {
+        "text": "The client walked to the bank today.",
+        "tokenCount": 8,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 785,
+            "value": "The"
+          },
+          {
+            "position": 1,
+            "id": 2943,
+            "value": " client"
+          },
+          {
+            "position": 2,
+            "id": 14858,
+            "value": " walked"
+          },
+          {
+            "position": 3,
+            "id": 311,
+            "value": " to"
+          },
+          {
+            "position": 4,
+            "id": 279,
+            "value": " the"
+          },
+          {
+            "position": 5,
+            "id": 6073,
+            "value": " bank"
+          },
+          {
+            "position": 6,
+            "id": 3351,
+            "value": " today"
+          },
+          {
+            "position": 7,
+            "id": 13,
+            "value": "."
+          }
+        ],
+        "target": {
+          "position": 5,
+          "id": 6073,
+          "value": " bank"
+        }
+      }
+    },
+    {
+      "id": "PT-I1",
+      "group": "identical",
+      "kind": "layers",
+      "valid": true,
+      "problems": [],
+      "model": {
+        "name": "Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "layersRun": 8,
+        "layersTotal": 28,
+        "dimension": 1024
+      },
+      "a": {
+        "text": "O cliente chegou ao banco cedo.",
+        "tokenCount": 9,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 46,
+            "value": "O"
+          },
+          {
+            "position": 1,
+            "id": 26629,
+            "value": " cliente"
+          },
+          {
+            "position": 2,
+            "id": 96940,
+            "value": " cheg"
+          },
+          {
+            "position": 3,
+            "id": 283,
+            "value": "ou"
+          },
+          {
+            "position": 4,
+            "id": 14845,
+            "value": " ao"
+          },
+          {
+            "position": 5,
+            "id": 52465,
+            "value": " banco"
+          },
+          {
+            "position": 6,
+            "id": 272,
+            "value": " c"
+          },
+          {
+            "position": 7,
+            "id": 65881,
+            "value": "edo"
+          },
+          {
+            "position": 8,
+            "id": 13,
+            "value": "."
+          }
+        ],
+        "target": {
+          "position": 5,
+          "id": 52465,
+          "value": " banco"
+        }
+      },
+      "b": {
+        "text": "O cliente chegou ao banco cedo.",
+        "tokenCount": 9,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 46,
+            "value": "O"
+          },
+          {
+            "position": 1,
+            "id": 26629,
+            "value": " cliente"
+          },
+          {
+            "position": 2,
+            "id": 96940,
+            "value": " cheg"
+          },
+          {
+            "position": 3,
+            "id": 283,
+            "value": "ou"
+          },
+          {
+            "position": 4,
+            "id": 14845,
+            "value": " ao"
+          },
+          {
+            "position": 5,
+            "id": 52465,
+            "value": " banco"
+          },
+          {
+            "position": 6,
+            "id": 272,
+            "value": " c"
+          },
+          {
+            "position": 7,
+            "id": 65881,
+            "value": "edo"
+          },
+          {
+            "position": 8,
+            "id": 13,
+            "value": "."
+          }
+        ],
+        "target": {
+          "position": 5,
+          "id": 52465,
+          "value": " banco"
+        }
+      }
+    },
+    {
+      "id": "EN-D1",
+      "group": "different-token",
+      "kind": "rows",
+      "valid": true,
+      "problems": [],
+      "model": {
+        "name": "Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "layersRun": 8,
+        "layersTotal": 28,
+        "dimension": 1024
+      },
+      "a": {
+        "text": "bank Bank",
+        "tokenCount": 2,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 17033,
+            "value": "bank"
+          },
+          {
+            "position": 1,
+            "id": 8547,
+            "value": " Bank"
+          }
+        ],
+        "target": {
+          "position": 0,
+          "id": 17033,
+          "value": "bank"
+        }
+      },
+      "b": {
+        "text": "bank Bank",
+        "tokenCount": 2,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 17033,
+            "value": "bank"
+          },
+          {
+            "position": 1,
+            "id": 8547,
+            "value": " Bank"
+          }
+        ],
+        "target": {
+          "position": 1,
+          "id": 8547,
+          "value": " Bank"
+        }
+      }
+    },
+    {
+      "id": "PT-D1",
+      "group": "different-token",
+      "kind": "rows",
+      "valid": true,
+      "problems": [],
+      "model": {
+        "name": "Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "layersRun": 8,
+        "layersTotal": 28,
+        "dimension": 1024
+      },
+      "a": {
+        "text": "O banco e o Banco",
+        "tokenCount": 5,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 46,
+            "value": "O"
+          },
+          {
+            "position": 1,
+            "id": 52465,
+            "value": " banco"
+          },
+          {
+            "position": 2,
+            "id": 384,
+            "value": " e"
+          },
+          {
+            "position": 3,
+            "id": 297,
+            "value": " o"
+          },
+          {
+            "position": 4,
+            "id": 76687,
+            "value": " Banco"
+          }
+        ],
+        "target": {
+          "position": 1,
+          "id": 52465,
+          "value": " banco"
+        }
+      },
+      "b": {
+        "text": "O banco e o Banco",
+        "tokenCount": 5,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 46,
+            "value": "O"
+          },
+          {
+            "position": 1,
+            "id": 52465,
+            "value": " banco"
+          },
+          {
+            "position": 2,
+            "id": 384,
+            "value": " e"
+          },
+          {
+            "position": 3,
+            "id": 297,
+            "value": " o"
+          },
+          {
+            "position": 4,
+            "id": 76687,
+            "value": " Banco"
+          }
+        ],
+        "target": {
+          "position": 4,
+          "id": 76687,
+          "value": " Banco"
+        }
+      }
+    },
+    {
+      "id": "EN-P1",
+      "group": "position-mismatch",
+      "kind": "layers",
+      "valid": true,
+      "problems": [],
+      "model": {
+        "name": "Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "layersRun": 8,
+        "layersTotal": 28,
+        "dimension": 1024
+      },
+      "a": {
+        "text": "The bank opened.",
+        "tokenCount": 4,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 785,
+            "value": "The"
+          },
+          {
+            "position": 1,
+            "id": 6073,
+            "value": " bank"
+          },
+          {
+            "position": 2,
+            "id": 8930,
+            "value": " opened"
+          },
+          {
+            "position": 3,
+            "id": 13,
+            "value": "."
+          }
+        ],
+        "target": {
+          "position": 1,
+          "id": 6073,
+          "value": " bank"
+        }
+      },
+      "b": {
+        "text": "Today the bank opened.",
+        "tokenCount": 5,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 15364,
+            "value": "Today"
+          },
+          {
+            "position": 1,
+            "id": 279,
+            "value": " the"
+          },
+          {
+            "position": 2,
+            "id": 6073,
+            "value": " bank"
+          },
+          {
+            "position": 3,
+            "id": 8930,
+            "value": " opened"
+          },
+          {
+            "position": 4,
+            "id": 13,
+            "value": "."
+          }
+        ],
+        "target": {
+          "position": 2,
+          "id": 6073,
+          "value": " bank"
+        }
+      }
+    },
+    {
+      "id": "PT-P1",
+      "group": "position-mismatch",
+      "kind": "layers",
+      "valid": true,
+      "problems": [],
+      "model": {
+        "name": "Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "layersRun": 8,
+        "layersTotal": 28,
+        "dimension": 1024
+      },
+      "a": {
+        "text": "O banco abriu.",
+        "tokenCount": 6,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 46,
+            "value": "O"
+          },
+          {
+            "position": 1,
+            "id": 52465,
+            "value": " banco"
+          },
+          {
+            "position": 2,
+            "id": 668,
+            "value": " ab"
+          },
+          {
+            "position": 3,
+            "id": 461,
+            "value": "ri"
+          },
+          {
+            "position": 4,
+            "id": 84,
+            "value": "u"
+          },
+          {
+            "position": 5,
+            "id": 13,
+            "value": "."
+          }
+        ],
+        "target": {
+          "position": 1,
+          "id": 52465,
+          "value": " banco"
+        }
+      },
+      "b": {
+        "text": "Hoje o banco abriu.",
+        "tokenCount": 8,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 47978,
+            "value": "Ho"
+          },
+          {
+            "position": 1,
+            "id": 3756,
+            "value": "je"
+          },
+          {
+            "position": 2,
+            "id": 297,
+            "value": " o"
+          },
+          {
+            "position": 3,
+            "id": 52465,
+            "value": " banco"
+          },
+          {
+            "position": 4,
+            "id": 668,
+            "value": " ab"
+          },
+          {
+            "position": 5,
+            "id": 461,
+            "value": "ri"
+          },
+          {
+            "position": 6,
+            "id": 84,
+            "value": "u"
+          },
+          {
+            "position": 7,
+            "id": 13,
+            "value": "."
+          }
+        ],
+        "target": {
+          "position": 3,
+          "id": 52465,
+          "value": " banco"
+        }
+      }
+    },
+    {
+      "id": "EN-RP1",
+      "group": "repeated-token",
+      "kind": "layers",
+      "valid": true,
+      "problems": [],
+      "model": {
+        "name": "Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "layersRun": 8,
+        "layersTotal": 28,
+        "dimension": 1024
+      },
+      "a": {
+        "text": "The bank and the bank",
+        "tokenCount": 5,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 785,
+            "value": "The"
+          },
+          {
+            "position": 1,
+            "id": 6073,
+            "value": " bank"
+          },
+          {
+            "position": 2,
+            "id": 323,
+            "value": " and"
+          },
+          {
+            "position": 3,
+            "id": 279,
+            "value": " the"
+          },
+          {
+            "position": 4,
+            "id": 6073,
+            "value": " bank"
+          }
+        ],
+        "target": {
+          "position": 1,
+          "id": 6073,
+          "value": " bank"
+        }
+      },
+      "b": {
+        "text": "The bank and the bank",
+        "tokenCount": 5,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 785,
+            "value": "The"
+          },
+          {
+            "position": 1,
+            "id": 6073,
+            "value": " bank"
+          },
+          {
+            "position": 2,
+            "id": 323,
+            "value": " and"
+          },
+          {
+            "position": 3,
+            "id": 279,
+            "value": " the"
+          },
+          {
+            "position": 4,
+            "id": 6073,
+            "value": " bank"
+          }
+        ],
+        "target": {
+          "position": 4,
+          "id": 6073,
+          "value": " bank"
+        }
+      }
+    },
+    {
+      "id": "PT-RP1",
+      "group": "repeated-token",
+      "kind": "layers",
+      "valid": true,
+      "problems": [],
+      "model": {
+        "name": "Qwen3-0.6B-Base",
+        "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "layersRun": 8,
+        "layersTotal": 28,
+        "dimension": 1024
+      },
+      "a": {
+        "text": "O banco e o banco",
+        "tokenCount": 5,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 46,
+            "value": "O"
+          },
+          {
+            "position": 1,
+            "id": 52465,
+            "value": " banco"
+          },
+          {
+            "position": 2,
+            "id": 384,
+            "value": " e"
+          },
+          {
+            "position": 3,
+            "id": 297,
+            "value": " o"
+          },
+          {
+            "position": 4,
+            "id": 52465,
+            "value": " banco"
+          }
+        ],
+        "target": {
+          "position": 1,
+          "id": 52465,
+          "value": " banco"
+        }
+      },
+      "b": {
+        "text": "O banco e o banco",
+        "tokenCount": 5,
+        "tokens": [
+          {
+            "position": 0,
+            "id": 46,
+            "value": "O"
+          },
+          {
+            "position": 1,
+            "id": 52465,
+            "value": " banco"
+          },
+          {
+            "position": 2,
+            "id": 384,
+            "value": " e"
+          },
+          {
+            "position": 3,
+            "id": 297,
+            "value": " o"
+          },
+          {
+            "position": 4,
+            "id": 52465,
+            "value": " banco"
+          }
+        ],
+        "target": {
+          "position": 4,
+          "id": 52465,
+          "value": " banco"
+        }
+      }
+    }
+  ]
+}

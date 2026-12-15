@@ -1,0 +1,173 @@
+{
+  "title": "Token Embeddings and Contextualization",
+  "subtitle": "Um modelo de linguagem representa o mesmo token com os mesmos números em todas as frases?",
+  "about": {
+    "introduction": {
+      "p1": "No LAB-006, “banco” recebeu o mesmo ID em “Sentei no banco da praça.” e em “Depositei dinheiro no banco.”, embora o significado mude. Um modelo de linguagem gera texto prevendo qual token vem a seguir, com base nos tokens anteriores. Para essa previsão, um ID não basta: ele só identifica uma entrada do vocabulário e não diz nada ao modelo sobre o token. O modelo precisa de números com os quais consiga fazer cálculos e que levem em conta a frase em que o token aparece, porque as palavras que provavelmente vêm depois de “Depositei dinheiro no banco” não são as mesmas que vêm depois de “Sentei no banco”. Este lab mostra como o modelo prepara esses números; a previsão em si fica para o próximo lab.",
+      "p2": "O modelo faz isso em duas etapas. Primeiro, ele consulta a <strong>tabela de embeddings</strong>, que tem uma linha de números para cada entrada do vocabulário: o ID diz qual linha ler. Essa linha é um vetor, uma lista de números como no LAB-003, e é chamada de <strong>embedding</strong> do token. Diferente do embedding de texto do LAB-003, que é um único vetor para um texto inteiro, aqui cada token tem o seu. Os números da tabela foram aprendidos quando o modelo foi treinado com grandes quantidades de texto e não mudam depois disso; por isso, como o verbete de um dicionário, a linha de um ID é sempre a mesma, em qualquer frase. Depois, o modelo passa esses vetores por uma pilha de <strong>camadas</strong>: etapas que calculam, cada uma, um novo vetor para cada token a partir dos vetores da camada anterior, levando em conta também a <strong>posição</strong> de cada token na frase, contada a partir de 0. Este lab chama os vetores que saem de uma camada de <strong>vetores contextuais</strong>, porque eles passam a depender dos outros tokens da frase.",
+      "p3": "Quem leva informações de um token para outro é uma etapa de cada camada chamada <strong>atenção</strong>. Para calcular o novo vetor de um token, a atenção examina os tokens anteriores, calcula quanto cada um deve influenciar esse token e combina as informações deles de acordo com esse peso. É parecido com o que fazemos ao ler: entendemos uma palavra pelas palavras que já lemos. Na figura abaixo, para calcular o novo vetor de “banco” em “O gerente do banco saiu”, os dois tokens de “gerente” dizem mais sobre de que banco se trata do que “O” ou “do”, então a atenção pode dar mais peso a eles. Já “saiu” vem depois de “banco” e não entra nesse cálculo: no tipo de modelo usado aqui, cada token só pode usar a si mesmo e os tokens anteriores, como quem lê um texto da esquerda para a direita. Esse cálculo se repete em cada camada, e cada camada parte do resultado da anterior."
+    },
+    "usage": {
+      "p1": "Pense de novo na aplicação do LAB-006 que recebe uma instrução como “Resuma este manual em três frases”, junto com texto extraído de arquivos PDF ou Word. Depois que o tokenizer produz os IDs, o modelo lê uma linha da sua tabela para cada ID e então calcula as suas camadas, uma após a outra. Só depois da última camada ele prevê o próximo token da resposta, etapa tratada no próximo lab. Isso acontece com todo texto que o modelo recebe, e as pessoas que usam a aplicação nunca veem esses números.",
+      "p2": "Este lab torna visível a primeira parte desse caminho com um modelo real, o Qwen3-0.6B-Base: um modelo de linguagem pequeno (0.6B quer dizer cerca de 0,6 bilhão de números aprendidos, chamados de parâmetros) e disponível gratuitamente, cujos arquivos você baixa uma vez e que depois roda no seu computador. O cálculo é feito por um código escrito para este lab em C#, uma reimplementação educacional simplificada do início do modelo, e não a forma como as aplicações costumam executar modelos. Nos testes do lab, os resultados desse código são comparados com a implementação de referência do modelo: o código original do modelo, executado com a biblioteca Hugging Face Transformers. Para usar menos memória e tempo, o lab executa apenas as 8 primeiras das 28 camadas do modelo; por isso, os vetores após a camada 8 são resultados intermediários reais, e não a representação final do modelo. O lab usa o tokenizer do próprio Qwen, então os IDs podem ser diferentes dos do LAB-006 para o mesmo texto."
+    },
+    "conclusion": {
+      "p1": "No experimento, você escolhe um exemplo ou escreve duas frases, e <strong>Executar</strong> faz tudo de uma vez: divide as frases em tokens, compara as linhas da tabela dos tokens selecionados (os exemplos já vêm com o mesmo token selecionado nas duas frases) e, quando o token é o mesmo, mostra um gráfico com a similaridade de cosseno do LAB-003 entre os dois vetores, para a linha da tabela e após cada camada. A similaridade de cosseno vai de −1 a 1, sem unidade: quanto mais perto de 1, mais parecida é a direção dos dois vetores. Uma segunda linha, <strong>Referência</strong>, compara o token com outro token da frase A, para dar uma noção de escala. Com os exemplos, verifique três coisas. A linha da tabela é exatamente idêntica nas duas frases. Mudar só o texto antes do token, como “encosto” e “gerente”, pode deixar os vetores diferentes após as camadas, às vezes só um pouco. E mudar só o texto depois dele não muda nada: em “Sentei no banco da praça” e “Sentei no banco da agência”, os vetores de “banco” continuam exatamente idênticos em todas as camadas, porque, quando o modelo calcula “banco”, ele ainda não viu o que vem depois. Os outros exemplos mostram o mesmo token em posições diferentes e dois tokens diferentes, que leem linhas diferentes da tabela.",
+      "p2": "Nenhum desses vetores é o “certo”: a linha da tabela é a mesma em todas as frases, e os vetores contextuais mudam com o que vem antes. Executar mais camadas mostraria mais do modelo, mas exigiria mais memória e tempo; 8 camadas bastam para ver os números mudarem, mas não para ver a representação final. Uma similaridade de cosseno maior ou menor não prova que dois tokens têm o mesmo significado ou significados diferentes: o lab mostra que os números mudam, não o que eles significam. Com um modelo, frases curtas e 8 das suas 28 camadas, este lab não consegue mostrar como o significado se organiza dentro de um modelo, explicar por que um número específico muda nem prever o que outros modelos fariam. O próximo lab, LAB-008 Language Model Inference, explora como um modelo de linguagem treinado escolhe e gera novos tokens, um de cada vez."
+    }
+  },
+  "figure": {
+    "label": "Exemplo fixo, não é resultado da sua entrada",
+    "tracks": {
+      "description": "Duas frases com o mesmo token. Etapa 1: nas duas, o token tem o mesmo ID e a mesma posição. Etapa 2: a tabela de embeddings, desenhada como uma tabela com uma linha por ID; o token das duas frases lê a mesma linha, e as outras linhas mostram só o seu ID. Etapa 3: em cada frase, as linhas de todos os seus tokens entram na camada 1, desenhada como uma caixa vazia, e saem vetores novos. O token entra com o mesmo vetor nas duas frases e pode sair com vetores diferentes. Os vetores são escritos com símbolos, não com números.",
+      "stageToken": "1. Token e ID",
+      "stageTable": "2. Tabela de embeddings",
+      "stageLayers": "3. Após as camadas",
+      "sentence": "Frase {{number}}",
+      "token": "ID {{id}} · posição {{position}}",
+      "lookup": "O ID {{id}} diz qual linha ler",
+      "tableId": "ID",
+      "tableNumbers": "Números ({{count}} por linha)",
+      "tableReadBy": "Lida por",
+      "pointer": "das frases 1 e 2",
+      "toLayers": "As linhas de todos os tokens de uma frase entram nas camadas",
+      "input": "Entram",
+      "layer": "Camada 1",
+      "output": "Saem",
+      "repeat": "Neste lab, as camadas 2 a 8 (das 28 do modelo) repetem esse cálculo, cada uma a partir do que a anterior produziu.",
+      "inputSame": "Na entrada, o vetor de “{{token}}” é o mesmo nas duas frases: similaridade de cosseno 1.",
+      "outputDiffer": "Na saída, os dois vetores podem ser diferentes: a similaridade de cosseno pode ficar abaixo de 1.",
+      "spaceNote": "Como no LAB-006, · marca um espaço antes de um token."
+    },
+    "attention": {
+      "description": "Como a atenção calcula a sua parte do novo vetor de “banco” em “O gerente do banco saiu”: ela usa os tokens anteriores e o próprio token, cada um com um peso desenhado como uma caixa preenchida com um degradê de cor e escrito como número: O 0,05, ger 0,30 e ente 0,30 (mais peso), do 0,05, banco 0,30 (o próprio token); “saiu” vem depois e não é usado. Os pesos são ilustrativos.",
+      "sentence": "Frase",
+      "heading": "A atenção calcula o novo vetor de",
+      "more": "mais peso",
+      "less": "menos peso",
+      "self": "o próprio token",
+      "later": "vem depois: não é usado",
+      "result": "Resultado: a parte da atenção no novo vetor de",
+      "illustrative": "Pesos ilustrativos: este lab não mede a atenção.",
+      "simplified": "Simplificado: o modelo calcula vários conjuntos de pesos como este em cada camada (16 neste modelo), e uma camada tem outras etapas além da atenção."
+    }
+  },
+  "examples": {
+    "label": "Exemplo",
+    "custom": "Frases próprias",
+    "customHint": "Frases próprias: depois de Executar, selecione um token em cada frase e execute de novo.",
+    "prefix": {
+      "label": "Texto diferente antes do token",
+      "hint": "O mesmo token, na mesma posição, depois de palavras diferentes. A linha da tabela é idêntica; após as camadas, os vetores podem ficar diferentes."
+    },
+    "suffix": {
+      "label": "Texto diferente só depois do token",
+      "hint": "As frases só mudam depois do token. Os vetores dele continuam exatamente idênticos em todas as camadas."
+    },
+    "position": {
+      "label": "Mesmo token em posições diferentes",
+      "hint": "O token está em uma posição diferente em cada frase, e os tokens antes dele também são diferentes. Os dois podem mudar os números; este exemplo não separa os dois efeitos."
+    },
+    "different": {
+      "label": "Dois tokens diferentes",
+      "hint": "Dois tokens diferentes leem linhas diferentes da tabela. As camadas só são comparadas para o mesmo token."
+    }
+  },
+  "input": {
+    "sentenceA": "Frase A",
+    "sentenceB": "Frase B",
+    "count": "Tokens: {{value}} de {{max}}",
+    "countUnknown": "Tokens: — de {{max}} (execute para contar)",
+    "length": "Caracteres: {{value}} · Máximo deste lab: {{max}}"
+  },
+  "run": {
+    "button": "Executar",
+    "running": "Executando…",
+    "stepTokenize": "Dividindo as frases em tokens…",
+    "stepCompare": "Comparando as linhas da tabela…"
+  },
+  "tokens": {
+    "identity": "Modelo: {{model}} (versão dos arquivos {{revision}}) · Tokenizer: Qwen",
+    "select": "O token selecionado de cada frase está marcado com ✓. Para comparar outros tokens, selecione um em cada frase (clique, toque ou Enter no teclado) e acione Executar de novo.",
+    "tooltip": "ID {{id}} · posição {{position}}",
+    "partial": "Contém parte de um caractere",
+    "listLabel": "Tokens da {{sentence}}",
+    "selected": "selecionado",
+    "whitespace": "espaço em branco"
+  },
+  "compare": {
+    "heading": "Linhas da tabela dos tokens selecionados",
+    "preview": "{{first}} primeiros e {{last}} últimos de {{count}} números",
+    "cosine": "Similaridade de cosseno",
+    "identical": "Exatamente idênticos",
+    "notIdentical": "Não idênticos",
+    "maxDiff": "Maior diferença"
+  },
+  "layers": {
+    "running": "Executando as camadas do modelo… A primeira execução também carrega o modelo e pode demorar mais.",
+    "heading": "Token selecionado após cada camada",
+    "partial": "Execução parcial: 8 de 28 camadas. Os últimos vetores são intermediários, e não a saída final do modelo.",
+    "axisX": {
+      "row": "Linha da tabela",
+      "layer": "Camada {{n}}"
+    },
+    "axisY": "Similaridade de cosseno (faixa exibida de {{min}} a 1)",
+    "same": "Mesmo token: frase A × frase B",
+    "reference": "Referência: token diferente na frase A ({{value}}, posição {{position}})",
+    "noReference": "Sem referência: a frase A não tem outro token, além da posição 0, com ID diferente.",
+    "chartLabel": "Similaridade de cosseno do token selecionado entre a frase A e a frase B, para a linha da tabela e após cada uma das 8 camadas",
+    "point": "{{state}}: similaridade de cosseno {{value}}",
+    "pointIdentical": "exatamente idênticos",
+    "pointDifference": "maior diferença {{value}}",
+    "referencePoint": "{{state}}, referência: similaridade de cosseno {{value}}",
+    "undefined": "não definida",
+    "referenceToken": "token de referência “{{value}}”, posição {{position}}"
+  },
+  "tooltip": {
+    "cosine": "Compara a direção dos dois vetores, de −1 a 1. Não mede significado.",
+    "maxDiff": "Maior diferença entre números correspondentes: {{value}}",
+    "zeroVector": "Não definida: um dos vetores tem apenas zeros."
+  },
+  "warning": {
+    "idsDiffer": "As camadas só são comparadas para o mesmo token (mesmo ID) nas duas frases; por isso, esta execução comparou só as linhas da tabela.",
+    "positionZero": "A posição 0 não tem nada antes dela, então os seus vetores são os mesmos em qualquer frase que comece com esse token. Escolha um token posterior.",
+    "positionsDiffer": "O token está na posição {{a}} na frase A e {{b}} na frase B, então os tokens antes dele também são diferentes. Os dois podem mudar os números, e esta comparação não consegue separá-los.",
+    "selectBoth": "Selecione um token em cada frase e acione Executar de novo."
+  },
+  "results": {
+    "empty": "Escolha um exemplo ou escreva duas frases e acione Executar.",
+    "stale": "Exibindo resultados do texto anterior. Acione Executar de novo para usar o texto editado.",
+    "keptPrevious": "Os resultados abaixo são da sua última execução bem-sucedida.",
+    "errorsIntro": "O lab não foi executado:",
+    "selectionChanged": "A seleção mudou: os resultados abaixo são dos tokens anteriores. Acione Executar para atualizá-los."
+  },
+  "underTheHood": {
+    "intro": "Todo token, número e comparação desta página vem do backend; a página apenas conta caracteres, guarda as suas seleções, decide quais das três requisições enviar e desenha o gráfico. O código em C# lê os arquivos do modelo e calcula os vetores ele mesmo, sem um framework de IA. RMSNorm, RoPE e MLP, abaixo, são os nomes técnicos de etapas dentro de uma camada; este lab não os explica. Estes são os arquivos:",
+    "files": {
+      "tokenizer": "Monta o tokenizer do Qwen (Microsoft.ML.Tokenizers) a partir da pasta do modelo e aplica a regra do LAB-006 para tokens que contêm parte de um caractere",
+      "reader": "Lê o arquivo safetensors: confere o cabeçalho e depois lê uma linha da tabela de embeddings ou um tensor na sua posição em bytes",
+      "bf16": "Converte os números armazenados em 16 bits (BF16) para números de 32 bits (float32) para o cálculo",
+      "model": "Executa as camadas 0 a 7 do código (camadas 1 a 8 nesta página): RMSNorm, atenção com a máscara causal e RoPE, e depois o MLP",
+      "comparison": "Similaridade de cosseno, identidade exata e maior diferença: calculadas pelo lab, não produzidas pelo modelo",
+      "holder": "Abre os arquivos quando são necessários pela primeira vez e carrega as camadas uma vez, dentro da trava que permite um cálculo por vez",
+      "service": "Tokeniza de novo, confere as posições, executa as duas frases e escolhe o token de referência"
+    }
+  },
+  "errors": {
+    "invalidRequest": "Solicitação inválida.",
+    "textRequired": "Digite uma frase.",
+    "textTooLong": "A frase tem {{actual}} caracteres; este lab aceita até {{max}}.",
+    "tooManyTokens": "A frase tem {{actual}} tokens; este lab aceita até {{max}}.",
+    "positionOutOfRange": "O token selecionado não existe mais. Execute de novo.",
+    "positionZeroNotAllowed": "A posição 0 não pode ser usada para executar as camadas.",
+    "tokenIdsDiffer": "Os tokens selecionados têm IDs diferentes ({{idA}} e {{idB}}).",
+    "modelFilesMissing": "Os arquivos do modelo estão faltando. Siga os passos do README para baixá-los e tente de novo.",
+    "modelFilesInvalid": "Os arquivos do modelo são inválidos ({{reason}}). Baixe-os de novo com os passos do README.",
+    "operationBusy": "O modelo já está executando para outra solicitação. Tente de novo em instantes.",
+    "computationTimeout": "O cálculo levou mais de {{seconds}} s e foi interrompido.",
+    "failed": "O lab não conseguiu concluir o cálculo.",
+    "networkError": "Não foi possível acessar a API local. Tente novamente.",
+    "unknownError": "Resposta inesperada da API (status HTTP {{status}}). Verifique se a API está em execução.",
+    "field": "{{field}}: {{message}}"
+  }
+}

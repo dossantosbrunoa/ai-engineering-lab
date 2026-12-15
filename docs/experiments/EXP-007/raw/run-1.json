@@ -1,0 +1,2145 @@
+{
+  "run": 1,
+  "startedAt": "2026-12-15T14:56:40.553Z",
+  "finishedAt": "2026-12-15T14:57:00.105Z",
+  "manifest": {
+    "frozenAt": "2026-12-15T14:55:12.592Z",
+    "fixture": {
+      "file": "fixture.json",
+      "sha256": "898fc7668aa04c51f2f7d5d70b3f7f2e8c2e6ab6e7881d614b07724e1d869644"
+    },
+    "resolved": {
+      "file": "resolved.json",
+      "sha256": "41f8e4de3aa0bdf6fdb57310ffaef62b12ec5c2875ae450d4a13a5f26c925045"
+    },
+    "invalidCases": []
+  },
+  "results": [
+    {
+      "caseId": "EN-L1",
+      "group": "changed-prefix",
+      "compareRows": {
+        "status": 200,
+        "wallMs": 252,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 5,
+            "id": 6073,
+            "value": " bank"
+          },
+          "tokenB": {
+            "position": 5,
+            "id": 6073,
+            "value": " bank"
+          },
+          "previewA": [
+            -0.044433594,
+            -0.05908203,
+            0.029663086,
+            0.013305664,
+            0.0012893677,
+            -0.045898438,
+            -0.029663086,
+            -0.004486084
+          ],
+          "previewB": [
+            -0.044433594,
+            -0.05908203,
+            0.029663086,
+            0.013305664,
+            0.0012893677,
+            -0.045898438,
+            -0.029663086,
+            -0.004486084
+          ],
+          "tailA": [
+            -0.040039062,
+            -0.05053711,
+            -0.0065307617
+          ],
+          "tailB": [
+            -0.040039062,
+            -0.05053711,
+            -0.0065307617
+          ],
+          "cosine": 1,
+          "zeroVector": false,
+          "exactlyIdentical": true,
+          "maxAbsDifference": 0
+        }
+      },
+      "runLayers": {
+        "status": 200,
+        "wallMs": 6170,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 5,
+            "id": 6073,
+            "value": " bank"
+          },
+          "tokenB": {
+            "position": 5,
+            "id": 6073,
+            "value": " bank"
+          },
+          "reference": {
+            "position": 4,
+            "id": 279,
+            "value": " the"
+          },
+          "states": [
+            {
+              "state": 0,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": -0.043858415573312305
+            },
+            {
+              "state": 1,
+              "cosine": 0.9926578691458365,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.14065973088145256,
+              "referenceCosine": 0.23058325480841185
+            },
+            {
+              "state": 2,
+              "cosine": 0.9919114097801859,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.20548966526985168,
+              "referenceCosine": 0.38746559734220826
+            },
+            {
+              "state": 3,
+              "cosine": 0.9916442250624692,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.19573397934436798,
+              "referenceCosine": 0.3574474234596786
+            },
+            {
+              "state": 4,
+              "cosine": 0.9826441881180068,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.3469160795211792,
+              "referenceCosine": 0.41516987817608253
+            },
+            {
+              "state": 5,
+              "cosine": 0.9686097212704832,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.5638653635978699,
+              "referenceCosine": 0.3765849365483544
+            },
+            {
+              "state": 6,
+              "cosine": 0.9574490430351892,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.9701977968215942,
+              "referenceCosine": 0.36836162521636046
+            },
+            {
+              "state": 7,
+              "cosine": 0.9319115615128206,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 2.1562023162841797,
+              "referenceCosine": 0.3504299948035892
+            },
+            {
+              "state": 8,
+              "cosine": 0.9241951134679732,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 2.8054332733154297,
+              "referenceCosine": 0.2404502155586937
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "PT-L1",
+      "group": "changed-prefix",
+      "compareRows": {
+        "status": 200,
+        "wallMs": 100,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 5,
+            "id": 52465,
+            "value": " banco"
+          },
+          "tokenB": {
+            "position": 5,
+            "id": 52465,
+            "value": " banco"
+          },
+          "previewA": [
+            0.005554199,
+            -0.07470703,
+            0.016235352,
+            0.026733398,
+            -0.0018615723,
+            -0.04296875,
+            -0.0051879883,
+            0.035888672
+          ],
+          "previewB": [
+            0.005554199,
+            -0.07470703,
+            0.016235352,
+            0.026733398,
+            -0.0018615723,
+            -0.04296875,
+            -0.0051879883,
+            0.035888672
+          ],
+          "tailA": [
+            -0.024291992,
+            -0.022338867,
+            0.0057373047
+          ],
+          "tailB": [
+            -0.024291992,
+            -0.022338867,
+            0.0057373047
+          ],
+          "cosine": 1,
+          "zeroVector": false,
+          "exactlyIdentical": true,
+          "maxAbsDifference": 0
+        }
+      },
+      "runLayers": {
+        "status": 200,
+        "wallMs": 4898,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 5,
+            "id": 52465,
+            "value": " banco"
+          },
+          "tokenB": {
+            "position": 5,
+            "id": 52465,
+            "value": " banco"
+          },
+          "reference": {
+            "position": 4,
+            "id": 14845,
+            "value": " ao"
+          },
+          "states": [
+            {
+              "state": 0,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.13778528610532564
+            },
+            {
+              "state": 1,
+              "cosine": 0.9949640904384119,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.12110555171966553,
+              "referenceCosine": 0.3176352825477893
+            },
+            {
+              "state": 2,
+              "cosine": 0.9955873781843174,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.1531205177307129,
+              "referenceCosine": 0.4090845614764174
+            },
+            {
+              "state": 3,
+              "cosine": 0.9936032267628424,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.25729215145111084,
+              "referenceCosine": 0.34824991140208594
+            },
+            {
+              "state": 4,
+              "cosine": 0.9668017409431734,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.6490867137908936,
+              "referenceCosine": 0.36359148406570413
+            },
+            {
+              "state": 5,
+              "cosine": 0.9456145012056023,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.84914231300354,
+              "referenceCosine": 0.3153175928267972
+            },
+            {
+              "state": 6,
+              "cosine": 0.9297971972867343,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 1.2298777103424072,
+              "referenceCosine": 0.39135397769942665
+            },
+            {
+              "state": 7,
+              "cosine": 0.8813912518685658,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 1.6559357643127441,
+              "referenceCosine": 0.40185730258134283
+            },
+            {
+              "state": 8,
+              "cosine": 0.8577505883401308,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 1.736622154712677,
+              "referenceCosine": 0.43199881230373305
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "EN-W1",
+      "group": "changed-prefix",
+      "compareRows": {
+        "status": 200,
+        "wallMs": 38,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 4,
+            "id": 16770,
+            "value": " virus"
+          },
+          "tokenB": {
+            "position": 4,
+            "id": 16770,
+            "value": " virus"
+          },
+          "previewA": [
+            -0.026855469,
+            -0.06542969,
+            0.0042419434,
+            0.045654297,
+            0.02734375,
+            -0.020874023,
+            -0.02734375,
+            0.0095825195
+          ],
+          "previewB": [
+            -0.026855469,
+            -0.06542969,
+            0.0042419434,
+            0.045654297,
+            0.02734375,
+            -0.020874023,
+            -0.02734375,
+            0.0095825195
+          ],
+          "tailA": [
+            -0.018310547,
+            0.01184082,
+            0.037353516
+          ],
+          "tailB": [
+            -0.018310547,
+            0.01184082,
+            0.037353516
+          ],
+          "cosine": 1,
+          "zeroVector": false,
+          "exactlyIdentical": true,
+          "maxAbsDifference": 0
+        }
+      },
+      "runLayers": {
+        "status": 200,
+        "wallMs": 1431,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 4,
+            "id": 16770,
+            "value": " virus"
+          },
+          "tokenB": {
+            "position": 4,
+            "id": 16770,
+            "value": " virus"
+          },
+          "reference": {
+            "position": 3,
+            "id": 264,
+            "value": " a"
+          },
+          "states": [
+            {
+              "state": 0,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": -0.09835541759332266
+            },
+            {
+              "state": 1,
+              "cosine": 0.9917977462712408,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.12712809443473816,
+              "referenceCosine": 0.2398273231310723
+            },
+            {
+              "state": 2,
+              "cosine": 0.9890456660147476,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.2585139274597168,
+              "referenceCosine": 0.4394788711844146
+            },
+            {
+              "state": 3,
+              "cosine": 0.9848084534843098,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.45476818084716797,
+              "referenceCosine": 0.412503232998687
+            },
+            {
+              "state": 4,
+              "cosine": 0.9604747252469238,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.6494358479976654,
+              "referenceCosine": 0.506755094138941
+            },
+            {
+              "state": 5,
+              "cosine": 0.9482401601327868,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.7260450720787048,
+              "referenceCosine": 0.4899146258110493
+            },
+            {
+              "state": 6,
+              "cosine": 0.9368537450849612,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.9724109172821045,
+              "referenceCosine": 0.46500890410982176
+            },
+            {
+              "state": 7,
+              "cosine": 0.8901213924569898,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 1.8445138931274414,
+              "referenceCosine": 0.478932427536672
+            },
+            {
+              "state": 8,
+              "cosine": 0.8890373405251868,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 1.5665118098258972,
+              "referenceCosine": 0.5178972377593902
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "PT-W1",
+      "group": "changed-prefix",
+      "compareRows": {
+        "status": 200,
+        "wallMs": 61,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 4,
+            "id": 52465,
+            "value": " banco"
+          },
+          "tokenB": {
+            "position": 4,
+            "id": 52465,
+            "value": " banco"
+          },
+          "previewA": [
+            0.005554199,
+            -0.07470703,
+            0.016235352,
+            0.026733398,
+            -0.0018615723,
+            -0.04296875,
+            -0.0051879883,
+            0.035888672
+          ],
+          "previewB": [
+            0.005554199,
+            -0.07470703,
+            0.016235352,
+            0.026733398,
+            -0.0018615723,
+            -0.04296875,
+            -0.0051879883,
+            0.035888672
+          ],
+          "tailA": [
+            -0.024291992,
+            -0.022338867,
+            0.0057373047
+          ],
+          "tailB": [
+            -0.024291992,
+            -0.022338867,
+            0.0057373047
+          ],
+          "cosine": 1,
+          "zeroVector": false,
+          "exactlyIdentical": true,
+          "maxAbsDifference": 0
+        }
+      },
+      "runLayers": {
+        "status": 200,
+        "wallMs": 2057,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 4,
+            "id": 52465,
+            "value": " banco"
+          },
+          "tokenB": {
+            "position": 4,
+            "id": 52465,
+            "value": " banco"
+          },
+          "reference": {
+            "position": 3,
+            "id": 653,
+            "value": " do"
+          },
+          "states": [
+            {
+              "state": 0,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": -0.04686648563159529
+            },
+            {
+              "state": 1,
+              "cosine": 0.9828180642766247,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.2198183685541153,
+              "referenceCosine": 0.2325734375802689
+            },
+            {
+              "state": 2,
+              "cosine": 0.978664706057564,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.28732967376708984,
+              "referenceCosine": 0.36228161556022176
+            },
+            {
+              "state": 3,
+              "cosine": 0.9746420253846336,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.4028100520372391,
+              "referenceCosine": 0.319962597167363
+            },
+            {
+              "state": 4,
+              "cosine": 0.963331491980442,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 1.0889887809753418,
+              "referenceCosine": 0.35359961948403906
+            },
+            {
+              "state": 5,
+              "cosine": 0.9553999488701543,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 1.3876924514770508,
+              "referenceCosine": 0.35371092737021215
+            },
+            {
+              "state": 6,
+              "cosine": 0.9448597834390752,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.9451913088560104,
+              "referenceCosine": 0.4450943363321655
+            },
+            {
+              "state": 7,
+              "cosine": 0.9260448301073937,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.9314385056495667,
+              "referenceCosine": 0.4702402578019504
+            },
+            {
+              "state": 8,
+              "cosine": 0.9210274984181106,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 2.150567054748535,
+              "referenceCosine": 0.5123886026227595
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "PT-W2",
+      "group": "changed-prefix",
+      "compareRows": {
+        "status": 200,
+        "wallMs": 81,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 7,
+            "id": 20341,
+            "value": "rus"
+          },
+          "tokenB": {
+            "position": 7,
+            "id": 20341,
+            "value": "rus"
+          },
+          "previewA": [
+            -0.026855469,
+            -0.0033874512,
+            -0.01171875,
+            0.03881836,
+            0.018798828,
+            -0.044677734,
+            0.03125,
+            0.07519531
+          ],
+          "previewB": [
+            -0.026855469,
+            -0.0033874512,
+            -0.01171875,
+            0.03881836,
+            0.018798828,
+            -0.044677734,
+            0.03125,
+            0.07519531
+          ],
+          "tailA": [
+            -0.016845703,
+            -0.022583008,
+            -0.013549805
+          ],
+          "tailB": [
+            -0.016845703,
+            -0.022583008,
+            -0.013549805
+          ],
+          "cosine": 0.9999999999999998,
+          "zeroVector": false,
+          "exactlyIdentical": true,
+          "maxAbsDifference": 0
+        }
+      },
+      "runLayers": {
+        "status": 200,
+        "wallMs": 1023,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 7,
+            "id": 20341,
+            "value": "rus"
+          },
+          "tokenB": {
+            "position": 7,
+            "id": 20341,
+            "value": "rus"
+          },
+          "reference": {
+            "position": 6,
+            "id": 30544,
+            "value": " ví"
+          },
+          "states": [
+            {
+              "state": 0,
+              "cosine": 0.9999999999999998,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": -0.015069481877555926
+            },
+            {
+              "state": 1,
+              "cosine": 0.9985161017534402,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.04578325152397156,
+              "referenceCosine": 0.2065106531651013
+            },
+            {
+              "state": 2,
+              "cosine": 0.9966288989865175,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.10773038864135742,
+              "referenceCosine": 0.46164188501700637
+            },
+            {
+              "state": 3,
+              "cosine": 0.99285786728549,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.21104109287261963,
+              "referenceCosine": 0.47730120133234977
+            },
+            {
+              "state": 4,
+              "cosine": 0.989647879242238,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.39361679553985596,
+              "referenceCosine": 0.4745479103475947
+            },
+            {
+              "state": 5,
+              "cosine": 0.9837003108582006,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.6258015632629395,
+              "referenceCosine": 0.48918426324395886
+            },
+            {
+              "state": 6,
+              "cosine": 0.9822745342996851,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.7466690540313721,
+              "referenceCosine": 0.4762853231439619
+            },
+            {
+              "state": 7,
+              "cosine": 0.9566921085302127,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 1.0532379150390625,
+              "referenceCosine": 0.48347979338343505
+            },
+            {
+              "state": 8,
+              "cosine": 0.941631051926456,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 1.3770089149475098,
+              "referenceCosine": 0.254630249054007
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "EN-R1",
+      "group": "changed-suffix",
+      "compareRows": {
+        "status": 200,
+        "wallMs": 49,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 5,
+            "id": 6073,
+            "value": " bank"
+          },
+          "tokenB": {
+            "position": 5,
+            "id": 6073,
+            "value": " bank"
+          },
+          "previewA": [
+            -0.044433594,
+            -0.05908203,
+            0.029663086,
+            0.013305664,
+            0.0012893677,
+            -0.045898438,
+            -0.029663086,
+            -0.004486084
+          ],
+          "previewB": [
+            -0.044433594,
+            -0.05908203,
+            0.029663086,
+            0.013305664,
+            0.0012893677,
+            -0.045898438,
+            -0.029663086,
+            -0.004486084
+          ],
+          "tailA": [
+            -0.040039062,
+            -0.05053711,
+            -0.0065307617
+          ],
+          "tailB": [
+            -0.040039062,
+            -0.05053711,
+            -0.0065307617
+          ],
+          "cosine": 1,
+          "zeroVector": false,
+          "exactlyIdentical": true,
+          "maxAbsDifference": 0
+        }
+      },
+      "runLayers": {
+        "status": 200,
+        "wallMs": 534,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 5,
+            "id": 6073,
+            "value": " bank"
+          },
+          "tokenB": {
+            "position": 5,
+            "id": 6073,
+            "value": " bank"
+          },
+          "reference": {
+            "position": 4,
+            "id": 279,
+            "value": " the"
+          },
+          "states": [
+            {
+              "state": 0,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": -0.043858415573312305
+            },
+            {
+              "state": 1,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.23058325480841185
+            },
+            {
+              "state": 2,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.38746559734220826
+            },
+            {
+              "state": 3,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.3574474234596786
+            },
+            {
+              "state": 4,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.41516987817608253
+            },
+            {
+              "state": 5,
+              "cosine": 0.9999999999999999,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.3765849365483544
+            },
+            {
+              "state": 6,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.36836162521636046
+            },
+            {
+              "state": 7,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.3504299948035892
+            },
+            {
+              "state": 8,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.2404502155586937
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "PT-R1",
+      "group": "changed-suffix",
+      "compareRows": {
+        "status": 200,
+        "wallMs": 15,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 5,
+            "id": 52465,
+            "value": " banco"
+          },
+          "tokenB": {
+            "position": 5,
+            "id": 52465,
+            "value": " banco"
+          },
+          "previewA": [
+            0.005554199,
+            -0.07470703,
+            0.016235352,
+            0.026733398,
+            -0.0018615723,
+            -0.04296875,
+            -0.0051879883,
+            0.035888672
+          ],
+          "previewB": [
+            0.005554199,
+            -0.07470703,
+            0.016235352,
+            0.026733398,
+            -0.0018615723,
+            -0.04296875,
+            -0.0051879883,
+            0.035888672
+          ],
+          "tailA": [
+            -0.024291992,
+            -0.022338867,
+            0.0057373047
+          ],
+          "tailB": [
+            -0.024291992,
+            -0.022338867,
+            0.0057373047
+          ],
+          "cosine": 1,
+          "zeroVector": false,
+          "exactlyIdentical": true,
+          "maxAbsDifference": 0
+        }
+      },
+      "runLayers": {
+        "status": 200,
+        "wallMs": 575,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 5,
+            "id": 52465,
+            "value": " banco"
+          },
+          "tokenB": {
+            "position": 5,
+            "id": 52465,
+            "value": " banco"
+          },
+          "reference": {
+            "position": 4,
+            "id": 14845,
+            "value": " ao"
+          },
+          "states": [
+            {
+              "state": 0,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.13778528610532564
+            },
+            {
+              "state": 1,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.3176352825477893
+            },
+            {
+              "state": 2,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.4090845614764174
+            },
+            {
+              "state": 3,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.34824991140208594
+            },
+            {
+              "state": 4,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.36359148406570413
+            },
+            {
+              "state": 5,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.3153175928267972
+            },
+            {
+              "state": 6,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.39135397769942665
+            },
+            {
+              "state": 7,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.40185730258134283
+            },
+            {
+              "state": 8,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.43199881230373305
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "EN-I1",
+      "group": "identical",
+      "compareRows": {
+        "status": 200,
+        "wallMs": 16,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 5,
+            "id": 6073,
+            "value": " bank"
+          },
+          "tokenB": {
+            "position": 5,
+            "id": 6073,
+            "value": " bank"
+          },
+          "previewA": [
+            -0.044433594,
+            -0.05908203,
+            0.029663086,
+            0.013305664,
+            0.0012893677,
+            -0.045898438,
+            -0.029663086,
+            -0.004486084
+          ],
+          "previewB": [
+            -0.044433594,
+            -0.05908203,
+            0.029663086,
+            0.013305664,
+            0.0012893677,
+            -0.045898438,
+            -0.029663086,
+            -0.004486084
+          ],
+          "tailA": [
+            -0.040039062,
+            -0.05053711,
+            -0.0065307617
+          ],
+          "tailB": [
+            -0.040039062,
+            -0.05053711,
+            -0.0065307617
+          ],
+          "cosine": 1,
+          "zeroVector": false,
+          "exactlyIdentical": true,
+          "maxAbsDifference": 0
+        }
+      },
+      "runLayers": {
+        "status": 200,
+        "wallMs": 386,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 5,
+            "id": 6073,
+            "value": " bank"
+          },
+          "tokenB": {
+            "position": 5,
+            "id": 6073,
+            "value": " bank"
+          },
+          "reference": {
+            "position": 4,
+            "id": 279,
+            "value": " the"
+          },
+          "states": [
+            {
+              "state": 0,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": -0.043858415573312305
+            },
+            {
+              "state": 1,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.23058325480841185
+            },
+            {
+              "state": 2,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.38746559734220826
+            },
+            {
+              "state": 3,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.3574474234596786
+            },
+            {
+              "state": 4,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.41516987817608253
+            },
+            {
+              "state": 5,
+              "cosine": 0.9999999999999999,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.3765849365483544
+            },
+            {
+              "state": 6,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.36836162521636046
+            },
+            {
+              "state": 7,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.3504299948035892
+            },
+            {
+              "state": 8,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.2404502155586937
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "PT-I1",
+      "group": "identical",
+      "compareRows": {
+        "status": 200,
+        "wallMs": 12,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 5,
+            "id": 52465,
+            "value": " banco"
+          },
+          "tokenB": {
+            "position": 5,
+            "id": 52465,
+            "value": " banco"
+          },
+          "previewA": [
+            0.005554199,
+            -0.07470703,
+            0.016235352,
+            0.026733398,
+            -0.0018615723,
+            -0.04296875,
+            -0.0051879883,
+            0.035888672
+          ],
+          "previewB": [
+            0.005554199,
+            -0.07470703,
+            0.016235352,
+            0.026733398,
+            -0.0018615723,
+            -0.04296875,
+            -0.0051879883,
+            0.035888672
+          ],
+          "tailA": [
+            -0.024291992,
+            -0.022338867,
+            0.0057373047
+          ],
+          "tailB": [
+            -0.024291992,
+            -0.022338867,
+            0.0057373047
+          ],
+          "cosine": 1,
+          "zeroVector": false,
+          "exactlyIdentical": true,
+          "maxAbsDifference": 0
+        }
+      },
+      "runLayers": {
+        "status": 200,
+        "wallMs": 470,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 5,
+            "id": 52465,
+            "value": " banco"
+          },
+          "tokenB": {
+            "position": 5,
+            "id": 52465,
+            "value": " banco"
+          },
+          "reference": {
+            "position": 4,
+            "id": 14845,
+            "value": " ao"
+          },
+          "states": [
+            {
+              "state": 0,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.13778528610532564
+            },
+            {
+              "state": 1,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.3176352825477893
+            },
+            {
+              "state": 2,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.4090845614764174
+            },
+            {
+              "state": 3,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.34824991140208594
+            },
+            {
+              "state": 4,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.36359148406570413
+            },
+            {
+              "state": 5,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.3153175928267972
+            },
+            {
+              "state": 6,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.39135397769942665
+            },
+            {
+              "state": 7,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.40185730258134283
+            },
+            {
+              "state": 8,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": 0.43199881230373305
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "EN-D1",
+      "group": "different-token",
+      "compareRows": {
+        "status": 200,
+        "wallMs": 14,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 0,
+            "id": 17033,
+            "value": "bank"
+          },
+          "tokenB": {
+            "position": 1,
+            "id": 8547,
+            "value": " Bank"
+          },
+          "previewA": [
+            -0.061035156,
+            0.0087890625,
+            0.029663086,
+            0.023925781,
+            0.0065307617,
+            -0.05053711,
+            -0.016235352,
+            0.063964844
+          ],
+          "previewB": [
+            -0.026733398,
+            0.011169434,
+            0.015625,
+            0.034179688,
+            0.021484375,
+            -0.045166016,
+            -0.033691406,
+            0.0024261475
+          ],
+          "tailA": [
+            -0.04711914,
+            -0.061035156,
+            0.011047363
+          ],
+          "tailB": [
+            -0.021240234,
+            -0.06347656,
+            -0.010803223
+          ],
+          "cosine": 0.7216503625967214,
+          "zeroVector": false,
+          "exactlyIdentical": false,
+          "maxAbsDifference": 0.0906982421875
+        }
+      },
+      "runLayers": null
+    },
+    {
+      "caseId": "PT-D1",
+      "group": "different-token",
+      "compareRows": {
+        "status": 200,
+        "wallMs": 12,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 1,
+            "id": 52465,
+            "value": " banco"
+          },
+          "tokenB": {
+            "position": 4,
+            "id": 76687,
+            "value": " Banco"
+          },
+          "previewA": [
+            0.005554199,
+            -0.07470703,
+            0.016235352,
+            0.026733398,
+            -0.0018615723,
+            -0.04296875,
+            -0.0051879883,
+            0.035888672
+          ],
+          "previewB": [
+            -0.0004386902,
+            -0.032470703,
+            0.025756836,
+            0.055664062,
+            0.011108398,
+            -0.068359375,
+            0.007873535,
+            0.030517578
+          ],
+          "tailA": [
+            -0.024291992,
+            -0.022338867,
+            0.0057373047
+          ],
+          "tailB": [
+            0.009887695,
+            -0.015319824,
+            -0.0015792847
+          ],
+          "cosine": 0.6571819046884925,
+          "zeroVector": false,
+          "exactlyIdentical": false,
+          "maxAbsDifference": 0.081085205078125
+        }
+      },
+      "runLayers": null
+    },
+    {
+      "caseId": "EN-P1",
+      "group": "position-mismatch",
+      "compareRows": {
+        "status": 200,
+        "wallMs": 12,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 1,
+            "id": 6073,
+            "value": " bank"
+          },
+          "tokenB": {
+            "position": 2,
+            "id": 6073,
+            "value": " bank"
+          },
+          "previewA": [
+            -0.044433594,
+            -0.05908203,
+            0.029663086,
+            0.013305664,
+            0.0012893677,
+            -0.045898438,
+            -0.029663086,
+            -0.004486084
+          ],
+          "previewB": [
+            -0.044433594,
+            -0.05908203,
+            0.029663086,
+            0.013305664,
+            0.0012893677,
+            -0.045898438,
+            -0.029663086,
+            -0.004486084
+          ],
+          "tailA": [
+            -0.040039062,
+            -0.05053711,
+            -0.0065307617
+          ],
+          "tailB": [
+            -0.040039062,
+            -0.05053711,
+            -0.0065307617
+          ],
+          "cosine": 1,
+          "zeroVector": false,
+          "exactlyIdentical": true,
+          "maxAbsDifference": 0
+        }
+      },
+      "runLayers": {
+        "status": 200,
+        "wallMs": 255,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 1,
+            "id": 6073,
+            "value": " bank"
+          },
+          "tokenB": {
+            "position": 2,
+            "id": 6073,
+            "value": " bank"
+          },
+          "reference": {
+            "position": 2,
+            "id": 8930,
+            "value": " opened"
+          },
+          "states": [
+            {
+              "state": 0,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": -0.010780646881295665
+            },
+            {
+              "state": 1,
+              "cosine": 0.9781444455456281,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.20139896124601364,
+              "referenceCosine": 0.22579013182243576
+            },
+            {
+              "state": 2,
+              "cosine": 0.9724175083567158,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.38791532069444656,
+              "referenceCosine": 0.4355152160068813
+            },
+            {
+              "state": 3,
+              "cosine": 0.9696975585837923,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.6591406762599945,
+              "referenceCosine": 0.4421685387586333
+            },
+            {
+              "state": 4,
+              "cosine": 0.9608321110363619,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 1.1567950248718262,
+              "referenceCosine": 0.465792677087331
+            },
+            {
+              "state": 5,
+              "cosine": 0.9681458054238495,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 1.1990966796875,
+              "referenceCosine": 0.4433877105457761
+            },
+            {
+              "state": 6,
+              "cosine": 0.9690037586453728,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.8786133527755737,
+              "referenceCosine": 0.4070100544085152
+            },
+            {
+              "state": 7,
+              "cosine": 0.9689660253014212,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.9130833148956299,
+              "referenceCosine": 0.45471781309677634
+            },
+            {
+              "state": 8,
+              "cosine": 0.9672187406046462,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 1.092559576034546,
+              "referenceCosine": 0.5245855356218732
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "PT-P1",
+      "group": "position-mismatch",
+      "compareRows": {
+        "status": 200,
+        "wallMs": 15,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 1,
+            "id": 52465,
+            "value": " banco"
+          },
+          "tokenB": {
+            "position": 3,
+            "id": 52465,
+            "value": " banco"
+          },
+          "previewA": [
+            0.005554199,
+            -0.07470703,
+            0.016235352,
+            0.026733398,
+            -0.0018615723,
+            -0.04296875,
+            -0.0051879883,
+            0.035888672
+          ],
+          "previewB": [
+            0.005554199,
+            -0.07470703,
+            0.016235352,
+            0.026733398,
+            -0.0018615723,
+            -0.04296875,
+            -0.0051879883,
+            0.035888672
+          ],
+          "tailA": [
+            -0.024291992,
+            -0.022338867,
+            0.0057373047
+          ],
+          "tailB": [
+            -0.024291992,
+            -0.022338867,
+            0.0057373047
+          ],
+          "cosine": 1,
+          "zeroVector": false,
+          "exactlyIdentical": true,
+          "maxAbsDifference": 0
+        }
+      },
+      "runLayers": {
+        "status": 200,
+        "wallMs": 387,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 1,
+            "id": 52465,
+            "value": " banco"
+          },
+          "tokenB": {
+            "position": 3,
+            "id": 52465,
+            "value": " banco"
+          },
+          "reference": {
+            "position": 2,
+            "id": 668,
+            "value": " ab"
+          },
+          "states": [
+            {
+              "state": 0,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": -0.00930607969407289
+            },
+            {
+              "state": 1,
+              "cosine": 0.9734027065408488,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.2556595504283905,
+              "referenceCosine": 0.33109772968940726
+            },
+            {
+              "state": 2,
+              "cosine": 0.9447528326244098,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.8369274139404297,
+              "referenceCosine": 0.5364876899993121
+            },
+            {
+              "state": 3,
+              "cosine": 0.918109940284218,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 1.174835205078125,
+              "referenceCosine": 0.4781703358755327
+            },
+            {
+              "state": 4,
+              "cosine": 0.9131830750970672,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 1.0923739671707153,
+              "referenceCosine": 0.4481405548548373
+            },
+            {
+              "state": 5,
+              "cosine": 0.9133753179511983,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 1.8271923065185547,
+              "referenceCosine": 0.4545281982771844
+            },
+            {
+              "state": 6,
+              "cosine": 0.9185443763758543,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 3.12412166595459,
+              "referenceCosine": 0.484846565444484
+            },
+            {
+              "state": 7,
+              "cosine": 0.9174126970490778,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 3.7284584045410156,
+              "referenceCosine": 0.5040551852619425
+            },
+            {
+              "state": 8,
+              "cosine": 0.9214267954899553,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 2.9537553787231445,
+              "referenceCosine": 0.5587963619979175
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "EN-RP1",
+      "group": "repeated-token",
+      "compareRows": {
+        "status": 200,
+        "wallMs": 15,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 1,
+            "id": 6073,
+            "value": " bank"
+          },
+          "tokenB": {
+            "position": 4,
+            "id": 6073,
+            "value": " bank"
+          },
+          "previewA": [
+            -0.044433594,
+            -0.05908203,
+            0.029663086,
+            0.013305664,
+            0.0012893677,
+            -0.045898438,
+            -0.029663086,
+            -0.004486084
+          ],
+          "previewB": [
+            -0.044433594,
+            -0.05908203,
+            0.029663086,
+            0.013305664,
+            0.0012893677,
+            -0.045898438,
+            -0.029663086,
+            -0.004486084
+          ],
+          "tailA": [
+            -0.040039062,
+            -0.05053711,
+            -0.0065307617
+          ],
+          "tailB": [
+            -0.040039062,
+            -0.05053711,
+            -0.0065307617
+          ],
+          "cosine": 1,
+          "zeroVector": false,
+          "exactlyIdentical": true,
+          "maxAbsDifference": 0
+        }
+      },
+      "runLayers": {
+        "status": 200,
+        "wallMs": 350,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 1,
+            "id": 6073,
+            "value": " bank"
+          },
+          "tokenB": {
+            "position": 4,
+            "id": 6073,
+            "value": " bank"
+          },
+          "reference": {
+            "position": 2,
+            "id": 323,
+            "value": " and"
+          },
+          "states": [
+            {
+              "state": 0,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": -0.034938640131260995
+            },
+            {
+              "state": 1,
+              "cosine": 0.98489405126009,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.1444796323776245,
+              "referenceCosine": 0.26123683193691094
+            },
+            {
+              "state": 2,
+              "cosine": 0.968047194844895,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.6737370491027832,
+              "referenceCosine": 0.43640801102653753
+            },
+            {
+              "state": 3,
+              "cosine": 0.9046813616797187,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 1.2546870708465576,
+              "referenceCosine": 0.43866754405442226
+            },
+            {
+              "state": 4,
+              "cosine": 0.8158266494920539,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 1.9438958168029785,
+              "referenceCosine": 0.4583343022935445
+            },
+            {
+              "state": 5,
+              "cosine": 0.811630555997667,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 1.9435236752033234,
+              "referenceCosine": 0.4245465186236772
+            },
+            {
+              "state": 6,
+              "cosine": 0.8020929758167554,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 2.813469886779785,
+              "referenceCosine": 0.49280383477013284
+            },
+            {
+              "state": 7,
+              "cosine": 0.7836004353045195,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 3.047379493713379,
+              "referenceCosine": 0.49542735902878815
+            },
+            {
+              "state": 8,
+              "cosine": 0.7671549000047511,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 3.8353071212768555,
+              "referenceCosine": 0.5800507975681997
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "PT-RP1",
+      "group": "repeated-token",
+      "compareRows": {
+        "status": 200,
+        "wallMs": 14,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 1,
+            "id": 52465,
+            "value": " banco"
+          },
+          "tokenB": {
+            "position": 4,
+            "id": 52465,
+            "value": " banco"
+          },
+          "previewA": [
+            0.005554199,
+            -0.07470703,
+            0.016235352,
+            0.026733398,
+            -0.0018615723,
+            -0.04296875,
+            -0.0051879883,
+            0.035888672
+          ],
+          "previewB": [
+            0.005554199,
+            -0.07470703,
+            0.016235352,
+            0.026733398,
+            -0.0018615723,
+            -0.04296875,
+            -0.0051879883,
+            0.035888672
+          ],
+          "tailA": [
+            -0.024291992,
+            -0.022338867,
+            0.0057373047
+          ],
+          "tailB": [
+            -0.024291992,
+            -0.022338867,
+            0.0057373047
+          ],
+          "cosine": 1,
+          "zeroVector": false,
+          "exactlyIdentical": true,
+          "maxAbsDifference": 0
+        }
+      },
+      "runLayers": {
+        "status": 200,
+        "wallMs": 296,
+        "body": {
+          "model": {
+            "name": "Qwen3-0.6B-Base",
+            "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+            "layersRun": 8,
+            "layersTotal": 28,
+            "dimension": 1024
+          },
+          "tokenA": {
+            "position": 1,
+            "id": 52465,
+            "value": " banco"
+          },
+          "tokenB": {
+            "position": 4,
+            "id": 52465,
+            "value": " banco"
+          },
+          "reference": {
+            "position": 2,
+            "id": 384,
+            "value": " e"
+          },
+          "states": [
+            {
+              "state": 0,
+              "cosine": 1,
+              "exactlyIdentical": true,
+              "maxAbsDifference": 0,
+              "referenceCosine": -0.07106939837534036
+            },
+            {
+              "state": 1,
+              "cosine": 0.978819307090637,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.2595255821943283,
+              "referenceCosine": 0.2943415034636791
+            },
+            {
+              "state": 2,
+              "cosine": 0.944524584380825,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 0.6400106549263,
+              "referenceCosine": 0.4825827395556273
+            },
+            {
+              "state": 3,
+              "cosine": 0.8891426411327352,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 1.702360987663269,
+              "referenceCosine": 0.4463698633295751
+            },
+            {
+              "state": 4,
+              "cosine": 0.791026176644447,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 2.716524124145508,
+              "referenceCosine": 0.487197138176589
+            },
+            {
+              "state": 5,
+              "cosine": 0.7744001651710054,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 3.6341371536254883,
+              "referenceCosine": 0.5053414420373616
+            },
+            {
+              "state": 6,
+              "cosine": 0.7573100861958354,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 5.114592552185059,
+              "referenceCosine": 0.5670328148055526
+            },
+            {
+              "state": 7,
+              "cosine": 0.7526157816941521,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 5.63112735748291,
+              "referenceCosine": 0.5540250345251512
+            },
+            {
+              "state": 8,
+              "cosine": 0.7855448321978463,
+              "exactlyIdentical": false,
+              "maxAbsDifference": 4.650076866149902,
+              "referenceCosine": 0.5988257961727012
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

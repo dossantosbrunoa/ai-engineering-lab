@@ -8,6 +8,34 @@ Each section summarizes the state a release delivered, not every intermediate st
 
 ## Unreleased
 
+## v0.8.0 — 2026-12-15
+
+LAB-007 Token Embeddings and Contextualization ([release notes](docs/releases/v0.8.0.md)).
+
+- LAB-007 Token Embeddings and Contextualization, the second lab of Module 02 — Language Model Foundations. Module 02 was restructured on 2026-12-14 after a feasibility spike (LAB-006 Tokenization → LAB-007 Token Embeddings and Contextualization → LAB-008 Language Model Inference, with training deferred and explained only as a concept). The specification was approved on 2026-12-14 with [ADR-010](docs/decisions/ADR-010.md). The lab was implemented on 2026-12-14 and refined twice up to 2026-12-15. It was then reviewed once, with its findings fixed and a re-review, and accepted by the maintainer on 2026-12-15.
+  - **Model:** [Qwen/Qwen3-0.6B-Base](https://huggingface.co/Qwen/Qwen3-0.6B-Base) (Apache-2.0) at revision `da87bfb608c14b7cf20ba1ce41287e8de496c0cd`. `models/qwen3-0.6b-base/prepare_model.mjs` downloads it once and checks each file's size and SHA-256 against `manifest.json`; `--check` works offline. The 1.2 GB of files stay local and are ignored by Git, and the API never downloads anything.
+  - **API:** `POST /api/labs/token-embeddings/{tokenize,compare-rows,run-layers}`, in a new backend slice.
+    - The lab's own C# code reads the safetensors file and widens BF16 to float32. It builds Qwen's tokenizer with `Microsoft.ML.Tokenizers` 3.0.0, the existing dependency, and runs the first 8 of the model's 28 layers (RMSNorm, attention with the causal mask, RoPE and grouped-query attention, MLP), with no AI framework.
+    - The layers are loaded on the first `run-layers` request and stay loaded.
+    - One calculation runs at a time, with 2 threads and a 50 s limit (`TokenEmbeddings` options, validated at start-up).
+    - Stable error codes, including `MODEL_FILES_MISSING`, `MODEL_FILES_INVALID`, `OPERATION_BUSY`, `COMPUTATION_TIMEOUT` and `TOKEN_IDS_DIFFER`. The API starts without the model files.
+  - **Lab page:** subtitle, About text in three parts and two fixed figures (the embedding table and one layer; attention with illustrative weights), checked against the tokenizer and the model's configuration by backend tests.
+    - The Experiment card has four examples and a single Run button that tokenizes, compares the two table rows (first 8 and last 3 numbers, cosine similarity, exact identity, largest difference) and, for the same token, draws the cosine similarity after each layer with a reference line.
+    - Warnings cover position 0, different positions and different IDs.
+    - The Under the hood card lists the backend files.
+  - **Compose:** the API gets `TokenEmbeddings__ModelDirectory` and a read-only mount of `models/qwen3-0.6b-base`. There is no new service or profile.
+  - **Tests:**
+    - The default backend tests use the committed Qwen tokenizer files, token IDs from the reference tokenizer and a tiny random checkpoint with the Qwen3 architecture, with hidden states from PyTorch/Transformers. They need neither the weights nor Python.
+    - Four opt-in tests compare the lab with the real model's reference states (`AI_LAB_QWEN3_MODEL_DIR`).
+    - The page tests run in both languages.
+  - **Earlier labs:** two sentences of LAB-006's About text name the next lab, LAB-007 Token Embeddings and Contextualization, and no longer promise a lab about how a model learns. The side menu and the home page show LAB-007 in Module 02.
+  - **Project rules:** [ADR-011](docs/decisions/ADR-011.md) (2026-12-15): the labs target desktop browsers, and phones are not supported. CLAUDE.md, `.claude/rules/frontend.md`, the `/review-lab` skill and the educational-reviewer agent were updated to match.
+- [EXP-007](docs/experiments/EXP-007-token-embeddings-contextualization.md) was executed on 2026-12-15 with the LAB-007 API: 15 frozen cases, run twice. In all the tested cases:
+  - the same ID always read the same table row;
+  - changing the text before the token changed its vectors from layer 1 on;
+  - changing only the text after it changed nothing at any state;
+  - both runs returned identical responses.
+
 ## v0.7.0 — 2026-12-12
 
 LAB-006 Tokenization ([release notes](docs/releases/v0.7.0.md)).

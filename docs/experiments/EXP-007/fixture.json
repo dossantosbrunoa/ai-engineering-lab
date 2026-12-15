@@ -1,0 +1,276 @@
+{
+  "title": "EXP-007 fixture: the same token in different sentences (Qwen3-0.6B-Base, states 0 to 8)",
+  "authoredAt": "2026-12-15, before any layer was run on these sentences for EXP-007. Only /tokenize is called before the freeze, to resolve the target positions.",
+  "rules": [
+    "Each side names its target by token value (the token's slice of the normalized text, with its leading space) and by occurrence (1 = first token with that value in the sentence). validate.mjs resolves the position with /tokenize; a value that is missing, or an occurrence that does not exist, marks the case invalid. Invalid cases are reported, not repaired silently.",
+    "kind 'layers' sends /compare-rows and /run-layers; kind 'rows' sends only /compare-rows (different IDs: the API compares layers only for the same ID).",
+    "Cases from the EXP-007 plan table keep their text. Cases marked 'spike' copy the exact text and target of phase2/fixtures/s03v2-prereg.json (SHA-256 33e3e6303363314c6b668612c1533a65b0de7ec5f4a5ff1199948a349d699498, registered 2026-12-13T23:53:43Z): the first sentence of each sense (index 0), a rule chosen before any EXP-007 run. The spike archive has no repeated-token case, so the two 'authored' repeated-token cases were written for EXP-007 (a deviation from the plan, which asked to copy them from the archive).",
+    "No case is added, removed or changed after the freeze; any later case is a separate, labelled exploratory run."
+  ],
+  "cases": [
+    {
+      "id": "EN-L1",
+      "locale": "en-US",
+      "group": "changed-prefix",
+      "source": "plan",
+      "kind": "layers",
+      "a": {
+        "text": "The client walked to the bank today.",
+        "target": " bank",
+        "occurrence": 1
+      },
+      "b": {
+        "text": "The tourist walked to the bank today.",
+        "target": " bank",
+        "occurrence": 1
+      }
+    },
+    {
+      "id": "PT-L1",
+      "locale": "pt-BR",
+      "group": "changed-prefix",
+      "source": "plan",
+      "kind": "layers",
+      "a": {
+        "text": "O cliente chegou ao banco cedo.",
+        "target": " banco",
+        "occurrence": 1
+      },
+      "b": {
+        "text": "O médico chegou ao banco cedo.",
+        "target": " banco",
+        "occurrence": 1
+      }
+    },
+    {
+      "id": "EN-W1",
+      "locale": "en-US",
+      "group": "changed-prefix",
+      "source": "spike E2-virus-left computer/0 vs biological/0",
+      "kind": "layers",
+      "a": {
+        "text": "My laptop got a virus",
+        "target": " virus",
+        "occurrence": 1
+      },
+      "b": {
+        "text": "My son got a virus",
+        "target": " virus",
+        "occurrence": 1
+      }
+    },
+    {
+      "id": "PT-W1",
+      "locale": "pt-BR",
+      "group": "changed-prefix",
+      "source": "spike P1-banco-left money/0 vs seat/0",
+      "kind": "layers",
+      "a": {
+        "text": "O cofre do banco",
+        "target": " banco",
+        "occurrence": 1
+      },
+      "b": {
+        "text": "O encosto do banco",
+        "target": " banco",
+        "occurrence": 1
+      }
+    },
+    {
+      "id": "PT-W2",
+      "locale": "pt-BR",
+      "group": "changed-prefix",
+      "source": "spike P2-virus-left computer/0 vs biological/0 (target: the last piece of ' vírus')",
+      "kind": "layers",
+      "a": {
+        "text": "Meu notebook pegou um vírus",
+        "target": "rus",
+        "occurrence": 1
+      },
+      "b": {
+        "text": "Meu filho pegou um vírus",
+        "target": "rus",
+        "occurrence": 1
+      }
+    },
+    {
+      "id": "EN-R1",
+      "locale": "en-US",
+      "group": "changed-suffix",
+      "source": "plan",
+      "kind": "layers",
+      "a": {
+        "text": "The client walked to the bank today.",
+        "target": " bank",
+        "occurrence": 1
+      },
+      "b": {
+        "text": "The client walked to the bank yesterday.",
+        "target": " bank",
+        "occurrence": 1
+      }
+    },
+    {
+      "id": "PT-R1",
+      "locale": "pt-BR",
+      "group": "changed-suffix",
+      "source": "plan",
+      "kind": "layers",
+      "a": {
+        "text": "O cliente chegou ao banco cedo.",
+        "target": " banco",
+        "occurrence": 1
+      },
+      "b": {
+        "text": "O cliente chegou ao banco ontem.",
+        "target": " banco",
+        "occurrence": 1
+      }
+    },
+    {
+      "id": "EN-I1",
+      "locale": "en-US",
+      "group": "identical",
+      "source": "plan",
+      "kind": "layers",
+      "a": {
+        "text": "The client walked to the bank today.",
+        "target": " bank",
+        "occurrence": 1
+      },
+      "b": {
+        "text": "The client walked to the bank today.",
+        "target": " bank",
+        "occurrence": 1
+      }
+    },
+    {
+      "id": "PT-I1",
+      "locale": "pt-BR",
+      "group": "identical",
+      "source": "plan",
+      "kind": "layers",
+      "a": {
+        "text": "O cliente chegou ao banco cedo.",
+        "target": " banco",
+        "occurrence": 1
+      },
+      "b": {
+        "text": "O cliente chegou ao banco cedo.",
+        "target": " banco",
+        "occurrence": 1
+      }
+    },
+    {
+      "id": "EN-D1",
+      "locale": "en-US",
+      "group": "different-token",
+      "source": "plan",
+      "kind": "rows",
+      "a": {
+        "text": "bank Bank",
+        "target": "bank",
+        "occurrence": 1
+      },
+      "b": {
+        "text": "bank Bank",
+        "target": " Bank",
+        "occurrence": 1
+      }
+    },
+    {
+      "id": "PT-D1",
+      "locale": "pt-BR",
+      "group": "different-token",
+      "source": "plan",
+      "kind": "rows",
+      "a": {
+        "text": "O banco e o Banco",
+        "target": " banco",
+        "occurrence": 1
+      },
+      "b": {
+        "text": "O banco e o Banco",
+        "target": " Banco",
+        "occurrence": 1
+      }
+    },
+    {
+      "id": "EN-P1",
+      "locale": "en-US",
+      "group": "position-mismatch",
+      "source": "plan",
+      "kind": "layers",
+      "a": {
+        "text": "The bank opened.",
+        "target": " bank",
+        "occurrence": 1
+      },
+      "b": {
+        "text": "Today the bank opened.",
+        "target": " bank",
+        "occurrence": 1
+      }
+    },
+    {
+      "id": "PT-P1",
+      "locale": "pt-BR",
+      "group": "position-mismatch",
+      "source": "plan",
+      "kind": "layers",
+      "a": {
+        "text": "O banco abriu.",
+        "target": " banco",
+        "occurrence": 1
+      },
+      "b": {
+        "text": "Hoje o banco abriu.",
+        "target": " banco",
+        "occurrence": 1
+      }
+    },
+    {
+      "id": "EN-RP1",
+      "locale": "en-US",
+      "group": "repeated-token",
+      "source": "authored",
+      "kind": "layers",
+      "a": {
+        "text": "The bank and the bank",
+        "target": " bank",
+        "occurrence": 1
+      },
+      "b": {
+        "text": "The bank and the bank",
+        "target": " bank",
+        "occurrence": 2
+      }
+    },
+    {
+      "id": "PT-RP1",
+      "locale": "pt-BR",
+      "group": "repeated-token",
+      "source": "authored",
+      "kind": "layers",
+      "a": {
+        "text": "O banco e o banco",
+        "target": " banco",
+        "occurrence": 1
+      },
+      "b": {
+        "text": "O banco e o banco",
+        "target": " banco",
+        "occurrence": 2
+      }
+    }
+  ],
+  "repairsBeforeFreeze": {
+    "checkedAt": "2026-12-15, with /tokenize only; no layer had been run on any EXP-007 case.",
+    "changes": [
+      "EN-L1: text B 'The hiker walked to the bank today.' put the target at position 6 (' h' + 'iker'), not 5. Replaced 'hiker' with the first single-token word of the list fixed before checking (tourist, farmer, teacher, doctor): 'tourist'.",
+      "PT-L1: text B 'O atleta chegou ao banco cedo.' put the target at position 6 (' at' + 'leta'), not 5. Replaced 'atleta' with the first word of the list fixed before checking (médico, pescador, turista, professor) that keeps the position: 'médico'.",
+      "PT-W2: the target value is 'rus' (ID 20341, position 7): the lab's token value is ' ví' + 'rus'. The spike's registration names the same IDs (30544, 20341) and position 7 but wrote the pieces as ' v' + 'írus'. Text unchanged.",
+      "PT-D1: 'banco Banco' starts with 'ban' + 'co', so no token 'banco' exists. Changed to 'O banco e o Banco', comparing ' banco' with ' Banco' (two different IDs), as the plan intended."
+    ]
+  }
+}

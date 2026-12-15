@@ -1,0 +1,338 @@
+{
+ "generator": "AutoTokenizer, add_special_tokens=False",
+ "python": "3.12.16",
+ "torch": "2.15.0+cpu",
+ "transformers": "4.57.6",
+ "tokenizers": "0.22.2",
+ "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+ "cases": [
+  {
+   "text": "The river bank",
+   "ids": [
+    785,
+    14796,
+    6073
+   ]
+  },
+  {
+   "text": "The savings bank",
+   "ids": [
+    785,
+    18986,
+    6073
+   ]
+  },
+  {
+   "text": "O encosto do banco",
+   "ids": [
+    46,
+    3209,
+    35790,
+    653,
+    52465
+   ]
+  },
+  {
+   "text": "O gerente do banco",
+   "ids": [
+    46,
+    17239,
+    6817,
+    653,
+    52465
+   ]
+  },
+  {
+   "text": "The client walked to the bank today.",
+   "ids": [
+    785,
+    2943,
+    14858,
+    311,
+    279,
+    6073,
+    3351,
+    13
+   ]
+  },
+  {
+   "text": "O cliente chegou ao banco cedo.",
+   "ids": [
+    46,
+    26629,
+    96940,
+    283,
+    14845,
+    52465,
+    272,
+    65881,
+    13
+   ]
+  },
+  {
+   "text": "Meu notebook pegou um vírus",
+   "ids": [
+    7823,
+    84,
+    37166,
+    30687,
+    283,
+    4443,
+    30544,
+    20341
+   ]
+  },
+  {
+   "text": "Programação, programador e programar.",
+   "ids": [
+    10690,
+    12967,
+    11,
+    2025,
+    5364,
+    384,
+    2025,
+    277,
+    13
+   ]
+  },
+  {
+   "text": "café com pão",
+   "ids": [
+    924,
+    58858,
+    469,
+    281,
+    3413
+   ]
+  },
+  {
+   "text": "café com pão",
+   "ids": [
+    924,
+    58858,
+    469,
+    281,
+    3413
+   ]
+  },
+  {
+   "text": "👋🏽 Hello!",
+   "ids": [
+    145707,
+    145375,
+    21927,
+    0
+   ]
+  },
+  {
+   "text": "日本語のテキスト",
+   "ids": [
+    101059,
+    102819,
+    15767,
+    56833,
+    61803,
+    70534
+   ]
+  },
+  {
+   "text": "the the the",
+   "ids": [
+    1782,
+    279,
+    279
+   ]
+  },
+  {
+   "text": "banco Banco BANCO",
+   "ids": [
+    6850,
+    1015,
+    76687,
+    425,
+    1093,
+    8281
+   ]
+  },
+  {
+   "text": "  two  spaces\tand a tab",
+   "ids": [
+    220,
+    1378,
+    220,
+    12621,
+    52477,
+    264,
+    5651
+   ]
+  },
+  {
+   "text": "line one\nline two\r\nline three",
+   "ids": [
+    1056,
+    825,
+    198,
+    1056,
+    1378,
+    319,
+    1056,
+    2326
+   ]
+  },
+  {
+   "text": "In 2026, 1234567 people.",
+   "ids": [
+    641,
+    220,
+    17,
+    15,
+    17,
+    21,
+    11,
+    220,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    1251,
+    13
+   ]
+  },
+  {
+   "text": "1 2 1 2",
+   "ids": [
+    16,
+    220,
+    17,
+    220,
+    16,
+    220,
+    17
+   ]
+  },
+  {
+   "text": "def add(a, b):\n    return a + b",
+   "ids": [
+    750,
+    912,
+    2877,
+    11,
+    293,
+    982,
+    262,
+    470,
+    264,
+    488,
+    293
+   ]
+  },
+  {
+   "text": "{\"key\": [1, 2.5, null]}",
+   "ids": [
+    4913,
+    792,
+    788,
+    508,
+    16,
+    11,
+    220,
+    17,
+    13,
+    20,
+    11,
+    845,
+    13989
+   ]
+  },
+  {
+   "text": "<|endoftext|> end",
+   "ids": [
+    151643,
+    835
+   ]
+  },
+  {
+   "text": "<think>reasoning</think>",
+   "ids": [
+    151667,
+    19895,
+    287,
+    151668
+   ]
+  },
+  {
+   "text": "<|im_start|>user",
+   "ids": [
+    151644,
+    872
+   ]
+  },
+  {
+   "text": "don't we'll they're",
+   "ids": [
+    15007,
+    944,
+    582,
+    3278,
+    807,
+    2299
+   ]
+  },
+  {
+   "text": "ExecuteAsync(CancellationToken token)",
+   "ids": [
+    17174,
+    6525,
+    81349,
+    3950,
+    8
+   ]
+  },
+  {
+   "text": "Tokenização divide o texto em tokens.",
+   "ids": [
+    3323,
+    47376,
+    21749,
+    297,
+    32025,
+    976,
+    11211,
+    13
+   ]
+  },
+  {
+   "text": "?!...",
+   "ids": [
+    25984,
+    1112
+   ]
+  },
+  {
+   "text": " leading space",
+   "ids": [
+    6388,
+    3550
+   ]
+  },
+  {
+   "text": "trailing space ",
+   "ids": [
+    376,
+    14277,
+    3550,
+    220
+   ]
+  },
+  {
+   "text": "a",
+   "ids": [
+    64
+   ]
+  }
+ ]
+}

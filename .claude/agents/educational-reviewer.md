@@ -14,5 +14,6 @@ Also check against CLAUDE.md:
 - Simplified educational implementations are presented as such.
 - Partial classifications are not presented as complete.
 - Claims are backed by the sources recorded in the specification.
+- Figures fit a desktop browser window. Do not report phone or narrow-screen layout findings: the labs target desktop browsers (docs/decisions/ADR-011.md).
 
 You cannot browse, so flag claims that have no recorded source; the calling skill verifies the sources.

@@ -34,6 +34,14 @@ public static class LabProblems
     public static IResult Conflict(string title, LabError error) =>
         Create(ValidationType, StatusCodes.Status409Conflict, title, [error]);
 
+    /// <summary>
+    /// Work done by this process took longer than the lab's own time limit (504), for example LAB-007's calculation.
+    /// Unlike <see cref="Upstream"/>, no other service is involved. The body carries a stable code, so the page shows
+    /// the lab's message rather than a network error.
+    /// </summary>
+    public static IResult Timeout(string title, LabError error) =>
+        Create(ServerType, StatusCodes.Status504GatewayTimeout, title, [error]);
+
     /// <summary>An unexpected failure. Never include exception details or the learner's text.</summary>
     public static IResult ServerError(string title, LabError error) =>
         Create(ServerType, StatusCodes.Status500InternalServerError, title, [error]);

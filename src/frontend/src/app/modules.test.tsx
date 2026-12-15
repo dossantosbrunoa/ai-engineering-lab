@@ -6,7 +6,7 @@ import { App } from './App'
 import { labs, modules, modulesWithLabs } from './labs'
 
 const moduleOnePaths = ['/labs/chunking', '/labs/vectorization', '/labs/text-embeddings', '/labs/vector-search', '/labs/hybrid-search']
-const moduleTwoPaths = ['/labs/tokenization']
+const moduleTwoPaths = ['/labs/tokenization', '/labs/token-embeddings']
 
 const copy = {
   'en-US': {
@@ -18,8 +18,8 @@ const copy = {
     upcoming: 'Upcoming',
     cards: ['LAB-001 — Introduction to Chunking', 'LAB-002 — Text Vectorization', 'LAB-003 — Text Embeddings', 'LAB-004 — Vector Search', 'LAB-005 — Hybrid Search'],
     links: ['Introduction to Chunking', 'Text Vectorization', 'Text Embeddings', 'Vector Search', 'Hybrid Search'],
-    moduleTwoCards: ['LAB-006 — Tokenization'],
-    moduleTwoLinks: ['Tokenization'],
+    moduleTwoCards: ['LAB-006 — Tokenization', 'LAB-007 — Token Embeddings and Contextualization'],
+    moduleTwoLinks: ['Tokenization', 'Token Embeddings and Contextualization'],
   },
   'pt-BR': {
     navigation: 'Navegação principal',
@@ -31,8 +31,8 @@ const copy = {
     upcoming: 'Em breve',
     cards: ['LAB-001 — Introdução ao Chunking', 'LAB-002 — Text Vectorization', 'LAB-003 — Text Embeddings', 'LAB-004 — Vector Search', 'LAB-005 — Hybrid Search'],
     links: ['Introdução ao Chunking', 'Text Vectorization', 'Text Embeddings', 'Vector Search', 'Hybrid Search'],
-    moduleTwoCards: ['LAB-006 — Tokenização'],
-    moduleTwoLinks: ['Tokenização'],
+    moduleTwoCards: ['LAB-006 — Tokenização', 'LAB-007 — Token Embeddings and Contextualization'],
+    moduleTwoLinks: ['Tokenização', 'Token Embeddings and Contextualization'],
   },
 } as const
 
@@ -72,7 +72,7 @@ describe('modules in the home page and the side menu', () => {
     for (const [index, title] of text.cards.entries()) expect(cards[index]).toHaveAccessibleName(title)
   })
 
-  it.each(['en-US', 'pt-BR'] as const)('groups LAB-006 under Module 02, which is no longer upcoming (%s)', (language) => {
+  it.each(['en-US', 'pt-BR'] as const)('groups LAB-006 and LAB-007 under Module 02, which is no longer upcoming (%s)', (language) => {
     stubBrowserLanguages(language)
     const text = copy[language]
 
@@ -82,7 +82,7 @@ describe('modules in the home page and the side menu', () => {
     expect(section.getByRole('heading', { level: 2 })).toHaveTextContent(new RegExp(`^${text.moduleTwo}$`))
     expect(section.getByText(text.moduleTwoDescription)).toBeInTheDocument()
     expect(section.queryByText(text.upcoming)).not.toBeInTheDocument()
-    // Exactly the LAB-006 card: the later labs of Module 02 are planned, not implemented, so they have no card.
+    // Exactly the LAB-006 and LAB-007 cards: LAB-008 is planned, not implemented, so it has no card.
     const cards = section.getAllByRole('link')
     expect(cards.map((card) => card.getAttribute('href'))).toEqual(moduleTwoPaths)
     for (const [index, title] of text.moduleTwoCards.entries()) expect(cards[index]).toHaveAccessibleName(title)
