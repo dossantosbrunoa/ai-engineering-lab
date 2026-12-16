@@ -1,0 +1,108 @@
+{
+  "title": "Language Model Inference",
+  "subtitle": "Como um modelo de linguagem escolhe o que escrever a seguir?",
+  "about": {
+    "introduction": {
+      "p1": "No LAB-006, o texto virou tokens, e no LAB-007 o modelo os transformou em números que dependem dos tokens anteriores. Este lab mostra a etapa seguinte: a inferência, que é usar um modelo já treinado para produzir uma saída, aqui uma continuação do seu texto. A cada passo, o modelo dá uma pontuação, chamada logit, a cada token do seu vocabulário. Essas pontuações são transformadas em probabilidades: percentuais que somam 100% e dizem o quanto o modelo considera provável cada token como o próximo. Depois, uma etapa separada de seleção escolhe um token. Este lab compara duas formas de fazer essa escolha:",
+      "greedy": "sempre pega o próximo token mais provável a cada passo. Ela se chama gulosa porque pega a opção que parece melhor agora, sem olhar adiante. É previsível: o mesmo texto costuma gerar a mesma continuação. Mas nunca varia, e o token mais provável a cada passo não significa que o texto esteja correto nem que seja o melhor possível.",
+      "sampling": "sorteia o próximo token, dando a cada candidato uma chance que depende da sua probabilidade, então um token menos provável também pode ser escolhido. Antes do sorteio, só ficam os 20 tokens mais prováveis e, entre eles, só os mais prováveis que juntos chegam a 95%; esses dois filtros são fixos neste lab. A <strong>temperatura</strong> muda o quanto o sorteio favorece os candidatos mais prováveis: valores menores os favorecem mais, e valores maiores dão mais chances aos menos prováveis. A <strong>semente</strong> é o número inicial do sorteio: a mesma semente com as mesmas configurações costuma repetir o sorteio, mas isso não é garantido. A amostragem traz variedade, mas é menos previsível e não garante um texto melhor."
+    },
+    "usage": "Pense de novo na aplicação do LAB-006 e do LAB-007 que recebe uma instrução como “Resuma este manual em três frases”, junto com o texto extraído de arquivos PDF ou Word. Depois das etapas desses labs, o modelo prevê o primeiro token da resposta, a etapa de seleção escolhe um, o token é acrescentado ao fim do texto, e o modelo prevê de novo a partir do texto mais longo. Esse processo repetido se chama geração autorregressiva, e é assim que toda resposta é escrita, um token de cada vez. Ele para quando o modelo produz um token que marca o fim, ou quando o limite de novos tokens da aplicação é atingido. Para deixar cada passo visível, este lab simplifica: ele continua o seu texto diretamente, sem o formato de instrução que as aplicações costumam colocar em volta dele, com um limite curto e um modelo pequeno que roda no seu computador por meio do Ollama, o programa que executa o modelo localmente. Como uma aplicação encontra os trechos certos do manual e os entrega ao modelo, e como as instruções são escritas, são assuntos posteriores e não são tratados aqui.",
+    "conclusion": "Nenhum método de seleção é o melhor para todos os casos: a seleção gulosa gera continuações previsíveis, e a amostragem traz variedade em troca de previsibilidade. Experimente um exemplo com Seleção gulosa, depois com Amostragem em temperatura baixa e alta, com a mesma semente e com outra, e percorra a geração passo a passo para comparar o token escolhido com os candidatos mais prováveis. Cada passo mostra até cinco candidatos com sua probabilidade em percentual; “Outros tokens” é o restante, dividido entre todos os tokens não exibidos. Um token pode ser uma palavra inteira com o espaço antes dela, como no LAB-006, ou só parte de uma palavra. As probabilidades são as do modelo antes da aplicação da temperatura e dos dois filtros, por isso são as mesmas nos dois métodos; elas dizem o quanto o modelo considera um token provável, não se um texto é verdadeiro. Cada execução também mostra por que parou (o limite de tokens ou uma parada do modelo) e quanto tempo levou, em segundos; a primeira execução pode levar minutos, porque o modelo precisa ser carregado. Mesmo a seleção gulosa nem sempre produz resultados idênticos: quando dois candidatos estão quase empatados, pequenas diferenças numéricas entre execuções podem mudar a escolha. O modelo usado aqui foi treinado para escrever seu raciocínio antes de responder, então, depois de alguns tokens, a continuação pode virar um texto como “Okay, the user is asking…”. O Ollama não informa os IDs dos tokens nem os logits, então o lab mostra apenas os textos dos tokens e as probabilidades que ele informa. Com um modelo pequeno, continuações curtas e poucas execuções, este lab não consegue medir a qualidade de um texto nem prever o que outros modelos fariam. Este é o último lab do Módulo 02."
+  },
+  "input": {
+    "text": "Texto para continuar",
+    "length": "{{count}} de {{max}} caracteres",
+    "examples": "Exemplos",
+    "selection": "Seleção",
+    "greedy": "Seleção gulosa",
+    "sampling": "Amostragem",
+    "temperature": "Temperatura",
+    "seed": "Semente",
+    "maxNewTokens": "Novos tokens (limite)",
+    "fixedOptionsLabel": "Configurações fixas",
+    "fixedOptions": "Configurações fixas: 5 candidatos exibidos, top-k 20, top-p 0,95, min-p 0, penalidade de repetição 1, contexto de 4096 tokens, texto cru sem formato de instrução.",
+    "run": "Executar",
+    "running": "Gerando… A primeira execução pode levar vários minutos enquanto o modelo é carregado.",
+    "cancel": "Cancelar"
+  },
+  "results": {
+    "title": "Geração passo a passo",
+    "empty": "Execute o modelo para ver a geração passo a passo.",
+    "stale": "O texto ou as configurações mudaram. Este resultado é das anteriores.",
+    "keptPrevious": "A última execução não terminou. O resultado anterior continua exibido.",
+    "cancelled": "Execução cancelada.",
+    "announce": "Geração concluída.",
+    "step": "Passo {{current}} de {{total}}",
+    "previous": "Passo anterior",
+    "next": "Próximo passo",
+    "currentStep": "passo atual",
+    "yourText": "Seu texto",
+    "generated": "Continuação gerada",
+    "candidates": "Candidatos mais prováveis neste passo",
+    "chosen": "Escolhido",
+    "chosenOutside": "Escolhido, fora dos 5 mais prováveis",
+    "otherTokens": "Outros tokens",
+    "moreInfo": "Mais informações: {{topic}}",
+    "probabilityHelp": "O quanto o modelo considerou este token provável como o próximo, antes da temperatura e dos filtros. Não diz se o texto é verdadeiro.",
+    "otherTokensHelp": "A parte da probabilidade dividida entre todos os tokens não exibidos.",
+    "markers": {
+      "space": "[espaço]",
+      "lineBreak": "[quebra de linha]",
+      "empty": "[vazio]"
+    },
+    "noSteps": "Nenhum passo foi informado nesta execução.",
+    "warnings": {
+      "incompleteStep": "O Ollama informou este passo de forma incompleta (por exemplo, parte de um caractere). A posição e os percentuais não são exibidos.",
+      "ambiguousSelection": "Não é possível distinguir o token escolhido de outro candidato com o mesmo texto, então a posição dele não é exibida.",
+      "countMismatch": "O Ollama contou {{counted}} novos tokens, mas informou {{steps}} passos. Alguns passos podem estar juntos ou não aparecer."
+    },
+    "stop": {
+      "label": "Por que parou",
+      "length": "Atingiu o limite de novos tokens.",
+      "stop": "O modelo parou.",
+      "stopHelp": "O Ollama informa isso quando o modelo produz o token de fim de turno. O próprio token de fim não é exibido.",
+      "unknown": "Motivo de parada desconhecido informado: {{reason}}."
+    },
+    "newTokens": "Novos tokens contados pelo Ollama",
+    "promptTokens": "Tokens do seu texto lidos pelo Ollama",
+    "countHelp": "Contado pelo Ollama. Pode ser diferente do número de passos exibidos, por exemplo quando um passo termina no meio de um caractere.",
+    "durationLabel": "Tempo total",
+    "seconds": "{{seconds}} s",
+    "durationHelp": "Inclui carregar o modelo ({{load}} s) e ler o seu texto, não só gerar.",
+    "notReported": "não informado",
+    "settings": "Configurações usadas",
+    "settingsValue": "{{selection}} · temperatura {{temperature}} · novos tokens (limite) {{maxNewTokens}}",
+    "settingsSeed": "semente {{seed}}",
+    "modelLabel": "Modelo",
+    "modelValue": "{{tag}} ({{digest}})",
+    "unvalidatedModel": "O modelo instalado não é o mesmo com que este lab foi avaliado, então os resultados podem ser diferentes da documentação."
+  },
+  "errors": {
+    "invalidRequest": "Não foi possível ler a requisição. Recarregue a página e tente de novo.",
+    "textRequired": "Digite um texto para continuar.",
+    "textTooLong": "O texto pode ter no máximo {{max}} caracteres.",
+    "invalidText": "O texto contém um caractere inválido.",
+    "selectionUnsupported": "Escolha Seleção gulosa ou Amostragem.",
+    "temperatureOutOfRange": "A temperatura deve estar entre {{min}} e {{max}}.",
+    "seedOutOfRange": "A semente deve ser um número inteiro entre {{min}} e {{max}}.",
+    "maxNewTokensOutOfRange": "O limite de novos tokens deve estar entre {{min}} e {{max}}.",
+    "operationBusy": "Outra execução deste lab está em andamento. Aguarde até que termine.",
+    "serviceUnavailable": "O Ollama não está em execução. Inicie-o com: docker compose --profile ai up -d ollama",
+    "modelNotAvailable": "O modelo não está instalado. Baixe-o com: docker compose exec ollama ollama pull qwen3:4b",
+    "timeout": "O modelo não terminou em {{seconds}} segundos. Tente de novo (o modelo pode já estar carregado) ou use menos tokens novos.",
+    "invalidResponse": "O Ollama enviou uma resposta inesperada.",
+    "failed": "O Ollama não conseguiu gerar a continuação.",
+    "labFailed": "Algo deu errado no lab. Tente de novo.",
+    "networkError": "Não foi possível acessar a API.",
+    "unknownError": "Ocorreu um erro inesperado."
+  },
+  "underTheHood": {
+    "intro": "O código do backend que executa este experimento:",
+    "files": {
+      "endpoint": "Endpoint: validação, uma execução por vez, limite de tempo e erros",
+      "client": "Cliente do Ollama: a requisição exata de geração e a verificação do modelo",
+      "mapper": "Mapeamento dos passos: probabilidades, outros tokens, posição escolhida e avisos"
+    }
+  }
+}

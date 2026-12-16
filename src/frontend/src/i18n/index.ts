@@ -7,6 +7,7 @@ import enUSTextEmbeddings from './locales/en-US/textEmbeddings.json'
 import enUSTokenEmbeddings from './locales/en-US/tokenEmbeddings.json'
 import enUSTokenization from './locales/en-US/tokenization.json'
 import enUSHybridSearch from './locales/en-US/hybridSearch.json'
+import enUSLanguageModelInference from './locales/en-US/languageModelInference.json'
 import enUSVectorSearch from './locales/en-US/vectorSearch.json'
 import enUSVectorization from './locales/en-US/vectorization.json'
 import ptBRChunking from './locales/pt-BR/chunking.json'
@@ -15,6 +16,7 @@ import ptBRTextEmbeddings from './locales/pt-BR/textEmbeddings.json'
 import ptBRTokenEmbeddings from './locales/pt-BR/tokenEmbeddings.json'
 import ptBRTokenization from './locales/pt-BR/tokenization.json'
 import ptBRHybridSearch from './locales/pt-BR/hybridSearch.json'
+import ptBRLanguageModelInference from './locales/pt-BR/languageModelInference.json'
 import ptBRVectorSearch from './locales/pt-BR/vectorSearch.json'
 import ptBRVectorization from './locales/pt-BR/vectorization.json'
 import {
@@ -38,6 +40,7 @@ export const resources = {
     vectorSearch: enUSVectorSearch,
     hybridSearch: enUSHybridSearch,
     tokenEmbeddings: enUSTokenEmbeddings,
+    languageModelInference: enUSLanguageModelInference,
   },
   'pt-BR': {
     common: ptBRCommon,
@@ -48,6 +51,7 @@ export const resources = {
     vectorSearch: ptBRVectorSearch,
     hybridSearch: ptBRHybridSearch,
     tokenEmbeddings: ptBRTokenEmbeddings,
+    languageModelInference: ptBRLanguageModelInference,
   },
 } as const
 

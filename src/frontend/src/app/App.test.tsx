@@ -161,7 +161,7 @@ describe('App shell and home page', () => {
     [
       'en-US',
       'Main navigation',
-      ['Introduction to Chunking', 'Text Vectorization', 'Text Embeddings', 'Vector Search', 'Hybrid Search', 'Tokenization', 'Token Embeddings and Contextualization'],
+      ['Introduction to Chunking', 'Text Vectorization', 'Text Embeddings', 'Vector Search', 'Hybrid Search', 'Tokenization', 'Token Embeddings and Contextualization', 'Language Model Inference'],
       [
         'LAB-001 — Introduction to Chunking',
         'LAB-002 — Text Vectorization',
@@ -170,12 +170,13 @@ describe('App shell and home page', () => {
         'LAB-005 — Hybrid Search',
         'LAB-006 — Tokenization',
         'LAB-007 — Token Embeddings and Contextualization',
+        'LAB-008 — Language Model Inference',
       ],
     ],
     [
       'pt-BR',
       'Navegação principal',
-      ['Introdução ao Chunking', 'Text Vectorization', 'Text Embeddings', 'Vector Search', 'Hybrid Search', 'Tokenização', 'Token Embeddings and Contextualization'],
+      ['Introdução ao Chunking', 'Text Vectorization', 'Text Embeddings', 'Vector Search', 'Hybrid Search', 'Tokenização', 'Token Embeddings and Contextualization', 'Language Model Inference'],
       [
         'LAB-001 — Introdução ao Chunking',
         'LAB-002 — Text Vectorization',
@@ -184,9 +185,10 @@ describe('App shell and home page', () => {
         'LAB-005 — Hybrid Search',
         'LAB-006 — Tokenização',
         'LAB-007 — Token Embeddings and Contextualization',
+        'LAB-008 — Language Model Inference',
       ],
     ],
-  ] as const)('shows only LAB-001 to LAB-007, in this order, in the menu and on the home page (%s)', (language, navigation, names, titles) => {
+  ] as const)('shows only LAB-001 to LAB-008, in this order, in the menu and on the home page (%s)', (language, navigation, names, titles) => {
     stubBrowserLanguages(language)
 
     renderWithProviders(<App />)
@@ -197,7 +199,7 @@ describe('App shell and home page', () => {
     const cards = labLinks(screen.getByRole('main'))
     expect(menu.map((link) => link.textContent)).toEqual(names)
     for (const [index, title] of titles.entries()) expect(cards[index]).toHaveAccessibleName(title)
-    // Exactly these labs: LAB-008 is planned, not implemented, so it has no card or link.
+    // Exactly these labs.
     for (const links of [menu, cards]) {
       expect(links.map((link) => link.getAttribute('href'))).toEqual([
         '/labs/chunking',
@@ -207,6 +209,7 @@ describe('App shell and home page', () => {
         '/labs/hybrid-search',
         '/labs/tokenization',
         '/labs/token-embeddings',
+        '/labs/language-model-inference',
       ])
     }
   })
@@ -221,6 +224,22 @@ describe('App shell and home page', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument()
     expect(within(screen.getByRole('navigation', { name: navigation })).getByRole('link', { name: link })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
+  })
+
+  it.each([
+    ['en-US', 'Main navigation', 'How does a language model choose what to write next?'],
+    ['pt-BR', 'Navegação principal', 'Como um modelo de linguagem escolhe o que escrever a seguir?'],
+  ] as const)('opens LAB-008 Language Model Inference at its address (%s)', (language, navigation, subtitle) => {
+    stubBrowserLanguages(language)
+
+    renderWithProviders(<App />, { route: '/labs/language-model-inference' })
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Language Model Inference' })).toBeInTheDocument()
+    expect(screen.getByTestId('lab-subtitle')).toHaveTextContent(subtitle)
+    expect(within(screen.getByRole('navigation', { name: navigation })).getByRole('link', { name: 'Language Model Inference' })).toHaveAttribute(
       'aria-current',
       'page',
     )

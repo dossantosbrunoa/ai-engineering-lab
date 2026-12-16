@@ -1,0 +1,108 @@
+{
+  "title": "Language Model Inference",
+  "subtitle": "How does a language model choose what to write next?",
+  "about": {
+    "introduction": {
+      "p1": "In LAB-006, text became tokens, and in LAB-007 the model turned them into numbers that depend on the tokens before them. This lab shows the step that comes next: inference, which means using an already trained model to produce an output, here a continuation of your text. At each step, the model gives a score, called a logit, to every token of its vocabulary. Those scores are turned into probabilities: percentages that add up to 100% and say how likely the model finds each token as the next one. A separate selection step then chooses one token. This lab compares two ways to choose it:",
+      "greedy": "always takes the most likely next token at each step. It is called greedy because it takes the option that looks best right now, without looking ahead. It is predictable: the same text usually gives the same continuation. But it never varies, and the most likely token at each step does not mean the text is correct or the best possible.",
+      "sampling": "draws the next token at random, giving each candidate a chance that depends on its probability, so a less likely token can also be chosen. Before the draw, only the 20 most likely tokens are kept, and of those only the most likely ones that together reach 95%; these two filters are fixed in this lab. <strong>Temperature</strong> changes how strongly the draw favours the most likely candidates: lower values favour them more, higher values give less likely candidates more chances. The <strong>seed</strong> is the starting number of the random draw: the same seed with the same settings usually repeats the draw, but this is not guaranteed. Sampling gives variety, but it is less predictable and does not guarantee better text."
+    },
+    "usage": "Think again of the application from LAB-006 and LAB-007 that receives an instruction such as “Summarize this manual in three sentences”, together with text extracted from PDF or Word files. After the steps of those labs, the model predicts the first token of the answer, the selection step chooses one, the token is added to the end of the text, and the model predicts again from the longer text. This repeated process is called autoregressive generation, and it is how every answer is written, one token at a time. It stops when the model produces a token that marks the end, or when the application's limit on new tokens is reached. To keep each step visible, this lab simplifies: it continues your text directly, without the instruction format that applications usually add around it, with a short limit and one small model that runs on your computer through Ollama, the program that runs the model locally. How an application finds the right passages of the manual and gives them to the model, and how instructions are written, are later topics and are not covered here.",
+    "conclusion": "No selection method is best for every case: greedy selection gives predictable continuations, and sampling gives variety at the cost of predictability. Try an example with Greedy selection, then with Sampling at a low and a high temperature, with the same seed and with a different one, and step through the generation to compare the chosen token with the most likely candidates. Each step shows up to five candidates with their probability in percent; “Other tokens” is the rest, shared by all the tokens not shown. A token can be a whole word with its leading space, as in LAB-006, or only part of a word. The probabilities are the model's before temperature and the two filters are applied, so they are the same in both methods; they say how likely the model finds a token, not whether a text is true. Each run also shows why it stopped (the token limit or a stop by the model) and how long it took in seconds; the first run can take minutes, because the model has to be loaded. Even greedy selection does not always give identical results: when two candidates are almost tied, small numerical differences between runs can change the choice. The model used here was trained to write out its thinking before answering, so after a few tokens the continuation may turn into text such as “Okay, the user is asking…”. Ollama does not report the tokens' IDs or logits, so the lab shows only the token texts and probabilities it reports. With one small model, short continuations and a few runs, this lab cannot measure the quality of a text or predict what other models would do. This is the last lab of Module 02."
+  },
+  "input": {
+    "text": "Text to continue",
+    "length": "{{count}} of {{max}} characters",
+    "examples": "Examples",
+    "selection": "Selection",
+    "greedy": "Greedy selection",
+    "sampling": "Sampling",
+    "temperature": "Temperature",
+    "seed": "Seed",
+    "maxNewTokens": "New tokens (limit)",
+    "fixedOptionsLabel": "Fixed settings",
+    "fixedOptions": "Fixed settings: 5 candidates shown, top-k 20, top-p 0.95, min-p 0, repetition penalty 1, context 4096 tokens, raw text without an instruction format.",
+    "run": "Run",
+    "running": "Generating… The first run can take several minutes while the model loads.",
+    "cancel": "Cancel"
+  },
+  "results": {
+    "title": "Generation step by step",
+    "empty": "Run the model to see the generation step by step.",
+    "stale": "The text or settings changed. This result is from the previous ones.",
+    "keptPrevious": "The last run did not finish. The previous result is still shown.",
+    "cancelled": "Run cancelled.",
+    "announce": "Generation complete.",
+    "step": "Step {{current}} of {{total}}",
+    "previous": "Previous step",
+    "next": "Next step",
+    "currentStep": "current step",
+    "yourText": "Your text",
+    "generated": "Generated continuation",
+    "candidates": "Most likely candidates at this step",
+    "chosen": "Chosen",
+    "chosenOutside": "Chosen, outside the 5 most likely",
+    "otherTokens": "Other tokens",
+    "moreInfo": "More information: {{topic}}",
+    "probabilityHelp": "How likely the model found this token as the next one, before temperature and the filters. It does not say whether the text is true.",
+    "otherTokensHelp": "The part of the probability shared by all tokens not shown.",
+    "markers": {
+      "space": "[space]",
+      "lineBreak": "[line break]",
+      "empty": "[empty]"
+    },
+    "noSteps": "No steps were reported for this run.",
+    "warnings": {
+      "incompleteStep": "Ollama reported this step incompletely (for example, part of a character). Its ranking and percentages are not shown.",
+      "ambiguousSelection": "The chosen token cannot be told apart from another candidate with the same text, so its position is not shown.",
+      "countMismatch": "Ollama counted {{counted}} new tokens but reported {{steps}} steps. Some steps may be merged or not shown."
+    },
+    "stop": {
+      "label": "Why it stopped",
+      "length": "Reached the limit of new tokens.",
+      "stop": "The model stopped.",
+      "stopHelp": "Ollama reports this when the model produces its end-of-turn token. The end token itself is not shown.",
+      "unknown": "Unknown stop reason reported: {{reason}}."
+    },
+    "newTokens": "New tokens counted by Ollama",
+    "promptTokens": "Tokens of your text read by Ollama",
+    "countHelp": "Counted by Ollama. It can differ from the number of steps shown, for example when a step ends inside a character.",
+    "durationLabel": "Total time",
+    "seconds": "{{seconds}} s",
+    "durationHelp": "Includes loading the model ({{load}} s) and reading your text, not only generating.",
+    "notReported": "not reported",
+    "settings": "Settings used",
+    "settingsValue": "{{selection}} · temperature {{temperature}} · new tokens (limit) {{maxNewTokens}}",
+    "settingsSeed": "seed {{seed}}",
+    "modelLabel": "Model",
+    "modelValue": "{{tag}} ({{digest}})",
+    "unvalidatedModel": "The installed model is not the one this lab was evaluated with, so results may differ from the documentation."
+  },
+  "errors": {
+    "invalidRequest": "The request could not be read. Reload the page and try again.",
+    "textRequired": "Type a text to continue.",
+    "textTooLong": "The text can have at most {{max}} characters.",
+    "invalidText": "The text contains an invalid character.",
+    "selectionUnsupported": "Choose Greedy selection or Sampling.",
+    "temperatureOutOfRange": "Temperature must be between {{min}} and {{max}}.",
+    "seedOutOfRange": "The seed must be a whole number between {{min}} and {{max}}.",
+    "maxNewTokensOutOfRange": "The limit of new tokens must be between {{min}} and {{max}}.",
+    "operationBusy": "Another run of this lab is in progress. Wait for it to finish.",
+    "serviceUnavailable": "Ollama is not running. Start it with: docker compose --profile ai up -d ollama",
+    "modelNotAvailable": "The model is not installed. Download it with: docker compose exec ollama ollama pull qwen3:4b",
+    "timeout": "The model did not finish within {{seconds}} seconds. Try again (the model may now be loaded) or use fewer new tokens.",
+    "invalidResponse": "Ollama sent an unexpected answer.",
+    "failed": "Ollama could not generate the continuation.",
+    "labFailed": "Something went wrong in the lab. Try again.",
+    "networkError": "The API could not be reached.",
+    "unknownError": "An unexpected error occurred."
+  },
+  "underTheHood": {
+    "intro": "The backend code that runs this experiment:",
+    "files": {
+      "endpoint": "Endpoint: validation, one run at a time, time limit and errors",
+      "client": "Ollama client: the exact generation request and the model check",
+      "mapper": "Trace mapping: probabilities, other tokens, chosen position and warnings"
+    }
+  }
+}

@@ -21,7 +21,8 @@
       "description": "Navigation between the pages and labs."
     },
     "skipToContent": "Skip to main content",
-    "tokenEmbeddings": "Token Embeddings and Contextualization"
+    "tokenEmbeddings": "Token Embeddings and Contextualization",
+    "languageModelInference": "Language Model Inference"
   },
   "language": {
     "label": "Language",
@@ -62,6 +63,10 @@
         "tokenEmbeddings": {
           "title": "LAB-007 — Token Embeddings and Contextualization",
           "description": "See the row of numbers each token ID selects in a language model, and how the numbers of the same token change across the first layers with the words that come before it."
+        },
+        "languageModelInference": {
+          "title": "LAB-008 — Language Model Inference",
+          "description": "Watch a language model continue your text one token at a time: the most likely candidates at each step, the token chosen by greedy selection or sampling, and why the generation stopped."
         }
       }
     }

@@ -5,6 +5,7 @@ import type enUSTextEmbeddings from './locales/en-US/textEmbeddings.json'
 import type enUSTokenEmbeddings from './locales/en-US/tokenEmbeddings.json'
 import type enUSTokenization from './locales/en-US/tokenization.json'
 import type enUSHybridSearch from './locales/en-US/hybridSearch.json'
+import type enUSLanguageModelInference from './locales/en-US/languageModelInference.json'
 import type enUSVectorSearch from './locales/en-US/vectorSearch.json'
 import type enUSVectorization from './locales/en-US/vectorization.json'
 
@@ -21,6 +22,7 @@ declare module 'i18next' {
       vectorSearch: typeof enUSVectorSearch
       hybridSearch: typeof enUSHybridSearch
       tokenEmbeddings: typeof enUSTokenEmbeddings
+      languageModelInference: typeof enUSLanguageModelInference
     }
     returnNull: false
   }
