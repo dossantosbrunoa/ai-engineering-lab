@@ -1,0 +1,463 @@
+{
+  "_note": "Fixed examples of the About figures (LAB-008). Values from real greedy runs of this lab through nginx on 2026-12-16 (qwen3:4b, digest 359d7dd4bcda, Ollama 0.40.19): en-US \"The sky is\" with 4 new tokens (first 2 steps shown), pt-BR \"O céu é\" with 2 new tokens. LanguageModelInferenceAboutExamplesTests checks every probability and remainder with the lab own InferenceTraceMapper. sampledCandidate is an illustrative draw, not a sampled result. path is the inference-path figure: an ILLUSTRATIVE question and answer with made-up vectors (3 of 2,560 numbers), logits and probabilities. Only the tokens and IDs are real (Qwen3 tokenizer). Probabilities are exp(logit - logSumExp), logSumExp being a made-up stand-in for the whole vocabulary; a text of null marks the end token. LanguageModelInferenceAboutExamplesTests checks tokens, IDs and this arithmetic.",
+  "en-US": {
+    "text": "The sky is",
+    "steps": [
+      {
+        "text": " a",
+        "logProbability": -1.5412119626998901,
+        "probability": 0.21412143691212443,
+        "otherProbability": 0.38940338159772714,
+        "candidates": [
+          {
+            "text": " a",
+            "logProbability": -1.5412119626998901,
+            "probability": 0.21412143691212443
+          },
+          {
+            "text": " blue",
+            "logProbability": -1.7662333250045776,
+            "probability": 0.17097578768251093
+          },
+          {
+            "text": " the",
+            "logProbability": -1.8297920227050781,
+            "probability": 0.1604469336246167
+          },
+          {
+            "text": " so",
+            "logProbability": -3.30782413482666,
+            "probability": 0.036595714528093765
+          },
+          {
+            "text": " dark",
+            "logProbability": -3.5593700408935547,
+            "probability": 0.02845674565492706
+          }
+        ]
+      },
+      {
+        "text": " vast",
+        "logProbability": -2.0621511936187744,
+        "probability": 0.1271800864219045,
+        "otherProbability": 0.6722692347107706,
+        "candidates": [
+          {
+            "text": " vast",
+            "logProbability": -2.0621511936187744,
+            "probability": 0.1271800864219045
+          },
+          {
+            "text": " canvas",
+            "logProbability": -2.501495599746704,
+            "probability": 0.08196232407962409
+          },
+          {
+            "text": " deep",
+            "logProbability": -2.897080659866333,
+            "probability": 0.055184086248317464
+          },
+          {
+            "text": " bit",
+            "logProbability": -3.362926721572876,
+            "probability": 0.03463374713390885
+          },
+          {
+            "text": " beautiful",
+            "logProbability": -3.5484039783477783,
+            "probability": 0.028770521405474574
+          }
+        ]
+      }
+    ],
+    "sampledCandidate": 1,
+    "path": {
+      "question": "What color is the sky?",
+      "answer": "The sky is blue.",
+      "tokens": [
+        {
+          "text": "What",
+          "id": 3838,
+          "embeddingRow": [
+            0.12,
+            -0.48,
+            0.33
+          ],
+          "lastLayer": [
+            0.91,
+            0.07,
+            -0.62
+          ]
+        },
+        {
+          "text": " color",
+          "id": 1894,
+          "embeddingRow": [
+            -0.25,
+            0.61,
+            0.08
+          ],
+          "lastLayer": [
+            0.44,
+            1.12,
+            -0.31
+          ]
+        },
+        {
+          "text": " is",
+          "id": 374,
+          "embeddingRow": [
+            0.05,
+            0.19,
+            -0.71
+          ],
+          "lastLayer": [
+            -0.38,
+            0.86,
+            0.27
+          ]
+        },
+        {
+          "text": " the",
+          "id": 279,
+          "embeddingRow": [
+            0.02,
+            -0.11,
+            0.09
+          ],
+          "lastLayer": [
+            0.63,
+            -0.45,
+            0.58
+          ]
+        },
+        {
+          "text": " sky",
+          "id": 12884,
+          "embeddingRow": [
+            0.57,
+            0.23,
+            -0.14
+          ],
+          "lastLayer": [
+            1.25,
+            0.39,
+            -0.83
+          ]
+        },
+        {
+          "text": "?",
+          "id": 30,
+          "embeddingRow": [
+            -0.31,
+            0.04,
+            0.46
+          ],
+          "lastLayer": [
+            1.47,
+            -0.92,
+            1.08
+          ]
+        }
+      ],
+      "logSumExp": 24.0,
+      "candidates": [
+        {
+          "text": "The",
+          "logit": 23.5,
+          "probability": 0.6065306597126334
+        },
+        {
+          "text": "Blue",
+          "logit": 22.5,
+          "probability": 0.22313016014842982
+        },
+        {
+          "text": "It",
+          "logit": 21.6,
+          "probability": 0.09071795328941264
+        },
+        {
+          "text": "Usually",
+          "logit": 20.9,
+          "probability": 0.045049202393557745
+        }
+      ],
+      "otherProbability": 0.03457202445596641,
+      "answerSteps": [
+        {
+          "text": "The",
+          "probability": 0.6065306597126334
+        },
+        {
+          "text": " sky",
+          "probability": 0.71
+        },
+        {
+          "text": " is",
+          "probability": 0.88
+        },
+        {
+          "text": " blue",
+          "probability": 0.64
+        },
+        {
+          "text": ".",
+          "probability": 0.79
+        },
+        {
+          "text": null,
+          "probability": 0.93
+        }
+      ]
+    }
+  },
+  "pt-BR": {
+    "text": "O céu é",
+    "steps": [
+      {
+        "text": " az",
+        "logProbability": -1.2494254112243652,
+        "probability": 0.2866694666047944,
+        "otherProbability": 0.2780983465382474,
+        "candidates": [
+          {
+            "text": " az",
+            "logProbability": -1.2494254112243652,
+            "probability": 0.2866694666047944
+          },
+          {
+            "text": " um",
+            "logProbability": -1.3327385187149048,
+            "probability": 0.2637539761870185
+          },
+          {
+            "text": " uma",
+            "logProbability": -2.557239055633545,
+            "probability": 0.07751846944209652
+          },
+          {
+            "text": " o",
+            "logProbability": -2.7897191047668457,
+            "probability": 0.061438469264562666
+          },
+          {
+            "text": " sempre",
+            "logProbability": -3.42586088180542,
+            "probability": 0.0325212719632806
+          }
+        ]
+      },
+      {
+        "text": "ul",
+        "logProbability": -8.058872481342405e-05,
+        "probability": 0.9999194145223707,
+        "otherProbability": 7.391975292980746e-07,
+        "candidates": [
+          {
+            "text": "ul",
+            "logProbability": -8.058872481342405e-05,
+            "probability": 0.9999194145223707
+          },
+          {
+            "text": "ulado",
+            "logProbability": -9.488224983215332,
+            "probability": 7.573842100978995e-05
+          },
+          {
+            "text": "ur",
+            "logProbability": -12.687267303466797,
+            "probability": 3.0902229935322835e-06
+          },
+          {
+            "text": "ule",
+            "logProbability": -14.437374114990234,
+            "probability": 5.369428809772086e-07
+          },
+          {
+            "text": "ult",
+            "logProbability": -14.548036575317383,
+            "probability": 4.806932157985585e-07
+          }
+        ]
+      }
+    ],
+    "sampledCandidate": 1,
+    "path": {
+      "question": "De que cor é o céu?",
+      "answer": "O céu é azul.",
+      "tokens": [
+        {
+          "text": "De",
+          "id": 1912,
+          "embeddingRow": [
+            0.21,
+            -0.36,
+            0.15
+          ],
+          "lastLayer": [
+            0.74,
+            0.18,
+            -0.55
+          ]
+        },
+        {
+          "text": " que",
+          "id": 1709,
+          "embeddingRow": [
+            -0.09,
+            0.27,
+            -0.42
+          ],
+          "lastLayer": [
+            0.33,
+            0.95,
+            -0.12
+          ]
+        },
+        {
+          "text": " cor",
+          "id": 1829,
+          "embeddingRow": [
+            0.48,
+            -0.17,
+            0.26
+          ],
+          "lastLayer": [
+            1.02,
+            -0.36,
+            0.61
+          ]
+        },
+        {
+          "text": " é",
+          "id": 3958,
+          "embeddingRow": [
+            0.06,
+            0.33,
+            -0.58
+          ],
+          "lastLayer": [
+            -0.27,
+            0.79,
+            0.44
+          ]
+        },
+        {
+          "text": " o",
+          "id": 297,
+          "embeddingRow": [
+            0.03,
+            -0.08,
+            0.12
+          ],
+          "lastLayer": [
+            0.58,
+            -0.51,
+            0.36
+          ]
+        },
+        {
+          "text": " cé",
+          "id": 63834,
+          "embeddingRow": [
+            0.39,
+            0.14,
+            -0.22
+          ],
+          "lastLayer": [
+            0.88,
+            0.47,
+            -0.69
+          ]
+        },
+        {
+          "text": "u",
+          "id": 84,
+          "embeddingRow": [
+            -0.18,
+            0.52,
+            0.07
+          ],
+          "lastLayer": [
+            1.16,
+            0.22,
+            -0.94
+          ]
+        },
+        {
+          "text": "?",
+          "id": 30,
+          "embeddingRow": [
+            -0.31,
+            0.04,
+            0.46
+          ],
+          "lastLayer": [
+            1.39,
+            -0.85,
+            1.12
+          ]
+        }
+      ],
+      "logSumExp": 24.0,
+      "candidates": [
+        {
+          "text": "O",
+          "logit": 23.6,
+          "probability": 0.6703200460356402
+        },
+        {
+          "text": "Az",
+          "logit": 22.4,
+          "probability": 0.20189651799465513
+        },
+        {
+          "text": "É",
+          "logit": 21.5,
+          "probability": 0.0820849986238988
+        },
+        {
+          "text": "A",
+          "logit": 20.8,
+          "probability": 0.040762203978366246
+        }
+      ],
+      "otherProbability": 0.004936233367439646,
+      "answerSteps": [
+        {
+          "text": "O",
+          "probability": 0.6703200460356402
+        },
+        {
+          "text": " cé",
+          "probability": 0.74
+        },
+        {
+          "text": "u",
+          "probability": 0.99
+        },
+        {
+          "text": " é",
+          "probability": 0.86
+        },
+        {
+          "text": " az",
+          "probability": 0.58
+        },
+        {
+          "text": "ul",
+          "probability": 0.999
+        },
+        {
+          "text": ".",
+          "probability": 0.81
+        },
+        {
+          "text": null,
+          "probability": 0.92
+        }
+      ]
+    }
+  }
+}

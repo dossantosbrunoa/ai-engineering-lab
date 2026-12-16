@@ -22,6 +22,8 @@ services:
       HybridSearch__CorpusDirectory: /datasets/hybrid-search
       # LAB-007. Needs neither Ollama nor PostgreSQL, so no profile: the model files are read from the folder below.
       TokenEmbeddings__ModelDirectory: /models/qwen3-0.6b-base
+      # LAB-008. The same optional ollama service ("ai" profile), with the qwen3:4b model (ADR-012).
+      LanguageModelInference__OllamaBaseUrl: http://ollama:11434
     # LAB-004 and LAB-005 read their locally generated corpora at runtime, read-only (ADR-007). The generated files are
     # ignored by Git.
     # LAB-007 reads the Qwen3-0.6B-Base files downloaded by models/qwen3-0.6b-base/prepare_model.mjs, read-only
@@ -48,8 +50,9 @@ services:
       - "127.0.0.1:8080:80"
     restart: unless-stopped
 
-  # Optional, for LAB-003, LAB-004 and LAB-005: docker compose --profile ai up -d --build
-  # Then download the model once: docker compose exec ollama ollama pull embeddinggemma:300m-qat-q4_0
+  # Optional, for LAB-003, LAB-004, LAB-005 and LAB-008: docker compose --profile ai up -d --build
+  # Then download the models once: docker compose exec ollama ollama pull embeddinggemma:300m-qat-q4_0
+  # and, for LAB-008 (2.5 GB): docker compose exec ollama ollama pull qwen3:4b
   # No port is published; only the api container reaches it on the internal network.
   ollama:
     image: ollama/ollama:0.40.19

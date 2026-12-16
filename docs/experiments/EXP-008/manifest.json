@@ -1,0 +1,12 @@
+{
+  "frozenAt": "2026-12-22T00:10:23.494Z",
+  "fixture": {
+    "file": "fixture.json",
+    "sha256": "6417662caca2da3803a3053c14423ae831eec5be6762ab89cb430fb33a84dedb"
+  },
+  "requests": {
+    "file": "requests.json",
+    "sha256": "1f9bd64ad5ffc8b11c627bdd264e06f351396ee6c8c943bebdd6808c91dcc445",
+    "count": 32
+  }
+}

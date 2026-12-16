@@ -1,4 +1,4 @@
-import { Binary, Compass, Layers, Database, Merge, Scissors, Table2, type LucideIcon } from 'lucide-react'
+import { Binary, Compass, Layers, Database, Merge, MessageSquareText, Scissors, Table2, type LucideIcon } from 'lucide-react'
 
 /** Translation keys modules.<id>.* in the common namespace. */
 export type ModuleId = 'informationRetrieval' | 'languageModelFoundations'
@@ -21,7 +21,7 @@ export const modules: readonly ModuleEntry[] = [
 
 export interface LabEntry {
   /** Translation keys home.labs.items.<id>.* and nav.<id> in the common namespace. */
-  id: 'chunking' | 'tokenization' | 'vectorization' | 'textEmbeddings' | 'vectorSearch' | 'hybridSearch' | 'tokenEmbeddings'
+  id: 'chunking' | 'tokenization' | 'vectorization' | 'textEmbeddings' | 'vectorSearch' | 'hybridSearch' | 'tokenEmbeddings' | 'languageModelInference'
   path: string
   icon: LucideIcon
   /** The module the lab belongs to. A hidden lab has none until it has a position in the learning path. */
@@ -43,6 +43,8 @@ const allLabs: readonly LabEntry[] = [
   { id: 'tokenization', module: 'languageModelFoundations', path: '/labs/tokenization', icon: Binary },
   // LAB-007 (docs/labs/LAB-007-token-embeddings-contextualization.md).
   { id: 'tokenEmbeddings', module: 'languageModelFoundations', path: '/labs/token-embeddings', icon: Layers },
+  // LAB-008 (docs/labs/LAB-008-language-model-inference.md).
+  { id: 'languageModelInference', module: 'languageModelFoundations', path: '/labs/language-model-inference', icon: MessageSquareText },
 ]
 
 /** The visible labs, in order: the single list used by the side menu, the home page and the routes. */

@@ -1,6 +1,6 @@
 # LAB-007 test fixtures
 
-Used by `Features/TokenEmbeddings` tests. Git keeps these files byte for byte (`.gitattributes`, `-text`).
+Used by `Features/TokenEmbeddings` tests. `qwen3-tokenizer/` is also read by the LAB-008 figure test (`Features/LanguageModelInference/LanguageModelInferenceAboutExamplesTests.cs`), which checks the tokens and IDs of an About figure: Qwen3-4B-Thinking-2507 (LAB-008's model) has the same vocabulary and merges (see the LAB-008 specification). A change to these files must keep that test passing. Git keeps these files byte for byte (`.gitattributes`, `-text`).
 
 | Path | What it is | Source |
 |---|---|---|

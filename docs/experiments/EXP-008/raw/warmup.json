@@ -1,0 +1,124 @@
+{
+  "host": {
+    "platform": "Windows_NT 10.0.26300 (x64)",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1334U",
+    "logicalCpus": 12,
+    "totalMemoryGiB": 15.7,
+    "node": "v24.22.1"
+  },
+  "startedAt": "2026-12-22T00:10:28.928Z",
+  "request": {
+    "text": "The sky is",
+    "selection": "greedy",
+    "temperature": null,
+    "seed": null,
+    "maxNewTokens": 1
+  },
+  "status": 200,
+  "wallMs": 99416,
+  "body": {
+    "input": {
+      "text": "The sky is",
+      "selection": "greedy",
+      "temperature": null,
+      "seed": null,
+      "maxNewTokens": 1
+    },
+    "settings": {
+      "temperature": 0,
+      "seed": 42,
+      "maxNewTokens": 1,
+      "topLogprobs": 5,
+      "topK": 20,
+      "topP": 0.95,
+      "minP": 0,
+      "repeatPenalty": 1,
+      "contextLength": 4096
+    },
+    "model": {
+      "tag": "qwen3:4b",
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "evaluatedDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "validated": true
+    },
+    "generatedText": " a",
+    "steps": [
+      {
+        "index": 0,
+        "text": " a",
+        "bytes": [
+          32,
+          97
+        ],
+        "logProbability": -1.5412119626998901,
+        "probability": 0.21412143691212443,
+        "candidates": [
+          {
+            "text": " a",
+            "bytes": [
+              32,
+              97
+            ],
+            "logProbability": -1.5412119626998901,
+            "probability": 0.21412143691212443
+          },
+          {
+            "text": " blue",
+            "bytes": [
+              32,
+              98,
+              108,
+              117,
+              101
+            ],
+            "logProbability": -1.7662333250045776,
+            "probability": 0.17097578768251093
+          },
+          {
+            "text": " the",
+            "bytes": [
+              32,
+              116,
+              104,
+              101
+            ],
+            "logProbability": -1.8297920227050781,
+            "probability": 0.1604469336246167
+          },
+          {
+            "text": " so",
+            "bytes": [
+              32,
+              115,
+              111
+            ],
+            "logProbability": -3.30782413482666,
+            "probability": 0.036595714528093765
+          },
+          {
+            "text": " dark",
+            "bytes": [
+              32,
+              100,
+              97,
+              114,
+              107
+            ],
+            "logProbability": -3.5593700408935547,
+            "probability": 0.02845674565492706
+          }
+        ],
+        "selectedRank": 0,
+        "otherProbability": 0.38940338159772714,
+        "warnings": []
+      }
+    ],
+    "traceWarnings": [],
+    "stopReason": "length",
+    "reportedStopReason": "length",
+    "generatedTokenCount": 1,
+    "promptTokenCount": 3,
+    "totalDurationSeconds": 94.645726581,
+    "loadDurationSeconds": 88.094487503
+  }
+}

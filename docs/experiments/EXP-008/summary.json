@@ -1,0 +1,1418 @@
+{
+  "computedAt": "2026-12-22T00:16:39.311Z",
+  "model": {
+    "tag": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "evaluatedDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "validated": true
+  },
+  "host": {
+    "platform": "Windows_NT 10.0.26300 (x64)",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1334U",
+    "logicalCpus": 12,
+    "totalMemoryGiB": 15.7,
+    "node": "v24.22.1"
+  },
+  "requests": {
+    "planned": 32,
+    "recorded": 32,
+    "http200": 32
+  },
+  "validation": {
+    "steps": 200,
+    "stepsWithWarnings": 0,
+    "probabilityMismatches": 0,
+    "remainderMismatches": 0,
+    "outOfRange": 0,
+    "traceWarnings": []
+  },
+  "h1": {
+    "pairs": [
+      {
+        "pair": "en-context",
+        "prompts": [
+          "en-context-a",
+          "en-context-b"
+        ],
+        "passes": [
+          {
+            "pass": 1,
+            "usable": true,
+            "changed": true,
+            "orderA": [
+              " fly",
+              " be",
+              " see",
+              " move",
+              " do"
+            ],
+            "orderB": [
+              " be",
+              " swim",
+              " fly",
+              " see",
+              " find"
+            ],
+            "sameOrder": false,
+            "onlyInA": [
+              " move",
+              " do"
+            ],
+            "onlyInB": [
+              " swim",
+              " find"
+            ],
+            "shared": [
+              {
+                "text": " fly",
+                "a": 0.6769890697671411,
+                "b": 0.1073216358637065,
+                "absDiff": 0.5696674339034347
+              },
+              {
+                "text": " be",
+                "a": 0.12998600311686292,
+                "b": 0.1658815777082122,
+                "absDiff": 0.03589557459134929
+              },
+              {
+                "text": " see",
+                "a": 0.045523920997595294,
+                "b": 0.06888263649991537,
+                "absDiff": 0.023358715502320077
+              }
+            ],
+            "maxSharedAbsDiff": 0.5696674339034347
+          },
+          {
+            "pass": 2,
+            "usable": true,
+            "changed": true,
+            "orderA": [
+              " fly",
+              " be",
+              " see",
+              " move",
+              " do"
+            ],
+            "orderB": [
+              " be",
+              " swim",
+              " fly",
+              " see",
+              " find"
+            ],
+            "sameOrder": false,
+            "onlyInA": [
+              " move",
+              " do"
+            ],
+            "onlyInB": [
+              " swim",
+              " find"
+            ],
+            "shared": [
+              {
+                "text": " fly",
+                "a": 0.6769890697671411,
+                "b": 0.10508520218219032,
+                "absDiff": 0.5719038675849508
+              },
+              {
+                "text": " be",
+                "a": 0.12998600311686292,
+                "b": 0.1585695228432571,
+                "absDiff": 0.02858351972639417
+              },
+              {
+                "text": " see",
+                "a": 0.045523920997595294,
+                "b": 0.06867027155250216,
+                "absDiff": 0.023146350554906867
+              }
+            ],
+            "maxSharedAbsDiff": 0.5719038675849508
+          }
+        ],
+        "repeat": [
+          {
+            "prompt": "en-context-a",
+            "usable": true,
+            "changed": false,
+            "sameOrder": true,
+            "sameSet": true,
+            "maxSharedAbsDiff": 0
+          },
+          {
+            "prompt": "en-context-b",
+            "usable": true,
+            "changed": true,
+            "sameOrder": true,
+            "sameSet": true,
+            "maxSharedAbsDiff": 0.00731205486495512
+          }
+        ],
+        "repeatVariation": 0.00731205486495512,
+        "classification": "differs",
+        "firstScriptClassification": "inconclusive (repeats also vary)"
+      },
+      {
+        "pair": "pt-context",
+        "prompts": [
+          "pt-context-a",
+          "pt-context-b"
+        ],
+        "passes": [
+          {
+            "pass": 1,
+            "usable": true,
+            "changed": true,
+            "orderA": [
+              " vo",
+              " ser",
+              " se",
+              " v",
+              " ver"
+            ],
+            "orderB": [
+              " se",
+              " ser",
+              " vo",
+              " usar",
+              " v"
+            ],
+            "sameOrder": false,
+            "onlyInA": [
+              " ver"
+            ],
+            "onlyInB": [
+              " usar"
+            ],
+            "shared": [
+              {
+                "text": " vo",
+                "a": 0.9098362914487973,
+                "b": 0.09745680604877044,
+                "absDiff": 0.8123794854000268
+              },
+              {
+                "text": " ser",
+                "a": 0.036511509653140053,
+                "b": 0.13977199366173393,
+                "absDiff": 0.10326048400859388
+              },
+              {
+                "text": " se",
+                "a": 0.009315003825114762,
+                "b": 0.17922503006449972,
+                "absDiff": 0.16991002623938495
+              },
+              {
+                "text": " v",
+                "a": 0.005234820050275752,
+                "b": 0.02772977013670805,
+                "absDiff": 0.0224949500864323
+              }
+            ],
+            "maxSharedAbsDiff": 0.8123794854000268
+          },
+          {
+            "pass": 2,
+            "usable": true,
+            "changed": true,
+            "orderA": [
+              " vo",
+              " ser",
+              " se",
+              " v",
+              " ver"
+            ],
+            "orderB": [
+              " se",
+              " ser",
+              " vo",
+              " usar",
+              " v"
+            ],
+            "sameOrder": false,
+            "onlyInA": [
+              " ver"
+            ],
+            "onlyInB": [
+              " usar"
+            ],
+            "shared": [
+              {
+                "text": " vo",
+                "a": 0.9056495461462338,
+                "b": 0.09626414265249215,
+                "absDiff": 0.8093854034937417
+              },
+              {
+                "text": " ser",
+                "a": 0.0399383233915653,
+                "b": 0.15263910044434623,
+                "absDiff": 0.11270077705278092
+              },
+              {
+                "text": " se",
+                "a": 0.009412253505953828,
+                "b": 0.17436357155263413,
+                "absDiff": 0.1649513180466803
+              },
+              {
+                "text": " v",
+                "a": 0.005975778519183605,
+                "b": 0.02998298756804436,
+                "absDiff": 0.024007209048860757
+              }
+            ],
+            "maxSharedAbsDiff": 0.8093854034937417
+          }
+        ],
+        "repeat": [
+          {
+            "prompt": "pt-context-a",
+            "usable": true,
+            "changed": true,
+            "sameOrder": true,
+            "sameSet": true,
+            "maxSharedAbsDiff": 0.004186745302563466
+          },
+          {
+            "prompt": "pt-context-b",
+            "usable": true,
+            "changed": true,
+            "sameOrder": true,
+            "sameSet": true,
+            "maxSharedAbsDiff": 0.012867106782612298
+          }
+        ],
+        "repeatVariation": 0.012867106782612298,
+        "classification": "differs",
+        "firstScriptClassification": "inconclusive (repeats also vary)"
+      }
+    ],
+    "supported": true,
+    "rule": "Supported if at least one pair differs (order, set or a shared probability beyond 0.001) in both passes, by more than the variation between repeats of the same prompt. Correction of 2026-12-22, made after reading the data to match the protocol wording; the first rule (repeats with no change above 0.001) is kept as firstScriptClassification."
+  },
+  "h2": {
+    "usableSteps": 72,
+    "consistent": 72,
+    "mismatches": [],
+    "skipped": [],
+    "supported": true
+  },
+  "h3": {
+    "prompts": [
+      {
+        "prompt": "en-story",
+        "continuations": [
+          {
+            "id": "h2h4-en-story-sampling-seed-42",
+            "status": 200,
+            "text": " there was a girl named Lila."
+          },
+          {
+            "id": "h2h4-en-story-sampling-seed-1",
+            "status": 200,
+            "text": " lived a man whose name was John."
+          },
+          {
+            "id": "h2h4-en-story-sampling-seed-2",
+            "status": 200,
+            "text": " there lived a man named John. John"
+          }
+        ],
+        "distinctContinuations": 3,
+        "usableRuns": 3,
+        "lowerRankSelections": [
+          {
+            "id": "h2h4-en-story-sampling-seed-42",
+            "step": 3,
+            "chosen": " girl",
+            "rank": 3
+          },
+          {
+            "id": "h2h4-en-story-sampling-seed-1",
+            "step": 0,
+            "chosen": " lived",
+            "rank": 2
+          },
+          {
+            "id": "h2h4-en-story-sampling-seed-1",
+            "step": 3,
+            "chosen": " whose",
+            "rank": 4
+          },
+          {
+            "id": "h2h4-en-story-sampling-seed-2",
+            "step": 1,
+            "chosen": " lived",
+            "rank": 2
+          },
+          {
+            "id": "h2h4-en-story-sampling-seed-42-repeat",
+            "step": 3,
+            "chosen": " girl",
+            "rank": 3
+          }
+        ],
+        "seed42Repeat": {
+          "sameText": true,
+          "sameSteps": true
+        }
+      },
+      {
+        "prompt": "pt-story",
+        "continuations": [
+          {
+            "id": "h2h4-pt-story-sampling-seed-42",
+            "status": 200,
+            "text": " havia um jovem chamado João"
+          },
+          {
+            "id": "h2h4-pt-story-sampling-seed-1",
+            "status": 200,
+            "text": " um menino vivia com seu pai"
+          },
+          {
+            "id": "h2h4-pt-story-sampling-seed-2",
+            "status": 200,
+            "text": " havia uma jovem chamada Ana"
+          }
+        ],
+        "distinctContinuations": 3,
+        "usableRuns": 3,
+        "lowerRankSelections": [
+          {
+            "id": "h2h4-pt-story-sampling-seed-1",
+            "step": 0,
+            "chosen": " um",
+            "rank": 4
+          },
+          {
+            "id": "h2h4-pt-story-sampling-seed-1",
+            "step": 1,
+            "chosen": " men",
+            "rank": 3
+          },
+          {
+            "id": "h2h4-pt-story-sampling-seed-1",
+            "step": 3,
+            "chosen": " viv",
+            "rank": 5
+          },
+          {
+            "id": "h2h4-pt-story-sampling-seed-2",
+            "step": 2,
+            "chosen": " uma",
+            "rank": 2
+          },
+          {
+            "id": "h2h4-pt-story-sampling-seed-2",
+            "step": 3,
+            "chosen": " jov",
+            "rank": 2
+          }
+        ],
+        "seed42Repeat": {
+          "sameText": true,
+          "sameSteps": true
+        }
+      },
+      {
+        "prompt": "en-flat",
+        "continuations": [
+          {
+            "id": "h2h4-en-flat-sampling-seed-42",
+            "status": 200,
+            "text": " 15-year-old male, and"
+          },
+          {
+            "id": "h2h4-en-flat-sampling-seed-1",
+            "status": 200,
+            "text": " _________ of my family. (A"
+          },
+          {
+            "id": "h2h4-en-flat-sampling-seed-2",
+            "status": 200,
+            "text": " mammal and a carnivore. The"
+          }
+        ],
+        "distinctContinuations": 3,
+        "usableRuns": 3,
+        "lowerRankSelections": [
+          {
+            "id": "h2h4-en-flat-sampling-seed-42",
+            "step": 0,
+            "chosen": " ",
+            "rank": "outside the 5"
+          },
+          {
+            "id": "h2h4-en-flat-sampling-seed-42",
+            "step": 2,
+            "chosen": "5",
+            "rank": 3
+          },
+          {
+            "id": "h2h4-en-flat-sampling-seed-1",
+            "step": 0,
+            "chosen": " ______",
+            "rank": "outside the 5"
+          },
+          {
+            "id": "h2h4-en-flat-sampling-seed-1",
+            "step": 1,
+            "chosen": "___",
+            "rank": 5
+          },
+          {
+            "id": "h2h4-en-flat-sampling-seed-1",
+            "step": 3,
+            "chosen": " my",
+            "rank": 5
+          },
+          {
+            "id": "h2h4-en-flat-sampling-seed-1",
+            "step": 7,
+            "chosen": "A",
+            "rank": 2
+          },
+          {
+            "id": "h2h4-en-flat-sampling-seed-2",
+            "step": 2,
+            "chosen": " and",
+            "rank": 3
+          },
+          {
+            "id": "h2h4-en-flat-sampling-seed-2",
+            "step": 3,
+            "chosen": " a",
+            "rank": 2
+          },
+          {
+            "id": "h2h4-en-flat-sampling-seed-2",
+            "step": 4,
+            "chosen": " carniv",
+            "rank": 2
+          },
+          {
+            "id": "h2h4-en-flat-sampling-seed-42-repeat",
+            "step": 0,
+            "chosen": " ",
+            "rank": "outside the 5"
+          },
+          {
+            "id": "h2h4-en-flat-sampling-seed-42-repeat",
+            "step": 2,
+            "chosen": "5",
+            "rank": 3
+          }
+        ],
+        "seed42Repeat": {
+          "sameText": true,
+          "sameSteps": true
+        }
+      },
+      {
+        "prompt": "pt-concentrated",
+        "continuations": [
+          {
+            "id": "h2h4-pt-concentrated-sampling-seed-42",
+            "status": 200,
+            "text": " animal que pode ser treinado para"
+          },
+          {
+            "id": "h2h4-pt-concentrated-sampling-seed-1",
+            "status": 200,
+            "text": " dos primeiros grupos de animais que"
+          },
+          {
+            "id": "h2h4-pt-concentrated-sampling-seed-2",
+            "status": 200,
+            "text": " animal doméstico que tem um papel"
+          }
+        ],
+        "distinctContinuations": 3,
+        "usableRuns": 3,
+        "lowerRankSelections": [
+          {
+            "id": "h2h4-pt-concentrated-sampling-seed-42",
+            "step": 2,
+            "chosen": " pode",
+            "rank": 3
+          },
+          {
+            "id": "h2h4-pt-concentrated-sampling-seed-42",
+            "step": 4,
+            "chosen": " tre",
+            "rank": 2
+          },
+          {
+            "id": "h2h4-pt-concentrated-sampling-seed-1",
+            "step": 0,
+            "chosen": " dos",
+            "rank": 2
+          },
+          {
+            "id": "h2h4-pt-concentrated-sampling-seed-1",
+            "step": 1,
+            "chosen": " prime",
+            "rank": 4
+          },
+          {
+            "id": "h2h4-pt-concentrated-sampling-seed-1",
+            "step": 3,
+            "chosen": " grupos",
+            "rank": 2
+          },
+          {
+            "id": "h2h4-pt-concentrated-sampling-seed-2",
+            "step": 1,
+            "chosen": " dom",
+            "rank": 3
+          },
+          {
+            "id": "h2h4-pt-concentrated-sampling-seed-2",
+            "step": 6,
+            "chosen": " um",
+            "rank": 2
+          },
+          {
+            "id": "h2h4-pt-concentrated-sampling-seed-42-repeat",
+            "step": 2,
+            "chosen": " pode",
+            "rank": 3
+          },
+          {
+            "id": "h2h4-pt-concentrated-sampling-seed-42-repeat",
+            "step": 4,
+            "chosen": " tre",
+            "rank": 2
+          }
+        ],
+        "seed42Repeat": {
+          "sameText": true,
+          "sameSteps": true
+        }
+      }
+    ],
+    "supported": true,
+    "rule": "Supported if, for at least one prompt, the three seeds give more than one continuation and at least one selection is not the most likely reported candidate."
+  },
+  "h4": {
+    "pairs": [
+      {
+        "prompt": "en-story",
+        "pair": [
+          "sampling-seed-42",
+          "sampling-seed-1"
+        ],
+        "eligible": true,
+        "firstSelections": [
+          " there",
+          " lived"
+        ],
+        "changed": true,
+        "orderA": [
+          " was",
+          " lived",
+          " were",
+          " is",
+          " are"
+        ],
+        "orderB": [
+          " a",
+          " two",
+          " an",
+          " three",
+          " the"
+        ],
+        "sameOrder": false,
+        "onlyInA": [
+          " was",
+          " lived",
+          " were",
+          " is",
+          " are"
+        ],
+        "onlyInB": [
+          " a",
+          " two",
+          " an",
+          " three",
+          " the"
+        ],
+        "shared": [],
+        "maxSharedAbsDiff": null
+      },
+      {
+        "prompt": "en-story",
+        "pair": [
+          "sampling-seed-42",
+          "sampling-seed-2"
+        ],
+        "eligible": false,
+        "reason": "same first selection"
+      },
+      {
+        "prompt": "en-story",
+        "pair": [
+          "sampling-seed-1",
+          "sampling-seed-2"
+        ],
+        "eligible": true,
+        "firstSelections": [
+          " lived",
+          " there"
+        ],
+        "changed": true,
+        "orderA": [
+          " a",
+          " two",
+          " an",
+          " three",
+          " the"
+        ],
+        "orderB": [
+          " was",
+          " lived",
+          " were",
+          " is",
+          " are"
+        ],
+        "sameOrder": false,
+        "onlyInA": [
+          " a",
+          " two",
+          " an",
+          " three",
+          " the"
+        ],
+        "onlyInB": [
+          " was",
+          " lived",
+          " were",
+          " is",
+          " are"
+        ],
+        "shared": [],
+        "maxSharedAbsDiff": null
+      },
+      {
+        "prompt": "pt-story",
+        "pair": [
+          "sampling-seed-42",
+          "sampling-seed-1"
+        ],
+        "eligible": true,
+        "firstSelections": [
+          " hav",
+          " um"
+        ],
+        "changed": true,
+        "orderA": [
+          "ia",
+          "iam",
+          "inha",
+          "ía",
+          "í"
+        ],
+        "orderB": [
+          " jov",
+          " homem",
+          " men",
+          " p",
+          " vel"
+        ],
+        "sameOrder": false,
+        "onlyInA": [
+          "ia",
+          "iam",
+          "inha",
+          "ía",
+          "í"
+        ],
+        "onlyInB": [
+          " jov",
+          " homem",
+          " men",
+          " p",
+          " vel"
+        ],
+        "shared": [],
+        "maxSharedAbsDiff": null
+      },
+      {
+        "prompt": "pt-story",
+        "pair": [
+          "sampling-seed-42",
+          "sampling-seed-2"
+        ],
+        "eligible": false,
+        "reason": "same first selection"
+      },
+      {
+        "prompt": "pt-story",
+        "pair": [
+          "sampling-seed-1",
+          "sampling-seed-2"
+        ],
+        "eligible": true,
+        "firstSelections": [
+          " um",
+          " hav"
+        ],
+        "changed": true,
+        "orderA": [
+          " jov",
+          " homem",
+          " men",
+          " p",
+          " vel"
+        ],
+        "orderB": [
+          "ia",
+          "iam",
+          "inha",
+          "ía",
+          "í"
+        ],
+        "sameOrder": false,
+        "onlyInA": [
+          " jov",
+          " homem",
+          " men",
+          " p",
+          " vel"
+        ],
+        "onlyInB": [
+          "ia",
+          "iam",
+          "inha",
+          "ía",
+          "í"
+        ],
+        "shared": [],
+        "maxSharedAbsDiff": null
+      },
+      {
+        "prompt": "en-flat",
+        "pair": [
+          "sampling-seed-42",
+          "sampling-seed-1"
+        ],
+        "eligible": true,
+        "firstSelections": [
+          " ",
+          " ______"
+        ],
+        "changed": true,
+        "orderA": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "orderB": [
+          "__",
+          "_",
+          ".",
+          " of",
+          "___"
+        ],
+        "sameOrder": false,
+        "onlyInA": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "onlyInB": [
+          "__",
+          "_",
+          ".",
+          " of",
+          "___"
+        ],
+        "shared": [],
+        "maxSharedAbsDiff": null
+      },
+      {
+        "prompt": "en-flat",
+        "pair": [
+          "sampling-seed-42",
+          "sampling-seed-2"
+        ],
+        "eligible": true,
+        "firstSelections": [
+          " ",
+          " mamm"
+        ],
+        "changed": true,
+        "orderA": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "orderB": [
+          "al",
+          "alian",
+          "el",
+          "alia",
+          "am"
+        ],
+        "sameOrder": false,
+        "onlyInA": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "onlyInB": [
+          "al",
+          "alian",
+          "el",
+          "alia",
+          "am"
+        ],
+        "shared": [],
+        "maxSharedAbsDiff": null
+      },
+      {
+        "prompt": "en-flat",
+        "pair": [
+          "sampling-seed-1",
+          "sampling-seed-2"
+        ],
+        "eligible": true,
+        "firstSelections": [
+          " ______",
+          " mamm"
+        ],
+        "changed": true,
+        "orderA": [
+          "__",
+          "_",
+          ".",
+          " of",
+          "___"
+        ],
+        "orderB": [
+          "al",
+          "alian",
+          "el",
+          "alia",
+          "am"
+        ],
+        "sameOrder": false,
+        "onlyInA": [
+          "__",
+          "_",
+          ".",
+          " of",
+          "___"
+        ],
+        "onlyInB": [
+          "al",
+          "alian",
+          "el",
+          "alia",
+          "am"
+        ],
+        "shared": [],
+        "maxSharedAbsDiff": null
+      },
+      {
+        "prompt": "pt-concentrated",
+        "pair": [
+          "sampling-seed-42",
+          "sampling-seed-1"
+        ],
+        "eligible": true,
+        "firstSelections": [
+          " animal",
+          " dos"
+        ],
+        "changed": true,
+        "orderA": [
+          " que",
+          " de",
+          " dom",
+          " muito",
+          " com"
+        ],
+        "orderB": [
+          " anim",
+          " princip",
+          " ma",
+          " prime",
+          " mais"
+        ],
+        "sameOrder": false,
+        "onlyInA": [
+          " que",
+          " de",
+          " dom",
+          " muito",
+          " com"
+        ],
+        "onlyInB": [
+          " anim",
+          " princip",
+          " ma",
+          " prime",
+          " mais"
+        ],
+        "shared": [],
+        "maxSharedAbsDiff": null
+      },
+      {
+        "prompt": "pt-concentrated",
+        "pair": [
+          "sampling-seed-42",
+          "sampling-seed-2"
+        ],
+        "eligible": false,
+        "reason": "same first selection"
+      },
+      {
+        "prompt": "pt-concentrated",
+        "pair": [
+          "sampling-seed-1",
+          "sampling-seed-2"
+        ],
+        "eligible": true,
+        "firstSelections": [
+          " dos",
+          " animal"
+        ],
+        "changed": true,
+        "orderA": [
+          " anim",
+          " princip",
+          " ma",
+          " prime",
+          " mais"
+        ],
+        "orderB": [
+          " que",
+          " de",
+          " dom",
+          " muito",
+          " com"
+        ],
+        "sameOrder": false,
+        "onlyInA": [
+          " anim",
+          " princip",
+          " ma",
+          " prime",
+          " mais"
+        ],
+        "onlyInB": [
+          " que",
+          " de",
+          " dom",
+          " muito",
+          " com"
+        ],
+        "shared": [],
+        "maxSharedAbsDiff": null
+      }
+    ],
+    "eligiblePairs": 9,
+    "changedPairs": 9,
+    "repeatReference": [
+      {
+        "prompt": "en-story",
+        "usable": true,
+        "changed": false,
+        "sameOrder": true,
+        "maxSharedAbsDiff": 0
+      },
+      {
+        "prompt": "pt-story",
+        "usable": true,
+        "changed": false,
+        "sameOrder": true,
+        "maxSharedAbsDiff": 0
+      },
+      {
+        "prompt": "en-flat",
+        "usable": true,
+        "changed": false,
+        "sameOrder": true,
+        "maxSharedAbsDiff": 0
+      },
+      {
+        "prompt": "pt-concentrated",
+        "usable": true,
+        "changed": false,
+        "sameOrder": true,
+        "maxSharedAbsDiff": 0
+      }
+    ],
+    "supported": true
+  },
+  "runs": [
+    {
+      "id": "h1-en-context-a-pass-1",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " fly",
+      "steps": 1,
+      "generatedTokenCount": 1,
+      "stopReason": "length",
+      "totalDurationSeconds": 12.799951559,
+      "wallMs": 15663
+    },
+    {
+      "id": "h1-en-context-b-pass-1",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " be",
+      "steps": 1,
+      "generatedTokenCount": 1,
+      "stopReason": "length",
+      "totalDurationSeconds": 7.837234603,
+      "wallMs": 8173
+    },
+    {
+      "id": "h1-pt-context-a-pass-1",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " vo",
+      "steps": 1,
+      "generatedTokenCount": 1,
+      "stopReason": "length",
+      "totalDurationSeconds": 11.426549077,
+      "wallMs": 11645
+    },
+    {
+      "id": "h1-pt-context-b-pass-1",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " se",
+      "steps": 1,
+      "generatedTokenCount": 1,
+      "stopReason": "length",
+      "totalDurationSeconds": 7.150810532,
+      "wallMs": 7232
+    },
+    {
+      "id": "h1-en-context-a-pass-2",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " fly",
+      "steps": 1,
+      "generatedTokenCount": 1,
+      "stopReason": "length",
+      "totalDurationSeconds": 1.206101923,
+      "wallMs": 1332
+    },
+    {
+      "id": "h1-en-context-b-pass-2",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " be",
+      "steps": 1,
+      "generatedTokenCount": 1,
+      "stopReason": "length",
+      "totalDurationSeconds": 1.839469759,
+      "wallMs": 1912
+    },
+    {
+      "id": "h1-pt-context-a-pass-2",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " vo",
+      "steps": 1,
+      "generatedTokenCount": 1,
+      "stopReason": "length",
+      "totalDurationSeconds": 2.249026233,
+      "wallMs": 2329
+    },
+    {
+      "id": "h1-pt-context-b-pass-2",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " se",
+      "steps": 1,
+      "generatedTokenCount": 1,
+      "stopReason": "length",
+      "totalDurationSeconds": 4.841881065,
+      "wallMs": 4928
+    },
+    {
+      "id": "h2h4-en-story-greedy-1",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " there was a man who had a very",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 18.818269027,
+      "wallMs": 19001
+    },
+    {
+      "id": "h2h4-en-story-greedy-2",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " there was a man who had a very",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 6.313933401,
+      "wallMs": 6437
+    },
+    {
+      "id": "h2h4-en-story-sampling-seed-42",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " there was a girl named Lila.",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 9.99607506,
+      "wallMs": 10164
+    },
+    {
+      "id": "h2h4-en-story-sampling-seed-1",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " lived a man whose name was John.",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 10.930497862,
+      "wallMs": 11023
+    },
+    {
+      "id": "h2h4-en-story-sampling-seed-2",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " there lived a man named John. John",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 8.307223891,
+      "wallMs": 8504
+    },
+    {
+      "id": "h2h4-en-story-sampling-seed-42-repeat",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " there was a girl named Lila.",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 6.471765013,
+      "wallMs": 6571
+    },
+    {
+      "id": "h2h4-pt-story-greedy-1",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " havia um jovem chamado João",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 9.035646998,
+      "wallMs": 9133
+    },
+    {
+      "id": "h2h4-pt-story-greedy-2",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " havia um jovem chamado João",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 7.264432957,
+      "wallMs": 7356
+    },
+    {
+      "id": "h2h4-pt-story-sampling-seed-42",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " havia um jovem chamado João",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 5.188894184,
+      "wallMs": 5251
+    },
+    {
+      "id": "h2h4-pt-story-sampling-seed-1",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " um menino vivia com seu pai",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 4.769557771,
+      "wallMs": 4826
+    },
+    {
+      "id": "h2h4-pt-story-sampling-seed-2",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " havia uma jovem chamada Ana",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 2.902790229,
+      "wallMs": 2972
+    },
+    {
+      "id": "h2h4-pt-story-sampling-seed-42-repeat",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " havia um jovem chamado João",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 3.467415772,
+      "wallMs": 3549
+    },
+    {
+      "id": "h2h4-en-flat-greedy-1",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " mammal, and the dog is a",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 6.916615936,
+      "wallMs": 6971
+    },
+    {
+      "id": "h2h4-en-flat-greedy-2",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " mammal, and the dog is a",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 3.981362755,
+      "wallMs": 4075
+    },
+    {
+      "id": "h2h4-en-flat-sampling-seed-42",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " 15-year-old male, and",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 4.043030177,
+      "wallMs": 4105
+    },
+    {
+      "id": "h2h4-en-flat-sampling-seed-1",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " _________ of my family. (A",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 3.425254849,
+      "wallMs": 3505
+    },
+    {
+      "id": "h2h4-en-flat-sampling-seed-2",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " mammal and a carnivore. The",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 3.88011418,
+      "wallMs": 3927
+    },
+    {
+      "id": "h2h4-en-flat-sampling-seed-42-repeat",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " 15-year-old male, and",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 4.496455066,
+      "wallMs": 4564
+    },
+    {
+      "id": "h2h4-pt-concentrated-greedy-1",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " animal que tem um comportamento de ca",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 5.656300343,
+      "wallMs": 5717
+    },
+    {
+      "id": "h2h4-pt-concentrated-greedy-2",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " animal que tem um comportamento de ca",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 5.26997835,
+      "wallMs": 5350
+    },
+    {
+      "id": "h2h4-pt-concentrated-sampling-seed-42",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " animal que pode ser treinado para",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 7.759335351,
+      "wallMs": 7841
+    },
+    {
+      "id": "h2h4-pt-concentrated-sampling-seed-1",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " dos primeiros grupos de animais que",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 8.764200067,
+      "wallMs": 8884
+    },
+    {
+      "id": "h2h4-pt-concentrated-sampling-seed-2",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " animal doméstico que tem um papel",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 11.522345936,
+      "wallMs": 11621
+    },
+    {
+      "id": "h2h4-pt-concentrated-sampling-seed-42-repeat",
+      "status": 200,
+      "errorCodes": [],
+      "generatedText": " animal que pode ser treinado para",
+      "steps": 8,
+      "generatedTokenCount": 8,
+      "stopReason": "length",
+      "totalDurationSeconds": 13.239081152,
+      "wallMs": 13355
+    }
+  ]
+}
