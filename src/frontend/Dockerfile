@@ -7,8 +7,8 @@ WORKDIR /repo/src/frontend
 COPY package.json package-lock.json ./
 RUN npm ci
 
-# Only the sample folders the frontend imports (ADR-005). datasets/vector-search is read by the API at runtime
-# (ADR-007) and holds the locally generated Wikipedia corpus, which must not enter the build.
+# Only the sample folders the frontend imports (ADR-005). datasets/wikipedia is read by the API at runtime
+# (ADR-007, ADR-014) and holds the locally generated Wikipedia corpus, which must not enter the build.
 COPY --from=datasets chunking /repo/datasets/chunking
 COPY --from=datasets text-embeddings /repo/datasets/text-embeddings
 COPY --from=datasets tokenization /repo/datasets/tokenization

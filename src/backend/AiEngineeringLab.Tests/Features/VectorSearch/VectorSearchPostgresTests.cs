@@ -73,9 +73,9 @@ public sealed class VectorSearchPostgresTests(WebApplicationFactory<Program> fac
     }
 
     /// <summary>Starts the background loading, waits for its end and returns its final progress.</summary>
-    private static async Task<JsonElement> Load(WebApplicationFactory<Program> app, HttpClient client, int targetSize = 100)
+    private static async Task<JsonElement> Load(WebApplicationFactory<Program> app, HttpClient client, object? body = null)
     {
-        var started = await Ok(client, "seed/start", new { targetSize });
+        var started = await Ok(client, "seed/start", body ?? new { });
         Assert.True(started.GetProperty("running").GetBoolean());
         await app.Services.GetRequiredService<SeedJob>().Completion.WaitAsync(TimeSpan.FromMinutes(2));
         var progress = await Ok(client, "seed/progress", new { });
@@ -137,7 +137,7 @@ public sealed class VectorSearchPostgresTests(WebApplicationFactory<Program> fac
         using var client = app.CreateClient();
 
         // Before preparation, data operations say so.
-        Assert.Equal("DATABASE_NOT_PREPARED", Code((await Post(client, "seed/start", new { targetSize = 100 })).Body));
+        Assert.Equal("DATABASE_NOT_PREPARED", Code((await Post(client, "seed/start", new { })).Body));
 
         var prepared = await Ok(client, "setup", new { });
         Assert.True(prepared.GetProperty("databasePrepared").GetBoolean());
@@ -158,7 +158,8 @@ public sealed class VectorSearchPostgresTests(WebApplicationFactory<Program> fac
 
         // Loading again embeds nothing and keeps the indexes that are ready.
         var builtAt = await Scalar("SELECT string_agg(built_at::text, ',' ORDER BY method) FROM vector_index_builds");
-        var again = await Load(app, client);
+        // A body from an earlier version, with a size, is accepted: unknown fields are ignored, and every passage counts.
+        var again = await Load(app, client, new { targetSize = 10000 });
         Assert.Equal(100, again.GetProperty("committed").GetInt32());
         Assert.Equal(3, EmbedBatchSizes(ollama).Length);
         Assert.Equal(builtAt, await Scalar("SELECT string_agg(built_at::text, ',' ORDER BY method) FROM vector_index_builds"));
@@ -246,9 +247,16 @@ public sealed class VectorSearchPostgresTests(WebApplicationFactory<Program> fac
         using var otherClient = App(otherModel, corpusDirectory).CreateClient();
         Assert.Equal("EMBEDDING_MODEL_CHANGED", Code((await Post(otherClient, "search", new { text = "Another text.", k = 5, methods = new[] { "exact" } })).Body));
 
-        // A different corpus is refused while records of the first one are stored.
+        // The status of the current corpus reports no mismatch.
+        Assert.False((await Ok(client, "status", new { })).GetProperty("storedCorpusMismatch").GetBoolean());
+
+        // A different corpus is reported by the status at once, before any loading, and refused by seed/start. Its 99
+        // passages with the same IDs do not count as stored, because they were loaded from another corpus.
         using var otherCorpus = App(new FakeVectorOllama(), CorpusFixture.Write(CorpusFixture.Lines(100)[..99].Append(CorpusFixture.Line("pt:100:x", "pt", "Changed fixture.")).ToArray())).CreateClient();
-        Assert.Equal("CORPUS_MISMATCH", Code((await Post(otherCorpus, "seed/start", new { targetSize = 100 })).Body));
+        var otherStatus = await Ok(otherCorpus, "status", new { });
+        Assert.True(otherStatus.GetProperty("storedCorpusMismatch").GetBoolean());
+        Assert.Equal((100, 0), (otherStatus.GetProperty("seedRecords").GetInt32(), otherStatus.GetProperty("seedRecordsInTarget").GetInt32()));
+        Assert.Equal("CORPUS_MISMATCH", Code((await Post(otherCorpus, "seed/start", new { })).Body));
     }
 
     /// <summary>Ollama's role, where every embedding call waits until it is cancelled.</summary>
@@ -297,7 +305,7 @@ public sealed class VectorSearchPostgresTests(WebApplicationFactory<Program> fac
             services.AddHttpClient<VectorSearchOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => blocking);
         }));
         using var cancelClient = cancelApp.CreateClient();
-        var started = await Ok(cancelClient, "seed/start", new { targetSize = 100 });
+        var started = await Ok(cancelClient, "seed/start", new { });
         Assert.Equal(("embedding", 40), (started.GetProperty("phase").GetString(), started.GetProperty("committed").GetInt32()));
         await blocking.Embedding.Task.WaitAsync(TimeSpan.FromSeconds(30));
         Assert.Equal("OPERATION_BUSY", Code((await Post(cancelClient, "search", new { text = "x", k = 5, methods = new[] { "exact" } })).Body));
@@ -319,32 +327,35 @@ public sealed class VectorSearchPostgresTests(WebApplicationFactory<Program> fac
     }
 
     [PostgresFact]
-    public async Task AFailedFirstBatchKeepsTheIndexes_AndALoadedCollectionStaysComplete_WithoutTheCorpus()
+    public async Task AFailedFirstBatchStoresNothing_AndALoadedCollectionStaysComplete_WithoutTheCorpus()
     {
-        var corpusDirectory = CorpusFixture.Write(CorpusFixture.Lines(10000));
-        var ollama = new FakeVectorOllama();
-        using var app = App(ollama, corpusDirectory);
-        using var client = app.CreateClient();
-        await Ok(client, "setup", new { });
-        Assert.Equal(100, (await Load(app, client)).GetProperty("committed").GetInt32());
+        var corpusDirectory = CorpusFixture.Write(CorpusFixture.Lines(100));
 
-        // Growing to 10,000 fails on its first batch: nothing new was stored, so the 100 passages keep their indexes.
+        // The first batch fails: nothing is stored and no index is built.
         var failing = new FakeVectorOllama((path, body) => path == "/api/embed"
             ? new HttpResponseMessage(HttpStatusCode.InternalServerError)
             : FakeVectorOllama.Default(path, body));
         using var failingApp = App(failing, corpusDirectory);
         using var failingClient = failingApp.CreateClient();
-        var stopped = await Load(failingApp, failingClient, targetSize: 10000);
-        Assert.Equal(("EMBEDDING_FAILED", 100), (stopped.GetProperty("error").GetProperty("code").GetString(), stopped.GetProperty("committed").GetInt32()));
-        Assert.All((await Ok(failingClient, "status", new { })).GetProperty("indexes").EnumerateArray(), index => Assert.True(index.GetProperty("ready").GetBoolean()));
+        await Ok(failingClient, "setup", new { });
+        var stopped = await Load(failingApp, failingClient);
+        Assert.Equal(("EMBEDDING_FAILED", 0), (stopped.GetProperty("error").GetProperty("code").GetString(), stopped.GetProperty("committed").GetInt32()));
+        Assert.All((await Ok(failingClient, "status", new { })).GetProperty("indexes").EnumerateArray(), index => Assert.False(index.GetProperty("ready").GetBoolean()));
 
-        // Without the corpus files, the stored passages still count as a complete collection of 100, and it can be searched.
+        // Loading again loads every passage of the corpus and builds both indexes.
+        var ollama = new FakeVectorOllama();
+        using var app = App(ollama, corpusDirectory);
+        using var client = app.CreateClient();
+        var loaded = await Load(app, client);
+        Assert.Equal((100, 100), (loaded.GetProperty("committed").GetInt32(), loaded.GetProperty("targetSize").GetInt32()));
+        Assert.All((await Ok(client, "status", new { })).GetProperty("indexes").EnumerateArray(), index => Assert.True(index.GetProperty("ready").GetBoolean()));
+
+        // Without the corpus files, the stored passages still count as a complete collection, and it can be searched.
         using var missingApp = App(new FakeVectorOllama(), Path.Combine(Path.GetTempPath(), "lab004-does-not-exist-" + Guid.NewGuid()));
         using var missingClient = missingApp.CreateClient();
         var status = await Ok(missingClient, "status", new { });
         Assert.False(status.GetProperty("corpus").GetProperty("available").GetBoolean());
         Assert.Equal(100, status.GetProperty("seedRecordsInTarget").GetInt32());
-        Assert.Contains(100, status.GetProperty("targetSizes").EnumerateArray().Select(size => size.GetInt32()));
         var search = await Ok(missingClient, "search", new { text = "A searched text.", k = 5, methods = new[] { "exact" } });
         Assert.Equal(5, search.GetProperty("methods")[0].GetProperty("results").GetArrayLength());
     }

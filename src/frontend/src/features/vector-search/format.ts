@@ -13,7 +13,6 @@ const errorTranslationKeys = {
   SEARCH_EFFORT_OUT_OF_RANGE: 'errors.searchEffortOutOfRange',
   PROBES_OUT_OF_RANGE: 'errors.probesOutOfRange',
   INVALID_METHOD: 'errors.invalidMethod',
-  INVALID_TARGET_SIZE: 'errors.invalidTargetSize',
   DATABASE_NOT_PREPARED: 'errors.databaseNotPrepared',
   CORPUS_MISSING: 'errors.corpusMissing',
   CORPUS_INVALID: 'errors.corpusInvalid',

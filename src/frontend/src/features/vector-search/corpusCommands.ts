@@ -1,7 +1,7 @@
-// The commands that generate the lab's corpus, shown on the page when it is missing. They are the same as in the
-// repository README ("Corpus for LAB-004"); a test checks that both stay identical. Commands are never translated.
+// The commands that generate the lab's corpus, shown on the page when it is missing. The corpus is shared with LAB-005
+// (datasets/wikipedia, ADR-014), so they are the same as in the repository README ("Wikipedia corpus for LAB-004 and
+// LAB-005") and as LAB-005's; a test checks that all three stay identical. Commands are never translated.
 export const corpusCommands = {
-  install: 'npm --prefix datasets/vector-search ci',
-  generate:
-    'node datasets/vector-search/prepare_corpus.mjs --revision b04c8d1ceb2f5cd4588862100d08de323dccfbaa',
+  install: 'npm --prefix datasets/wikipedia ci',
+  generate: 'node datasets/wikipedia/prepare_corpus.mjs',
 } as const

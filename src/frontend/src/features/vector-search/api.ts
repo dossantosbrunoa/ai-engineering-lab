@@ -40,11 +40,12 @@ export function isStatus(value: unknown): value is StatusResponse {
     typeof value.databaseReachable === 'boolean' &&
     typeof value.databasePrepared === 'boolean' &&
     typeof value.corpus.available === 'boolean' &&
+    isNumber(value.corpus.count) &&
+    isNumber(value.seedRecords) &&
     isNumber(value.seedRecordsInTarget) &&
+    typeof value.storedCorpusMismatch === 'boolean' &&
     isSeedProgress(value.seed) &&
     isString(value.model) &&
-    Array.isArray(value.targetSizes) &&
-    value.targetSizes.every(isNumber) &&
     value.indexes.every(
       (index: unknown) =>
         isObject(index) &&
@@ -100,7 +101,8 @@ export const prepareDatabase = () => post('setup', {}, isStatus)
 // page starts it, then follows it with its progress until it stops.
 /** How often the page reads the progress of a running loading. Tests shorten it. */
 export const seedPolling = { intervalMs: 2000 }
-export const startSeed = (targetSize: number) => post('seed/start', { targetSize }, isSeedProgress)
+// There is nothing to choose: the loading always stores every passage of the corpus.
+export const startSeed = () => post('seed/start', {}, isSeedProgress)
 export const getSeedProgress = () => post('seed/progress', {}, isSeedProgress)
 export const cancelSeed = () => post('seed/cancel', {}, isSeedProgress)
 export const search = (request: SearchRequest) => post('search', request, isSearch)

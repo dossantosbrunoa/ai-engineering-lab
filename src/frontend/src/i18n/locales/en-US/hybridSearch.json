@@ -58,7 +58,10 @@
     "seeding": "Loading in the background: {{committed}} of {{target}} sample passages…",
     "cancel": "Cancel",
     "cancelling": "Stopping the loading…",
-    "seedHelp": "The loading runs in the background, in the API: the passages are turned into embeddings on your computer, in batches, and each batch is saved as soon as it is ready. On the development computer, the whole collection took about 7 minutes; yours may be slower. You can close this page and come back later, or cancel: the passages already saved are kept, and the loading continues where it stopped. While it runs, search is unavailable. A loading in LAB-004 uses the same model and can make this lab's searches slow or fail; wait for it to finish."
+    "corpusMismatch": "{{stored}} sample passages are stored, but they come from another version of the corpus, so they cannot be completed or searched. Reset LAB-005 as described in README, then load the sample passages again.",
+    "storedWithoutCorpus": "{{stored}} of {{target}} sample passages are stored. Generate the corpus files with the steps above, then continue the loading.",
+    "storedWithoutCorpusNoTarget": "{{stored}} sample passages are stored. Generate the corpus files with the steps above, then continue the loading.",
+    "seedHelp": "The loading runs in the background, in the API: the passages are turned into embeddings on your computer, in batches, and each batch is saved as soon as it is ready. On the development computer, the whole collection took about 7 minutes; yours may be slower. You can close this page and come back later, or cancel: the passages already saved are kept, and the loading continues where it stopped. While it runs, search is unavailable. A loading in LAB-004 uses the same model and can make this lab's searches slow or fail; wait for it to finish. This lab keeps its own copy of the passages and their embeddings, separate from LAB-004's, so they are loaded here even if you already loaded them in LAB-004."
   },
   "dependencies": {
     "databaseUnavailable": "The lab database is not reachable. Start PostgreSQL as described in README (section “PostgreSQL for LAB-004”; LAB-005 uses the same database), then check again.",
@@ -77,7 +80,7 @@
       "title": "How to generate the sample passages",
       "node": "Install Node.js 24, the version given in the repository’s .nvmrc file.",
       "install": "In the repository’s root folder, install the script’s dependencies:",
-      "generate": "Generate the passages from fixed revisions of Wikipedia articles. The script needs internet access the first time and can take a few minutes:",
+      "generate": "Generate the passages from fixed revisions of Wikipedia articles. The script needs internet access the first time and can take a few minutes. If you generated them before 2026-12-22 in datasets/hybrid-search, move corpus.jsonl, manifest.json and raw/ unchanged to datasets/wikipedia instead (README):",
       "done": "When it finishes, select “Check again”; there is no need to restart the API or Docker Compose. The generated files stay on your computer only: Git ignores them."
     }
   },

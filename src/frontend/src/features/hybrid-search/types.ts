@@ -68,6 +68,8 @@ export interface StatusResponse {
   databasePrepared: boolean
   corpus: CorpusStatus
   collection: CollectionStatus
+  /** True when the corpus is usable and the stored collection comes from another corpus: it must be reset. */
+  storedCorpusMismatch: boolean
   model: string
   embeddingProfile: string
   seed: SeedProgress

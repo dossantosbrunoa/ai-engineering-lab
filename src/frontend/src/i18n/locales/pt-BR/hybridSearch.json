@@ -58,7 +58,10 @@
     "seeding": "Carregando em segundo plano: {{committed}} de {{target}} trechos de exemplo…",
     "cancel": "Cancelar",
     "cancelling": "Parando a carga…",
-    "seedHelp": "A carga roda em segundo plano, na API: os trechos são transformados em embeddings no seu computador, em lotes, e cada lote é gravado assim que fica pronto. No computador de desenvolvimento, a coleção inteira levou cerca de 7 minutos; o seu pode ser mais lento. Você pode fechar esta página e voltar depois, ou cancelar: os trechos já gravados são mantidos, e a carga continua de onde parou. Enquanto ela roda, a busca fica indisponível. Uma carga no LAB-004 usa o mesmo modelo e pode deixar as buscas deste lab lentas ou fazê-las falhar; aguarde o fim dela."
+    "corpusMismatch": "Há {{stored}} trechos de exemplo gravados, mas eles vêm de outra versão do corpus; por isso, não podem ser completados nem pesquisados. Faça o reset do LAB-005 como descrito no README e depois carregue os trechos de exemplo de novo.",
+    "storedWithoutCorpus": "Há {{stored}} de {{target}} trechos de exemplo gravados. Gere os arquivos do corpus com os passos acima e depois continue a carga.",
+    "storedWithoutCorpusNoTarget": "Há {{stored}} trechos de exemplo gravados. Gere os arquivos do corpus com os passos acima e depois continue a carga.",
+    "seedHelp": "A carga roda em segundo plano, na API: os trechos são transformados em embeddings no seu computador, em lotes, e cada lote é gravado assim que fica pronto. No computador de desenvolvimento, a coleção inteira levou cerca de 7 minutos; o seu pode ser mais lento. Você pode fechar esta página e voltar depois, ou cancelar: os trechos já gravados são mantidos, e a carga continua de onde parou. Enquanto ela roda, a busca fica indisponível. Uma carga no LAB-004 usa o mesmo modelo e pode deixar as buscas deste lab lentas ou fazê-las falhar; aguarde o fim dela. Este lab guarda a sua própria cópia dos trechos e dos embeddings, separada da do LAB-004; por isso, eles são carregados aqui mesmo que você já os tenha carregado no LAB-004."
   },
   "dependencies": {
     "databaseUnavailable": "O banco de dados do lab não está acessível. Inicie o PostgreSQL como descrito no README (seção “PostgreSQL for LAB-004”; o LAB-005 usa o mesmo banco) e verifique novamente.",
@@ -77,7 +80,7 @@
       "title": "Como gerar os trechos de exemplo",
       "node": "Instale o Node.js 24, a versão indicada no arquivo .nvmrc do repositório.",
       "install": "Na pasta raiz do repositório, instale as dependências do script:",
-      "generate": "Gere os trechos a partir de revisões fixas de artigos da Wikipedia. O script precisa de internet na primeira vez e pode levar alguns minutos:",
+      "generate": "Gere os trechos a partir de revisões fixas de artigos da Wikipedia. O script precisa de internet na primeira vez e pode levar alguns minutos. Se você os gerou antes de 2026-12-22 em datasets/hybrid-search, mova corpus.jsonl, manifest.json e raw/ sem alterá-los para datasets/wikipedia, em vez disso (README):",
       "done": "Quando ele terminar, clique em “Verificar novamente”; não é preciso reiniciar a API nem o Docker Compose. Os arquivos gerados ficam só no seu computador: o Git os ignora."
     }
   },

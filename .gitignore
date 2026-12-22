@@ -10,13 +10,14 @@ TestResults/
 !.env.example
 .claude/settings.local.json
 CLAUDE.local.md
-# LAB-004: generated Wikipedia-derived corpora stay local until the licensing review approves redistribution
-datasets/vector-search/corpus.jsonl
-datasets/vector-search/manifest.json
-datasets/hybrid-search/corpus.jsonl
-datasets/hybrid-search/manifest.json
-# LAB-005: local cache of the Wikipedia revision HTML used to regenerate the corpus
-datasets/hybrid-search/raw/
+# Wikipedia corpus shared by LAB-004 and LAB-005 (ADR-014): the generated files stay local until a licensing review
+# approves redistribution, with the local cache of the revision HTML used to regenerate them
+datasets/wikipedia/corpus.jsonl
+datasets/wikipedia/manifest.json
+datasets/wikipedia/raw/
+# Until 2026-12-22: corpora generated in the earlier folders, which a learner may still have
+datasets/vector-search/
+datasets/hybrid-search/
 .obsidian/
 **/.obsidian/
 *.user

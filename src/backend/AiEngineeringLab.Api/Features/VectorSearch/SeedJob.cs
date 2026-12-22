@@ -5,11 +5,12 @@ namespace AiEngineeringLab.Api.Features.VectorSearch;
 
 /// <summary>
 /// Runs the loading of the sample passages in the background, inside the API process (ADR-009), so no HTTP request
-/// waits for it: embedding thousands of passages on a CPU takes hours, far beyond any request time limit. It is a
-/// hosted service with a queue of one item, following Microsoft Learn's "Queued background tasks" pattern: the start
-/// request puts the loading in the queue and answers at once; the service runs it in its own DI scope. One loading
-/// at a time: it holds the <see cref="OperationGate"/> from start to end, so searches, index builds and database
-/// preparation wait until it ends or is cancelled (and searches are not timed while Ollama keeps the CPU busy).
+/// waits for it: embedding every passage of the corpus on a CPU takes minutes, far beyond any request time limit. It
+/// is a hosted service with a queue of one item, following Microsoft Learn's "Queued background tasks" pattern: the
+/// start request puts the loading in the queue and answers at once; the service runs it in its own DI scope. One
+/// loading at a time: it holds the <see cref="OperationGate"/> from start to end, so searches, index builds and
+/// database preparation wait until it ends or is cancelled (and searches are not timed while Ollama keeps the CPU
+/// busy).
 /// The page follows it with <see cref="Progress"/>. The state lives only in memory: when the API stops, the loading
 /// stops, and the committed batches stay in the database.
 /// </summary>

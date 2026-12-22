@@ -1,5 +1,7 @@
 # EXP-006 — Hybrid Search
 
+*(Note, 2026-12-22: the corpus folder `datasets/hybrid-search` was moved unchanged to `datasets/wikipedia`, shared with LAB-004 ([ADR-014](../decisions/ADR-014.md)). `corpus.jsonl` and `evaluation_queries.json` keep their SHA-256, so the results below are unchanged; `run.mjs` and `verify.mjs` read the new folder. The record below keeps the folder names of its time.)*
+
 ## Status
 
 **Protocol frozen on 2026-12-11** (`/run-experiment EXP-006`, approved by the maintainer on 2026-12-11), before any run of the experiment, after LAB-005 was accepted by the maintainer on 2026-12-11 and reviewed four times (the fixes of the fourth review were not reviewed again, by the maintainer's decision). The hypotheses, configurations and metrics below were written before the first run and are not changed after it. **Executed on 2026-12-11**; results below.
@@ -29,7 +31,7 @@ Basis: keyword search can work better for "product codes, highly specialized jar
 
 ## Dataset and versions
 
-The corpus is described in [datasets/hybrid-search](../../datasets/hybrid-search/README.md): generated locally on 2026-12-09 from Wikipedia revisions pinned by ID, and accepted by the maintainer on 2026-12-09 (the license review is pending).
+The corpus is described in [datasets/hybrid-search](../../datasets/wikipedia/README.md) (now `datasets/wikipedia`): generated locally on 2026-12-09 from Wikipedia revisions pinned by ID, and accepted by the maintainer on 2026-12-09 (the license review is pending).
 
 Decided on 2026-12-09 in the approved [LAB-005 specification](../labs/LAB-005-hybrid-search.md#inputs-and-parameters): the example searches of the lab are also this experiment's query set (20 examples, 10 per language, chosen by category quotas before any run), with judgments proposed by Claude and reviewed and approved by the maintainer, and frozen before any measure is computed. The second judging step (pooling) was waived by the maintainer on 2026-12-11: only passages of each example's subject were judged, so a relevant passage of another subject counts as not relevant. As a result, precision can only be lower than or equal to its value with a complete judgment, recall can be higher or lower, and a method that lists relevant passages of other subjects (for example, lexical search through a shared name) is penalized more than a method that stays within the subject. This experiment must report it as a limitation. The relevance judgments and the example file are used unchanged (`datasets/hybrid-search/evaluation_queries.json`).
 
@@ -139,10 +141,10 @@ The statement that the hybrid search is not guaranteed to beat the better of its
 
 ## Reproduction
 
-1. Generate the corpus (`datasets/hybrid-search/SETUP.md`) and check that `corpus.jsonl` has the SHA-256 above.
+1. Generate the corpus (`datasets/wikipedia/SETUP.md`; `datasets/hybrid-search` until 2026-12-22) and check that `corpus.jsonl` has the SHA-256 above.
 2. Start the lab with `docker compose up -d --build`, which downloads `embeddinggemma:300m-qat-q4_0` into Ollama when it is missing (README), then in LAB-005 press "Prepare database" and "Load sample passages" and wait until the 573 passages are stored.
 3. From the repository root: `node docs/experiments/EXP-006/run.mjs` (it refuses to run if the collection is incomplete or the examples are unavailable), then `node docs/experiments/EXP-006/verify.mjs`.
-4. Compare the lists and measures with `raw/` and `summary.json`. With the same model digest, corpus and example file, the lists and measures are expected to be identical (H4); the times will differ.
+4. Compare the lists and measures with the committed `raw/` and `summary.json`, for example with `git diff docs/experiments/EXP-006`: the scripts overwrite those files. With the same model digest, corpus and example file, the lists and measures are expected to be identical (H4); the times will differ.
 
 ## Publication
 

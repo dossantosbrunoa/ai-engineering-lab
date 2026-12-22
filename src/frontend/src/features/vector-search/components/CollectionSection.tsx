@@ -1,4 +1,3 @@
-import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { useLocaleFormat } from '../format'
@@ -6,11 +5,8 @@ import type { SeedProgress, StatusResponse } from '../types'
 
 export interface CollectionSectionProps {
   status: StatusResponse
-  /** The size being loaded or about to be loaded. */
+  /** The passages being loaded or about to be loaded: every passage of the corpus. */
   targetSize: number
-  /** The sizes that can still be chosen: never smaller than what is stored, since the collection only grows. */
-  sizes: number[]
-  onSizeChange: (size: number) => void
   /** The background loading, as last read from the API. */
   seed: SeedProgress | null
   busy: string | null
@@ -22,16 +18,15 @@ export interface CollectionSectionProps {
 const buttonClass = 'self-start text-base aria-disabled:cursor-not-allowed aria-disabled:opacity-50'
 
 /**
- * Preparing the database, choosing the size of the collection and loading the sample passages. The loading runs in
- * the background on the API; this section starts it, shows its progress and cancels it. Each size is the first
- * passages of the corpus, so 100 passages can grow to 10,000. After the last passages are stored, the same loading
+ * Preparing the database and loading every passage of the corpus. The loading runs in the background on the API;
+ * this section starts it, shows its progress and cancels it. After the last passages are stored, the same loading
  * builds the indexes; when the passages are loaded but an index is missing (for example after a cancelled build),
- * continuing the loading builds it.
+ * continuing the loading builds it. Nothing can be loaded when the stored passages come from another corpus (they must
+ * be reset) or when the corpus files are missing (there is nothing to load from); the section then says so.
  */
 export function CollectionSection(props: CollectionSectionProps) {
   const { t } = useTranslation('vectorSearch')
   const { integer } = useLocaleFormat()
-  const sizeId = useId()
   const { status, busy } = props
   const isBusy = busy !== null
   const seeding = busy === 'seed'
@@ -54,28 +49,25 @@ export function CollectionSection(props: CollectionSectionProps) {
     )
   }
 
+  // Outside a running loading, two states leave nothing to load: passages of another corpus, which must be reset, and
+  // missing corpus files, without which the stored passages cannot be compared or completed.
+  if (!seeding && status.storedCorpusMismatch) {
+    return (
+      <p role="status" data-testid="seed-progress">
+        {t('collection.corpusMismatch', { stored: integer(status.seedRecords) })}
+      </p>
+    )
+  }
+  if (!seeding && !status.corpus.available) {
+    return (
+      <p role="status" data-testid="seed-progress">
+        {t('collection.storedWithoutCorpus', { stored: integer(status.seedRecords) })}
+      </p>
+    )
+  }
+
   return (
     <div className="space-y-3">
-      {props.sizes.length > 1 ? (
-        <div className="space-y-1.5">
-          <label htmlFor={sizeId} className="block font-medium">
-            {t('collection.size')}
-          </label>
-          <select
-            id={sizeId}
-            value={props.targetSize}
-            disabled={seeding}
-            onChange={(event) => props.onSizeChange(Number(event.target.value))}
-            className="block rounded-md border border-input bg-background px-3 py-1.5 text-base focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-50"
-          >
-            {props.sizes.map((size) => (
-              <option key={size} value={size}>
-                {t('collection.sizeOption', { size: integer(size) })}
-              </option>
-            ))}
-          </select>
-        </div>
-      ) : null}
       <p data-testid="seed-progress">
         {running && props.seed!.phase === 'indexing'
           ? props.seed!.indexBuilding

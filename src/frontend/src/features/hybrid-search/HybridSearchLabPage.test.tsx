@@ -49,6 +49,7 @@ const status = (overrides: Partial<StatusResponse> = {}): StatusResponse => ({
   model: 'embeddinggemma:300m-qat-q4_0',
   embeddingProfile: 'title: none | text: {content}',
   seed: idle,
+  storedCorpusMismatch: false,
   examples,
   examplesUnavailable: null,
   ...overrides,
@@ -226,6 +227,38 @@ describe('HybridSearchLabPage — collection and dependencies', () => {
     const readme = repositoryFile('README.md')
     expect(readme).toContain(corpusCommands.install)
     expect(readme).toContain(corpusCommands.generate)
+  })
+
+  it('asks to generate the corpus for a partial collection without it, with no loading button', async () => {
+    mockApi({
+      status: () =>
+        jsonResponse(status({ corpus: { ...status().corpus, available: false, errorCode: 'CORPUS_MISSING', count: 0 }, collection: { ...status().collection, storedCount: 12 } })),
+    })
+    renderPage()
+
+    expect(await screen.findByTestId('corpus-steps')).toBeInTheDocument()
+    expect(screen.getByTestId('seed-progress')).toHaveTextContent(
+      '12 of 30 sample passages are stored. Generate the corpus files with the steps above, then continue the loading.',
+    )
+    // The missing corpus is said once, above: no button can only repeat it.
+    expect(screen.queryByRole('button', { name: 'Continue loading' })).toBeNull()
+    expect(document.querySelector('[data-section="search"]')).toBeNull()
+  })
+
+  it('says at once, in both languages, that passages of another corpus must be reset, and offers no loading or search', async () => {
+    const { calls } = mockApi({ status: () => jsonResponse(status({ storedCorpusMismatch: true })) })
+    const { i18n } = renderPage()
+
+    expect(await screen.findByTestId('seed-progress')).toHaveTextContent(
+      '30 sample passages are stored, but they come from another version of the corpus, so they cannot be completed or searched. Reset LAB-005 as described in README, then load the sample passages again.',
+    )
+    expect(screen.queryByRole('button', { name: /Load sample passages|Continue loading/ })).toBeNull()
+    expect(document.querySelector('[data-section="search"]')).toBeNull()
+    await act(async () => changeAppLanguage(i18n, 'pt-BR'))
+    expect(screen.getByTestId('seed-progress')).toHaveTextContent(
+      'Há 30 trechos de exemplo gravados, mas eles vêm de outra versão do corpus; por isso, não podem ser completados nem pesquisados.',
+    )
+    expect(calls.some((call) => call.path === 'seed/start')).toBe(false)
   })
 
   it('says how to start the database when it is not reachable', async () => {
@@ -583,6 +616,8 @@ describe('HybridSearchLabPage — under the hood and API guards', () => {
   it('rejects malformed answers', () => {
     expect(isStatus(status())).toBe(true)
     expect(isStatus({ ...status(), examplesUnavailable: 'other' })).toBe(false)
+    expect(isStatus({ ...status(), storedCorpusMismatch: undefined })).toBe(false)
+    expect(isStatus({ ...status(), corpus: { ...status().corpus, count: undefined } })).toBe(false)
     expect(isSearch(evaluated)).toBe(true)
     expect(isSearch({ ...searchResponse(), hybrid: { results: [{ ...hybrid(1, 'x', 1, 0, null) }] } })).toBe(false)
     expect(isSearch({ ...searchResponse(), lexical: { searchWords: [], notInCollection: [] } })).toBe(false)

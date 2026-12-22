@@ -85,7 +85,7 @@ public sealed class HybridCollection(
             corpus?.Sha256, corpus?.Source, corpus?.Snapshot, corpus?.Revision);
         var examples = await exampleSearches.LoadAsync(cancellationToken);
         var empty = new StatusResponse(
-            false, false, corpusStatus, new CollectionStatus(null, 0, null, null, null, null), settings.Model,
+            false, false, corpusStatus, new CollectionStatus(null, 0, null, null, null, null), false, settings.Model,
             HybridSearchOllamaClient.DocumentProfile, seedJob.Progress, [],
             examples.Unavailable ?? ExamplesUnavailableReasons.CollectionNotReady);
 
@@ -104,10 +104,11 @@ public sealed class HybridCollection(
         var stored = await StoredAsync(cancellationToken);
         var info = stored.Info;
         var (summaries, unavailable) = await UsableExamplesAsync(examples, stored, cancellationToken);
+        var mismatch = corpus is not null && await ComesFromAnotherCorpusAsync(info, corpus, cancellationToken);
         return new StatusResponse(
             true, true, corpusStatus,
             new CollectionStatus(info?.ExpectedCount, stored.StoredCount, info?.CorpusSha256, info?.ModelTag, info?.ModelDigest, info?.EmbeddingProfile),
-            settings.Model, HybridSearchOllamaClient.DocumentProfile, seedJob.Progress, summaries, unavailable);
+            mismatch, settings.Model, HybridSearchOllamaClient.DocumentProfile, seedJob.Progress, summaries, unavailable);
     }
 
     /// <summary>Applies this lab's pending EF Core migrations. Runs only when the learner presses "Prepare database" (ADR-008).</summary>
@@ -138,6 +139,19 @@ public sealed class HybridCollection(
     }
 
     /// <summary>
+    /// True when the stored collection cannot belong to this corpus: its collection row or a stored passage has another
+    /// corpus SHA-256, or passages are stored without the collection row. Such passages come from a loading this lab
+    /// did not record (the row is written before the first batch), so their corpus cannot be trusted either. Used by the
+    /// status, so the page can say it at once, and by the start of a loading, which refuses it (CORPUS_MISMATCH).
+    /// </summary>
+    public async Task<bool> ComesFromAnotherCorpusAsync(CollectionInfo? info, Corpus corpus, CancellationToken cancellationToken)
+    {
+        var storedCorpora = await context.Passages.Select(passage => passage.CorpusSha256).Distinct().ToListAsync(cancellationToken);
+        return (info is not null && info.CorpusSha256 != corpus.Sha256) || storedCorpora.Any(sha => sha != corpus.Sha256) ||
+            (info is null && storedCorpora.Count > 0);
+    }
+
+    /// <summary>
     /// The checks made before the background loading starts, inside the learner's request, so a problem is reported at
     /// once: the database is prepared, the corpus is valid, the stored passages come from the same corpus and the same
     /// model. Then it writes the collection row and returns the passages that are not stored yet, in corpus order.
@@ -155,11 +169,7 @@ public sealed class HybridCollection(
         }
 
         var info = await context.Collection.SingleOrDefaultAsync(cancellationToken);
-        var storedCorpora = await context.Passages.Select(passage => passage.CorpusSha256).Distinct().ToListAsync(cancellationToken);
-        // Stored passages without a collection row come from a loading this lab did not record (the row is written
-        // before the first batch), so their corpus and model cannot be trusted either.
-        if ((info is not null && info.CorpusSha256 != corpus.Sha256) || storedCorpora.Any(sha => sha != corpus.Sha256) ||
-            (info is null && storedCorpora.Count > 0))
+        if (await ComesFromAnotherCorpusAsync(info, corpus, cancellationToken))
         {
             return Outcome<SeedPlan>.Failure(HybridSearchErrorCodes.CorpusMismatch);
         }

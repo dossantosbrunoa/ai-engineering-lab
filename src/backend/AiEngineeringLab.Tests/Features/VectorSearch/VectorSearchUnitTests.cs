@@ -65,21 +65,11 @@ public sealed class VectorSearchValidatorTests
         Assert.Equal(["INVALID_METHOD"], Codes(VectorSearchValidator.ValidateSearch(Search(methods: ["exact", "exact"]))));
         Assert.Empty(VectorSearchValidator.ValidateSearch(Search(methods: ["exact", "hnsw", "ivfflat"], probes: 3)));
         Assert.Equal(["PROBES_OUT_OF_RANGE"], Codes(VectorSearchValidator.ValidateSearch(Search(methods: ["ivfflat"], probes: 0))));
-        // No index has more lists than the largest collection gets (10); the search checks the actual index later.
+        // A first bound only; the search checks the lists of the actual index later (PostgreSQL tests).
         Assert.Empty(VectorSearchValidator.ValidateSearch(Search(methods: ["ivfflat"], probes: VectorSearchLimits.MaxIvfflatLists)));
         var tooMany = VectorSearchValidator.ValidateSearch(Search(methods: ["ivfflat"], probes: VectorSearchLimits.MaxIvfflatLists + 1));
         Assert.Equal(["PROBES_OUT_OF_RANGE"], Codes(tooMany));
-        Assert.Equal(10, tooMany[0].Parameters!["max"]);
-    }
-
-    [Fact]
-    public void Seed_AcceptsOnlyTheOfferedSizes()
-    {
-        Assert.Equal([100, 10000], VectorSearchLimits.TargetSizes);
-        Assert.Empty(VectorSearchValidator.ValidateSeed(new SeedRequest(100)));
-        Assert.Empty(VectorSearchValidator.ValidateSeed(new SeedRequest(10000)));
-        Assert.Equal(["INVALID_TARGET_SIZE"], Codes(VectorSearchValidator.ValidateSeed(new SeedRequest(1000))));
-        Assert.Equal(["INVALID_TARGET_SIZE"], Codes(VectorSearchValidator.ValidateSeed(new SeedRequest(null))));
+        Assert.Equal(VectorSearchLimits.MaxIvfflatLists, tooMany[0].Parameters!["max"]);
     }
 }
 
@@ -87,13 +77,13 @@ public sealed class VectorIndexSettingsTests
 {
     [Theory]
     [InlineData(100, 4)]
+    [InlineData(573, 4)]
     [InlineData(10000, 10)]
     public void IvfflatLists_FollowRowsPerThousand_WithFourForSmallCollections(int records, int lists)
     {
-        // rows / 1000 is pgvector's and Microsoft Learn's starting point; 100 records would get 1 list, which checks
-        // every vector, so the lab uses 4 there.
+        // rows / 1000 is pgvector's and Microsoft Learn's starting point; the 573 passages of the shared corpus would
+        // get no list, and 1 list checks every vector, so the lab uses at least 4.
         Assert.Equal(lists, VectorSearchLimits.IvfflatListsFor(records));
-        Assert.Equal(10, VectorSearchLimits.MaxIvfflatLists);
     }
 
     [Fact]
@@ -326,9 +316,39 @@ public sealed class CorpusReaderTests
             Microsoft.Extensions.Options.Options.Create(new VectorSearchOptions()),
             new TestEnvironment { ContentRootPath = Path.Combine(repository.FullName, "src", "backend", "AiEngineeringLab.Api") });
 
-        var expected = Path.Combine(repository.FullName, "datasets", "vector-search");
+        // The corpus shared with LAB-005 (ADR-014): both labs read the same folder.
+        var expected = Path.Combine(repository.FullName, "datasets", "wikipedia");
         Assert.Equal(Path.TrimEndingDirectorySeparator(expected), Path.TrimEndingDirectorySeparator(reader.Directory));
         Assert.True(File.Exists(Path.Combine(reader.Directory, "prepare_corpus.mjs")));
+        Assert.Equal(
+            new VectorSearchOptions().CorpusDirectory,
+            new AiEngineeringLab.Api.Features.HybridSearch.HybridSearchOptions().CorpusDirectory);
+    }
+
+    [Fact]
+    public void ALineOfTheSharedCorpus_IsRead_WithTheFieldsThisLabDoesNotUseIgnored()
+    {
+        // A line in the format of datasets/wikipedia/prepare_corpus.mjs, with a project-written text.
+        const string text = "A project-written passage in the format of the shared corpus.";
+        var line = JsonSerializer.Serialize(new Dictionary<string, object>
+        {
+            ["id"] = "en:3383:0:0123456789abcdef",
+            ["language"] = "en",
+            ["title"] = "Brazil",
+            ["source_url"] = "https://en.wikipedia.org/w/index.php?oldid=1265969125",
+            ["article_id"] = "3383",
+            ["revision_id"] = "1265969125",
+            ["paragraph_index"] = 0,
+            ["theme"] = "geography",
+            ["text"] = text,
+            ["text_sha256"] = CorpusFixture.Sha(text),
+        });
+
+        var (records, reason) = CorpusReader.Parse(line + "\n", 1);
+
+        Assert.Null(reason);
+        var record = Assert.Single(records!);
+        Assert.Equal(("en:3383:0:0123456789abcdef", "Brazil", "3383", text), (record.Id, record.Title, record.ArticleId, record.Text));
     }
 }
 

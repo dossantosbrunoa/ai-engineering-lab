@@ -31,7 +31,7 @@ public sealed class VectorSearchOptions
     /// The folder with corpus.jsonl and manifest.json. A relative path is resolved from the API's content root.
     /// Compose mounts the corpus read-only (ADR-007).
     /// </summary>
-    public string CorpusDirectory { get; set; } = "../../../datasets/vector-search";
+    public string CorpusDirectory { get; set; } = "../../../datasets/wikipedia";
 
     /// <summary>
     /// Passages sent to Ollama in one call by the background loading (<see cref="SeedJob"/>); each batch is committed
@@ -51,8 +51,9 @@ public sealed class VectorSearchOptions
 
     /// <summary>
     /// The time limit of one CREATE INDEX of the background loading, in place of the connection string's Command
-    /// Timeout (50 s), which still applies to searches: with 10,000 vectors, building HNSW took about 27 s on the
-    /// development computer, so a slower computer could pass 50 s.
+    /// Timeout (50 s), which still applies to searches: with the 10,000 vectors of the corpus used until 2026-12-22,
+    /// building HNSW took about 27 s on the development computer, so a slower computer could pass 50 s. With the 573 of
+    /// the shared corpus it was not measured; the limit is kept for larger corpora and slower computers.
     /// </summary>
     public TimeSpan IndexBuildTimeout { get; set; } = TimeSpan.FromMinutes(10);
 

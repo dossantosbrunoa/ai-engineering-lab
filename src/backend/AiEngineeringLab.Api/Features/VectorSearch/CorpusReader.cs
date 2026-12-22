@@ -32,8 +32,9 @@ public static class CorpusInvalidReasons
 }
 
 /// <summary>
-/// Reads the local corpus (corpus.jsonl and manifest.json) prepared by datasets/vector-search/prepare_corpus.mjs.
-/// It only reads and validates; it never downloads, writes or changes text (ADR-007).
+/// Reads the local corpus (corpus.jsonl and manifest.json) prepared by datasets/wikipedia/prepare_corpus.mjs, shared
+/// with LAB-005 (ADR-014). Fields this lab does not use (revision, subject, paragraph position) are ignored. It only
+/// reads and validates; it never downloads, writes or changes text (ADR-007).
 /// </summary>
 public sealed class CorpusReader(IOptions<VectorSearchOptions> options, IHostEnvironment environment)
 {

@@ -1,6 +1,22 @@
-# Hybrid Search corpus
+# Wikipedia corpus
 
-Status: the corpus is generated locally from pinned Wikipedia revisions. The maintainer accepted the passages and the example searches on 2026-12-09; the distribution was decided by the maintainer on 2026-12-11, as for LAB-004: nothing from the corpus is redistributed; only the scripts and the pinned article selection are distributed, and each learner generates the corpus locally. LAB-004's dataset, scripts, database and hashes are separate and unchanged. How to run: [SETUP.md](SETUP.md). Specification: [LAB-005](../../docs/labs/LAB-005-hybrid-search.md).
+The project's one corpus of Wikipedia passages, shared by every lab that uses Wikipedia articles and meant to be reused by later labs and other solutions of the project ([ADR-014](../../docs/decisions/ADR-014.md)). It was created for [LAB-005 Hybrid Search](../../docs/labs/LAB-005-hybrid-search.md) in `datasets/hybrid-search`, and moved here unchanged on 2026-12-22, when [LAB-004 Vector Search](../../docs/labs/LAB-004-vector-search.md) stopped using its own corpus (10,000 passages from a Hugging Face snapshot) and started using this one.
+
+Status: the corpus is generated locally from pinned Wikipedia revisions. The maintainer accepted the passages and the example searches on 2026-12-09; the distribution was decided by the maintainer on 2026-12-11, as for LAB-004: nothing from the corpus is redistributed; only the scripts and the pinned article selection are distributed, and each learner generates the corpus locally. How to run: [SETUP.md](SETUP.md).
+
+## Consumers and contract
+
+| Consumer | What it reads | Since |
+| --- | --- | --- |
+| LAB-004 Vector Search (`VectorSearch:CorpusDirectory`) | `corpus.jsonl` and `manifest.json`; of each record, `id`, `language`, `title`, `source_url`, `article_id`, `text` and `text_sha256` (other fields are ignored). It loads every record. | 2026-12-22 |
+| LAB-005 Hybrid Search (`HybridSearch:CorpusDirectory`) | `corpus.jsonl`, all ten fields of each record (`id`, `language`, `title`, `source_url`, `article_id`, `revision_id`, `paragraph_index`, `theme`, `text`, `text_sha256`); of `manifest.json`, `sha256`, `source`, `snapshot`, `revision` and `count`; and `evaluation_queries.json`. It refuses the corpus when a `theme` is not one of the ten subjects of `article_selection.json`, a `language` is not `en` or `pt`, or it has fewer than 20 records. It loads every record. | 2026-12-09 |
+
+Each consumer keeps its own reader and validation, in its own feature slice, and checks `corpus.jsonl` against the SHA-256 in `manifest.json`. The rules that keep the corpus safe to share:
+
+- **Stable record format.** A consumer may rely on the fields listed in [Files](#files). Adding a field is allowed; renaming or removing one, or changing its meaning, needs a maintainer decision and an update of every consumer.
+- **No silent replacement.** Any change to the article selection, the extraction rules or the scripts' output gives a new corpus SHA-256. Each consumer's stored data records the SHA-256 it was loaded from, so a database loaded from another version is refused (`CORPUS_MISMATCH`) instead of being mixed.
+- **Changes are reviewed for every consumer.** Before a new corpus version, check what each consumer in the table depends on, for example LAB-005's example searches, which name passages by ID, and the educational texts of both labs, which describe the collection (573 passages, ten subjects).
+- **A new consumer** reads the same folder through its own configuration, is added to this table and to [ADR-014](../../docs/decisions/ADR-014.md), and never writes to the folder.
 
 ## Source
 
@@ -12,7 +28,7 @@ License: the MediaWiki REST API reports CC BY-SA 4.0 for the revisions, and the 
 
 ### Why not the Hugging Face snapshot
 
-The first plan reused LAB-004's source, the Hugging Face dataset `wikimedia/wikipedia` (`20231101.en` and `20231101.pt`, revision `b04c8d1ceb2f5cd4588862100d08de323dccfbaa`). On 2026-12-08 the earlier script stopped because 56 English and 14 Portuguese titles were reported missing. On 2026-12-09 an independent scan read the `id` and `title` columns of all 41 English files: 6,407,814 rows, the total the Hugging Face API reports. None of the 56 titles was there, also when letter case is ignored. Neither were the page IDs of Earth (9228) and Energy (9649), which the Wikipedia API confirms. The scan handled the server's rate limits (HTTP 429) by waiting and checked the row count of every file. The old script read correctly, but the snapshot does not contain those articles. Other users report the same gap in the dataset's [discussion #59](https://huggingface.co/datasets/wikimedia/wikipedia/discussions/59). The cause is not documented there. LAB-004 keeps its snapshot.
+The first plan reused LAB-004's source, the Hugging Face dataset `wikimedia/wikipedia` (`20231101.en` and `20231101.pt`, revision `b04c8d1ceb2f5cd4588862100d08de323dccfbaa`). On 2026-12-08 the earlier script stopped because 56 English and 14 Portuguese titles were reported missing. On 2026-12-09 an independent scan read the `id` and `title` columns of all 41 English files: 6,407,814 rows, the total the Hugging Face API reports. None of the 56 titles was there, also when letter case is ignored. Neither were the page IDs of Earth (9228) and Energy (9649), which the Wikipedia API confirms. The scan handled the server's rate limits (HTTP 429) by waiting and checked the row count of every file. The old script read correctly, but the snapshot does not contain those articles. Other users report the same gap in the dataset's [discussion #59](https://huggingface.co/datasets/wikimedia/wikipedia/discussions/59). The cause is not documented there. LAB-004 kept its snapshot until 2026-12-22 ([ADR-014](../../docs/decisions/ADR-014.md)).
 
 ## Selection
 
@@ -51,10 +67,10 @@ The maintainer reviewed and accepted the passages on 2026-12-09, and every passa
 - `raw/` (local, ignored): one HTML file per pinned revision.
 - `corpus.jsonl` (local, ignored): one passage per line with `id` (`{language}:{page_id}:{paragraph_index}:{first 16 hex characters of the text SHA-256}`), `language`, `title`, `source_url` (permanent revision link), `article_id` (Wikipedia page ID), `revision_id`, `paragraph_index` (position among the article's body paragraphs), `theme`, `text` and `text_sha256`. No embeddings.
 - `manifest.json` (local, ignored): `source` (`wikipedia-revisions`), `snapshot` (the cutoff), `revision` (SHA-256 of `article_selection.json`, which lists every pinned revision), counts, corpus SHA-256, script and selection hashes, the SHA-256 of each HTML file, thresholds, filters, Node.js and `parse5` versions, license notes and review status.
-- `evaluation_queries.json` (versioned): the example searches and their judgments, by passage ID, without Wikipedia text (see [Example searches](#example-searches)).
+- `evaluation_queries.json` (versioned): LAB-005's example searches and their judgments, by passage ID, without Wikipedia text (see [Example searches](#example-searches)).
 
 The backend reads only validated files, through the read-only mount of [ADR-007](../../docs/decisions/ADR-007.md). No downloads happen at runtime.
 
 ## Example searches
 
-`evaluation_queries.json` holds the 20 example searches (10 per language, chosen by the specification's category quotas) and the project's relevance judgments, by passage ID. Claude proposed them and judged every passage of each example's subject, in both languages; the maintainer reviewed and accepted them on 2026-12-09. The second judging step of the specification (pooling the passages that the three methods list in their first 20) was waived by the maintainer on 2026-12-11, so a relevant passage of another subject counts as not relevant. As a result, precision can only be lower than or equal to its value with a complete judgment, recall can be higher or lower, and a method that lists relevant passages of other subjects (for example, lexical search through a shared name) is penalized more than a method that stays within the subject. The judgments are the project's, not ground truth.
+Used by LAB-005 only. `evaluation_queries.json` holds the 20 example searches (10 per language, chosen by the specification's category quotas) and the project's relevance judgments, by passage ID. Claude proposed them and judged every passage of each example's subject, in both languages; the maintainer reviewed and accepted them on 2026-12-09. The second judging step of the specification (pooling the passages that the three methods list in their first 20) was waived by the maintainer on 2026-12-11, so a relevant passage of another subject counts as not relevant. As a result, precision can only be lower than or equal to its value with a complete judgment, recall can be higher or lower, and a method that lists relevant passages of other subjects (for example, lexical search through a shared name) is penalized more than a method that stays within the subject. The judgments are the project's, not ground truth.

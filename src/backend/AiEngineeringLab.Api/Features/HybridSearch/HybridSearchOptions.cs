@@ -33,7 +33,7 @@ public sealed class HybridSearchOptions
     /// The folder with corpus.jsonl, manifest.json and evaluation_queries.json. A relative path is resolved from the
     /// API's content root. Compose mounts the folder read-only (ADR-007).
     /// </summary>
-    public string CorpusDirectory { get; set; } = "../../../datasets/hybrid-search";
+    public string CorpusDirectory { get; set; } = "../../../datasets/wikipedia";
 
     /// <summary>
     /// Passages sent to Ollama in one call by the background loading; each batch is committed on its own. The value of

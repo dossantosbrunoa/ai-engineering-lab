@@ -8,6 +8,17 @@ Each section summarizes the state a release delivered, not every intermediate st
 
 ## Unreleased
 
+## v0.10.0 — 2026-12-22
+
+One Wikipedia corpus for every lab ([release notes](docs/releases/v0.10.0.md)).
+
+- **One Wikipedia corpus for every lab** ([ADR-014](docs/decisions/ADR-014.md)). LAB-004 and LAB-005 now read the same locally generated corpus, kept in `datasets/wikipedia` so that later labs can reuse it: LAB-005's 573 passages from 200 pinned Wikipedia revisions. `datasets/hybrid-search` was moved there unchanged (same corpus SHA-256, example searches and LAB-005 data), and `datasets/vector-search` (the Hugging Face script and its `hyparquet` dependencies) was removed. The dataset README lists the consumers and the rules for changing the corpus. Compose has one read-only mount, and both `CorpusDirectory` settings default to it. The database structure did not change.
+  - **LAB-004 loads every passage of the corpus** (573) and offers no size: `seed/start` takes an empty body, and `targetSize`, `targetSizes` and `INVALID_TARGET_SIZE` were removed with the size selector. IVFFlat uses 4 lists. **Breaking for existing local setups:** a LAB-004 collection loaded from the earlier 10,000-passage corpus is refused with `CORPUS_MISMATCH` and must be reset; a LAB-005 corpus generated in `datasets/hybrid-search` can be moved unchanged to `datasets/wikipedia`.
+  - LAB-004 About text, loading help, corpus steps and attribution (en-US and pt-BR) describe the shared corpus; with 573 passages, the collection cannot show the benefit of indexes at scale (a limitation accepted by the maintainer), and the text says that each search takes a few milliseconds and that the times of the methods change from run to run, without predicting which is faster, and the Latin America example, measured on the earlier corpus, is now a question to try, without results. EXP-005 gets a note on how to reproduce it from v0.9.1; EXP-006's scripts read the new folder.
+  - After the review of LAB-004: the status reports stored passages of another corpus (`storedCorpusMismatch`, no schema change), and the page asks for a reset at once instead of after pressing "Load sample passages"; a missing corpus with a partial collection no longer says that every passage is loaded; the Latin America example says what the collection contains and no longer presumes a result; stale text about a chosen size was removed (en-US and pt-BR).
+  - After the review of LAB-005: its status also reports a stored collection of another corpus (`storedCorpusMismatch`, no schema change), and the page asks for a reset at once and hides the search; a partial collection without the corpus shows what is stored and how to continue, with no button that only repeated the missing-corpus message; the loading help says that LAB-005 keeps its own copy of the passages, and the generation steps say that a corpus generated in `datasets/hybrid-search` can be moved (en-US and pt-BR). Links and paths of the LAB-005 specification, EXP-006, the dataset README and `docs/architecture.md` point to `datasets/wikipedia`.
+- The corpus script keeps `parse5` 7.3.0, which `npm audit` reports as affected by [GHSA-wp8c-jm64-5g84](https://github.com/advisories/GHSA-wp8c-jm64-5g84) (already the case in v0.9.1; maintainer's decision, see the release notes).
+
 ## v0.9.1 — 2026-12-22
 
 One Docker Compose command starts every service and downloads the models ([release notes](docs/releases/v0.9.1.md)).
