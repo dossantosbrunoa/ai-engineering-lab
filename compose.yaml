@@ -1,4 +1,4 @@
-# Local distribution of AI Engineering Lab.
+# Local distribution of AI Engineering Lab: "docker compose up --build" starts everything (ADR-013).
 # Ports are published on 127.0.0.1 only, so the app is not exposed to your network.
 name: ai-engineering-lab
 
@@ -8,26 +8,27 @@ services:
       context: ./src/backend
     environment:
       ASPNETCORE_ENVIRONMENT: Production
-      # LAB-003. Only reachable when the optional "ai" profile runs the ollama service below. There is no
-      # depends_on, so the API and the other labs start without Ollama.
+      # LAB-003. The ollama service below. There is no depends_on: the API and the other labs start and work while
+      # Ollama is starting or ollama-init is still downloading the models.
       TextEmbeddings__OllamaBaseUrl: http://ollama:11434
-      # LAB-004. Reachable only when the optional "ai" profile runs the postgres and ollama services below. There is
-      # no depends_on, so the API and the other labs start without them. Fixed local credentials, not secrets (ADR-008).
+      # LAB-004. The postgres and ollama services below, with no depends_on either. Fixed local credentials, not
+      # secrets (ADR-008).
       VectorSearch__ConnectionString: Host=postgres;Port=5432;Database=ai_lab;Username=ai_lab;Password=ai_lab_local;Timeout=5;Command Timeout=50
       VectorSearch__OllamaBaseUrl: http://ollama:11434
       VectorSearch__CorpusDirectory: /datasets/vector-search
-      # LAB-005. The same postgres (its own schema, hybrid_search) and ollama services, also optional.
+      # LAB-005. The same postgres (its own schema, hybrid_search) and ollama services.
       HybridSearch__ConnectionString: Host=postgres;Port=5432;Database=ai_lab;Username=ai_lab;Password=ai_lab_local;Timeout=5;Command Timeout=50
       HybridSearch__OllamaBaseUrl: http://ollama:11434
       HybridSearch__CorpusDirectory: /datasets/hybrid-search
-      # LAB-007. Needs neither Ollama nor PostgreSQL, so no profile: the model files are read from the folder below.
+      # LAB-007. Needs neither Ollama nor PostgreSQL: the model files, downloaded by model-files-init, are read from
+      # the folder below.
       TokenEmbeddings__ModelDirectory: /models/qwen3-0.6b-base
-      # LAB-008. The same optional ollama service ("ai" profile), with the qwen3:4b model (ADR-012).
+      # LAB-008. The same ollama service, with the qwen3:4b model (ADR-012).
       LanguageModelInference__OllamaBaseUrl: http://ollama:11434
     # LAB-004 and LAB-005 read their locally generated corpora at runtime, read-only (ADR-007). The generated files are
     # ignored by Git.
-    # LAB-007 reads the Qwen3-0.6B-Base files downloaded by models/qwen3-0.6b-base/prepare_model.mjs, read-only
-    # (ADR-010). The folder is in the repository, so the mount never creates it; the API starts without the files.
+    # LAB-007 reads the Qwen3-0.6B-Base files downloaded by model-files-init, read-only (ADR-010). The folder is in the
+    # repository, so the mount never creates it; the API starts without the files.
     volumes:
       - ./datasets/vector-search:/datasets/vector-search:ro
       - ./datasets/hybrid-search:/datasets/hybrid-search:ro
@@ -50,25 +51,67 @@ services:
       - "127.0.0.1:8080:80"
     restart: unless-stopped
 
-  # Optional, for LAB-003, LAB-004, LAB-005 and LAB-008: docker compose --profile ai up -d --build
-  # Then download the models once: docker compose exec ollama ollama pull embeddinggemma:300m-qat-q4_0
-  # and, for LAB-008 (2.5 GB): docker compose exec ollama ollama pull qwen3:4b
-  # No port is published; only the api container reaches it on the internal network.
+  # LAB-003, LAB-004, LAB-005 and LAB-008. No port is published; only the containers of this project reach it on the
+  # internal network. The models are kept in the ollama-models volume and downloaded by ollama-init.
   ollama:
     image: ollama/ollama:0.40.19
-    profiles: [ai]
     volumes:
       - ollama-models:/root/.ollama
     restart: unless-stopped
 
-  # Optional, for LAB-004 and LAB-005 (same "ai" profile as ollama). PostgreSQL with the pgvector extension, one database:
-  # LAB-004 uses the public schema and LAB-005 its own schema, hybrid_search. Both are kept in the vector-search-data
-  # volume; removing that volume resets both labs (README explains how to reset LAB-005 only).
+  # Runs at every start and then exits (ADR-013). It waits for ollama, then downloads only the models that are
+  # missing: embeddinggemma:300m-qat-q4_0 (239 MB, Gemma Terms of Use; LAB-003 to LAB-005) and qwen3:4b (2.5 GB,
+  # Apache-2.0; LAB-008). Once both are in the volume, it needs no internet access. If it fails (for example without
+  # internet access), the app keeps running and those labs say that the model is missing.
+  # Follow it with: docker compose logs -f ollama-init
+  ollama-init:
+    image: ollama/ollama:0.40.19
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        tries=0
+        until ollama list > /dev/null 2>&1; do
+          tries=$$((tries + 1))
+          if [ "$$tries" -ge 60 ]; then echo "Ollama did not answer within 60 seconds."; exit 1; fi
+          sleep 1
+        done
+        for model in embeddinggemma:300m-qat-q4_0 qwen3:4b; do
+          if ollama show "$$model" > /dev/null 2>&1; then
+            echo "ok       $$model"
+          else
+            echo "download $$model"
+            ollama pull "$$model" || exit 1
+          fi
+        done
+        echo "All Ollama models are installed."
+    restart: "no"
+
+  # Runs at every start and then exits (ADR-013): models/qwen3-0.6b-base/prepare_model.mjs downloads the LAB-007
+  # files that are missing (1.2 GB, Apache-2.0) and checks the size and SHA-256 of every file. The check reads the
+  # whole 1.2 GB at every start (78 s once on the development computer, Docker Desktop on Windows); the app is usable
+  # meanwhile. It is the only service that writes to that folder. If it fails, the app keeps running and LAB-007 says
+  # that the files are missing.
+  # Follow it with: docker compose logs -f model-files-init
+  model-files-init:
+    image: node:24-alpine
+    working_dir: /model
+    volumes:
+      - ./models/qwen3-0.6b-base:/model
+    command: ["node", "prepare_model.mjs"]
+    restart: "no"
+
+  # LAB-004 and LAB-005. PostgreSQL with the pgvector extension, one database: LAB-004 uses the public schema and
+  # LAB-005 its own schema, hybrid_search. Both are kept in the vector-search-data volume; removing that volume resets
+  # both labs (README explains how to reset LAB-005 only). The database starts empty: each lab prepares and loads it
+  # only when the learner asks (ADR-008).
   # Published on 127.0.0.1:55432 only, so an API run on the host can reach it without clashing with a local PostgreSQL.
   # Fixed local development credentials, not secrets: loopback only, lab data only (ADR-008). Never reuse them.
   postgres:
     image: pgvector/pgvector:0.8.7-pg18
-    profiles: [ai]
     environment:
       POSTGRES_DB: ai_lab
       POSTGRES_USER: ai_lab
@@ -77,6 +120,11 @@ services:
       - "127.0.0.1:55432:5432"
     volumes:
       - vector-search-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ai_lab -d ai_lab"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     restart: unless-stopped
 
 volumes:

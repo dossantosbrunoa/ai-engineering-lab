@@ -145,7 +145,7 @@ Checked on 2026-12-07 unless stated otherwise:
 
 From the repository root, with Node.js 24, Docker and the corpus generated as in README (manifest SHA-256 above):
 
-1. `docker compose --profile ai up -d --build`; pull the model if needed (`docker compose exec ollama ollama pull embeddinggemma:300m-qat-q4_0`); in the lab, prepare the database and load 10,000 passages (hours on a CPU).
+1. `docker compose up -d --build` (it downloads the model when it is missing; see the README); in the lab, prepare the database and load 10,000 passages (hours on a CPU).
 2. 10,000 passages: `FULL_OUTPUT=<folder outside the repository> node docs/experiments/EXP-005/run.mjs <new folder>` twice, then `node docs/experiments/EXP-005/verify.mjs <run folder> <output file> --restart` (restarts the postgres container; the volume is kept).
 3. 100 passages: `docker compose exec -T postgres psql -U ai_lab -d ai_lab -c "CREATE DATABASE ai_lab_exp005"`; start a second API with the command under Configurations, with `VectorSearch__ConnectionString` in place of `VectorDatabase__ConnectionString` (renamed on 2026-12-08); call `setup` and `seed/start` with `{"targetSize":100}` on `http://127.0.0.1:5081/api/labs/vector-search/` and wait for `seed/progress` to show `running: false`; run `API_URL=http://127.0.0.1:5081 FULL_OUTPUT=… node docs/experiments/EXP-005/run.mjs <new folder>` twice and `DATABASE=ai_lab_exp005 node docs/experiments/EXP-005/verify.mjs <run folder> <output file>`; then `docker stop exp005-api` and `DROP DATABASE ai_lab_exp005 WITH (FORCE)`.
 4. `node docs/experiments/EXP-005/compare.mjs <output file> <size-100 folder> <size-10000 folder>`.

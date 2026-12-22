@@ -205,7 +205,7 @@ The ID-as-row description is an educational simplification of an index lookup in
 From the repository root:
 
 1. Download and check the model: `node models/qwen3-0.6b-base/prepare_model.mjs`, then `node models/qwen3-0.6b-base/prepare_model.mjs --check`.
-2. Start the lab: `docker compose up -d --build`. The `ai` profile is not needed.
+2. Start the lab: `docker compose up -d --build`.
 3. Optional: `node docs/experiments/EXP-007/validate.mjs` resolves the positions again and writes `resolved.json`. Its content should match the committed file; `--freeze` refuses to run because `manifest.json` exists.
 4. Run the experiment with `node docs/experiments/EXP-007/run.mjs`. It checks the manifest hashes, sends the warm-up, then runs 1 and 2. It refuses to overwrite `raw/`, so move the existing files elsewhere first.
 5. Summarize with `node docs/experiments/EXP-007/verify.mjs`, which writes `summary.json`.

@@ -92,7 +92,7 @@
     "textTooLong": "{{field}} has {{actual}} characters; the limit is {{maxLength}}.",
     "invalidText": "{{field}} contains an invalid character (half of a character pair). Remove it and try again.",
     "serviceUnavailable": "Ollama is not running or cannot be reached. Start Ollama as described in the README, then try again.",
-    "modelNotAvailable": "Ollama does not have the model {{model}}. Download it with “ollama pull {{model}}” (if you use Docker Compose: “docker compose exec ollama ollama pull {{model}}”), then try again.",
+    "modelNotAvailable": "Ollama does not have the model {{model}}. With Docker Compose it is downloaded when the application starts (follow the download with “docker compose logs -f ollama-init”); with a native Ollama, download it with “ollama pull {{model}}”. Then try again.",
     "timeout": "Ollama did not answer in time. The first comparison can be slow while the model loads, and very long texts or texts with unusual characters take longer; try again or use a shorter text.",
     "invalidResponse": "Ollama returned embeddings that this lab cannot use, so no result is shown.",
     "failed": "The embeddings could not be created. Try again; if it keeps failing, check Ollama.",

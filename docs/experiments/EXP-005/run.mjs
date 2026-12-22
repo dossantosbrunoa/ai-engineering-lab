@@ -5,7 +5,7 @@
 // article titles, are written only to a folder outside the repository (FULL_OUTPUT), because the corpus is not
 // approved for redistribution (LAB-004, "Corpus licensing and distribution").
 //
-// Usage (from the repository root, with the services of `docker compose --profile ai up -d --build` running):
+// Usage (from the repository root, with the services of `docker compose up -d --build` running):
 //   FULL_OUTPUT=<folder outside the repository> node docs/experiments/EXP-005/run.mjs <new output folder>
 // API_URL changes the API address (default: the Compose web proxy, http://127.0.0.1:8080). The script stops if the
 // output folder exists, if the query file changed, or if the collection is not complete with ready indexes.

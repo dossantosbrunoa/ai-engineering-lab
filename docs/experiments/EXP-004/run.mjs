@@ -1,7 +1,7 @@
 // EXP-004: sends every case of both LAB-003 datasets (Portuguese, then English) to the running LAB-003 API, in
 // file order, and saves the exact request and response bytes of each case, with a run record, in a new folder.
 //
-// Usage (from the repository root, with `docker compose --profile ai up --build` running and the model pulled):
+// Usage (from the repository root, with `docker compose up --build` running and the model downloaded):
 //   node docs/experiments/EXP-004/run.mjs <new output folder>
 // The recorded runs are docs/experiments/EXP-004/run-1 and run-2. To reproduce the experiment, choose another
 // folder, so the recorded evidence does not change. The script stops if the folder already exists.

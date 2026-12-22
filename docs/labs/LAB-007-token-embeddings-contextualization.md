@@ -322,7 +322,7 @@ The architecture decisions are in [ADR-010](../decisions/ADR-010.md). This secti
 The API refuses to start when `Timeout` is not greater than zero or `MaxDegreeOfParallelism` is below 1 (options validation at start-up, added 2026-12-15), because such values would fail every request without the lab's own error code.
 
 - **Folder:** `models/qwen3-0.6b-base/` in the repository. It holds `README.md`, `prepare_model.mjs` and `manifest.json`, which lists the 10 files of revision `da87bfb608c14b7cf20ba1ce41287e8de496c0cd` with size and SHA-256. The downloaded files are ignored by Git. The folder always exists, so the bind mount never creates it.
-- **Acquisition** (explicit learner action, like Ollama's `pull`): `node models/qwen3-0.6b-base/prepare_model.mjs` uses Node's built-in `fetch` and `crypto` with no npm packages. It downloads each file from `https://huggingface.co/Qwen/Qwen3-0.6B-Base/resolve/<revision>/<file>` into a temporary name, checks size and SHA-256, and only then renames it. It is idempotent and keeps `LICENSE` (Apache-2.0) next to the weights. No Python. The API never downloads anything.
+- **Acquisition** (explicit learner action, like Ollama's `pull`): `node models/qwen3-0.6b-base/prepare_model.mjs` uses Node's built-in `fetch` and `crypto` with no npm packages. It downloads each file from `https://huggingface.co/Qwen/Qwen3-0.6B-Base/resolve/<revision>/<file>` into a temporary name, checks size and SHA-256, and only then renames it. It is idempotent and keeps `LICENSE` (Apache-2.0) next to the weights. No Python. The API never downloads anything. *(2026-12-22, [ADR-013](../decisions/ADR-013.md): with Docker Compose, the `model-files-init` service runs this script at every start, so the download is no longer an explicit learner action there; without Docker it still is.)*
 - **Integrity:** full hashes at download only. At first use, the API checks that the required files exist (`config.json`, `tokenizer.json`, `tokenizer_config.json`, `vocab.json`, `merges.txt`, `model.safetensors`), that `model.safetensors` has the manifest's size, and the structure above. It does not re-hash 1.19 GB on each start.
 - **Expected SHA-256** (checked on 2026-12-14). The model file matches the hash that Hugging Face shows for this revision; the other files were hashed from the spike's download of the same revision:
   - `model.safetensors` `cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba`
@@ -335,7 +335,7 @@ The API refuses to start when `Timeout` is not greater than zero or `MaxDegreeOf
   - `LICENSE` `832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e`
 
   `README.md` and `.gitattributes` are not needed. `/implement-lab` hashes them from the download if the manifest keeps them.
-- **Compose:** on the `api` service, outside the `ai` profile: `./models/qwen3-0.6b-base:/models/qwen3-0.6b-base:ro` and `TokenEmbeddings__ModelDirectory`. LAB-007 needs neither Ollama nor PostgreSQL. The API starts without the model files.
+- **Compose:** on the `api` service, outside the `ai` profile: `./models/qwen3-0.6b-base:/models/qwen3-0.6b-base:ro` and `TokenEmbeddings__ModelDirectory`. LAB-007 needs neither Ollama nor PostgreSQL. The API starts without the model files. *(2026-12-22: the `ai` profile was removed; `model-files-init` mounts the same folder writable and fills it, [ADR-013](../decisions/ADR-013.md).)*
 
 ### Endpoints and contract
 
@@ -598,8 +598,8 @@ Checked on 2026-12-14 unless stated otherwise.
 ## Reproduction
 
 Commands are confirmed by `/implement-lab` and copied to the README. Planned steps:
-1. `node models/qwen3-0.6b-base/prepare_model.mjs` (needs Node 24 and internet access once; downloads 1.2 GB and checks the hashes).
-2. Host: `dotnet run --project src/backend/AiEngineeringLab.Api` and `npm run dev` in `src/frontend`. Docker: `docker compose up --build`; no profile is needed for this lab.
+1. Host only: `node models/qwen3-0.6b-base/prepare_model.mjs` (needs Node 24 and internet access once; downloads 1.2 GB and checks the hashes). With Docker, `docker compose up --build` runs it in `model-files-init`.
+2. Host: `dotnet run --project src/backend/AiEngineeringLab.Api` and `npm run dev` in `src/frontend`. Docker: `docker compose up --build`.
 3. Open `/labs/token-embeddings`, choose an example (the first is loaded) and select Run.
 4. Tests: `dotnet test` and `npm test` (default). Opt-in: set `AI_LAB_QWEN3_MODEL_DIR` to the model folder and run `dotnet test`.
 5. Regenerating fixtures (optional, Python in the pinned reference image): the scripts next to `golden-tokens.json` and `tiny-qwen3/`.
