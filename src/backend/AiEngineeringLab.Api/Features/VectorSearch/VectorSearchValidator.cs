@@ -9,11 +9,6 @@ namespace AiEngineeringLab.Api.Features.VectorSearch;
 /// </summary>
 public static class VectorSearchValidator
 {
-    public static IReadOnlyList<LabError> ValidateSeed(SeedRequest request) =>
-        request.TargetSize is { } size && VectorSearchLimits.TargetSizes.Contains(size)
-            ? []
-            : [new(VectorSearchErrorCodes.InvalidTargetSize, "targetSize", Parameters(("allowed", VectorSearchLimits.TargetSizes)))];
-
     /// <summary>The search text: required, at most 600 UTF-16 code units, and made of whole characters.</summary>
     public static IReadOnlyList<LabError> ValidateText(string? text)
     {
@@ -55,7 +50,7 @@ public static class VectorSearchValidator
             errors.Add(new(VectorSearchErrorCodes.SearchEffortOutOfRange, "efSearch", Parameters(("min", k), ("max", VectorSearchLimits.MaxEfSearch))));
         }
 
-        // No index has more lists than the largest collection gets; the search checks the lists of the actual index.
+        // A first bound only: the search checks the lists of the actual index, which is 4 for the shared corpus.
         if (methods.Contains(VectorSearchMethods.IvfFlat) && request.Probes is { } probes && (probes < 1 || probes > VectorSearchLimits.MaxIvfflatLists))
         {
             errors.Add(new(VectorSearchErrorCodes.ProbesOutOfRange, "probes", Parameters(("min", 1), ("max", VectorSearchLimits.MaxIvfflatLists))));

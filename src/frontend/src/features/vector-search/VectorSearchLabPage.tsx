@@ -70,7 +70,6 @@ export function VectorSearchLabPage() {
   const [errors, setErrors] = useState<{ area: Area; list: ApiError[] } | null>(null)
   // The background loading as last read from the API (with the status, or by following a running loading).
   const [seed, setSeed] = useState<SeedProgress | null>(null)
-  const [sizeChoice, setSizeChoice] = useState<number | null>(null)
   const [text, setText] = useState('')
   const [textErrors, setTextErrors] = useState<ApiError[]>([])
   const [form, setForm] = useState<SearchForm>(initialForm)
@@ -141,17 +140,14 @@ export function VectorSearchLabPage() {
   // The error that stopped the last loading, kept by the API until the next start.
   const seedError = seed !== null && !seed.running ? seed.error : null
 
-  // The collection grows in corpus order, so a size smaller than what is stored cannot be chosen again. The default
-  // is the first size that is not loaded yet; once everything is loaded, the largest. A running loading keeps its own.
-  const stored = status?.seedRecordsInTarget ?? 0
-  const sizes = (status?.targetSizes ?? []).filter((size) => size >= stored)
-  const defaultSize = sizes.find((size) => stored < size) ?? sizes[sizes.length - 1] ?? 100
+  // There is no size to choose: the loading stores every passage of the corpus. A running loading keeps its own
+  // target. Without a usable corpus, the stored passages are the whole collection.
   const targetSize =
     seedRunning && seed.targetSize !== null
       ? seed.targetSize
-      : sizeChoice !== null && sizes.includes(sizeChoice)
-        ? sizeChoice
-        : defaultSize
+      : status?.corpus.available
+        ? status.corpus.count
+        : (status?.seedRecords ?? 0)
 
   async function run(kind: Exclude<Busy, null>, area: Area, action: () => Promise<boolean>) {
     if (activeBusy !== null) return
@@ -179,7 +175,7 @@ export function VectorSearchLabPage() {
   // in the database whatever happens to this page.
   const seedCollection = () =>
     run('seed', 'collection', async () => {
-      const outcome = await startSeed(targetSize)
+      const outcome = await startSeed()
       if (!mounted.current) return false
       if (!outcome.ok) {
         setErrors({ area: 'collection', list: outcome.errors })
@@ -307,27 +303,22 @@ export function VectorSearchLabPage() {
   }
 
   const ready = status !== null && status.databaseReachable
-  const collectionDone =
-    ready &&
-    status.databasePrepared &&
-    status.targetSizes.length > 0 &&
-    status.seedRecordsInTarget >= Math.max(...status.targetSizes) &&
-    status.indexes.length > 0 &&
-    status.indexes.every((index) => index.ready) &&
-    activeBusy !== 'seed' &&
-    seedError === null &&
-    errors?.area !== 'collection'
-
-  // The search appears only once a loading is complete: no loading runs, the stored passages are exactly one of the
-  // offered sizes, and both indexes are ready. While the collection is partial (a cancelled or failed loading, or one
-  // that is still running), it is hidden; its text, settings and last result stay in this page's state.
+  // The search appears only once a loading is complete: no loading runs, no stored passage comes from another corpus,
+  // every passage of the corpus is stored (or, without a usable corpus, some passages are stored) and both indexes are
+  // ready, which the loading builds only after its last passage. While the collection is partial (a cancelled or failed
+  // loading, or one that is still running), it is hidden; its text, settings and last result stay in this page's state.
   const searchReady =
     ready &&
     status.databasePrepared &&
-    status.targetSizes.includes(status.seedRecordsInTarget) &&
+    !status.storedCorpusMismatch &&
+    (status.corpus.available
+      ? status.corpus.count > 0 && status.seedRecordsInTarget >= status.corpus.count
+      : status.seedRecordsInTarget > 0) &&
     status.indexes.length > 0 &&
     status.indexes.every((index) => index.ready) &&
     activeBusy !== 'seed'
+  // Once the collection is complete, there is nothing left to do in the Collection section.
+  const collectionDone = searchReady && seedError === null && errors?.area !== 'collection'
 
   const experiment = (
     <TooltipProvider delayDuration={150}>
@@ -340,9 +331,8 @@ export function VectorSearchLabPage() {
 
         {ready ? (
           <>
-            {/* Once every passage of the largest size is loaded and both indexes are built, there is nothing left to
-                do here: the section and the Search heading, which only separated the search from it, are not shown.
-                With 100 passages loaded, it stays, so the collection can grow to 10,000. */}
+            {/* Once every passage is loaded and both indexes are built, there is nothing left to do here: the section
+                and the Search heading, which only separated the search from it, are not shown. */}
             {collectionDone ? null : (
               <section className="space-y-3" aria-labelledby="vector-collection" data-section="collection">
                 <h3 id="vector-collection" className="font-semibold">
@@ -355,8 +345,6 @@ export function VectorSearchLabPage() {
                 <CollectionSection
                   status={status}
                   targetSize={targetSize}
-                  sizes={sizes}
-                  onSizeChange={setSizeChoice}
                   seed={seed}
                   busy={activeBusy}
                   onPrepare={() => void prepare()}

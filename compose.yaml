@@ -15,23 +15,22 @@ services:
       # secrets (ADR-008).
       VectorSearch__ConnectionString: Host=postgres;Port=5432;Database=ai_lab;Username=ai_lab;Password=ai_lab_local;Timeout=5;Command Timeout=50
       VectorSearch__OllamaBaseUrl: http://ollama:11434
-      VectorSearch__CorpusDirectory: /datasets/vector-search
-      # LAB-005. The same postgres (its own schema, hybrid_search) and ollama services.
+      VectorSearch__CorpusDirectory: /datasets/wikipedia
+      # LAB-005. The same postgres (its own schema, hybrid_search) and ollama services, and the same corpus (ADR-014).
       HybridSearch__ConnectionString: Host=postgres;Port=5432;Database=ai_lab;Username=ai_lab;Password=ai_lab_local;Timeout=5;Command Timeout=50
       HybridSearch__OllamaBaseUrl: http://ollama:11434
-      HybridSearch__CorpusDirectory: /datasets/hybrid-search
+      HybridSearch__CorpusDirectory: /datasets/wikipedia
       # LAB-007. Needs neither Ollama nor PostgreSQL: the model files, downloaded by model-files-init, are read from
       # the folder below.
       TokenEmbeddings__ModelDirectory: /models/qwen3-0.6b-base
       # LAB-008. The same ollama service, with the qwen3:4b model (ADR-012).
       LanguageModelInference__OllamaBaseUrl: http://ollama:11434
-    # LAB-004 and LAB-005 read their locally generated corpora at runtime, read-only (ADR-007). The generated files are
-    # ignored by Git.
+    # LAB-004 and LAB-005 read the same locally generated Wikipedia corpus at runtime, read-only (ADR-007, ADR-014). The
+    # generated files are ignored by Git.
     # LAB-007 reads the Qwen3-0.6B-Base files downloaded by model-files-init, read-only (ADR-010). The folder is in the
     # repository, so the mount never creates it; the API starts without the files.
     volumes:
-      - ./datasets/vector-search:/datasets/vector-search:ro
-      - ./datasets/hybrid-search:/datasets/hybrid-search:ro
+      - ./datasets/wikipedia:/datasets/wikipedia:ro
       - ./models/qwen3-0.6b-base:/models/qwen3-0.6b-base:ro
     # Not published to the host; the web container reaches it on the internal network.
     expose:

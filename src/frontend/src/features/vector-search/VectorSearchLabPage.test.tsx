@@ -36,9 +36,9 @@ const source = (id: number, language = 'en') => ({
   title: `Fixture article ${id}`,
   sourceUrl: `https://example.org/wiki/${id}`,
   language,
-  datasetSource: 'wikimedia/wikipedia',
-  datasetSnapshot: '20231101',
-  datasetRevision: 'b04c8d1ceb2f5cd4588862100d08de323dccfbaa',
+  datasetSource: 'wikipedia-revisions',
+  datasetSnapshot: '2025-01-01T00:00:00Z',
+  datasetRevision: 'c'.repeat(64),
 })
 
 const idle: SeedProgress = { running: false, targetSize: null, committed: 0, phase: null, indexBuilding: null, cancelRequested: false, error: null }
@@ -54,13 +54,13 @@ const status = (overrides: Partial<StatusResponse> = {}): StatusResponse => ({
     reason: null,
     count: 100,
     sha256: 'a'.repeat(64),
-    source: 'wikimedia/wikipedia',
-    snapshot: '20231101',
-    revision: 'b04c8d1ceb2f5cd4588862100d08de323dccfbaa',
+    source: 'wikipedia-revisions',
+    snapshot: '2025-01-01T00:00:00Z',
+    revision: 'c'.repeat(64),
   },
-  targetSizes: [100],
   seedRecords: 100,
   seedRecordsInTarget: 100,
+  storedCorpusMismatch: false,
   model: 'embeddinggemma:300m-qat-q4_0',
   embeddingProfile: 'title: none | text: {content}',
   storedModelDigest: 'b'.repeat(64),
@@ -347,7 +347,7 @@ describe('VectorSearchLabPage — dependencies and setup', () => {
     mockApi({
       status: () =>
         jsonResponse(
-          status({ targetSizes: [100, 10000], seedRecords: 0, seedRecordsInTarget: 0, corpus: { ...status().corpus, available: false, errorCode: 'CORPUS_INVALID', reason: 'checksum', count: 0 } }),
+          status({ seedRecords: 0, seedRecordsInTarget: 0, corpus: { ...status().corpus, available: false, errorCode: 'CORPUS_INVALID', reason: 'checksum', count: 0 } }),
         ),
     })
     renderPage('pt-BR')
@@ -358,7 +358,7 @@ describe('VectorSearchLabPage — dependencies and setup', () => {
 
   it('explains every reason of an invalid corpus in plain words, and shows an unknown one unchanged', async () => {
     const invalid = (reason: string) =>
-      status({ targetSizes: [100, 10000], seedRecords: 0, seedRecordsInTarget: 0, corpus: { ...status().corpus, available: false, errorCode: 'CORPUS_INVALID', reason, count: 0 } })
+      status({ seedRecords: 0, seedRecordsInTarget: 0, corpus: { ...status().corpus, available: false, errorCode: 'CORPUS_INVALID', reason, count: 0 } })
     mockApi({ status: [() => jsonResponse(invalid('count')), () => jsonResponse(invalid('future-reason'))] })
     const { user } = renderPage()
 
@@ -370,26 +370,54 @@ describe('VectorSearchLabPage — dependencies and setup', () => {
     expect(Object.keys(enUS.dependencies.corpusReasons)).toEqual(['manifest', 'checksum', 'line', 'language', 'duplicate', 'count'])
   })
 
-  it('keeps a loaded collection searchable when the corpus files are missing', async () => {
+  it('asks for the corpus when a partial collection has no corpus files, and hides the search', async () => {
     mockApi({
       status: () =>
-        // Without a corpus, the API offers every size and counts the stored passages (VectorCollection.StatusAsync).
+        // Without a corpus, the API counts every stored passage (VectorCollection.StatusAsync). The indexes are built
+        // only after the last passage of a loading, so a partial collection has none.
         jsonResponse(
-          status({ targetSizes: [100, 10000], seedRecords: 100, seedRecordsInTarget: 100, corpus: { ...status().corpus, available: false, errorCode: 'CORPUS_MISSING', count: 0 } }),
+          status({
+            seedRecords: 64,
+            seedRecordsInTarget: 64,
+            corpus: { ...status().corpus, available: false, errorCode: 'CORPUS_MISSING', count: 0 },
+            indexes: status().indexes.map((index) => ({ ...index, ready: false })),
+          }),
         ),
     })
     renderPage()
 
     expect(await screen.findByTestId('corpus-steps')).toBeInTheDocument()
-    expect(screen.getByRole('region', { name: 'Search' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Search' })).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Search' })).not.toBeInTheDocument()
+    // Without the corpus there is no target to count towards and nothing to load from.
+    expect(screen.getByTestId('seed-progress')).toHaveTextContent(
+      '64 sample passages are stored. The corpus files are needed to continue the loading: generate them with the steps above.',
+    )
+    expect(screen.queryByRole('button', { name: 'Continue loading' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Load sample passages' })).not.toBeInTheDocument()
+  })
+
+  it('says at once, in both languages, that passages of another corpus must be reset, and offers no loading or search', async () => {
+    // A collection loaded from another corpus: its passages do not count for the current one, its indexes are ready.
+    const api = mockApi({ status: () => jsonResponse(status({ seedRecords: 10000, seedRecordsInTarget: 0, storedCorpusMismatch: true })) })
+    const { i18n } = renderPage()
+
+    expect(await screen.findByTestId('seed-progress')).toHaveTextContent(
+      '10,000 sample passages are stored, but they come from another version of the corpus, so they cannot be completed or searched. Reset the LAB-004 database as described in README, then load the sample passages again.',
+    )
+    expect(screen.queryByRole('button', { name: 'Load sample passages' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Search' })).not.toBeInTheDocument()
+    await act(async () => changeAppLanguage(i18n, 'pt-BR'))
+    expect(screen.getByTestId('seed-progress')).toHaveTextContent(
+      'Há 10.000 trechos de exemplo gravados, mas eles vêm de outra versão do corpus; por isso, não podem ser completados nem pesquisados.',
+    )
+    expect(api.pathsCalled()).not.toContain('seed/start')
   })
 
   it('asks for no corpus when the collection is complete without the corpus files', async () => {
     mockApi({
       status: () =>
         jsonResponse(
-          status({ targetSizes: [100, 10000], seedRecords: 10000, seedRecordsInTarget: 10000, corpus: { ...status().corpus, available: false, errorCode: 'CORPUS_MISSING', count: 0 } }),
+          status({ seedRecords: 100, seedRecordsInTarget: 100, corpus: { ...status().corpus, available: false, errorCode: 'CORPUS_MISSING', count: 0 } }),
         ),
     })
     renderPage()
@@ -417,9 +445,12 @@ describe('VectorSearchLabPage — dependencies and setup', () => {
     expect(within(steps).getAllByRole('listitem')[0]).toHaveTextContent(ptBR.dependencies.corpusSteps.node)
     expect(within(steps).getByText(corpusCommands.generate)).toBeInTheDocument()
 
-    // The page and the README give the same commands.
+    // The page and the README give the same commands, which are also LAB-005's: the corpus is shared (ADR-014).
     const readme = repositoryFile('README.md')
     for (const command of Object.values(corpusCommands)) expect(readme).toContain(`\n${command}\n`)
+    // Features do not import each other, so LAB-005's file is read as text.
+    const hybridCommands = repositoryFile('src/frontend/src/features/hybrid-search/corpusCommands.ts')
+    for (const command of Object.values(corpusCommands)) expect(hybridCommands).toContain(`'${command}'`)
   })
 
   it('prepares the database only when the learner asks', async () => {
@@ -467,70 +498,73 @@ describe('VectorSearchLabPage — collection', () => {
     await waitFor(() => expect(screen.queryByText('Stopping the loading…')).not.toBeInTheDocument())
     // The collection is still partial, so the search stays hidden.
     expect(screen.queryByRole('region', { name: 'Search' })).not.toBeInTheDocument()
-    expect(api.calls.find((call) => call.path === 'seed/start')?.body).toEqual({ targetSize: 100 })
+    // There is no size to choose: the loading always stores every passage of the corpus.
+    expect(api.calls.find((call) => call.path === 'seed/start')?.body).toEqual({})
     expect(api.pathsCalled().filter((path) => path === 'seed/start')).toHaveLength(1)
     expect(api.pathsCalled()).toContain('seed/cancel')
     expect(api.pathsCalled().at(-1)).toBe('status')
   })
 
-  it('grows a collection of 100 to 10,000, then shows which index the loading builds', async () => {
-    const loaded100 = status({ targetSizes: [100, 10000], seedRecords: 100, seedRecordsInTarget: 100 })
+  it('continues a partial loading up to every passage of the corpus, then shows which index the loading builds', async () => {
+    const partial = status({ seedRecords: 100, seedRecordsInTarget: 100, corpus: { ...status().corpus, count: 573 }, indexes: status().indexes.map((index) => ({ ...index, ready: false })) })
+    const built = { ...status().indexes[0]!, recordCountAtBuild: 573 }
     let releaseBuild: (() => void) | undefined
     const api = mockApi({
-      status: [() => jsonResponse(loaded100), () => jsonResponse(status({ targetSizes: [100, 10000], seedRecords: 10000, seedRecordsInTarget: 10000 }))],
-      'seed/start': () => jsonResponse(loading({ targetSize: 10000, committed: 100 })),
+      status: [
+        () => jsonResponse(partial),
+        () => jsonResponse(status({ seedRecords: 573, seedRecordsInTarget: 573, corpus: { ...status().corpus, count: 573 }, indexes: [built, { ...status().indexes[1]!, recordCountAtBuild: 573 }] })),
+      ],
+      'seed/start': () => jsonResponse(loading({ targetSize: 573, committed: 100 })),
       'seed/progress': [
-        () => jsonResponse(loading({ targetSize: 10000, committed: 10000, phase: 'indexing', indexBuilding: 'hnsw' })),
+        () => jsonResponse(loading({ targetSize: 573, committed: 573, phase: 'indexing', indexBuilding: 'hnsw' })),
         () =>
           new Promise<Response>((resolveBuild) => {
-            releaseBuild = () => resolveBuild(jsonResponse({ ...idle, targetSize: 10000, committed: 10000 }))
+            releaseBuild = () => resolveBuild(jsonResponse({ ...idle, targetSize: 573, committed: 573 }))
           }),
       ],
     })
     const { user } = renderPage()
 
-    // With 100 loaded and a larger size available, the Collection section stays, offering 10,000 by default.
-    const size = await screen.findByRole('combobox', { name: 'Collection size' })
-    expect([...size.querySelectorAll('option')].map((option) => option.textContent)).toEqual(['100 passages', '10,000 passages'])
-    expect(size).toHaveValue('10000')
-    expect(screen.getByTestId('seed-progress')).toHaveTextContent('100 of 10,000 sample passages loaded.')
-    expect(screen.getByRole('heading', { name: 'Search' })).toBeInTheDocument()
+    // There is no size to choose, and a partial collection cannot be searched.
+    expect(await screen.findByTestId('seed-progress')).toHaveTextContent('100 of 573 sample passages loaded.')
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Search' })).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Continue loading' }))
-    await waitFor(() => expect(screen.getByTestId('seed-progress')).toHaveTextContent('All 10,000 sample passages are loaded. Building the HNSW index…'))
-    expect(size).toBeDisabled()
+    await waitFor(() => expect(screen.getByTestId('seed-progress')).toHaveTextContent('All 573 sample passages are loaded. Building the HNSW index…'))
     expect(screen.queryByRole('region', { name: 'Search' })).not.toBeInTheDocument()
     await waitFor(() => expect(releaseBuild).toBeDefined())
     await act(async () => releaseBuild?.())
 
     // Once everything is loaded and built, the section is no longer needed.
     await waitFor(() => expect(screen.queryByTestId('seed-progress')).not.toBeInTheDocument())
-    expect(api.calls.filter((call) => call.path === 'seed/start').map((call) => call.body)).toEqual([{ targetSize: 10000 }])
+    expect(screen.getByRole('region', { name: 'Search' })).toBeInTheDocument()
+    expect(api.calls.filter((call) => call.path === 'seed/start').map((call) => call.body)).toEqual([{}])
   })
 
   it('follows a loading that was already running when the page opened, also across a language switch', async () => {
-    const running = status({ targetSizes: [100, 10000], seedRecords: 300, seedRecordsInTarget: 300, seed: loading({ targetSize: 10000, committed: 300 }) })
+    const running = status({ seedRecords: 300, seedRecordsInTarget: 300, corpus: { ...status().corpus, count: 573 }, seed: loading({ targetSize: 573, committed: 300 }) })
     let releaseNext: (() => void) | undefined
     const api = mockApi({
       status: () => jsonResponse(running),
       'seed/progress': [
         () =>
           new Promise<Response>((resolveNext) => {
-            releaseNext = () => resolveNext(jsonResponse(loading({ targetSize: 10000, committed: 364 })))
+            releaseNext = () => resolveNext(jsonResponse(loading({ targetSize: 573, committed: 364 })))
           }),
       ],
     })
     const { i18n } = renderPage()
 
-    expect(await screen.findByTestId('seed-progress')).toHaveTextContent('Loading in the background: 300 of 10,000 sample passages…')
+    expect(await screen.findByTestId('seed-progress')).toHaveTextContent('Loading in the background: 300 of 573 sample passages…')
     expect(screen.queryByRole('button', { name: 'Load sample passages' })).not.toBeInTheDocument()
     expect(screen.queryByRole('region', { name: 'Search' })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument()
     await act(async () => changeAppLanguage(i18n, 'pt-BR'))
-    expect(screen.getByTestId('seed-progress')).toHaveTextContent('Carregando em segundo plano: 300 de 10.000 trechos de exemplo…')
+    expect(screen.getByTestId('seed-progress')).toHaveTextContent('Carregando em segundo plano: 300 de 573 trechos de exemplo…')
     await waitFor(() => expect(releaseNext).toBeDefined())
     await act(async () => releaseNext?.())
-    await waitFor(() => expect(screen.getByTestId('seed-progress')).toHaveTextContent('364 de 10.000'))
+    await waitFor(() => expect(screen.getByTestId('seed-progress')).toHaveTextContent('364 de 573'))
     expect(api.pathsCalled().filter((path) => path === 'seed/start')).toHaveLength(0)
   })
 
@@ -556,24 +590,23 @@ describe('VectorSearchLabPage — collection', () => {
     await waitFor(() => expect(errorCodes()).toEqual(['OPERATION_BUSY']))
   })
 
-  it('offers only the sizes that are not smaller than the stored collection', async () => {
-    mockApi({ status: () => jsonResponse(status({ targetSizes: [100, 10000], seedRecords: 500, seedRecordsInTarget: 500 })) })
+  it('offers no collection size: the target is every passage of the corpus', async () => {
+    mockApi({ status: () => jsonResponse(status({ seedRecords: 500, seedRecordsInTarget: 500, corpus: { ...status().corpus, count: 573 }, indexes: status().indexes.map((index) => ({ ...index, ready: false })) })) })
     renderPage('pt-BR')
     await screen.findByTestId('seed-progress')
 
-    // 500 of 10,000 are stored: 100 can no longer be chosen, so there is nothing to choose.
-    expect(screen.queryByRole('combobox', { name: 'Tamanho da coleção' })).not.toBeInTheDocument()
-    expect(screen.getByTestId('seed-progress')).toHaveTextContent('500 de 10.000 trechos de exemplo carregados.')
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
+    expect(screen.getByTestId('seed-progress')).toHaveTextContent('500 de 573 trechos de exemplo carregados.')
   })
 
-  it('takes the bound of the lists searched from the index: 10 for a collection of 10,000', async () => {
+  it('takes the bound of the lists searched from the index, not from a fixed value', async () => {
     readyApi({
       status: () =>
         jsonResponse(
           status({
-            targetSizes: [100, 10000],
             seedRecords: 10000,
             seedRecordsInTarget: 10000,
+            corpus: { ...status().corpus, count: 10000 },
             indexes: [status().indexes[0]!, { ...status().indexes[1]!, lists: 10, recordCountAtBuild: 10000 }],
           }),
         ),
@@ -611,7 +644,7 @@ describe('VectorSearchLabPage — collection', () => {
     expect(screen.getByRole('heading', { name: 'Índices' })).toBeInTheDocument()
   })
 
-  it('hides the search while the collection is partial, and shows it with the Search heading once a size is complete', async () => {
+  it('hides the search while the collection is partial', async () => {
     mockApi({ status: () => jsonResponse(status({ seedRecordsInTarget: 40, seedRecords: 40 })) })
     renderPage()
 
@@ -621,37 +654,6 @@ describe('VectorSearchLabPage — collection', () => {
     expect(screen.queryByRole('heading', { name: 'Search' })).not.toBeInTheDocument()
     // The index information stays.
     expect(screen.getByRole('heading', { name: 'Indexes' })).toBeInTheDocument()
-  })
-
-  it('shows the search with its heading when 100 passages are complete and 10,000 can still be loaded', async () => {
-    mockApi({ status: () => jsonResponse(status({ targetSizes: [100, 10000] })) })
-    renderPage()
-    await searchText()
-
-    expect(screen.getByRole('heading', { name: 'Collection' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Search' })).toBeInTheDocument()
-  })
-
-  it('keeps the text and the last result while the search is hidden by a loading, and shows them again after it', async () => {
-    const complete = status({ targetSizes: [100, 10000] })
-    const api = mockApi({
-      status: [() => jsonResponse(complete), () => jsonResponse(complete)],
-      search: () => jsonResponse(searchResponse([methodResult({ method: 'exact', methodUsed: 'sequentialScan' })])),
-      'seed/start': () => jsonResponse(loading({ targetSize: 10000, committed: 100 })),
-      'seed/progress': () => jsonResponse({ ...idle, targetSize: 10000, committed: 100, cancelRequested: true }),
-    })
-    const { user } = renderPage()
-    await typeSearchText(user, 'sun')
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Method' }), 'exact')
-    await user.click(screen.getByRole('button', { name: 'Search' }))
-    expect(await screen.findByRole('table')).toBeInTheDocument()
-
-    await user.click(screen.getByRole('button', { name: 'Continue loading' }))
-    await waitFor(() => expect(api.pathsCalled()).toContain('seed/progress'))
-    // The loading was cancelled before it stored anything: 100 passages and the indexes are still complete.
-    expect(await screen.findByRole('textbox', { name: 'Your text' })).toHaveValue('sun')
-    expect(screen.getByRole('table')).toBeInTheDocument()
-    expect(api.pathsCalled().filter((path) => path === 'search')).toHaveLength(1)
   })
 })
 
@@ -1052,6 +1054,10 @@ describe('VectorSearchLabPage — API checks and messages', () => {
     expect(isStatus(status())).toBe(true)
     expect(isStatus({ ...status(), indexes: [{ method: 'diskann', ready: true }] })).toBe(false)
     expect(isStatus({ ...status(), seed: undefined })).toBe(false)
+    // The fields that decide when the search appears are checked too.
+    expect(isStatus({ ...status(), storedCorpusMismatch: undefined })).toBe(false)
+    expect(isStatus({ ...status(), seedRecords: undefined })).toBe(false)
+    expect(isStatus({ ...status(), corpus: { ...status().corpus, count: undefined } })).toBe(false)
     expect(isSeedProgress(loading({ phase: 'indexing', indexBuilding: 'ivfflat' }))).toBe(true)
     expect(isSeedProgress({ ...idle, error: { code: 'EMBEDDING_TIMEOUT' } })).toBe(true)
     expect(isSeedProgress({ ...idle, error: { code: 'SOMETHING_NEW' } })).toBe(false)

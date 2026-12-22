@@ -20,11 +20,17 @@ public sealed record CollectionStatus(
 /// <summary>An example search as the page lists it. Its judgments are sent only with a search of exactly its text.</summary>
 public sealed record ExampleSummary(string Id, string Text, string Language, string Category);
 
+/// <summary>
+/// <c>StoredCorpusMismatch</c> is true when the corpus is usable and the stored collection comes from another corpus
+/// (the same check as the start of a loading, <see cref="HybridCollection.ComesFromAnotherCorpusAsync"/>): it must
+/// then be reset, which the page says at once. Without a usable corpus there is nothing to compare with, so it is false.
+/// </summary>
 public sealed record StatusResponse(
     bool DatabaseReachable,
     bool DatabasePrepared,
     CorpusStatus Corpus,
     CollectionStatus Collection,
+    bool StoredCorpusMismatch,
     string Model,
     string EmbeddingProfile,
     SeedProgress Seed,

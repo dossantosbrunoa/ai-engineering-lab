@@ -6,8 +6,7 @@ namespace AiEngineeringLab.Api.Features.VectorSearch;
 
 /// <summary>
 /// Builds the HNSW and IVFFlat indexes with fixed SQL and settings and reports their state. The indexes are not
-/// created by the migrations: the background loading builds them when the sample passages of the chosen size are
-/// completely loaded, because IVFFlat forms its lists from the data that exists when it is built, and its number of
+/// created by the migrations: the background loading builds them when every passage of the corpus is loaded, because IVFFlat forms its lists from the data that exists when it is built, and its number of
 /// lists depends on the size of the collection (<see cref="VectorSearchLimits.IvfflatListsFor"/>).
 /// </summary>
 public sealed class VectorIndexes(VectorSearchDbContext context, VectorSearchDataSource database)

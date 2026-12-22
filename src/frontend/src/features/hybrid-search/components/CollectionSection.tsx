@@ -16,9 +16,10 @@ export interface CollectionSectionProps {
 const buttonClass = 'self-start text-base aria-disabled:cursor-not-allowed aria-disabled:opacity-50'
 
 /**
- * Preparing the database and loading the sample passages (LAB-004's pattern, without sizes or indexes). The loading
- * runs in the background on the API; this section starts it, shows its progress and cancels it. It is shown only while
- * something is left to do.
+ * Preparing the database and loading the sample passages (LAB-004's pattern, without indexes). The loading runs in
+ * the background on the API; this section starts it, shows its progress and cancels it. It is shown only while
+ * something is left to do. Nothing can be loaded when the stored passages come from another corpus (they must be reset)
+ * or when the corpus files are missing (there is nothing to load from); the section then says so, with no button.
  */
 export function CollectionSection({ status, seed, busy, onPrepare, onSeed, onCancelSeed }: CollectionSectionProps) {
   const { t } = useTranslation('hybridSearch')
@@ -37,6 +38,26 @@ export function CollectionSection({ status, seed, busy, onPrepare, onSeed, onCan
           {busy === 'prepare' ? t('collection.preparing') : t('collection.prepare')}
         </Button>
       </div>
+    )
+  }
+
+  // Outside a running loading, two states leave nothing to load: passages of another corpus, which must be reset, and
+  // missing corpus files, which must be generated before the loading can continue.
+  if (!running && status.storedCorpusMismatch) {
+    return (
+      <p role="status" data-testid="seed-progress">
+        {t('collection.corpusMismatch', { stored: integer(status.collection.storedCount) })}
+      </p>
+    )
+  }
+  if (!running && !status.corpus.available) {
+    const expected = status.collection.expectedCount
+    return (
+      <p role="status" data-testid="seed-progress">
+        {expected === null
+          ? t('collection.storedWithoutCorpusNoTarget', { stored: integer(status.collection.storedCount) })
+          : t('collection.storedWithoutCorpus', { stored: integer(status.collection.storedCount), target: integer(expected) })}
+      </p>
     )
   }
 

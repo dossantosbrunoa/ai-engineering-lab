@@ -34,13 +34,13 @@ public static class CorpusInvalidReasons
 }
 
 /// <summary>
-/// Reads the local corpus (corpus.jsonl and manifest.json) prepared by datasets/hybrid-search/prepare_corpus.mjs.
-/// It only reads and validates; it never downloads, writes or changes text (ADR-007). A copy of LAB-004's reader,
-/// with this corpus's extra fields (features do not import each other).
+/// Reads the local corpus (corpus.jsonl and manifest.json) prepared by datasets/wikipedia/prepare_corpus.mjs, shared
+/// with LAB-004 (ADR-014). It only reads and validates; it never downloads, writes or changes text (ADR-007). A copy
+/// of LAB-004's reader, with the extra fields this lab uses (features do not import each other).
 /// </summary>
 public sealed class CorpusReader(IOptions<HybridSearchOptions> options, IHostEnvironment environment)
 {
-    /// <summary>The ten subject names of datasets/hybrid-search/article_selection.json.</summary>
+    /// <summary>The ten subject names of datasets/wikipedia/article_selection.json.</summary>
     public static readonly IReadOnlySet<string> Themes = new HashSet<string>(StringComparer.Ordinal)
     {
         "geography", "computer-science", "astronomy", "biology", "history", "energy", "physics", "chemistry", "mathematics", "engineering",

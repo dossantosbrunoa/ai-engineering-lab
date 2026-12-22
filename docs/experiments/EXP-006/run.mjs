@@ -1,4 +1,4 @@
-// EXP-006 runner: searches every example of datasets/hybrid-search/evaluation_queries.json through the LAB-005 API,
+// EXP-006 runner: searches every example of datasets/wikipedia/evaluation_queries.json through the LAB-005 API,
 // with K = 5 and K = 10, in two runs (run 1 for all searches, then run 2). It writes only IDs, positions, scores,
 // distances, subjects, measures and times: no Wikipedia text and no search text beyond the committed example file.
 // Usage (from the repository root, with the lab loaded): node docs/experiments/EXP-006/run.mjs [base URL]
@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '..', '..', '..')
 const base = (process.argv[2] ?? 'http://127.0.0.1:8080').replace(/\/$/, '') + '/api/labs/hybrid-search/'
-const examplesPath = join(root, 'datasets', 'hybrid-search', 'evaluation_queries.json')
+const examplesPath = join(root, 'datasets', 'wikipedia', 'evaluation_queries.json')
 const examplesBytes = readFileSync(examplesPath)
 const examples = JSON.parse(examplesBytes.toString('utf8')).examples
 const ks = [5, 10]

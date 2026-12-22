@@ -114,6 +114,8 @@ public sealed class HybridSearchEndpointTests(WebApplicationFactory<Program> fac
 
         Assert.Equal(HttpStatusCode.OK, status);
         Assert.False(body.GetProperty("databaseReachable").GetBoolean());
+        // Without a database there is nothing stored to compare with the corpus.
+        Assert.False(body.GetProperty("storedCorpusMismatch").GetBoolean());
         Assert.True(body.GetProperty("corpus").GetProperty("available").GetBoolean());
         Assert.Equal(20, body.GetProperty("corpus").GetProperty("count").GetInt32());
         Assert.Equal("wikipedia-revisions", body.GetProperty("corpus").GetProperty("source").GetString());

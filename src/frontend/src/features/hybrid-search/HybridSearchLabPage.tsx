@@ -43,14 +43,21 @@ const corpusCodes = ['CORPUS_MISSING', 'CORPUS_INVALID']
 const notLoadedCodes = ['DATABASE_NOT_PREPARED', 'COLLECTION_INCOMPLETE', ...corpusCodes]
 
 /**
- * The search appears only when every expected passage is stored, no loading runs and the last loading did not stop with
- * an error. The page uses this one rule both to render and to place an error after a search.
+ * The search appears only when every expected passage is stored, the stored collection does not come from another
+ * corpus, no loading runs and the last loading did not stop with an error. The page uses this one rule both to render
+ * and to place an error after a search.
  */
 function isCollectionDone(status: StatusResponse | null, seed: SeedProgress | null, busy: Busy): boolean {
   if (status === null || !status.databaseReachable || !status.databasePrepared) return false
   const expected = status.collection.expectedCount
   const seedError = seed !== null && !seed.running ? seed.error : null
-  return expected !== null && status.collection.storedCount === expected && busy !== 'seed' && seedError === null
+  return (
+    expected !== null &&
+    status.collection.storedCount === expected &&
+    !status.storedCorpusMismatch &&
+    busy !== 'seed' &&
+    seedError === null
+  )
 }
 type Area = 'status' | 'collection' | 'search'
 

@@ -7,8 +7,6 @@ namespace AiEngineeringLab.Api.Features.VectorSearch;
 
 public sealed record EmptyRequest;
 
-public sealed record SeedRequest(int? TargetSize);
-
 /// <summary>A search for the stored passages closest to the learner's text, which is never stored.</summary>
 public sealed record SearchRequest(string? Text, int? K, IReadOnlyList<string>? Methods, int? EfSearch, int? Probes);
 
@@ -32,14 +30,20 @@ public sealed record IndexStatus(
     double? BuildMilliseconds,
     int? RecordCountAtBuild);
 
+/// <summary>
+/// <c>SeedRecordsInTarget</c> counts the stored passages of the current corpus (same ID and same corpus SHA-256), or
+/// every stored passage when no usable corpus is found. <c>StoredCorpusMismatch</c> is true when the corpus is usable
+/// and some stored passages come from another corpus (another SHA-256): the collection must then be reset, which the
+/// page says at once. Without a usable corpus there is nothing to compare with, so it is false.
+/// </summary>
 public sealed record StatusResponse(
     bool DatabaseReachable,
     bool DatabasePrepared,
     string? PgvectorVersion,
     CorpusStatus Corpus,
-    IReadOnlyList<int> TargetSizes,
     int SeedRecords,
     int SeedRecordsInTarget,
+    bool StoredCorpusMismatch,
     string Model,
     string EmbeddingProfile,
     string? StoredModelDigest,
@@ -49,7 +53,8 @@ public sealed record StatusResponse(
 /// <summary>
 /// The state of the background loading (<see cref="SeedJob"/>), kept in memory only. <c>Phase</c> is "embedding"
 /// while passages are embedded and stored, "indexing" while the indexes are built, and null when nothing runs.
-/// <c>Committed</c> counts the passages of <c>TargetSize</c> stored so far. When the loading stops, <c>Running</c>
+/// <c>TargetSize</c> is the number of passages being loaded: every passage of the corpus. <c>Committed</c> counts those
+/// stored so far. When the loading stops, <c>Running</c>
 /// becomes false and <c>Error</c> keeps the error that stopped it, if any, until the next start. A restarted API
 /// starts with nothing running; the stored passages stay, and starting again continues from them.
 /// </summary>
@@ -115,27 +120,25 @@ public static class VectorSearchLimits
 
     public const long MaxRequestBodyBytes = 32 * 1024;
 
-    /// <summary>
-    /// The collection sizes offered, each the first N passages of the corpus (so 100 can grow to 10,000). A size is
-    /// offered only when the corpus has that many passages.
-    /// </summary>
-    public static readonly IReadOnlyList<int> TargetSizes = [100, 10000];
-
     public static readonly IReadOnlyList<int> AllowedK = [5, 10, 20];
 
     public const int DefaultEfSearch = 40;
     public const int MaxEfSearch = 200;
     /// <summary>
     /// The number of IVFFlat lists for a collection of this many records. pgvector's and Microsoft Learn's starting
-    /// point is rows / 1000: 10 lists for 10,000 records. For 100 records it would give 1 list, which checks every
-    /// vector, so the lab uses 4 there, to let the effect of the lists searched be seen with few records.
+    /// point is rows / 1000. For the 573 passages of the shared Wikipedia corpus it would give no list at all (at
+    /// least one is needed), and a single list checks every vector, so the lab uses at least 4, to let the effect of
+    /// the lists searched be seen with few records. This minimum is a project choice, not a pgvector recommendation.
     /// </summary>
     public static int IvfflatListsFor(int records) => Math.Max(MinIvfflatLists, records / 1000);
 
     public const int MinIvfflatLists = 4;
 
-    /// <summary>The most lists any offered size gets: the upper bound of "lists searched" before the index is read.</summary>
-    public static int MaxIvfflatLists => IvfflatListsFor(TargetSizes.Max());
+    /// <summary>
+    /// A first bound of "lists searched", checked before the index is read. The search then checks the lists of the
+    /// actual index (4 for the shared corpus) and reports that as the maximum.
+    /// </summary>
+    public const int MaxIvfflatLists = 100;
     public const int DefaultProbes = 1;
 
     /// <summary>Fixed HNSW build settings (pgvector's defaults), shown as index information.</summary>
@@ -168,7 +171,6 @@ public static class VectorSearchErrorCodes
     public const string SearchEffortOutOfRange = "SEARCH_EFFORT_OUT_OF_RANGE";
     public const string ProbesOutOfRange = "PROBES_OUT_OF_RANGE";
     public const string InvalidMethod = "INVALID_METHOD";
-    public const string InvalidTargetSize = "INVALID_TARGET_SIZE";
     public const string DatabaseNotPrepared = "DATABASE_NOT_PREPARED";
     public const string CorpusMissing = "CORPUS_MISSING";
     public const string CorpusInvalid = "CORPUS_INVALID";

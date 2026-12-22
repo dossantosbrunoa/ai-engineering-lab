@@ -42,7 +42,9 @@ export function isStatus(value: unknown): value is StatusResponse {
     typeof value.databaseReachable === 'boolean' &&
     typeof value.databasePrepared === 'boolean' &&
     typeof value.corpus.available === 'boolean' &&
+    isNumber(value.corpus.count) &&
     isNumber(value.collection.storedCount) &&
+    typeof value.storedCorpusMismatch === 'boolean' &&
     (value.collection.expectedCount === null || isNumber(value.collection.expectedCount)) &&
     isString(value.model) &&
     isSeedProgress(value.seed) &&

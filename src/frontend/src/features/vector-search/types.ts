@@ -8,8 +8,8 @@ export const limits = {
   kValues: [5, 10, 20],
   defaultEfSearch: 40,
   maxEfSearch: 200,
-  /** The most IVFFlat lists any collection size gets (10 for 10,000 passages); the actual index gives the real number. */
-  maxIvfflatLists: 10,
+  /** A first bound of the lists searched (the API's MaxIvfflatLists); the actual index gives the real number, 4 here. */
+  maxIvfflatLists: 100,
   defaultProbes: 1,
   /** Characters of a stored passage the API sends with each result; a longer passage was cut there. */
   textStartLength: 300,
@@ -54,9 +54,11 @@ export interface StatusResponse {
   databasePrepared: boolean
   pgvectorVersion: string | null
   corpus: CorpusStatus
-  targetSizes: number[]
   seedRecords: number
+  /** Stored passages of the current corpus (same ID and corpus SHA-256); every stored passage without a corpus. */
   seedRecordsInTarget: number
+  /** True when the corpus is usable and some stored passages come from another corpus: the collection must be reset. */
+  storedCorpusMismatch: boolean
   model: string
   embeddingProfile: string
   storedModelDigest: string | null
@@ -73,6 +75,7 @@ export type SeedPhase = 'embedding' | 'indexing'
  */
 export interface SeedProgress {
   running: boolean
+  /** The passages being loaded: every passage of the corpus. */
   targetSize: number | null
   /** Passages of `targetSize` stored so far. */
   committed: number
@@ -151,7 +154,6 @@ export const apiErrorCodes = [
   'SEARCH_EFFORT_OUT_OF_RANGE',
   'PROBES_OUT_OF_RANGE',
   'INVALID_METHOD',
-  'INVALID_TARGET_SIZE',
   'DATABASE_NOT_PREPARED',
   'CORPUS_MISSING',
   'CORPUS_INVALID',

@@ -10,9 +10,9 @@ import { fileURLToPath } from 'node:url'
 const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '..', '..', '..')
 const runs = [1, 2].map((run) => JSON.parse(readFileSync(join(here, 'raw', `run-${run}.json`), 'utf8')))
-const examples = JSON.parse(readFileSync(join(root, 'datasets', 'hybrid-search', 'evaluation_queries.json'), 'utf8')).examples
+const examples = JSON.parse(readFileSync(join(root, 'datasets', 'wikipedia', 'evaluation_queries.json'), 'utf8')).examples
 const themeOf = new Map(
-  readFileSync(join(root, 'datasets', 'hybrid-search', 'corpus.jsonl'), 'utf8')
+  readFileSync(join(root, 'datasets', 'wikipedia', 'corpus.jsonl'), 'utf8')
     .split('\n')
     .filter((line) => line.trim() !== '')
     .map((line) => JSON.parse(line))

@@ -78,12 +78,8 @@ public sealed class VectorCollection(
         var corpusStatus = new CorpusStatus(
             corpus is not null, corpusResult.ErrorCode, corpusResult.Reason, corpus?.Records.Count ?? 0,
             corpus?.Sha256, corpus?.Source, corpus?.Snapshot, corpus?.Revision);
-        // Only the sizes the corpus can fill are offered.
-        IReadOnlyList<int> sizes = corpus is null
-            ? VectorSearchLimits.TargetSizes
-            : [.. VectorSearchLimits.TargetSizes.Where(size => size <= corpus.Records.Count)];
         var empty = new StatusResponse(
-            false, false, null, corpusStatus, sizes, 0, 0, settings.Model,
+            false, false, null, corpusStatus, 0, 0, false, settings.Model,
             VectorSearchOllamaClient.DocumentProfile, null, [Unbuilt(VectorSearchMethods.Hnsw), Unbuilt(VectorSearchMethods.IvfFlat)],
             seedJob.Progress);
 
@@ -99,17 +95,24 @@ public sealed class VectorCollection(
 
         if (!await IsPreparedAsync(cancellationToken)) return empty with { DatabaseReachable = true };
 
-        var targetIds = corpus?.Records.Take(sizes.Count > 0 ? sizes.Max() : 0).Select(record => record.Id).ToArray() ?? [];
+        var targetIds = corpus?.Records.Select(record => record.Id).ToArray() ?? [];
         var seedRecords = await context.Records.CountAsync(record => record.Kind == VectorRecord.SeedKind, cancellationToken);
         // Without a usable corpus, the stored passages cannot be matched to it, so all of them count: a collection that
         // was loaded completely stays searchable after the corpus files are removed or moved (the search does not read them).
+        // With a corpus, a passage counts only when both its ID and the corpus it was loaded from match.
         var seedInTarget = corpus is null
             ? seedRecords
-            : await context.Records.CountAsync(record => record.SourceId != null && targetIds.Contains(record.SourceId), cancellationToken);
+            : await context.Records.CountAsync(
+                record => record.SourceId != null && targetIds.Contains(record.SourceId) && record.CorpusSha256 == corpus.Sha256,
+                cancellationToken);
+        // The same check as the start of a loading (CORPUS_MISMATCH), made here too so the page can say it at once.
+        var storedMismatch = corpus is not null && await context.Records.AnyAsync(
+            record => record.Kind == VectorRecord.SeedKind && record.CorpusSha256 != null && record.CorpusSha256 != corpus.Sha256,
+            cancellationToken);
 
         return new StatusResponse(
-            true, true, await PgvectorVersionAsync(cancellationToken), corpusStatus, sizes,
-            seedRecords, seedInTarget, settings.Model, VectorSearchOllamaClient.DocumentProfile,
+            true, true, await PgvectorVersionAsync(cancellationToken), corpusStatus,
+            seedRecords, seedInTarget, storedMismatch, settings.Model, VectorSearchOllamaClient.DocumentProfile,
             await StoredDigestAsync(cancellationToken), await indexes.StatusAsync(cancellationToken), seedJob.Progress);
     }
 
@@ -132,19 +135,15 @@ public sealed class VectorCollection(
 
     /// <summary>
     /// The checks made before the background loading starts, inside the learner's request, so a problem is reported at
-    /// once: the database is prepared, the corpus is valid and has enough passages, the stored passages come from the
-    /// same corpus and the same model. Returns the passages of the target that are not stored yet, in corpus order.
+    /// once: the database is prepared, the corpus is valid, the stored passages come from the same corpus and the same
+    /// model. The target is every passage of the corpus. Returns those not stored yet, in corpus order.
     /// </summary>
-    public async Task<Outcome<SeedPlan>> PrepareSeedAsync(int targetSize, CancellationToken cancellationToken)
+    public async Task<Outcome<SeedPlan>> PrepareSeedAsync(CancellationToken cancellationToken)
     {
         if (!await IsPreparedAsync(cancellationToken)) return Outcome<SeedPlan>.Failure(VectorSearchErrorCodes.DatabaseNotPrepared);
 
         var corpusResult = await corpusReader.LoadAsync(cancellationToken);
         if (corpusResult.Corpus is not { } corpus) return CorpusFailure<SeedPlan>(corpusResult);
-        if (corpus.Records.Count < targetSize)
-        {
-            return Outcome<SeedPlan>.Failure(VectorSearchErrorCodes.CorpusInvalid, parameters: new() { ["reason"] = CorpusInvalidReasons.Count });
-        }
 
         var storedCorpora = await context.Records
             .Where(record => record.Kind == VectorRecord.SeedKind && record.CorpusSha256 != null)
@@ -154,10 +153,10 @@ public sealed class VectorCollection(
         var (_, digestError) = await CheckDigestAsync(cancellationToken);
         if (digestError is not null) return new(null, digestError);
 
-        var target = corpus.Records.Take(targetSize).ToList();
+        var target = corpus.Records;
         var stored = await StoredSourceIdsAsync([.. target.Select(record => record.Id)], cancellationToken);
         var missing = target.Where(record => !stored.Contains(record.Id)).ToList();
-        return Outcome<SeedPlan>.Success(new SeedPlan(targetSize, corpus, missing, targetSize - missing.Count));
+        return Outcome<SeedPlan>.Success(new SeedPlan(target.Count, corpus, missing, target.Count - missing.Count));
     }
 
     /// <summary>

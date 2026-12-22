@@ -51,10 +51,11 @@ public static class VectorSearchEndpoints
 
         // The loading runs in the background (SeedJob, ADR-009): start checks what it can at once, then answers while the
         // loading goes on, holding the operation gate until it ends. It also builds the HNSW and IVFFlat indexes.
+        // There is nothing to choose: the loading always stores every passage of the corpus.
         group.MapPost("/seed/start", (HttpContext http, VectorCollection collection, SeedJob job, CancellationToken token) =>
-            Handle<SeedRequest>(http, token, gated: true, VectorSearchValidator.ValidateSeed, async (request, gate) =>
+            Handle<EmptyRequest>(http, token, gated: true, _ => [], async (_, gate) =>
             {
-                var plan = await collection.PrepareSeedAsync(request.TargetSize!.Value, token);
+                var plan = await collection.PrepareSeedAsync(token);
                 return plan.Value is { } value ? Ok(job.Start(value, gate.Take())) : Problem(plan.Error!);
             }));
 

@@ -1,5 +1,7 @@
 # EXP-005 — Vector Database
 
+*(Note, 2026-12-22: LAB-004 now uses the Wikipedia corpus shared with LAB-005, in `datasets/wikipedia`, and always loads its 573 passages ([ADR-014](../decisions/ADR-014.md)). The corpus measured here (10,000 passages from the Hugging Face snapshot, SHA-256 `14461009…`) and its script `datasets/vector-search/prepare_corpus.mjs` were removed from the repository; to reproduce this experiment, check out v0.9.1 (`git checkout v0.9.1`), where the lab, the script and the 100/10,000 sizes are as recorded here. The results describe that corpus only.)*
+
 *(Note, 2026-12-08: LAB-004 was renamed from Vector Database to Vector Search, and its technical identifiers with it: the API path is now `/api/labs/vector-search`, the configuration section `VectorSearch` (environment variable `VectorSearch__ConnectionString`), the corpus folder `datasets/vector-search` and this file `EXP-005-vector-search.md`. This experiment keeps its number and title. The records below describe what was run on 2026-12-07 with the old names and were not changed; `run.mjs`, `verify.mjs` and the [Reproduction](#reproduction) steps use the new names. Its recall measures how many of the exact nearest neighbors an approximate method returned (ANN recall); it is not a recall against passages judged relevant to the query, which is planned for LAB-005 Semantic Search. See [the renaming in the LAB-004 specification](../labs/LAB-004-vector-search.md#renaming-of-2026-12-08-vector-database-to-vector-search).)*
 
 ## Status

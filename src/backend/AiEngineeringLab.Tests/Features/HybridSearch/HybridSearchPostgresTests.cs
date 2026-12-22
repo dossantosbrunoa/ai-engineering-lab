@@ -256,10 +256,13 @@ public sealed class HybridSearchPostgresTests(WebApplicationFactory<Program> fac
         Assert.Equal("EMBEDDING_MODEL_CHANGED", (await Error(client, "seed/start", new { }, HttpStatusCode.Conflict)).Code);
         Assert.Equal("24", await Scalar("SELECT count(*) FROM hybrid_search.passages"));
 
-        // Another corpus on the same database: the loading is refused before anything is written.
+        // Another corpus on the same database: the status reports it at once, and the loading is refused before
+        // anything is written. The status of the first corpus reports no mismatch.
+        Assert.False((await Ok(client, "status", new { })).GetProperty("storedCorpusMismatch").GetBoolean());
         string[] otherLines = [.. lines.Take(23), HybridCorpusFixture.Line("en:99:0:f99", "en", "A passage that the first corpus does not have.")];
         using var otherApp = App(new FakeHybridOllama(), HybridCorpusFixture.Write(otherLines));
         using var otherClient = otherApp.CreateClient();
+        Assert.True((await Ok(otherClient, "status", new { })).GetProperty("storedCorpusMismatch").GetBoolean());
         Assert.Equal("CORPUS_MISMATCH", (await Error(otherClient, "seed/start", new { }, HttpStatusCode.Conflict)).Code);
         Assert.Equal("0", await Scalar("SELECT count(*) FROM hybrid_search.passages WHERE source_id = 'en:99:0:f99'"));
 
@@ -280,6 +283,7 @@ public sealed class HybridSearchPostgresTests(WebApplicationFactory<Program> fac
 
         // The collection row is deleted by hand: the stored passages can no longer be checked against it.
         await Scalar("DELETE FROM hybrid_search.collection");
+        Assert.True((await Ok(client, "status", new { })).GetProperty("storedCorpusMismatch").GetBoolean());
         Assert.Equal("CORPUS_MISMATCH", (await Error(client, "search", new { text = "comet", k = 5 }, HttpStatusCode.Conflict)).Code);
         Assert.Equal("CORPUS_MISMATCH", (await Error(client, "seed/start", new { }, HttpStatusCode.Conflict)).Code);
         Assert.Equal("0", await Scalar("SELECT count(*) FROM hybrid_search.collection"));
