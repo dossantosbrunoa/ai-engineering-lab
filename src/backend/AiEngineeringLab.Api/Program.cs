@@ -1,6 +1,7 @@
 using AiEngineeringLab.Api.Features.Chunking;
 using AiEngineeringLab.Api.Features.Health;
 using AiEngineeringLab.Api.Features.HybridSearch;
+using AiEngineeringLab.Api.Features.LanguageModelInference;
 using AiEngineeringLab.Api.Features.TextEmbeddings;
 using AiEngineeringLab.Api.Features.TokenEmbeddings;
 using AiEngineeringLab.Api.Features.Tokenization;
@@ -17,6 +18,8 @@ builder.Services.AddVectorSearch(builder.Configuration);
 builder.Services.AddHybridSearch(builder.Configuration);
 // LAB-007 reads the Qwen3-0.6B-Base files from a local folder (ADR-010). Nothing is read at startup either.
 builder.Services.AddTokenEmbeddings(builder.Configuration);
+// LAB-008 generates text with a local Ollama (ADR-012). Nothing is contacted at startup either.
+builder.Services.AddLanguageModelInference(builder.Configuration);
 
 var app = builder.Build();
 
@@ -29,6 +32,7 @@ app.MapTextEmbeddingsEndpoints();
 app.MapVectorSearchEndpoints();
 app.MapHybridSearchEndpoints();
 app.MapTokenEmbeddingsEndpoints();
+app.MapLanguageModelInferenceEndpoints();
 
 app.Run();
 

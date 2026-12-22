@@ -8,6 +8,30 @@ Each section summarizes the state a release delivered, not every intermediate st
 
 ## Unreleased
 
+## v0.9.0 — 2026-12-22
+
+LAB-008 Language Model Inference ([release notes](docs/releases/v0.9.0.md)).
+
+- LAB-008 Language Model Inference, the last lab of Module 02 — Language Model Foundations. The specification was approved on 2026-12-16 with [ADR-012](docs/decisions/ADR-012.md). The lab was implemented on 2026-12-16, refined on 2026-12-16 and 2026-12-21, reviewed on 2026-12-21 (all findings fixed) and accepted by the maintainer on 2026-12-21.
+  - **Model:** `qwen3:4b` on a local Ollama 0.40.19 (Qwen3-4B-Thinking-2507, Q4_K_M, Apache-2.0), evaluated digest `359d7dd4bcda…`. Nothing is downloaded automatically; a different digest shows a notice and does not block.
+  - **API:** `POST /api/labs/language-model-inference/run`, in a new isolated backend slice.
+    - One raw generation request with 5 reported candidates, fixed filters (top-k 20, top-p 0.95, min-p 0, repeat penalty 1, context 4096), and greedy selection or sampling with temperature and seed.
+    - A 300-second budget, one run at a time and cancellation passed to Ollama.
+    - Stable error codes, including `INFERENCE_SERVICE_UNAVAILABLE`, `INFERENCE_MODEL_NOT_AVAILABLE`, `INFERENCE_TIMEOUT` and `OPERATION_BUSY`.
+    - Options validated at start-up; no start-up contact with Ollama.
+  - **Lab page:** subtitle, About text in three parts and three fixed figures: an illustrative question-to-answer path (real tokens and IDs, made-up numbers) and two figures from real greedy runs. Backend tests check every figure value.
+    - The Experiment card has examples, Greedy selection or Sampling, Run and Cancel, the step-by-step trace with candidate bars, "Other tokens" and the chosen token, and a run summary.
+    - Spaces before tokens are shown as `·`, as in LAB-006.
+    - The Under the hood card lists the backend files.
+  - **Compose and nginx:** the API gets `LanguageModelInference__OllamaBaseUrl` (the existing optional `ollama` service); nginx waits up to 330 s for the LAB-008 route only.
+  - **Tests:** the default backend tests use a fake Ollama with synthetic traces; two opt-in tests need a real `qwen3:4b`; the page tests run in both languages.
+  - **Earlier labs:** LAB-005's last paragraph no longer says that Module 02's sequence is provisional. The side menu and the home page show LAB-008 in Module 02.
+- [EXP-008](docs/experiments/EXP-008-language-model-inference.md) was executed on 2026-12-22 with the LAB-008 endpoint and approved by the maintainer: 32 frozen requests after one warm-up, all HTTP 200. For the tested cases:
+  - different preceding text changed the reported candidates beyond repeat variation;
+  - 72 of 72 greedy steps took the most likely candidate;
+  - three seeds gave three different continuations per prompt;
+  - different first tokens led to different next candidates in 9 of 9 eligible pairs.
+
 ## v0.8.0 — 2026-12-15
 
 LAB-007 Token Embeddings and Contextualization ([release notes](docs/releases/v0.8.0.md)).

@@ -1,0 +1,41 @@
+{
+  "experiment": "EXP-008",
+  "description": "Frozen prompts and request plan of EXP-008 (protocol of 2026-12-15). Every request goes to the reviewed LAB-008 endpoint; the fixed options (raw text, 5 candidates, top-k 20, top-p 0.95, min-p 0, repeat penalty 1, context 4096) are set by the backend, not here.",
+  "expectedModel": {
+    "tag": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "ollama": "0.40.19"
+  },
+  "warmup": { "text": "The sky is", "selection": "greedy", "temperature": null, "seed": null, "maxNewTokens": 1 },
+  "prompts": [
+    { "id": "en-context-a", "text": "In the sky, birds can", "purpose": "H1", "pair": "en-context" },
+    { "id": "en-context-b", "text": "In the water, birds can", "purpose": "H1", "pair": "en-context" },
+    { "id": "pt-context-a", "text": "No céu, os pássaros podem", "purpose": "H1", "pair": "pt-context" },
+    { "id": "pt-context-b", "text": "Na água, os pássaros podem", "purpose": "H1", "pair": "pt-context" },
+    { "id": "en-story", "text": "Once upon a time, in a small village,", "purpose": "H2-H4" },
+    { "id": "pt-story", "text": "Era uma vez, em uma pequena vila,", "purpose": "H2-H4" },
+    { "id": "en-flat", "text": "The dog is a", "purpose": "H2-H4, partial distribution" },
+    { "id": "pt-concentrated", "text": "O cachorro é um", "purpose": "H2-H4, partial distribution" }
+  ],
+  "plan": {
+    "h1": {
+      "prompts": ["en-context-a", "en-context-b", "pt-context-a", "pt-context-b"],
+      "passes": 2,
+      "request": { "selection": "greedy", "temperature": null, "seed": null, "maxNewTokens": 1 },
+      "note": "Greedy selection: the backend always sends temperature 0 and seed 42."
+    },
+    "h2h4": {
+      "prompts": ["en-story", "pt-story", "en-flat", "pt-concentrated"],
+      "maxNewTokens": 8,
+      "runs": [
+        { "label": "greedy-1", "selection": "greedy", "temperature": null, "seed": null },
+        { "label": "greedy-2", "selection": "greedy", "temperature": null, "seed": null },
+        { "label": "sampling-seed-42", "selection": "sampling", "temperature": 0.7, "seed": 42 },
+        { "label": "sampling-seed-1", "selection": "sampling", "temperature": 0.7, "seed": 1 },
+        { "label": "sampling-seed-2", "selection": "sampling", "temperature": 0.7, "seed": 2 },
+        { "label": "sampling-seed-42-repeat", "selection": "sampling", "temperature": 0.7, "seed": 42 }
+      ]
+    }
+  },
+  "tolerances": { "descriptiveProbabilityChange": 0.001, "greedyTie": 1e-6 }
+}

@@ -1,0 +1,421 @@
+{
+  "fixtureSha256": "6417662caca2da3803a3053c14423ae831eec5be6762ab89cb430fb33a84dedb",
+  "requests": [
+    {
+      "id": "h1-en-context-a-pass-1",
+      "group": "h1",
+      "prompt": "en-context-a",
+      "label": "pass-1",
+      "request": {
+        "text": "In the sky, birds can",
+        "selection": "greedy",
+        "temperature": null,
+        "seed": null,
+        "maxNewTokens": 1
+      }
+    },
+    {
+      "id": "h1-en-context-b-pass-1",
+      "group": "h1",
+      "prompt": "en-context-b",
+      "label": "pass-1",
+      "request": {
+        "text": "In the water, birds can",
+        "selection": "greedy",
+        "temperature": null,
+        "seed": null,
+        "maxNewTokens": 1
+      }
+    },
+    {
+      "id": "h1-pt-context-a-pass-1",
+      "group": "h1",
+      "prompt": "pt-context-a",
+      "label": "pass-1",
+      "request": {
+        "text": "No céu, os pássaros podem",
+        "selection": "greedy",
+        "temperature": null,
+        "seed": null,
+        "maxNewTokens": 1
+      }
+    },
+    {
+      "id": "h1-pt-context-b-pass-1",
+      "group": "h1",
+      "prompt": "pt-context-b",
+      "label": "pass-1",
+      "request": {
+        "text": "Na água, os pássaros podem",
+        "selection": "greedy",
+        "temperature": null,
+        "seed": null,
+        "maxNewTokens": 1
+      }
+    },
+    {
+      "id": "h1-en-context-a-pass-2",
+      "group": "h1",
+      "prompt": "en-context-a",
+      "label": "pass-2",
+      "request": {
+        "text": "In the sky, birds can",
+        "selection": "greedy",
+        "temperature": null,
+        "seed": null,
+        "maxNewTokens": 1
+      }
+    },
+    {
+      "id": "h1-en-context-b-pass-2",
+      "group": "h1",
+      "prompt": "en-context-b",
+      "label": "pass-2",
+      "request": {
+        "text": "In the water, birds can",
+        "selection": "greedy",
+        "temperature": null,
+        "seed": null,
+        "maxNewTokens": 1
+      }
+    },
+    {
+      "id": "h1-pt-context-a-pass-2",
+      "group": "h1",
+      "prompt": "pt-context-a",
+      "label": "pass-2",
+      "request": {
+        "text": "No céu, os pássaros podem",
+        "selection": "greedy",
+        "temperature": null,
+        "seed": null,
+        "maxNewTokens": 1
+      }
+    },
+    {
+      "id": "h1-pt-context-b-pass-2",
+      "group": "h1",
+      "prompt": "pt-context-b",
+      "label": "pass-2",
+      "request": {
+        "text": "Na água, os pássaros podem",
+        "selection": "greedy",
+        "temperature": null,
+        "seed": null,
+        "maxNewTokens": 1
+      }
+    },
+    {
+      "id": "h2h4-en-story-greedy-1",
+      "group": "h2h4",
+      "prompt": "en-story",
+      "label": "greedy-1",
+      "request": {
+        "text": "Once upon a time, in a small village,",
+        "selection": "greedy",
+        "temperature": null,
+        "seed": null,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-en-story-greedy-2",
+      "group": "h2h4",
+      "prompt": "en-story",
+      "label": "greedy-2",
+      "request": {
+        "text": "Once upon a time, in a small village,",
+        "selection": "greedy",
+        "temperature": null,
+        "seed": null,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-en-story-sampling-seed-42",
+      "group": "h2h4",
+      "prompt": "en-story",
+      "label": "sampling-seed-42",
+      "request": {
+        "text": "Once upon a time, in a small village,",
+        "selection": "sampling",
+        "temperature": 0.7,
+        "seed": 42,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-en-story-sampling-seed-1",
+      "group": "h2h4",
+      "prompt": "en-story",
+      "label": "sampling-seed-1",
+      "request": {
+        "text": "Once upon a time, in a small village,",
+        "selection": "sampling",
+        "temperature": 0.7,
+        "seed": 1,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-en-story-sampling-seed-2",
+      "group": "h2h4",
+      "prompt": "en-story",
+      "label": "sampling-seed-2",
+      "request": {
+        "text": "Once upon a time, in a small village,",
+        "selection": "sampling",
+        "temperature": 0.7,
+        "seed": 2,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-en-story-sampling-seed-42-repeat",
+      "group": "h2h4",
+      "prompt": "en-story",
+      "label": "sampling-seed-42-repeat",
+      "request": {
+        "text": "Once upon a time, in a small village,",
+        "selection": "sampling",
+        "temperature": 0.7,
+        "seed": 42,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-pt-story-greedy-1",
+      "group": "h2h4",
+      "prompt": "pt-story",
+      "label": "greedy-1",
+      "request": {
+        "text": "Era uma vez, em uma pequena vila,",
+        "selection": "greedy",
+        "temperature": null,
+        "seed": null,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-pt-story-greedy-2",
+      "group": "h2h4",
+      "prompt": "pt-story",
+      "label": "greedy-2",
+      "request": {
+        "text": "Era uma vez, em uma pequena vila,",
+        "selection": "greedy",
+        "temperature": null,
+        "seed": null,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-pt-story-sampling-seed-42",
+      "group": "h2h4",
+      "prompt": "pt-story",
+      "label": "sampling-seed-42",
+      "request": {
+        "text": "Era uma vez, em uma pequena vila,",
+        "selection": "sampling",
+        "temperature": 0.7,
+        "seed": 42,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-pt-story-sampling-seed-1",
+      "group": "h2h4",
+      "prompt": "pt-story",
+      "label": "sampling-seed-1",
+      "request": {
+        "text": "Era uma vez, em uma pequena vila,",
+        "selection": "sampling",
+        "temperature": 0.7,
+        "seed": 1,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-pt-story-sampling-seed-2",
+      "group": "h2h4",
+      "prompt": "pt-story",
+      "label": "sampling-seed-2",
+      "request": {
+        "text": "Era uma vez, em uma pequena vila,",
+        "selection": "sampling",
+        "temperature": 0.7,
+        "seed": 2,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-pt-story-sampling-seed-42-repeat",
+      "group": "h2h4",
+      "prompt": "pt-story",
+      "label": "sampling-seed-42-repeat",
+      "request": {
+        "text": "Era uma vez, em uma pequena vila,",
+        "selection": "sampling",
+        "temperature": 0.7,
+        "seed": 42,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-en-flat-greedy-1",
+      "group": "h2h4",
+      "prompt": "en-flat",
+      "label": "greedy-1",
+      "request": {
+        "text": "The dog is a",
+        "selection": "greedy",
+        "temperature": null,
+        "seed": null,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-en-flat-greedy-2",
+      "group": "h2h4",
+      "prompt": "en-flat",
+      "label": "greedy-2",
+      "request": {
+        "text": "The dog is a",
+        "selection": "greedy",
+        "temperature": null,
+        "seed": null,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-en-flat-sampling-seed-42",
+      "group": "h2h4",
+      "prompt": "en-flat",
+      "label": "sampling-seed-42",
+      "request": {
+        "text": "The dog is a",
+        "selection": "sampling",
+        "temperature": 0.7,
+        "seed": 42,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-en-flat-sampling-seed-1",
+      "group": "h2h4",
+      "prompt": "en-flat",
+      "label": "sampling-seed-1",
+      "request": {
+        "text": "The dog is a",
+        "selection": "sampling",
+        "temperature": 0.7,
+        "seed": 1,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-en-flat-sampling-seed-2",
+      "group": "h2h4",
+      "prompt": "en-flat",
+      "label": "sampling-seed-2",
+      "request": {
+        "text": "The dog is a",
+        "selection": "sampling",
+        "temperature": 0.7,
+        "seed": 2,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-en-flat-sampling-seed-42-repeat",
+      "group": "h2h4",
+      "prompt": "en-flat",
+      "label": "sampling-seed-42-repeat",
+      "request": {
+        "text": "The dog is a",
+        "selection": "sampling",
+        "temperature": 0.7,
+        "seed": 42,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-pt-concentrated-greedy-1",
+      "group": "h2h4",
+      "prompt": "pt-concentrated",
+      "label": "greedy-1",
+      "request": {
+        "text": "O cachorro é um",
+        "selection": "greedy",
+        "temperature": null,
+        "seed": null,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-pt-concentrated-greedy-2",
+      "group": "h2h4",
+      "prompt": "pt-concentrated",
+      "label": "greedy-2",
+      "request": {
+        "text": "O cachorro é um",
+        "selection": "greedy",
+        "temperature": null,
+        "seed": null,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-pt-concentrated-sampling-seed-42",
+      "group": "h2h4",
+      "prompt": "pt-concentrated",
+      "label": "sampling-seed-42",
+      "request": {
+        "text": "O cachorro é um",
+        "selection": "sampling",
+        "temperature": 0.7,
+        "seed": 42,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-pt-concentrated-sampling-seed-1",
+      "group": "h2h4",
+      "prompt": "pt-concentrated",
+      "label": "sampling-seed-1",
+      "request": {
+        "text": "O cachorro é um",
+        "selection": "sampling",
+        "temperature": 0.7,
+        "seed": 1,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-pt-concentrated-sampling-seed-2",
+      "group": "h2h4",
+      "prompt": "pt-concentrated",
+      "label": "sampling-seed-2",
+      "request": {
+        "text": "O cachorro é um",
+        "selection": "sampling",
+        "temperature": 0.7,
+        "seed": 2,
+        "maxNewTokens": 8
+      }
+    },
+    {
+      "id": "h2h4-pt-concentrated-sampling-seed-42-repeat",
+      "group": "h2h4",
+      "prompt": "pt-concentrated",
+      "label": "sampling-seed-42-repeat",
+      "request": {
+        "text": "O cachorro é um",
+        "selection": "sampling",
+        "temperature": 0.7,
+        "seed": 42,
+        "maxNewTokens": 8
+      }
+    }
+  ]
+}
