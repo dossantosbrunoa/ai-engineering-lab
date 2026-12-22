@@ -226,7 +226,7 @@ Frontend-only: `NETWORK_ERROR`, `UNKNOWN_ERROR`. No upstream error text, excepti
 - `docs/architecture.md`: LAB-008 paragraph, including the first lab budget above nginx's default 60 s.
 - README (provisioning, memory and disk, latency, tested artifact and digest, opt-in model tests) and the roadmap status, only as the workflow advances.
 
-Provisioning: `docker compose --profile ai up -d ollama`, then `docker compose exec ollama ollama pull qwen3:4b`. Evaluated artifact: Qwen3-4B-Thinking-2507, Q4_K_M, 2.5 GB download, about 3.2 GB loaded, Apache-2.0, on Ollama 0.40.19. Tags can move; the digest check above makes a change visible.
+Provisioning: `docker compose --profile ai up -d ollama`, then `docker compose exec ollama ollama pull qwen3:4b`. *(2026-12-22, [ADR-013](../decisions/ADR-013.md): the `ai` profile was removed; `docker compose up -d --build` starts `ollama`, and `ollama-init` downloads `qwen3:4b` when it is missing. A native Ollama still needs `ollama pull qwen3:4b`.)* Evaluated artifact: Qwen3-4B-Thinking-2507, Q4_K_M, 2.5 GB download, about 3.2 GB loaded, Apache-2.0, on Ollama 0.40.19. Tags can move; the digest check above makes a change visible.
 
 ## Acceptance criteria
 
@@ -483,8 +483,8 @@ Established concepts: next-token prediction, logits and probabilities, greedy se
 | `errors.seedOutOfRange` | The seed must be a whole number between {{min}} and {{max}}. | A seed deve ser um número inteiro entre {{min}} e {{max}}. |
 | `errors.maxNewTokensOutOfRange` | The limit of new tokens must be between {{min}} and {{max}}. | O limite de novos tokens deve estar entre {{min}} e {{max}}. |
 | `errors.operationBusy` | Another run of this lab is in progress. Wait for it to finish. | Outra execução deste lab está em andamento. Aguarde até que termine. |
-| `errors.serviceUnavailable` | Ollama is not running. Start it with: docker compose --profile ai up -d ollama (or start your native Ollama installation). | O Ollama não está em execução. Inicie-o com: docker compose --profile ai up -d ollama (ou inicie a sua instalação nativa do Ollama). |
-| `errors.modelNotAvailable` | The model {{model}} is not installed. Download it with: docker compose exec ollama ollama pull {{model}} (or ollama pull {{model}} with a native installation). | O modelo {{model}} não está instalado. Baixe-o com: docker compose exec ollama ollama pull {{model}} (ou ollama pull {{model}} em uma instalação nativa). |
+| `errors.serviceUnavailable` | Ollama is not running. Start the application with: docker compose up -d (or start your native Ollama installation). | O Ollama não está em execução. Inicie a aplicação com: docker compose up -d (ou inicie a sua instalação nativa do Ollama). |
+| `errors.modelNotAvailable` | The model {{model}} is not installed. With Docker Compose it is downloaded when the application starts; follow the download with: docker compose logs -f ollama-init. With a native installation, download it with: ollama pull {{model}}. | O modelo {{model}} não está instalado. Com o Docker Compose, ele é baixado quando a aplicação inicia; acompanhe o download com: docker compose logs -f ollama-init. Em uma instalação nativa, baixe-o com: ollama pull {{model}}. |
 | `errors.timeout` | The model did not finish within {{seconds}} seconds. Try again (the model may now be loaded) or use fewer new tokens. | O modelo não terminou em {{seconds}} segundos. Tente de novo (o modelo pode já estar carregado) ou use menos tokens novos. |
 | `errors.invalidResponse` | Ollama sent an unexpected answer. | O Ollama enviou uma resposta inesperada. |
 | `errors.failed` | Ollama could not generate the continuation. | O Ollama não conseguiu gerar a continuação. |

@@ -140,7 +140,7 @@ The statement that the hybrid search is not guaranteed to beat the better of its
 ## Reproduction
 
 1. Generate the corpus (`datasets/hybrid-search/SETUP.md`) and check that `corpus.jsonl` has the SHA-256 above.
-2. Start the lab with `docker compose --profile ai up -d --build`, pull `embeddinggemma:300m-qat-q4_0` into Ollama (README), then in LAB-005 press "Prepare database" and "Load sample passages" and wait until the 573 passages are stored.
+2. Start the lab with `docker compose up -d --build`, which downloads `embeddinggemma:300m-qat-q4_0` into Ollama when it is missing (README), then in LAB-005 press "Prepare database" and "Load sample passages" and wait until the 573 passages are stored.
 3. From the repository root: `node docs/experiments/EXP-006/run.mjs` (it refuses to run if the collection is incomplete or the examples are unavailable), then `node docs/experiments/EXP-006/verify.mjs`.
 4. Compare the lists and measures with `raw/` and `summary.json`. With the same model digest, corpus and example file, the lists and measures are expected to be identical (H4); the times will differ.
 

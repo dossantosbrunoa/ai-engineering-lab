@@ -536,7 +536,7 @@ describe('LanguageModelInferenceLabPage — errors, cancellation and busy state'
     await user.click(runButton())
     expect(
       await screen.findByText(
-        'The model other-model:1b is not installed. Download it with: docker compose exec ollama ollama pull other-model:1b (or ollama pull other-model:1b with a native installation).',
+        'The model other-model:1b is not installed. With Docker Compose it is downloaded when the application starts; follow the download with: docker compose logs -f ollama-init. With a native installation, download it with: ollama pull other-model:1b.',
       ),
     ).toBeInTheDocument()
   })

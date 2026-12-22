@@ -1,7 +1,7 @@
 # AI Engineering Lab
 A personal learning journey into AI Engineering, shared publicly as local-first interactive experiments with reproducible results. It is written for software engineers who are also new to AI.
 
-**Status:** v0.9.0 released (2026-12-22). The app shows [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) (released in v0.1.0, 2026-11-26; updated in v0.3.0), which was accepted by the maintainer after review and refinement, and [LAB-002 Text Vectorization](docs/labs/LAB-002-text-vectorization.md) (released in v0.3.0, 2026-12-02), which was accepted by the maintainer after three independent reviews. [LAB-006 Tokenization](docs/labs/LAB-006-tokenization.md) was accepted and released in v0.2.0 (2026-11-30) as LAB-002, and updated in v0.2.1 (2026-11-30). From v0.3.0 to v0.6.0 it was hidden in the app (as LAB-XXX). Since 2026-12-12 it is shown again as LAB-006, the first lab of Module 02 — Language Model Foundations, with a rewritten educational text; it was accepted by the maintainer on 2026-12-12 after three independent reviews and released in v0.7.0 (2026-12-12) ([release notes](docs/releases/v0.7.0.md); [renumbering](docs/roadmap.md#renumbering-of-2026-12-12)). [LAB-003 Text Embeddings](docs/labs/LAB-003-text-embeddings.md) (released in v0.4.0, 2026-12-03) was accepted by the maintainer after three independent reviews; it needs a local Ollama (see below). [LAB-004 Vector Search](docs/labs/LAB-004-vector-search.md) (released in v0.5.0, 2026-12-07, as LAB-004 Vector Database; renamed to Vector Search in v0.5.2, 2026-12-08, see the [roadmap](docs/roadmap.md#renaming-of-lab-004-on-2026-12-08)) was accepted by the maintainer after two independent reviews; it needs PostgreSQL, Ollama and a locally generated corpus (see below). v0.5.1 (2026-12-07) refined the educational text of LAB-001 to LAB-004 after a cross-lab review; no application code changed ([release notes](docs/releases/v0.5.1.md)). v0.5.2 (2026-12-08) renamed LAB-004 to Vector Search, with its route, API path, configuration section and database migration; a lab database prepared before must be reset ([release notes](docs/releases/v0.5.2.md)). [LAB-005 Hybrid Search](docs/labs/LAB-005-hybrid-search.md) (released in v0.6.0, 2026-12-11) was accepted by the maintainer after four independent reviews and closes Module 01 — Information Retrieval; it needs PostgreSQL, Ollama and a locally generated corpus (see below) ([release notes](docs/releases/v0.6.0.md)). [LAB-007 Token Embeddings and Contextualization](docs/labs/LAB-007-token-embeddings-contextualization.md), the second lab of Module 02, was accepted by the maintainer on 2026-12-15 after an independent review and a re-review, and released in v0.8.0 (2026-12-15) ([release notes](docs/releases/v0.8.0.md)); it needs the model files described below. [LAB-008 Language Model Inference](docs/labs/LAB-008-language-model-inference.md), the last lab of Module 02, was implemented on 2026-12-16, refined and reviewed, and accepted by the maintainer on 2026-12-21, and released in v0.9.0 (2026-12-22) ([release notes](docs/releases/v0.9.0.md)); [EXP-008](docs/experiments/EXP-008-language-model-inference.md) was executed on 2026-12-22 and approved by the maintainer; it needs Ollama and the `qwen3:4b` model (see below). Module 02 was restructured on 2026-12-14 ([roadmap](docs/roadmap.md#restructuring-of-module-02-on-2026-12-14)). See the renumberings of [2026-12-01](docs/roadmap.md#renumbering-of-2026-12-01) and [2026-12-12](docs/roadmap.md#renumbering-of-2026-12-12), the [changelog](CHANGELOG.md) and the [roadmap](docs/roadmap.md).
+**Status:** v0.9.1 released (2026-12-22): one `docker compose up --build` starts every service and downloads the models ([release notes](docs/releases/v0.9.1.md)). The app shows [LAB-001 Introduction to Chunking](docs/labs/LAB-001-chunking.md) (released in v0.1.0, 2026-11-26; updated in v0.3.0), which was accepted by the maintainer after review and refinement, and [LAB-002 Text Vectorization](docs/labs/LAB-002-text-vectorization.md) (released in v0.3.0, 2026-12-02), which was accepted by the maintainer after three independent reviews. [LAB-006 Tokenization](docs/labs/LAB-006-tokenization.md) was accepted and released in v0.2.0 (2026-11-30) as LAB-002, and updated in v0.2.1 (2026-11-30). From v0.3.0 to v0.6.0 it was hidden in the app (as LAB-XXX). Since 2026-12-12 it is shown again as LAB-006, the first lab of Module 02 — Language Model Foundations, with a rewritten educational text; it was accepted by the maintainer on 2026-12-12 after three independent reviews and released in v0.7.0 (2026-12-12) ([release notes](docs/releases/v0.7.0.md); [renumbering](docs/roadmap.md#renumbering-of-2026-12-12)). [LAB-003 Text Embeddings](docs/labs/LAB-003-text-embeddings.md) (released in v0.4.0, 2026-12-03) was accepted by the maintainer after three independent reviews; it needs a local Ollama (see below). [LAB-004 Vector Search](docs/labs/LAB-004-vector-search.md) (released in v0.5.0, 2026-12-07, as LAB-004 Vector Database; renamed to Vector Search in v0.5.2, 2026-12-08, see the [roadmap](docs/roadmap.md#renaming-of-lab-004-on-2026-12-08)) was accepted by the maintainer after two independent reviews; it needs PostgreSQL, Ollama and a locally generated corpus (see below). v0.5.1 (2026-12-07) refined the educational text of LAB-001 to LAB-004 after a cross-lab review; no application code changed ([release notes](docs/releases/v0.5.1.md)). v0.5.2 (2026-12-08) renamed LAB-004 to Vector Search, with its route, API path, configuration section and database migration; a lab database prepared before must be reset ([release notes](docs/releases/v0.5.2.md)). [LAB-005 Hybrid Search](docs/labs/LAB-005-hybrid-search.md) (released in v0.6.0, 2026-12-11) was accepted by the maintainer after four independent reviews and closes Module 01 — Information Retrieval; it needs PostgreSQL, Ollama and a locally generated corpus (see below) ([release notes](docs/releases/v0.6.0.md)). [LAB-007 Token Embeddings and Contextualization](docs/labs/LAB-007-token-embeddings-contextualization.md), the second lab of Module 02, was accepted by the maintainer on 2026-12-15 after an independent review and a re-review, and released in v0.8.0 (2026-12-15) ([release notes](docs/releases/v0.8.0.md)); it needs the model files described below. [LAB-008 Language Model Inference](docs/labs/LAB-008-language-model-inference.md), the last lab of Module 02, was implemented on 2026-12-16, refined and reviewed, and accepted by the maintainer on 2026-12-21, and released in v0.9.0 (2026-12-22) ([release notes](docs/releases/v0.9.0.md)); [EXP-008](docs/experiments/EXP-008-language-model-inference.md) was executed on 2026-12-22 and approved by the maintainer; it needs Ollama and the `qwen3:4b` model (see below). Module 02 was restructured on 2026-12-14 ([roadmap](docs/roadmap.md#restructuring-of-module-02-on-2026-12-14)). See the renumberings of [2026-12-01](docs/roadmap.md#renumbering-of-2026-12-01) and [2026-12-12](docs/roadmap.md#renumbering-of-2026-12-12), the [changelog](CHANGELOG.md) and the [roadmap](docs/roadmap.md).
 
 ## Labs
 | Lab | Question | Status | URL (local / Docker) |
@@ -20,15 +20,40 @@ A personal learning journey into AI Engineering, shared publicly as local-first 
 |---|---|---|
 | .NET SDK | 10.0.402 or a later 10.0 feature band (pinned in `global.json`) | API and backend tests |
 | Node.js | 24 (see `.nvmrc`) with npm 11 | Frontend |
-| Ollama 0.11.10 or later (optional) | Native install, or the `ai` Compose profile below | LAB-003, LAB-004 and LAB-005 only; the other labs work without it |
-| Ollama 0.40.19 for LAB-008 (optional) | Same as above; the version LAB-008 was evaluated with. Earlier versions may not report token probabilities (`logprobs`), and no older minimum was verified | LAB-008 only |
-| PostgreSQL with pgvector (optional) | The `ai` Compose profile below (`pgvector/pgvector:0.8.7-pg18`) | LAB-004 and LAB-005 only |
-| Node.js 24 for the corpus script (optional) | Same as the frontend | Preparing the LAB-004 and LAB-005 corpora once |
-| Qwen3-0.6B-Base model files (optional) | Revision `da87bfb608c14b7cf20ba1ce41287e8de496c0cd`, 1.2 GB, downloaded once with Node.js 24 (see below) | LAB-007 only |
-| `qwen3:4b` Ollama model (optional) | Digest `359d7dd4bcda…`, 2.5 GB download, about 3.2 GB of memory when loaded (see below) | LAB-008 only |
-| Docker Desktop (optional) | Docker Compose 2.17 or later (needed for `additional_contexts`) | Running everything with one command |
+| Docker Desktop (recommended) | Docker Compose 2.17 or later (needed for `additional_contexts`). About 13 GB of free disk space for the images and models | Running everything with one command: API, frontend, Ollama with its models, PostgreSQL and the LAB-007 model files |
+| Ollama 0.11.10 or later | Started by Compose (`ollama/ollama:0.40.19`), or a native install | LAB-003, LAB-004 and LAB-005 |
+| Ollama 0.40.19 for LAB-008 | Same as above; the version LAB-008 was evaluated with. Earlier versions may not report token probabilities (`logprobs`), and no older minimum was verified | LAB-008 |
+| PostgreSQL with pgvector | Started by Compose (`pgvector/pgvector:0.8.7-pg18`) | LAB-004 and LAB-005 |
+| Node.js 24 for the corpus script | Same as the frontend | Preparing the LAB-004 and LAB-005 corpora once (not done by Compose) |
+| Qwen3-0.6B-Base model files | Revision `da87bfb608c14b7cf20ba1ce41287e8de496c0cd`, 1.2 GB, downloaded by Compose or once with Node.js 24 (see below) | LAB-007 |
+| `qwen3:4b` Ollama model | Digest `359d7dd4bcda…`, 2.5 GB download, about 3.2 GB of memory when loaded, downloaded by Compose or with `ollama pull` (see below) | LAB-008 |
+
+The other labs (LAB-001, LAB-002 and LAB-006) need none of the services or models; without Docker, they only need .NET and Node.js.
 
 Claude Code is **not** required to build, run or test the project.
+
+## Run with Docker Compose
+One command builds and starts everything ([ADR-013](docs/decisions/ADR-013.md)):
+```bash
+docker compose up --build
+```
+Open `http://127.0.0.1:8080`. Stop with `docker compose down`. The web container is published only on `127.0.0.1:8080`, and PostgreSQL only on `127.0.0.1:55432` (so an API run on the host can use it too); the API is reachable through the web container at `/api`, and Ollama is not published.
+
+**What the first start downloads.** Besides the images (on the development computer, `ollama/ollama:0.40.19` took 8.55 GB of disk and `pgvector/pgvector:0.8.7-pg18` 657 MB), two services that run at every start and then exit download the models that are missing:
+- `ollama-init`: `embeddinggemma:300m-qat-q4_0` (239 MB, used under the Terms of Use linked from its [model card](https://gemma.ai/models/embeddinggemma/model-card-v1/)) and `qwen3:4b` (2.5 GB, Apache-2.0), into the `ollama-models` volume.
+- `model-files-init`: the Qwen3-0.6B-Base files for LAB-007 (1.2 GB, Apache-2.0), into `models/qwen3-0.6b-base/`, with `prepare_model.mjs` (see [Model files for LAB-007](#model-files-for-lab-007)).
+
+By starting the app with Compose, you download these models and accept their terms. None of them is part of this repository, and the API, the image builds and CI never download a model.
+
+The app is usable while the downloads run; a lab whose model is not ready yet says that the model is missing. Follow them with:
+```bash
+docker compose logs -f ollama-init model-files-init
+```
+Later starts download nothing. `ollama-init` needs no internet access once both models are in the volume. `model-files-init` checks the size and SHA-256 of every LAB-007 file at every start, which reads the whole 1.2 GB again (78 s once on the development computer, Docker Desktop on Windows; the app is usable meanwhile). If a download fails, for example without internet access, the service stops with an error and the rest of the app keeps running; the next `docker compose up` tries again. With Docker Engine on Linux, the files written by `model-files-init` belong to `root`.
+
+**What Compose does not do.** The database starts empty: LAB-004 and LAB-005 need their corpora, which you generate once (see [Corpus for LAB-004](#corpus-for-lab-004) and [Corpus for LAB-005](#corpus-for-lab-005)), and each lab prepares and loads its database only when you press its buttons.
+
+Sample texts in `datasets/` are bundled into the frontend at build time ([ADR-005](docs/decisions/ADR-005.md)). Compose passes the folder to the frontend build as a named additional context, so `datasets/` stays the only copy.
 
 ## Run locally without Docker
 Open two terminals at the repository root.
@@ -47,8 +72,10 @@ npm run dev
 
 Check the API directly: `curl http://127.0.0.1:5080/api/health` returns `{"status":"ok"}`. The footer of the web page shows the API status.
 
+This way, LAB-001, LAB-002 and LAB-006 work at once. The other labs need the services and models described in the next sections, installed natively or started with `docker compose up -d postgres` for the database.
+
 ## Ollama for LAB-003
-LAB-003 asks a local [Ollama](https://ollama.com) for text embeddings with the model `embeddinggemma:300m-qat-q4_0` (239 MB). Nothing is downloaded automatically: the app, the build and CI never pull a model. The model is used under the Terms of Use linked from its [model card](https://gemma.ai/models/embeddinggemma/model-card-v1/); it is not part of this repository. It runs on a CPU; no GPU is needed. Speed was not measured. The first comparison after Ollama starts is slower, because Ollama loads the model.
+LAB-003 asks a local [Ollama](https://ollama.com) for text embeddings with the model `embeddinggemma:300m-qat-q4_0` (239 MB). Docker Compose downloads it at startup (see [Run with Docker Compose](#run-with-docker-compose)); the API, the image builds and CI never pull a model. The model is used under the Terms of Use linked from its [model card](https://gemma.ai/models/embeddinggemma/model-card-v1/); it is not part of this repository. It runs on a CPU; no GPU is needed. Speed was not measured. The first comparison after Ollama starts is slower, because Ollama loads the model.
 
 Without Docker: install Ollama 0.11.10 or later, then download the model once:
 ```bash
@@ -56,16 +83,16 @@ ollama pull embeddinggemma:300m-qat-q4_0
 ```
 Ollama listens on `http://127.0.0.1:11434`, which is the API's default (`TextEmbeddings:OllamaBaseUrl` in `src/backend/AiEngineeringLab.Api/appsettings.json`).
 
-With Docker Compose, see the `ai` profile in the next section. Only these two setups are supported: both native, or both in Compose. An API in Compose cannot reach an Ollama installed on the host at `127.0.0.1`.
+With Docker Compose, Ollama and the model need no extra step. Only these two setups are supported: both native, or both in Compose. An API in Compose cannot reach an Ollama installed on the host at `127.0.0.1`.
 
 If Ollama or the model is missing, LAB-003 shows an error with these instructions; the other labs keep working.
 
 ## PostgreSQL for LAB-004
-LAB-004 stores Wikipedia passages and their embeddings in a local PostgreSQL with the [pgvector](https://github.com/pgvector/pgvector) extension (image `pgvector/pgvector:0.8.7-pg18`). It is part of the optional `ai` Compose profile, together with Ollama, and is published only on `127.0.0.1:55432`, so an API run on the host can reach it too. Nothing connects to it at startup; the other labs work without it.
+LAB-004 stores Wikipedia passages and their embeddings in a local PostgreSQL with the [pgvector](https://github.com/pgvector/pgvector) extension (image `pgvector/pgvector:0.8.7-pg18`). Docker Compose starts it with the other services, and publishes it only on `127.0.0.1:55432`, so an API run on the host can reach it too. The API does not connect to it at startup; the other labs work without it.
 
 Start only the database (for example to use it with the API run on the host):
 ```bash
-docker compose --profile ai up -d postgres
+docker compose up -d postgres
 ```
 
 **Credentials.** The database name, user and password (`ai_lab` / `ai_lab` / `ai_lab_local`) are fixed local development values in `compose.yaml` and `appsettings.json`, by the maintainer's decision ([ADR-008](docs/decisions/ADR-008.md)). They are not secrets: the database is reachable only from this computer and holds only lab data. Do not reuse them anywhere else.
@@ -74,7 +101,7 @@ docker compose --profile ai up -d postgres
 
 **Reset (deletes all LAB-004 records).** Stop the services and remove the database volume:
 ```bash
-docker compose --profile ai down
+docker compose down
 docker volume rm ai-engineering-lab_vector-search-data
 ```
 Reset is needed when the stored passages come from another corpus version or another embedding model (the lab says so with `CORPUS_MISMATCH` or `EMBEDDING_MODEL_CHANGED`). Texts added with the first LAB-004 version (before the refinement of 2026-12-03, which removed "Add text") also stay in the volume and can appear in results without a title until you reset it. A database prepared before 2026-12-08, when LAB-004 was renamed from Vector Database to Vector Search, must also be reset: its migration was renamed, and its volume was called `vector-db-data` (remove it with `docker volume rm ai-engineering-lab_vector-db-data`). Local settings in the old `VectorDatabase` section must move to `VectorSearch`, and a corpus generated in `datasets/vector-database` can be moved unchanged to `datasets/vector-search`.
@@ -115,11 +142,11 @@ The script needs internet access the first time: it downloads the HTML of the pi
 **Loading.** After "Prepare database", press "Load sample passages": the API embeds every passage in the background, in batches of 32 (about 7 minutes on the development computer). It can be cancelled and continued; the search appears when every passage is stored. A loading in LAB-004 and a search in LAB-005 use the same Ollama, and there is no lock shared between labs: while LAB-004 loads, a LAB-005 search can fail with `EMBEDDING_TIMEOUT`; while LAB-005 loads, LAB-004's timed searches run on a busy computer. Wait for one loading to finish before using the other lab.
 
 ## Model files for LAB-007
-LAB-007 reads the files of [Qwen/Qwen3-0.6B-Base](https://huggingface.co/Qwen/Qwen3-0.6B-Base) (Apache-2.0) at one pinned revision and runs the first 8 of its 28 layers with the lab's own C# code ([ADR-010](docs/decisions/ADR-010.md)). It needs neither Ollama nor PostgreSQL, and no Compose profile. Download the files once (1.2 GB; internet access only for this step):
+LAB-007 reads the files of [Qwen/Qwen3-0.6B-Base](https://huggingface.co/Qwen/Qwen3-0.6B-Base) (Apache-2.0) at one pinned revision and runs the first 8 of its 28 layers with the lab's own C# code ([ADR-010](docs/decisions/ADR-010.md)). It needs neither Ollama nor PostgreSQL. Docker Compose runs the script below at every start (service `model-files-init`, see [Run with Docker Compose](#run-with-docker-compose)). Without Docker, download the files once (1.2 GB; internet access only for this step):
 ```bash
 node models/qwen3-0.6b-base/prepare_model.mjs
 ```
-The script needs no npm packages. It downloads each file listed in `models/qwen3-0.6b-base/manifest.json` from Hugging Face, checks its size and SHA-256, and only then moves it into place; files that already match are kept. `node models/qwen3-0.6b-base/prepare_model.mjs --check` checks the files without network access. The files stay in `models/qwen3-0.6b-base/` and are ignored by Git; `LICENSE` is downloaded with them. The API reads the folder configured as `TokenEmbeddings:ModelDirectory` (host default: `models/qwen3-0.6b-base`); Compose mounts it read-only. The API never downloads anything and starts without the files; LAB-007 then shows how to get them.
+The script needs no npm packages. It downloads each file listed in `models/qwen3-0.6b-base/manifest.json` from Hugging Face, checks its size and SHA-256, and only then moves it into place; files that already match are kept. `node models/qwen3-0.6b-base/prepare_model.mjs --check` checks the files without network access. The files stay in `models/qwen3-0.6b-base/` and are ignored by Git; `LICENSE` is downloaded with them. The API reads the folder configured as `TokenEmbeddings:ModelDirectory` (host default: `models/qwen3-0.6b-base`); Compose mounts it read-only into the API, and writable only into `model-files-init`. The API never downloads anything and starts without the files; LAB-007 then shows how to get them.
 
 **Memory and CPU.** The first "Run" that reaches the layers (the `run-layers` request) loads layers 0 to 7 (about 240 MiB of weights) into the API process, where they stay until the API stops (`docker compose restart api` frees them); the embedding table is read row by row and never loaded whole. One calculation runs at a time, with 2 threads (`TokenEmbeddings:MaxDegreeOfParallelism`), and a request stops after 50 s (`TokenEmbeddings:Timeout`). While it runs it competes for the CPU with Ollama, so LAB-003 to LAB-005 can be slower at the same moment. Tested on win-x64 and linux-x64; arm64 is not validated. **Slow disks:** the first load reads the layers from the model files. In the v0.8.0 release check (2026-12-15, Docker Desktop on Windows, a laptop at 1.3 GHz), Docker read the mounted files at about 3–18 MB/s, and while reading was slow the first `run-layers` request stopped at the 50 s limit (`COMPUTATION_TIMEOUT`) three times in a row: a stopped load keeps nothing, so each retry starts again. Once reads were faster, the load took 23 s. If the first run keeps stopping, raise the limit, for example `TokenEmbeddings__Timeout=00:03:00` in the `api` environment of `compose.yaml` (or `TokenEmbeddings:Timeout` in `appsettings.json` outside Docker).
 
@@ -129,30 +156,13 @@ dotnet run -c Release --project src/backend/AiEngineeringLab.Api --launch-profil
 ```
 
 ## Ollama model for LAB-008
-LAB-008 asks the same local Ollama to continue a short text with the model `qwen3:4b` ([ADR-012](docs/decisions/ADR-012.md)). The lab was evaluated with the artifact whose digest is `359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7` on Ollama 0.40.19: Qwen3-4B-Thinking-2507, Q4_K_M, Apache-2.0 ([model card](https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507)). It is a 2.5 GB download and uses about 3.2 GB of memory when loaded, on a CPU (no GPU needed). Nothing is downloaded automatically. Download it once:
+LAB-008 asks the same local Ollama to continue a short text with the model `qwen3:4b` ([ADR-012](docs/decisions/ADR-012.md)). The lab was evaluated with the artifact whose digest is `359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7` on Ollama 0.40.19: Qwen3-4B-Thinking-2507, Q4_K_M, Apache-2.0 ([model card](https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507)). It is a 2.5 GB download and uses about 3.2 GB of memory when loaded, on a CPU (no GPU needed). Docker Compose downloads it at startup (service `ollama-init`, see [Run with Docker Compose](#run-with-docker-compose)). With a native Ollama, download it once:
 ```bash
-docker compose exec ollama ollama pull qwen3:4b      # with Compose (ai profile)
-ollama pull qwen3:4b                                 # native Ollama
+ollama pull qwen3:4b
 ```
 Tags can move to other files. Each run reads the installed digest; if it is not the evaluated one, the page shows a notice and still runs. Check with `docker compose exec ollama ollama list` (ID `359d7dd4bcda`).
 
 **Time.** One run is one request with a 300-second budget (`LanguageModelInference:Timeout`), which includes loading the model; nginx waits up to 330 s for this route only. The first run after Ollama starts loads the model and can take minutes: on the development computer (CPU only, Compose, 2026-12-16) one cold run of 4 new tokens took 100.8 s (91.4 s of loading), and a warm run of 8 tokens took 4.5 s. In the feasibility spike (2026-12-15), under host memory pressure, a cold load took 217.6 s and generation ran at 0.2–1.9 tokens per second. These are single observations, not benchmarks. If the budget runs out, the page says so; the next run is usually faster because the model stays loaded for a few minutes. Cancel (or leaving the page) stops the generation in Ollama. A LAB-008 run and the embedding labs slow each other down.
-
-## Run with Docker Compose
-```bash
-docker compose up --build
-```
-Open `http://127.0.0.1:8080`. Stop with `docker compose down`. Only the web container is published, and only on `127.0.0.1`; the API is reachable through the web container at `/api`.
-
-To use LAB-003, LAB-004, LAB-005 or LAB-008 in Compose, start the optional `ai` profile, which adds an `ollama` service (image `ollama/ollama:0.40.19`, models kept in the `ollama-models` volume, no port published) and a `postgres` service for LAB-004 (see above), then download the model once:
-```bash
-docker compose --profile ai up --build
-docker compose exec ollama ollama pull embeddinggemma:300m-qat-q4_0
-docker compose exec ollama ollama pull qwen3:4b   # LAB-008 only, 2.5 GB
-```
-Stop with `docker compose --profile ai down`. The Ollama image is much larger than the model (several GB). Without the profile, `docker compose up --build` works as before; LAB-003 reports that Ollama is not reachable and LAB-004 that its database is not reachable.
-
-Sample texts in `datasets/` are bundled into the frontend at build time ([ADR-005](docs/decisions/ADR-005.md)). Compose passes the folder to the frontend build as a named additional context, so `datasets/` stays the only copy.
 
 ## Test and check
 Backend (xUnit):
@@ -188,7 +198,7 @@ AI_LAB_QWEN3_MODEL_DIR="$PWD/models/qwen3-0.6b-base" dotnet test src/backend/AiE
 ```
 (PowerShell: `$env:AI_LAB_QWEN3_MODEL_DIR="$PWD\models\qwen3-0.6b-base"; dotnet test src/backend/AiEngineeringLab.slnx --filter FullyQualifiedName~TokenEmbeddingsFullModelTests`.)
 
-Compose file validation: `docker compose config --quiet` (and `docker compose --profile ai config --quiet`).
+Compose file validation: `docker compose config --quiet`.
 
 The same checks run in GitHub Actions (`.github/workflows/ci.yml`).
 

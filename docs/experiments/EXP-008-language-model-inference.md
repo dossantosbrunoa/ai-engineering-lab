@@ -111,7 +111,7 @@ Checked by the spike author 2026-12-15; rechecked during the LAB-008 review on 2
 
 ## Reproduction
 
-Executed on 2026-12-22 (UTC), from the repository root:
+Executed on 2026-12-22 (UTC), from the repository root. *(Later the same day, [ADR-013](../decisions/ADR-013.md) removed the `ai` profile: `docker compose up -d --build` starts the same services, and `--profile ai` below has no effect.)*
 
 ```bash
 docker compose --profile ai up -d --build
