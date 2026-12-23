@@ -26,13 +26,15 @@ import {
 // "Under the hood" lists only the backend files: that is where vectors are stored, indexed and searched.
 const backend = 'src/backend/AiEngineeringLab.Api/Features/VectorSearch/'
 const sourceFiles = [
-  { key: 'migration', path: `${backend}Migrations/20261203215112_InitialVectorSearch.cs`, symbol: 'InitialVectorSearch.Up' },
+  { key: 'migration', path: `${backend}Infrastructure/Migrations/20261203215112_InitialVectorSearch.cs`, symbol: 'InitialVectorSearch.Up' },
   { key: 'collection', path: `${backend}VectorCollection.cs`, symbol: 'VectorCollection.PrepareAsync, PrepareSeedAsync, RunSeedAsync, EmbedQueryAsync' },
+  { key: 'records', path: `${backend}Infrastructure/VectorRecordsRepository.cs`, symbol: 'VectorRecordsRepository.InsertBatchAsync, SearchSql, PlannerSettings, SearchAsync' },
   { key: 'seedJob', path: `${backend}SeedJob.cs`, symbol: 'SeedJob.Start, Cancel, Progress' },
-  { key: 'corpus', path: `${backend}CorpusReader.cs`, symbol: 'CorpusReader.LoadAsync' },
-  { key: 'ollama', path: `${backend}VectorSearchOllamaClient.cs`, symbol: 'EmbedDocumentsAsync, EmbedQueryAsync, GetModelDigestAsync, DocumentPrefix, QueryPrefix' },
-  { key: 'indexes', path: `${backend}VectorIndexes.cs`, symbol: 'VectorIndexes.CreateIndexSql, BuildPendingAsync, DropAllAsync, IsCurrent' },
-  { key: 'search', path: `${backend}NearestNeighborSearch.cs`, symbol: 'NearestNeighborSearch.SearchSql, PlannerSettings, SearchAsync' },
+  { key: 'corpus', path: `${backend}Infrastructure/CorpusReader.cs`, symbol: 'CorpusReader.LoadAsync' },
+  { key: 'ollama', path: `${backend}Infrastructure/VectorSearchOllamaClient.cs`, symbol: 'EmbedDocumentsAsync, EmbedQueryAsync, GetModelDigestAsync, DocumentPrefix, QueryPrefix' },
+  { key: 'indexes', path: `${backend}VectorIndexes.cs`, symbol: 'VectorIndexes.BuildPendingAsync, StatusAsync, IsCurrent' },
+  { key: 'indexBuilds', path: `${backend}Infrastructure/VectorIndexBuildsRepository.cs`, symbol: 'VectorIndexBuildsRepository.CreateIndexSql, BuildAsync, DropAllAsync' },
+  { key: 'search', path: `${backend}NearestNeighborSearch.cs`, symbol: 'NearestNeighborSearch.SearchAsync' },
   { key: 'metrics', path: `${backend}SearchMetrics.cs`, symbol: 'SearchMetrics.Recall, HasBoundaryTie, Median; SearchPlanReader.MethodUsed' },
 ] as const
 

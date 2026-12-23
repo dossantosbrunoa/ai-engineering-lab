@@ -1,4 +1,5 @@
 using System.Threading.Channels;
+using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
 using AiEngineeringLab.Api.Http;
 
 namespace AiEngineeringLab.Api.Features.HybridSearch;

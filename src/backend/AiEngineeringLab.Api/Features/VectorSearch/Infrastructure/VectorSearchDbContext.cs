@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Pgvector;
 
-namespace AiEngineeringLab.Api.Features.VectorSearch;
+namespace AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
 
 /// <summary>
 /// One stored text and its embedding. The same vector is written to two columns, one per index type, so the two

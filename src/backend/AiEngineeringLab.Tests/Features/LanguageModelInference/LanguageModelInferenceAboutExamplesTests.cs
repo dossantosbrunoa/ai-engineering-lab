@@ -1,5 +1,6 @@
 using System.Text.Json;
 using AiEngineeringLab.Api.Features.LanguageModelInference;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure;
 using static AiEngineeringLab.Tests.Features.TokenEmbeddings.TokenEmbeddingsFixtures;
 
 namespace AiEngineeringLab.Tests.Features.LanguageModelInference;
@@ -50,7 +51,7 @@ public sealed class LanguageModelInferenceAboutExamplesTests
         var input = new InferenceInput(example.GetProperty("text").GetString()!, InferenceSelections.Greedy, null, null, steps.Length);
 
         var mapped = InferenceTraceMapper.Map(
-            input, LanguageModelInferenceOllamaClient.EffectiveSettings(input), new InferenceModel("qwen3:4b", null, "", false), answer)!;
+            input, InferenceSettingsPolicy.Effective(input), new InferenceModel("qwen3:4b", null, "", false), answer)!;
 
         Assert.Equal(steps.Length, mapped.Steps.Count);
         for (var i = 0; i < steps.Length; i++)

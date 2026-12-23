@@ -242,13 +242,14 @@
     "intro": "These backend files implement the lab. The lexical search and the fusion run in the API's code; the vector search runs in PostgreSQL with pgvector.",
     "files": {
       "migration": "Creates the hybrid_search schema with the passages table, its unique source ID and the one-row collection table.",
-      "collection": "Database preparation, status, the checks before loading, the collection row, the loading in batches (ON CONFLICT DO NOTHING) and the embedding of the search text, which is not stored.",
+      "collection": "The rules of database preparation, status, the checks before loading, the collection row, the loading in batches, the embedding of the search text (which is not stored) and the check of the example searches against the stored collection.",
       "seedJob": "Runs the loading in the background, one at a time, keeps its progress in memory and cancels it when asked.",
       "corpus": "Reads and validates the local corpus and its manifest.",
       "ollama": "Sends the texts to Ollama with the document instruction or the search instruction and reads the model digest.",
       "lexical": "Word extraction (LAB-002's policy), the BM25 statistics and score, and the order of ties.",
       "fusion": "Reciprocal Rank Fusion of the first 20 of each list, and its tie rules.",
-      "search": "The order of one search: checks, lexical read, embedding, the exact vector search SQL, fusion, examples and times.",
+      "search": "The order of one search: checks, lexical read, embedding, exact vector search, fusion, examples and times.",
+      "passages": "The read of every passage for the lexical search, the SQL of the exact vector search and the INSERT of each batch (ON CONFLICT DO NOTHING).",
       "measures": "Precision at K, recall at K and reciprocal rank.",
       "examples": "Reads and validates the example searches and their judgments."
     }

@@ -22,7 +22,7 @@ import {
 const sourceFiles = [
   {
     key: 'client',
-    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/OllamaEmbeddingClient.cs',
+    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/Infrastructure/OllamaEmbeddingClient.cs',
     symbol: 'OllamaEmbeddingClient.EmbedAsync, SimilarityPrefix',
   },
   {

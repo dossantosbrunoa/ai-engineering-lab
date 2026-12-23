@@ -2,7 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.Extensions.Options;
 
-namespace AiEngineeringLab.Api.Features.HybridSearch;
+namespace AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
 
 /// <summary>One judged example search: its exact text and the passages the project judged (unlisted ones are not relevant).</summary>
 public sealed record ExampleSearch(string Id, string Text, string Language, string Category, IReadOnlyList<JudgedPassage> Judgments);
@@ -89,18 +89,6 @@ public sealed class ExampleSearches(IOptions<HybridSearchOptions> options, IHost
         }
 
         return new(new ExampleFile(sha.ToLowerInvariant(), examples), null);
-    }
-
-    /// <summary>
-    /// Checks the file against the stored collection: it must have been judged for the stored corpus, and every judged
-    /// passage must be stored. Returns null when the examples can be used.
-    /// </summary>
-    public static string? CheckAgainst(ExampleFile file, string storedCorpusSha256, IReadOnlySet<string> storedSourceIds)
-    {
-        if (!string.Equals(file.CorpusSha256, storedCorpusSha256, StringComparison.OrdinalIgnoreCase)) return ExamplesUnavailableReasons.CorpusMismatch;
-        return file.Examples.SelectMany(example => example.Judgments).All(judgment => storedSourceIds.Contains(judgment.SourceId))
-            ? null
-            : ExamplesUnavailableReasons.UnknownPassage;
     }
 
     private static ExampleLoadResult Invalid() => new(null, ExamplesUnavailableReasons.Invalid);

@@ -4,7 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.Extensions.Options;
 
-namespace AiEngineeringLab.Api.Features.HybridSearch;
+namespace AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
 
 /// <summary>One passage of the corpus, with everything needed to attribute it to its Wikipedia revision.</summary>
 public sealed record CorpusRecord(

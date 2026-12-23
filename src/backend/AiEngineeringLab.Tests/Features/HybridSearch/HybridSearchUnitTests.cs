@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using AiEngineeringLab.Api.Features.HybridSearch;
+using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
 
 namespace AiEngineeringLab.Tests.Features.HybridSearch;
 
@@ -247,9 +248,9 @@ public sealed class HybridSearchUnitTests
     {
         var file = ExampleSearches.Parse(ExampleBytes(new[] { Example("e1", "one") })).File!;
 
-        Assert.Equal(ExamplesUnavailableReasons.CorpusMismatch, ExampleSearches.CheckAgainst(file, new string('b', 64), new HashSet<string> { "en:1:0:x" }));
-        Assert.Equal(ExamplesUnavailableReasons.UnknownPassage, ExampleSearches.CheckAgainst(file, Sha, new HashSet<string>()));
-        Assert.Null(ExampleSearches.CheckAgainst(file, Sha.ToUpperInvariant(), new HashSet<string> { "en:1:0:x" }));
+        Assert.Equal(ExamplesUnavailableReasons.CorpusMismatch, HybridCollection.CheckExamplesAgainst(file, new string('b', 64), new HashSet<string> { "en:1:0:x" }));
+        Assert.Equal(ExamplesUnavailableReasons.UnknownPassage, HybridCollection.CheckExamplesAgainst(file, Sha, new HashSet<string>()));
+        Assert.Null(HybridCollection.CheckExamplesAgainst(file, Sha.ToUpperInvariant(), new HashSet<string> { "en:1:0:x" }));
     }
 
     /// <summary>

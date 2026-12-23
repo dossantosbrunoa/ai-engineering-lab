@@ -5,7 +5,7 @@ using Pgvector;
 
 #nullable disable
 
-namespace AiEngineeringLab.Api.Features.HybridSearch.Migrations
+namespace AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Migrations
 {
     /// <inheritdoc />
     public partial class InitialHybridSearch : Migration

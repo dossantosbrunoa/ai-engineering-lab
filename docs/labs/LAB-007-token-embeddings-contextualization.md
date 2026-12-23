@@ -467,7 +467,7 @@ The card lists these backend files and functions (`TokenEmbeddingsLabPage.tsx`, 
 - [`Bf16.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Bf16.cs): `Bf16.ToSingle`.
 - [`Qwen3PartialModel.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Qwen3PartialModel.cs): `Qwen3PartialModel.Run`, `Qwen3PartialModel.CausalAttention`; the card says that code layers 0–7 are page layers 1–8.
 - [`VectorComparison.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/VectorComparison.cs): `VectorComparison.Compare`, identified as lab calculations, not model outputs.
-- [`ModelHolder.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/ModelHolder.cs): `ModelHolder.GetOrLoadModel` (lazy load inside the gate).
+- [`ModelHolder.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Infrastructure/ModelHolder.cs): `ModelHolder.GetOrLoadModel` (lazy load inside the gate).
 - [`TokenEmbeddingsService.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/TokenEmbeddingsService.cs): `TokenEmbeddingsService.RunLayers`, `TokenEmbeddingsService.ReferencePosition`.
 
 ## Implementation notes (2026-12-14)

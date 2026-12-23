@@ -5,7 +5,7 @@ using Pgvector;
 
 #nullable disable
 
-namespace AiEngineeringLab.Api.Features.VectorSearch.Migrations
+namespace AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Migrations
 {
     /// <inheritdoc />
     public partial class InitialVectorSearch : Migration

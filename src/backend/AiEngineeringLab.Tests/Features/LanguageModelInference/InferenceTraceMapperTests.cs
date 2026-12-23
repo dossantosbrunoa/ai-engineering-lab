@@ -1,4 +1,5 @@
 using AiEngineeringLab.Api.Features.LanguageModelInference;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure;
 
 namespace AiEngineeringLab.Tests.Features.LanguageModelInference;
 
@@ -29,7 +30,7 @@ public sealed class InferenceTraceMapperTests
         steps);
 
     private static LanguageModelInferenceResponse Map(OllamaGenerateResponse answer) =>
-        InferenceTraceMapper.Map(Input, LanguageModelInferenceOllamaClient.EffectiveSettings(Input), Model, answer)!;
+        InferenceTraceMapper.Map(Input, InferenceSettingsPolicy.Effective(Input), Model, answer)!;
 
     [Fact]
     public void ConvertsLogProbabilitiesAndComputesTheRemainder()
@@ -155,11 +156,11 @@ public sealed class InferenceTraceMapperTests
     [Fact]
     public void MissingRequiredFields_AreInvalid()
     {
-        Assert.Null(InferenceTraceMapper.Map(Input, LanguageModelInferenceOllamaClient.EffectiveSettings(Input), Model, Answer() with { Done = false }));
-        Assert.Null(InferenceTraceMapper.Map(Input, LanguageModelInferenceOllamaClient.EffectiveSettings(Input), Model, Answer() with { Response = null }));
-        Assert.Null(InferenceTraceMapper.Map(Input, LanguageModelInferenceOllamaClient.EffectiveSettings(Input), Model,
+        Assert.Null(InferenceTraceMapper.Map(Input, InferenceSettingsPolicy.Effective(Input), Model, Answer() with { Done = false }));
+        Assert.Null(InferenceTraceMapper.Map(Input, InferenceSettingsPolicy.Effective(Input), Model, Answer() with { Response = null }));
+        Assert.Null(InferenceTraceMapper.Map(Input, InferenceSettingsPolicy.Effective(Input), Model,
             Answer(new OllamaTokenLogprob(null, -1, null, []))));
-        Assert.Null(InferenceTraceMapper.Map(Input, LanguageModelInferenceOllamaClient.EffectiveSettings(Input), Model,
+        Assert.Null(InferenceTraceMapper.Map(Input, InferenceSettingsPolicy.Effective(Input), Model,
             Answer(new OllamaTokenLogprob("a", null, null, []))));
     }
 }
