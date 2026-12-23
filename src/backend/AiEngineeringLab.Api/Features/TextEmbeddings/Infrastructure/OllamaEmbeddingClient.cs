@@ -3,7 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.Extensions.Options;
 
-namespace AiEngineeringLab.Api.Features.TextEmbeddings;
+namespace AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure;
 
 /// <summary>What Ollama answered: the model name and one vector per text, or a stable error code.</summary>
 public sealed record OllamaEmbeddingResult(string? Model, IReadOnlyList<float[]>? Embeddings, string? ErrorCode)

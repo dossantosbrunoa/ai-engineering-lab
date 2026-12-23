@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 using Microsoft.Extensions.Options;
 using static AiEngineeringLab.Api.Features.LanguageModelInference.LanguageModelInferenceErrorCodes;
 
-namespace AiEngineeringLab.Api.Features.LanguageModelInference;
+namespace AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure;
 
 // Ollama's own JSON (snake_case), as documented for POST /api/generate and observed on Ollama 0.40.19.
 
@@ -76,13 +76,14 @@ public sealed class LanguageModelInferenceOllamaClient(
 
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
-    /// <summary>The exact request this lab sends for a validated input. Public so tests can check every value.</summary>
-    public static OllamaGenerateRequest BuildRequest(string model, InferenceInput input)
-    {
-        var settings = EffectiveSettings(input);
-        return new OllamaGenerateRequest(
+    /// <summary>
+    /// The exact request this lab sends: the text, unchanged, and the decoding settings chosen by
+    /// <see cref="InferenceSettingsPolicy.Effective"/>. Public so tests can check every value.
+    /// </summary>
+    public static OllamaGenerateRequest BuildRequest(string model, string text, InferenceSettings settings) =>
+        new(
             model,
-            input.Text,
+            text,
             Raw: true,
             Stream: false,
             Logprobs: true,
@@ -96,23 +97,11 @@ public sealed class LanguageModelInferenceOllamaClient(
                 settings.MinP,
                 settings.RepeatPenalty,
                 settings.ContextLength));
-    }
 
-    /// <summary>Greedy selection is temperature 0 (the sampler then keeps only the top token) with a fixed seed.</summary>
-    public static InferenceSettings EffectiveSettings(InferenceInput input) => new(
-        input.Selection == InferenceSelections.Sampling ? input.Temperature!.Value : 0,
-        input.Selection == InferenceSelections.Sampling ? input.Seed!.Value : InferenceLimits.GreedySeed,
-        input.MaxNewTokens,
-        InferenceLimits.TopLogprobs,
-        InferenceLimits.TopK,
-        InferenceLimits.TopP,
-        InferenceLimits.MinP,
-        InferenceLimits.RepeatPenalty,
-        InferenceLimits.ContextLength);
-
-    public async Task<OllamaGenerationResult> GenerateAsync(InferenceInput input, CancellationToken cancellationToken)
+    /// <summary>Generates a continuation of <paramref name="text"/> with these decoding settings.</summary>
+    public async Task<OllamaGenerationResult> GenerateAsync(string text, InferenceSettings settings, CancellationToken cancellationToken)
     {
-        var settings = options.Value;
+        var config = options.Value;
         try
         {
             // 1. The digest of the installed tag, so the page can say whether it is the evaluated model.
@@ -127,22 +116,22 @@ public sealed class LanguageModelInferenceOllamaClient(
                 var list = await ReadJsonAsync<TagsResponse>(tags.Content, cancellationToken);
                 if (list?.Models is null) return OllamaGenerationResult.Failure(InvalidResponse);
 
-                var model = list.Models.FirstOrDefault(item => item.Name == settings.Model || item.Model == settings.Model);
+                var model = list.Models.FirstOrDefault(item => item.Name == config.Model || item.Model == config.Model);
                 if (model is null)
                 {
-                    logger.LogWarning("Ollama does not have the model {Model}", settings.Model);
+                    logger.LogWarning("Ollama does not have the model {Model}", config.Model);
                     return OllamaGenerationResult.Failure(ModelNotAvailable);
                 }
 
                 var digest = string.IsNullOrWhiteSpace(model.Digest) ? null : model.Digest;
 
                 // 2. The generation itself, in one non-streamed request.
-                using var response = await httpClient.PostAsJsonAsync("api/generate", BuildRequest(settings.Model, input), cancellationToken);
+                using var response = await httpClient.PostAsJsonAsync("api/generate", BuildRequest(config.Model, text, settings), cancellationToken);
 
                 if (response.StatusCode == HttpStatusCode.NotFound && await IsMissingModelAsync(response, cancellationToken))
                 {
                     // Removed between the two requests.
-                    logger.LogWarning("Ollama does not have the model {Model}", settings.Model);
+                    logger.LogWarning("Ollama does not have the model {Model}", config.Model);
                     return OllamaGenerationResult.Failure(ModelNotAvailable);
                 }
 
@@ -165,13 +154,13 @@ public sealed class LanguageModelInferenceOllamaClient(
         }
         catch (HttpRequestException exception)
         {
-            logger.LogWarning("Ollama could not be reached at {BaseUrl}: {Error}", settings.OllamaBaseUrl, exception.HttpRequestError);
+            logger.LogWarning("Ollama could not be reached at {BaseUrl}: {Error}", config.OllamaBaseUrl, exception.HttpRequestError);
             return OllamaGenerationResult.Failure(ServiceUnavailable);
         }
         catch (IOException exception)
         {
             // The connection ended while the answer was being read (HttpIOException derives from IOException).
-            logger.LogWarning("The connection to Ollama at {BaseUrl} ended early: {ExceptionType}", settings.OllamaBaseUrl, exception.GetType().Name);
+            logger.LogWarning("The connection to Ollama at {BaseUrl} ended early: {ExceptionType}", config.OllamaBaseUrl, exception.GetType().Name);
             return OllamaGenerationResult.Failure(ServiceUnavailable);
         }
         catch (Exception exception) when (exception is JsonException or NotSupportedException)

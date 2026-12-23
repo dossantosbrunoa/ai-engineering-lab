@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Pgvector;
 
-namespace AiEngineeringLab.Api.Features.HybridSearch;
+namespace AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
 
 /// <summary>One stored corpus passage and its embedding, with everything needed to attribute it.</summary>
 public sealed class Passage

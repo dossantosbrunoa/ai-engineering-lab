@@ -1,3 +1,4 @@
+using AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.TextEmbeddings;

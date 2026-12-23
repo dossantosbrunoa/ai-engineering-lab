@@ -1,8 +1,6 @@
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
 using AiEngineeringLab.Api.Http;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using Npgsql;
-using Pgvector;
 
 namespace AiEngineeringLab.Api.Features.VectorSearch;
 
@@ -15,54 +13,20 @@ public sealed record Outcome<T>(T? Value, LabError? Error) where T : class
         new(null, new LabError(code, field, parameters));
 }
 
-/// <summary>The lab's PostgreSQL data source, with pgvector's type mapping. Creating it does not connect.</summary>
-public sealed class VectorSearchDataSource(IOptions<VectorSearchOptions> options) : IAsyncDisposable
-{
-    public NpgsqlDataSource DataSource { get; } = Create(options.Value.ConnectionString);
-
-    private static NpgsqlDataSource Create(string connectionString)
-    {
-        var builder = new NpgsqlDataSourceBuilder(connectionString);
-        builder.UseVector();
-        return builder.Build();
-    }
-
-    public ValueTask DisposeAsync() => DataSource.DisposeAsync();
-
-    /// <summary>
-    /// Opens and closes one connection. Any failure here means the database cannot be reached, even when it shows up
-    /// as a timeout (on Windows a refused connection ends with the connection timeout), so it is not confused with a
-    /// slow query (DATABASE_TIMEOUT).
-    /// </summary>
-    public async Task EnsureReachableAsync(CancellationToken cancellationToken)
-    {
-        try
-        {
-            await using var connection = await DataSource.OpenConnectionAsync(cancellationToken);
-        }
-        catch (Exception exception) when (exception is NpgsqlException or TimeoutException or System.Net.Sockets.SocketException)
-        {
-            throw new DatabaseUnavailableException(exception);
-        }
-    }
-}
-
 /// <summary>
 /// What the background loading has to do: the passages of the target that are not stored yet, in corpus order, and
 /// how many are stored already.
 /// </summary>
 public sealed record SeedPlan(int TargetSize, Corpus Corpus, IReadOnlyList<CorpusRecord> Missing, int Stored);
 
-/// <summary>The lab database could not be reached (DATABASE_UNAVAILABLE).</summary>
-public sealed class DatabaseUnavailableException(Exception inner) : Exception("The lab database could not be reached.", inner);
-
 /// <summary>
-/// Stores the passages and their embeddings: database preparation, status and the loading from the local corpus. It also
-/// embeds the learner's search text with the same model, which is never stored.
+/// The rules for storing the passages and their embeddings: database preparation, status, the checks before loading
+/// and the loading from the local corpus in batches. It also embeds the learner's search text with the same model,
+/// which is never stored. The SQL is in <see cref="VectorRecordsRepository"/> and <see cref="VectorSearchDatabase"/>.
 /// </summary>
 public sealed class VectorCollection(
-    VectorSearchDbContext context,
-    VectorSearchDataSource database,
+    VectorSearchDatabase database,
+    VectorRecordsRepository records,
     CorpusReader corpusReader,
     VectorSearchOllamaClient ollama,
     VectorIndexes indexes,
@@ -96,42 +60,31 @@ public sealed class VectorCollection(
         if (!await IsPreparedAsync(cancellationToken)) return empty with { DatabaseReachable = true };
 
         var targetIds = corpus?.Records.Select(record => record.Id).ToArray() ?? [];
-        var seedRecords = await context.Records.CountAsync(record => record.Kind == VectorRecord.SeedKind, cancellationToken);
+        var seedRecords = await records.CountSeedAsync(cancellationToken);
         // Without a usable corpus, the stored passages cannot be matched to it, so all of them count: a collection that
         // was loaded completely stays searchable after the corpus files are removed or moved (the search does not read them).
         // With a corpus, a passage counts only when both its ID and the corpus it was loaded from match.
         var seedInTarget = corpus is null
             ? seedRecords
-            : await context.Records.CountAsync(
-                record => record.SourceId != null && targetIds.Contains(record.SourceId) && record.CorpusSha256 == corpus.Sha256,
-                cancellationToken);
+            : await records.CountFromCorpusAsync(targetIds, corpus.Sha256, cancellationToken);
         // The same check as the start of a loading (CORPUS_MISMATCH), made here too so the page can say it at once.
-        var storedMismatch = corpus is not null && await context.Records.AnyAsync(
-            record => record.Kind == VectorRecord.SeedKind && record.CorpusSha256 != null && record.CorpusSha256 != corpus.Sha256,
-            cancellationToken);
+        var storedMismatch = corpus is not null && await records.HasSeedFromAnotherCorpusAsync(corpus.Sha256, cancellationToken);
 
         return new StatusResponse(
-            true, true, await PgvectorVersionAsync(cancellationToken), corpusStatus,
+            true, true, await database.PgvectorVersionAsync(cancellationToken), corpusStatus,
             seedRecords, seedInTarget, storedMismatch, settings.Model, VectorSearchOllamaClient.DocumentProfile,
-            await StoredDigestAsync(cancellationToken), await indexes.StatusAsync(cancellationToken), seedJob.Progress);
+            await records.StoredDigestAsync(cancellationToken), await indexes.StatusAsync(cancellationToken), seedJob.Progress);
     }
 
     /// <summary>Applies pending EF Core migrations. Runs only when the learner presses "Prepare database" (ADR-008).</summary>
     public async Task<StatusResponse> PrepareAsync(CancellationToken cancellationToken)
     {
-        await database.EnsureReachableAsync(cancellationToken);
-        await context.Database.MigrateAsync(cancellationToken);
-        // The vector type was created by the migration; connections opened before it must learn about it.
-        await database.DataSource.ReloadTypesAsync(cancellationToken);
+        await database.MigrateAsync(cancellationToken);
         return await StatusAsync(cancellationToken);
     }
 
     /// <summary>True when every migration is applied. Every data operation starts here, after a reachability check.</summary>
-    public async Task<bool> IsPreparedAsync(CancellationToken cancellationToken)
-    {
-        await database.EnsureReachableAsync(cancellationToken);
-        return !(await context.Database.GetPendingMigrationsAsync(cancellationToken)).Any();
-    }
+    public Task<bool> IsPreparedAsync(CancellationToken cancellationToken) => database.IsPreparedAsync(cancellationToken);
 
     /// <summary>
     /// The checks made before the background loading starts, inside the learner's request, so a problem is reported at
@@ -145,23 +98,22 @@ public sealed class VectorCollection(
         var corpusResult = await corpusReader.LoadAsync(cancellationToken);
         if (corpusResult.Corpus is not { } corpus) return CorpusFailure<SeedPlan>(corpusResult);
 
-        var storedCorpora = await context.Records
-            .Where(record => record.Kind == VectorRecord.SeedKind && record.CorpusSha256 != null)
-            .Select(record => record.CorpusSha256!).Distinct().ToListAsync(cancellationToken);
+        var storedCorpora = await records.SeedCorporaAsync(cancellationToken);
         if (storedCorpora.Any(sha => sha != corpus.Sha256)) return Outcome<SeedPlan>.Failure(VectorSearchErrorCodes.CorpusMismatch);
 
         var (_, digestError) = await CheckDigestAsync(cancellationToken);
         if (digestError is not null) return new(null, digestError);
 
         var target = corpus.Records;
-        var stored = await StoredSourceIdsAsync([.. target.Select(record => record.Id)], cancellationToken);
+        var stored = await records.StoredSourceIdsAsync([.. target.Select(record => record.Id)], cancellationToken);
         var missing = target.Where(record => !stored.Contains(record.Id)).ToList();
         return Outcome<SeedPlan>.Success(new SeedPlan(target.Count, corpus, missing, target.Count - missing.Count));
     }
 
     /// <summary>
     /// The background loading (<see cref="SeedJob"/>): embeds the missing passages in batches of
-    /// <see cref="VectorSearchOptions.SeedBatchSize"/> and stores each batch in one transaction, then builds every
+    /// <see cref="VectorSearchOptions.SeedBatchSize"/> and stores each batch in one transaction
+    /// (<see cref="VectorRecordsRepository.InsertBatchAsync"/>), then builds every
     /// index that is not ready. No transaction is held while Ollama works. Inserting the same passage twice is
     /// impossible (unique source ID, ON CONFLICT DO NOTHING), so a repeated or interrupted loading never duplicates
     /// rows, and a cancelled loading keeps every committed batch. In the transaction that stores the first new
@@ -180,19 +132,8 @@ public sealed class VectorCollection(
                 token => ollama.EmbedDocumentsAsync([.. batch.Select(record => record.Text)], token, settings.SeedTimeout), cancellationToken);
             if (error is not null) return error;
 
-            await using (var connection = await database.DataSource.OpenConnectionAsync(cancellationToken))
-            await using (var transaction = await connection.BeginTransactionAsync(cancellationToken))
-            {
-                // DDL is transactional in PostgreSQL: the indexes are dropped only if this first batch is stored.
-                if (!indexesDropped) await VectorIndexes.DropAllAsync(connection, transaction, cancellationToken);
-
-                for (var i = 0; i < batch.Length; i++)
-                {
-                    await InsertAsync(connection, batch[i], plan.Corpus, embeddings![i], digest!, cancellationToken);
-                }
-
-                await transaction.CommitAsync(cancellationToken);
-            }
+            // The indexes are dropped in the transaction of the first batch, so only if that batch is stored.
+            await records.InsertBatchAsync(batch, plan.Corpus, embeddings!, digest!, dropIndexesFirst: !indexesDropped, cancellationToken);
 
             indexesDropped = true;
             committed += batch.Length;
@@ -213,13 +154,6 @@ public sealed class VectorCollection(
         return (embeddings?[0], error);
     }
 
-    /// <summary>The attribution of a stored passage, or null when its metadata is incomplete.</summary>
-    public static RecordSource? Source(
-        string? sourceId, string? articleId, string? title, string? url, string? language, string? dataset, string? snapshot, string? revision) =>
-        sourceId is null || articleId is null || title is null || url is null || language is null || dataset is null || snapshot is null || revision is null
-            ? null
-            : new RecordSource(sourceId, articleId, title, url, language, dataset, snapshot, revision);
-
     public static string TextStart(string content) =>
         content.Length <= VectorSearchLimits.TextStartLength ? content : content[..VectorSearchLimits.TextStartLength];
 
@@ -229,7 +163,7 @@ public sealed class VectorCollection(
         var digestResult = await ollama.GetModelDigestAsync(cancellationToken);
         if (digestResult.ErrorCode is { } digestError) return (null, OllamaError(digestError));
 
-        var storedDigest = await StoredDigestAsync(cancellationToken);
+        var storedDigest = await records.StoredDigestAsync(cancellationToken);
         if (storedDigest is not null && storedDigest != digestResult.Digest)
         {
             return (null, new LabError(VectorSearchErrorCodes.EmbeddingModelChanged, Parameters: new Dictionary<string, object>
@@ -258,48 +192,6 @@ public sealed class VectorCollection(
     private LabError OllamaError(string code) => code == VectorSearchErrorCodes.ModelNotAvailable
         ? new LabError(code, Parameters: new Dictionary<string, object> { ["model"] = options.Value.Model })
         : new LabError(code);
-
-    private async Task<string?> StoredDigestAsync(CancellationToken cancellationToken) =>
-        await context.Records.Select(record => record.ModelDigest).FirstOrDefaultAsync(cancellationToken);
-
-    private async Task<HashSet<string>> StoredSourceIdsAsync(string[] ids, CancellationToken cancellationToken) =>
-        (await context.Records.Where(record => record.SourceId != null && ids.Contains(record.SourceId))
-            .Select(record => record.SourceId!).ToListAsync(cancellationToken)).ToHashSet(StringComparer.Ordinal);
-
-    private async Task<string?> PgvectorVersionAsync(CancellationToken cancellationToken)
-    {
-        await using var command = database.DataSource.CreateCommand("SELECT extversion FROM pg_extension WHERE extname = 'vector'");
-        return await command.ExecuteScalarAsync(cancellationToken) as string;
-    }
-
-    private async Task<int> InsertAsync(
-        NpgsqlConnection connection, CorpusRecord record, Corpus corpus, float[] embedding, string digest, CancellationToken cancellationToken)
-    {
-        await using var command = new NpgsqlCommand(
-            $"""
-            INSERT INTO {VectorSearchDbContext.RecordsTable}
-                (kind, source_id, article_id, title, source_url, language, dataset_source, dataset_snapshot, dataset_revision, corpus_sha256,
-                 content, {VectorSearchDbContext.HnswColumn}, {VectorSearchDbContext.IvfflatColumn}, model_tag, model_digest, embedding_profile)
-            VALUES ('seed', @sourceId, @articleId, @title, @url, @language, @dataset, @snapshot, @revision, @corpusSha,
-                    @content, @embedding, @embedding, @model, @digest, @profile)
-            ON CONFLICT (source_id) DO NOTHING
-            """, connection);
-        command.Parameters.AddWithValue("sourceId", record.Id);
-        command.Parameters.AddWithValue("articleId", record.ArticleId);
-        command.Parameters.AddWithValue("title", record.Title);
-        command.Parameters.AddWithValue("url", record.SourceUrl);
-        command.Parameters.AddWithValue("language", record.Language);
-        command.Parameters.AddWithValue("dataset", corpus.Source);
-        command.Parameters.AddWithValue("snapshot", corpus.Snapshot);
-        command.Parameters.AddWithValue("revision", corpus.Revision);
-        command.Parameters.AddWithValue("corpusSha", corpus.Sha256);
-        command.Parameters.AddWithValue("content", record.Text);
-        command.Parameters.AddWithValue("embedding", new Vector(embedding));
-        command.Parameters.AddWithValue("model", options.Value.Model);
-        command.Parameters.AddWithValue("digest", digest);
-        command.Parameters.AddWithValue("profile", VectorSearchOllamaClient.DocumentProfile);
-        return await command.ExecuteNonQueryAsync(cancellationToken);
-    }
 
     private static Outcome<T> CorpusFailure<T>(CorpusLoadResult result) where T : class =>
         result.Reason is { } reason

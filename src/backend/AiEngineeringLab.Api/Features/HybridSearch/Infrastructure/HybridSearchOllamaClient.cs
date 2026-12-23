@@ -3,7 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.Extensions.Options;
 
-namespace AiEngineeringLab.Api.Features.VectorSearch;
+namespace AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
 
 /// <summary>The vectors Ollama returned, one per text in the same order, or a stable error code.</summary>
 public sealed record EmbeddingBatchResult(IReadOnlyList<float[]>? Embeddings, string? ErrorCode)
@@ -15,14 +15,14 @@ public sealed record EmbeddingBatchResult(IReadOnlyList<float[]>? Embeddings, st
 public sealed record ModelDigestResult(string? Digest, string? ErrorCode);
 
 /// <summary>
-/// This lab's own Ollama client (it does not import LAB-003's, see docs/architecture.md). It embeds stored
+/// This lab's own Ollama client, copied from LAB-004's (features do not import each other, see docs/architecture.md). It embeds stored
 /// documents with EmbeddingGemma's document format and the learner's search text with its query format, and reads the
 /// model digest, with no SDK and no AI framework.
 /// </summary>
-public sealed class VectorSearchOllamaClient(
+public sealed class HybridSearchOllamaClient(
     HttpClient httpClient,
-    IOptions<VectorSearchOptions> options,
-    ILogger<VectorSearchOllamaClient> logger)
+    IOptions<HybridSearchOptions> options,
+    ILogger<HybridSearchOllamaClient> logger)
 {
     /// <summary>
     /// EmbeddingGemma's input format for documents that will be stored and searched (its model card's
@@ -55,8 +55,8 @@ public sealed class VectorSearchOllamaClient(
 
     /// <summary>
     /// Sends all texts in one POST /api/embed, each with the document prefix exactly once, and checks the answer. The
-    /// background loading passes its own, longer time limit (<see cref="VectorSearchOptions.SeedTimeout"/>), since
-    /// a large batch takes minutes on a CPU; otherwise <see cref="VectorSearchOptions.Timeout"/> applies.
+    /// background loading passes its own, longer time limit (<see cref="HybridSearchOptions.SeedTimeout"/>), since
+    /// a large batch takes minutes on a CPU; otherwise <see cref="HybridSearchOptions.Timeout"/> applies.
     /// </summary>
     public Task<EmbeddingBatchResult> EmbedDocumentsAsync(IReadOnlyList<string> texts, CancellationToken cancellationToken, TimeSpan? timeout = null) =>
         EmbedAsync(DocumentPrefix, texts, timeout, cancellationToken);
@@ -79,7 +79,7 @@ public sealed class VectorSearchOllamaClient(
             logger.LogWarning(
                 "Ollama returned {Count} embeddings from model {Model}; expected {Expected} from {ExpectedModel} with {Dimensions} finite, nonzero values",
                 body?.Embeddings?.Length, body?.Model, texts.Count, settings.Model, settings.ExpectedDimensions);
-            return EmbeddingBatchResult.Failure(VectorSearchErrorCodes.InvalidResponse);
+            return EmbeddingBatchResult.Failure(HybridSearchErrorCodes.InvalidResponse);
         }
 
         return new EmbeddingBatchResult(embeddings, null);
@@ -99,11 +99,11 @@ public sealed class VectorSearchOllamaClient(
         if (model is null)
         {
             logger.LogWarning("Ollama does not have the model {Model}", settings.Model);
-            return new(null, VectorSearchErrorCodes.ModelNotAvailable);
+            return new(null, HybridSearchErrorCodes.ModelNotAvailable);
         }
 
         return string.IsNullOrWhiteSpace(model.Digest)
-            ? new(null, VectorSearchErrorCodes.InvalidResponse)
+            ? new(null, HybridSearchErrorCodes.InvalidResponse)
             : new(model.Digest, null);
     }
 
@@ -134,18 +134,18 @@ public sealed class VectorSearchOllamaClient(
                 if (await IsMissingModelAsync(response, timeout.Token))
                 {
                     logger.LogWarning("Ollama does not have the model {Model}", settings.Model);
-                    return (default, VectorSearchErrorCodes.ModelNotAvailable);
+                    return (default, HybridSearchErrorCodes.ModelNotAvailable);
                 }
 
                 logger.LogWarning("{BaseUrl} answered 404 without naming a missing model; check OllamaBaseUrl", settings.OllamaBaseUrl);
-                return (default, VectorSearchErrorCodes.EmbeddingFailed);
+                return (default, HybridSearchErrorCodes.EmbeddingFailed);
             }
 
             if (!response.IsSuccessStatusCode)
             {
                 // Ollama's error text may repeat part of the input, so only the status is logged.
                 logger.LogWarning("Ollama answered {StatusCode}", (int)response.StatusCode);
-                return (default, VectorSearchErrorCodes.EmbeddingFailed);
+                return (default, HybridSearchErrorCodes.EmbeddingFailed);
             }
 
             return (await ReadJsonAsync<T>(response.Content, timeout.Token), null);
@@ -153,22 +153,22 @@ public sealed class VectorSearchOllamaClient(
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
             logger.LogWarning("Ollama did not answer within {Timeout}", limit);
-            return (default, VectorSearchErrorCodes.Timeout);
+            return (default, HybridSearchErrorCodes.Timeout);
         }
         catch (HttpRequestException exception)
         {
             logger.LogWarning("Ollama could not be reached at {BaseUrl}: {Error}", settings.OllamaBaseUrl, exception.HttpRequestError);
-            return (default, VectorSearchErrorCodes.ServiceUnavailable);
+            return (default, HybridSearchErrorCodes.ServiceUnavailable);
         }
         catch (IOException exception)
         {
             logger.LogWarning("The connection to Ollama at {BaseUrl} ended early: {ExceptionType}", settings.OllamaBaseUrl, exception.GetType().Name);
-            return (default, VectorSearchErrorCodes.ServiceUnavailable);
+            return (default, HybridSearchErrorCodes.ServiceUnavailable);
         }
         catch (Exception exception) when (exception is JsonException or NotSupportedException)
         {
             logger.LogWarning("Ollama's answer could not be read");
-            return (default, VectorSearchErrorCodes.InvalidResponse);
+            return (default, HybridSearchErrorCodes.InvalidResponse);
         }
     }
 

@@ -1,5 +1,5 @@
 using System.Diagnostics;
-using Npgsql;
+using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
 using Pgvector;
 
 namespace AiEngineeringLab.Api.Features.HybridSearch;
@@ -7,34 +7,12 @@ namespace AiEngineeringLab.Api.Features.HybridSearch;
 /// <summary>
 /// One search with the three methods over the same stored collection: lexical (BM25 in memory), exact vector search
 /// (pgvector, cosine distance, no index) and hybrid (RRF of the first 20 of each). Every search runs the three: when
-/// the embedding fails, the whole search fails, so no partial result is presented as a hybrid search.
+/// the embedding fails, the whole search fails, so no partial result is presented as a hybrid search. The SQL of both
+/// reads is in <see cref="PassagesRepository"/>; each measured time includes only its own step.
 /// </summary>
 public sealed class HybridSearchService(
-    HybridSearchDataSource database, HybridCollection collection, ExampleSearches exampleSearches, CorpusReader corpusReader)
+    PassagesRepository passageRows, HybridCollection collection, ExampleSearches exampleSearches, CorpusReader corpusReader)
 {
-    private sealed record Row(long Id, PassageSource Source, string Content);
-
-    private const string Columns =
-        "id, source_id, article_id, title, source_url, language, theme, paragraph_index, dataset_source, dataset_snapshot, dataset_revision, content";
-
-    /// <summary>
-    /// Every stored passage, for the lexical search. The embedding column is never read: BM25 needs only the text.
-    /// Line endings are always "\n", so the text is the same whatever line endings the checkout uses.
-    /// </summary>
-    public static readonly string LexicalSql =
-        $"SELECT {Columns} FROM {HybridSearchDbContext.Schema}.{HybridSearchDbContext.PassagesTable} ORDER BY source_id".ReplaceLineEndings("\n");
-
-    /// <summary>
-    /// LAB-004's exact search on this lab's table: no index and no WHERE clause; ties are ordered by source ID. The
-    /// vector of the search text is a parameter.
-    /// </summary>
-    public static readonly string VectorSql = $"""
-        SELECT {Columns}, embedding <=> @query AS distance
-        FROM {HybridSearchDbContext.Schema}.{HybridSearchDbContext.PassagesTable}
-        ORDER BY embedding <=> @query, source_id
-        LIMIT @limit
-        """.ReplaceLineEndings("\n");
-
     public async Task<Outcome<SearchResponse>> SearchAsync(SearchRequest request, CancellationToken cancellationToken)
     {
         var text = request.Text!;
@@ -75,7 +53,7 @@ public sealed class HybridSearchService(
 
         // Lexical: reading the passages + extracting words + scoring + sorting.
         var watch = Stopwatch.StartNew();
-        var passages = await ReadAllAsync(cancellationToken);
+        var passages = await passageRows.ReadAllAsync(cancellationToken);
         var scoring = LexicalSearch.Score(
             text, [.. passages.Select(row => new LexicalPassage(row.Source.SourceId, row.Content))], HybridSearchLimits.K1, HybridSearchLimits.B);
         var lexicalMs = watch.Elapsed.TotalMilliseconds;
@@ -88,7 +66,7 @@ public sealed class HybridSearchService(
 
         // Vector: executing the SQL and reading its rows.
         watch.Restart();
-        var vectorRows = await VectorAsync(new Vector(embedding!), Math.Max(k, HybridSearchLimits.Candidates), cancellationToken);
+        var vectorRows = await passageRows.NearestAsync(new Vector(embedding!), Math.Max(k, HybridSearchLimits.Candidates), cancellationToken);
         var vectorMs = watch.Elapsed.TotalMilliseconds;
 
         // Fusion: the in-memory RRF step.
@@ -143,31 +121,4 @@ public sealed class HybridSearchService(
             SearchMeasures.For(SearchMethods.Hybrid, hybrid, relevant, k),
         ]);
     }
-
-    private async Task<List<Row>> ReadAllAsync(CancellationToken cancellationToken)
-    {
-        await using var command = database.DataSource.CreateCommand(LexicalSql);
-        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-        var rows = new List<Row>();
-        while (await reader.ReadAsync(cancellationToken)) rows.Add(ReadRow(reader));
-        return rows;
-    }
-
-    private async Task<List<(Row Row, double Distance)>> VectorAsync(Vector query, int limit, CancellationToken cancellationToken)
-    {
-        await using var command = database.DataSource.CreateCommand(VectorSql);
-        command.Parameters.AddWithValue("query", query);
-        command.Parameters.AddWithValue("limit", limit);
-        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-        var rows = new List<(Row, double)>();
-        while (await reader.ReadAsync(cancellationToken)) rows.Add((ReadRow(reader), reader.GetDouble(12)));
-        return rows;
-    }
-
-    private static Row ReadRow(NpgsqlDataReader reader) => new(
-        reader.GetInt64(0),
-        new PassageSource(
-            reader.GetString(1), reader.GetString(2), reader.GetString(3), reader.GetString(4), reader.GetString(5), reader.GetString(6),
-            reader.GetInt32(7), reader.GetString(8), reader.GetString(9), reader.GetString(10)),
-        reader.GetString(11));
 }

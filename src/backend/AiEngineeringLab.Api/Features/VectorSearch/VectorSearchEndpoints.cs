@@ -1,3 +1,4 @@
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
 using AiEngineeringLab.Api.Http;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.EntityFrameworkCore;
@@ -32,6 +33,9 @@ public static class VectorSearchEndpoints
         services.AddSingleton<CorpusReader>();
         services.AddSingleton<SeedJob>();
         services.AddHostedService(provider => provider.GetRequiredService<SeedJob>());
+        services.AddScoped<VectorSearchDatabase>();
+        services.AddScoped<VectorRecordsRepository>();
+        services.AddScoped<VectorIndexBuildsRepository>();
         services.AddScoped<VectorIndexes>();
         services.AddScoped<VectorCollection>();
         services.AddScoped<NearestNeighborSearch>();

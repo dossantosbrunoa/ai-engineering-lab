@@ -8,6 +8,15 @@ Each section summarizes the state a release delivered, not every intermediate st
 
 ## Unreleased
 
+## v0.10.1 — 2026-12-22
+
+Infrastructure folders in the backend feature slices, with no change in behaviour ([release notes](docs/releases/v0.10.1.md)).
+
+- **Backend feature layout** ([ADR-015](docs/decisions/ADR-015.md)), phase 1: each feature that uses PostgreSQL, Ollama or runtime files keeps that access in its own `Infrastructure/` folder and namespace. Moved without changing behaviour: the `DbContext` classes and migrations, the data sources, `DatabaseErrors`, the Ollama clients, the corpus readers, LAB-005's `ExampleSearches` and LAB-007's `ModelHolder`. The "Under the hood" paths, the README's migration commands and the LAB-005 and LAB-007 specifications were updated. Existing databases are unaffected (migration IDs did not change). The rules are in `CLAUDE.md`.
+- Backend feature layout, phase 2: LAB-004's SQL and EF Core queries moved out of `VectorCollection`, `VectorIndexes` and `NearestNeighborSearch` into `VectorSearchDatabase`, `VectorRecordsRepository` and `VectorIndexBuildsRepository`; the root classes keep only the lab's rules. No behaviour change. LAB-004's "Under the hood" card lists the two repositories (en-US and pt-BR).
+- Backend feature layout, phase 3: LAB-005's SQL and EF Core queries moved out of `HybridCollection` and `HybridSearchService` into `HybridSearchDatabase`, `PassagesRepository` and `CollectionRepository`, and the check of the example searches against the stored collection moved from `ExampleSearches` to `HybridCollection.CheckExamplesAgainst`. No behaviour change. LAB-005's "Under the hood" card lists `PassagesRepository` (en-US and pt-BR).
+- Backend feature layout, phase 4: LAB-008's rule for the decoding settings (greedy selection is temperature 0 with a fixed seed) moved out of the Ollama client into `InferenceSettingsPolicy`. The request sent to Ollama is unchanged. LAB-008's "Under the hood" card lists it (en-US and pt-BR).
+
 ## v0.10.0 — 2026-12-22
 
 One Wikipedia corpus for every lab ([release notes](docs/releases/v0.10.0.md)).

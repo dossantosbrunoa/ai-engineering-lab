@@ -236,12 +236,14 @@
     "intro": "These backend files implement the lab. The search runs in PostgreSQL with pgvector; the API applies the settings, checks the plan and measures the time.",
     "files": {
       "migration": "Creates the vector extension, the table with two vector columns and their constraints.",
-      "collection": "Database preparation, status, the checks before loading, the loading in batches (ON CONFLICT DO NOTHING) and the embedding of the search text, which is not stored.",
+      "collection": "The rules of database preparation, status, the checks before loading, the loading in batches and the embedding of the search text, which is not stored.",
+      "records": "The INSERT of each batch (ON CONFLICT DO NOTHING), the counts of stored passages, the search query, the planner settings (enable_seqscan, enable_indexscan, hnsw.ef_search, ivfflat.probes), EXPLAIN and the timed runs.",
       "seedJob": "Runs the loading in the background, one at a time, keeps its progress in memory and cancels it when asked.",
       "corpus": "Reads and validates the local corpus and its manifest.",
       "ollama": "Sends the texts to Ollama with the document instruction or the search instruction and reads the model digest, the identifier of the model's exact version.",
-      "indexes": "The CREATE INDEX commands for HNSW (m = 16, ef_construction = 64) and IVFFlat (lists = 4 for the 573 passages), run by the loading, one after the other, when the sample passages finish loading.",
-      "search": "The search query, the planner settings (enable_seqscan, enable_indexscan, hnsw.ef_search, ivfflat.probes), EXPLAIN and the timed runs.",
+      "indexes": "Decides which index is ready (built for the passages stored now, with the lab's settings) and builds the others, one after the other, when the sample passages finish loading.",
+      "indexBuilds": "The CREATE INDEX commands for HNSW (m = 16, ef_construction = 64) and IVFFlat (lists = 4 for the 573 passages), the time of each build and the table that records it.",
+      "search": "The checks before a search, the exact search with K + 1 neighbors that serves as the baseline, and the comparison of each method with it.",
       "metrics": "Recall; the tie rule, which fetches K + 1 exact neighbors to notice when the last neighbor and the next one are at the same distance; the median; reading the plan."
     }
   }

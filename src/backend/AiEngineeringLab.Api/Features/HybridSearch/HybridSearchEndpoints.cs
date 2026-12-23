@@ -1,3 +1,4 @@
+using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
 using AiEngineeringLab.Api.Http;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.EntityFrameworkCore;
@@ -36,6 +37,9 @@ public static class HybridSearchEndpoints
         services.AddSingleton<ExampleSearches>();
         services.AddSingleton<SeedJob>();
         services.AddHostedService(provider => provider.GetRequiredService<SeedJob>());
+        services.AddScoped<HybridSearchDatabase>();
+        services.AddScoped<CollectionRepository>();
+        services.AddScoped<PassagesRepository>();
         services.AddScoped<HybridCollection>();
         services.AddScoped<HybridSearchService>();
         return services;

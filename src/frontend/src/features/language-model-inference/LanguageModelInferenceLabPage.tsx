@@ -28,8 +28,13 @@ const sourceFiles = [
     symbol: 'LanguageModelInferenceEndpoints.RunAsync',
   },
   {
+    key: 'settings',
+    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/InferenceSettingsPolicy.cs',
+    symbol: 'InferenceSettingsPolicy.Effective',
+  },
+  {
     key: 'client',
-    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/LanguageModelInferenceOllamaClient.cs',
+    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Infrastructure/LanguageModelInferenceOllamaClient.cs',
     symbol: 'LanguageModelInferenceOllamaClient.BuildRequest, GenerateAsync',
   },
   {

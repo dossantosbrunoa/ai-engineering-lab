@@ -1,3 +1,5 @@
+using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure;
+
 namespace AiEngineeringLab.Api.Features.LanguageModelInference;
 
 /// <summary>

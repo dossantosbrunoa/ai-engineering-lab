@@ -1,3 +1,4 @@
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
 using AiEngineeringLab.Api.Http;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.Extensions.DependencyInjection.Extensions;

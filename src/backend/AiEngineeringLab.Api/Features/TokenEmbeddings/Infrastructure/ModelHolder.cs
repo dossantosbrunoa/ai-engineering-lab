@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Options;
 using static AiEngineeringLab.Api.Features.TokenEmbeddings.ModelFilesException;
 
-namespace AiEngineeringLab.Api.Features.TokenEmbeddings;
+namespace AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
 
 /// <summary>
 /// The model files and the loaded layers (ADR-010, lifecycle). Nothing is read at start-up, so the API starts without

@@ -26,7 +26,7 @@ const sourceFiles = [
   { key: 'bf16', path: `${folder}Bf16.cs`, symbol: 'Bf16.ToSingle' },
   { key: 'model', path: `${folder}Qwen3PartialModel.cs`, symbol: 'Qwen3PartialModel.Run, Qwen3PartialModel.CausalAttention' },
   { key: 'comparison', path: `${folder}VectorComparison.cs`, symbol: 'VectorComparison.Compare' },
-  { key: 'holder', path: `${folder}ModelHolder.cs`, symbol: 'ModelHolder.GetOrLoadModel' },
+  { key: 'holder', path: `${folder}Infrastructure/ModelHolder.cs`, symbol: 'ModelHolder.GetOrLoadModel' },
   { key: 'service', path: `${folder}TokenEmbeddingsService.cs`, symbol: 'TokenEmbeddingsService.RunLayers, TokenEmbeddingsService.ReferencePosition' },
 ] as const
 

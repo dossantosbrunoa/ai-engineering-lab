@@ -1,4 +1,5 @@
 using System.Threading.Channels;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
 using AiEngineeringLab.Api.Http;
 
 namespace AiEngineeringLab.Api.Features.VectorSearch;

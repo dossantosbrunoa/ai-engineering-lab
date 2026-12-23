@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using AiEngineeringLab.Api.Features.VectorSearch;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
 
 namespace AiEngineeringLab.Tests.Features.VectorSearch;
 
@@ -182,30 +183,30 @@ public sealed class SearchMetricsTests
     {
         Assert.Equal(
             "CREATE INDEX vector_records_embedding_hnsw_idx ON vector_records USING hnsw (embedding_hnsw vector_cosine_ops) WITH (m = 16, ef_construction = 64)",
-            VectorIndexes.CreateIndexSql("hnsw", 100));
+            VectorIndexBuildsRepository.CreateIndexSql("hnsw", 100));
         Assert.Equal(
             "CREATE INDEX vector_records_embedding_ivfflat_idx ON vector_records USING ivfflat (embedding_ivfflat vector_cosine_ops) WITH (lists = 4)",
-            VectorIndexes.CreateIndexSql("ivfflat", 100));
+            VectorIndexBuildsRepository.CreateIndexSql("ivfflat", 100));
         Assert.Equal(
             "CREATE INDEX vector_records_embedding_ivfflat_idx ON vector_records USING ivfflat (embedding_ivfflat vector_cosine_ops) WITH (lists = 10)",
-            VectorIndexes.CreateIndexSql("ivfflat", 10000));
+            VectorIndexBuildsRepository.CreateIndexSql("ivfflat", 10000));
 
-        var hnsw = NearestNeighborSearch.SearchSql("hnsw");
+        var hnsw = VectorRecordsRepository.SearchSql("hnsw");
         Assert.Contains("ORDER BY embedding_hnsw <=> @query\n", hnsw);
         Assert.Contains("LIMIT @limit", hnsw);
         // The search text is not stored, so nothing is filtered out after the index scan.
         Assert.DoesNotContain("WHERE", hnsw);
-        Assert.Contains("ORDER BY embedding_ivfflat <=> @query\n", NearestNeighborSearch.SearchSql("ivfflat"));
+        Assert.Contains("ORDER BY embedding_ivfflat <=> @query\n", VectorRecordsRepository.SearchSql("ivfflat"));
         // Only exact search breaks ties by ID: a second sort key would stop an index from being used.
-        Assert.Contains("ORDER BY embedding_hnsw <=> @query, id", NearestNeighborSearch.SearchSql("exact"));
+        Assert.Contains("ORDER BY embedding_hnsw <=> @query, id", VectorRecordsRepository.SearchSql("exact"));
     }
 
     [Fact]
     public void PlannerSettings_ArePerMethod()
     {
-        Assert.Equal([("enable_indexscan", "off")], NearestNeighborSearch.PlannerSettings("exact", 40, 1));
-        Assert.Equal([("enable_seqscan", "off"), ("hnsw.ef_search", "41")], NearestNeighborSearch.PlannerSettings("hnsw", 41, 1));
-        Assert.Equal([("enable_seqscan", "off"), ("ivfflat.probes", "3")], NearestNeighborSearch.PlannerSettings("ivfflat", 40, 3));
+        Assert.Equal([("enable_indexscan", "off")], VectorRecordsRepository.PlannerSettings("exact", 40, 1));
+        Assert.Equal([("enable_seqscan", "off"), ("hnsw.ef_search", "41")], VectorRecordsRepository.PlannerSettings("hnsw", 41, 1));
+        Assert.Equal([("enable_seqscan", "off"), ("ivfflat.probes", "3")], VectorRecordsRepository.PlannerSettings("ivfflat", 40, 3));
     }
 }
 

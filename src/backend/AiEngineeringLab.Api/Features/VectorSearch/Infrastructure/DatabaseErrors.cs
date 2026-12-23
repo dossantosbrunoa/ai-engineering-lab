@@ -1,7 +1,7 @@
 using System.Net.Sockets;
 using Npgsql;
 
-namespace AiEngineeringLab.Api.Features.HybridSearch;
+namespace AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
 
 /// <summary>Turns a database exception into one of the lab's stable error codes. Exception messages are never shown.</summary>
 public static class DatabaseErrors
@@ -20,18 +20,18 @@ public static class DatabaseErrors
             switch (current)
             {
                 case DatabaseUnavailableException:
-                    return HybridSearchErrorCodes.DatabaseUnavailable;
+                    return VectorSearchErrorCodes.DatabaseUnavailable;
                 case PostgresException { SqlState: UndefinedTable or UndefinedObject }:
-                    return HybridSearchErrorCodes.DatabaseNotPrepared;
+                    return VectorSearchErrorCodes.DatabaseNotPrepared;
                 case PostgresException { SqlState: QueryCanceled }:
                 case TimeoutException:
                 case NpgsqlException { InnerException: TimeoutException }:
-                    return HybridSearchErrorCodes.DatabaseTimeout;
+                    return VectorSearchErrorCodes.DatabaseTimeout;
                 case PostgresException:
-                    return HybridSearchErrorCodes.Failed;
+                    return VectorSearchErrorCodes.Failed;
                 case SocketException:
                 case NpgsqlException:
-                    return HybridSearchErrorCodes.DatabaseUnavailable;
+                    return VectorSearchErrorCodes.DatabaseUnavailable;
             }
         }
 

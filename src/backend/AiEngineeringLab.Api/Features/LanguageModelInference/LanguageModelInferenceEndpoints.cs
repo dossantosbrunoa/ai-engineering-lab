@@ -1,3 +1,4 @@
+using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure;
 using AiEngineeringLab.Api.Http;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -73,7 +74,8 @@ public static class LanguageModelInferenceEndpoints
         var seconds = (int)settings.Timeout.TotalSeconds;
         try
         {
-            var result = await ollama.GenerateAsync(input, linked.Token);
+            var effective = InferenceSettingsPolicy.Effective(input);
+            var result = await ollama.GenerateAsync(input.Text, effective, linked.Token);
             if (result.ErrorCode is { } code) return Problem(code, settings.Model, seconds);
 
             var evaluated = LanguageModelInferenceOptions.NormalizeDigest(settings.EvaluatedModelDigest);
@@ -82,7 +84,7 @@ public static class LanguageModelInferenceEndpoints
             // The configuration can leave the evaluated digest empty or null: the model is then reported as not validated.
             var model = new InferenceModel(settings.Model, result.Digest, settings.EvaluatedModelDigest ?? string.Empty, validated);
 
-            var response = InferenceTraceMapper.Map(input, LanguageModelInferenceOllamaClient.EffectiveSettings(input), model, result.Response!);
+            var response = InferenceTraceMapper.Map(input, effective, model, result.Response!);
             if (response is null)
             {
                 logger.LogWarning("Ollama's generation answer is missing required fields");

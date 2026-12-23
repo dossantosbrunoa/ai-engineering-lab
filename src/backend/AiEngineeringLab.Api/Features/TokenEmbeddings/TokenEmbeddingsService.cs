@@ -1,3 +1,4 @@
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
 using AiEngineeringLab.Api.Http;
 using Microsoft.Extensions.Options;
 using static AiEngineeringLab.Api.Features.TokenEmbeddings.TokenEmbeddingsErrorCodes;
