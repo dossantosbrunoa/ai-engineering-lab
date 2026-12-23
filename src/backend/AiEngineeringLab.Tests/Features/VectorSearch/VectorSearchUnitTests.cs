@@ -5,6 +5,11 @@ using AiEngineeringLab.Api.Features.VectorSearch.Application;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database.Entities;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database.Repositories;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Files;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Files.Results;
 
 namespace AiEngineeringLab.Tests.Features.VectorSearch;
 
@@ -171,13 +176,13 @@ public sealed class SearchMetricsTests
     }
 
     [Fact]
-    public void PlanReader_ExpectedMethodPerRequest()
+    public void PlanMethods_ExpectedPerRequest()
     {
-        Assert.Equal("sequentialScan", SearchPlanReader.Expected("exact"));
-        Assert.Equal("hnswIndex", SearchPlanReader.Expected("hnsw"));
-        Assert.Equal("ivfflatIndex", SearchPlanReader.Expected("ivfflat"));
+        Assert.Equal("sequentialScan", SearchPlanMethods.Expected("exact"));
+        Assert.Equal("hnswIndex", SearchPlanMethods.Expected("hnsw"));
+        Assert.Equal("ivfflatIndex", SearchPlanMethods.Expected("ivfflat"));
         // A wrong index does not match the requested method.
-        Assert.NotEqual(SearchPlanReader.Expected("hnsw"), SearchPlanReader.MethodUsed(Plan("Index Scan", VectorSearchDbContext.IvfflatIndex)));
+        Assert.NotEqual(SearchPlanMethods.Expected("hnsw"), SearchPlanReader.MethodUsed(Plan("Index Scan", VectorSearchDbContext.IvfflatIndex)));
     }
 
     [Fact]

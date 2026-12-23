@@ -1,6 +1,7 @@
 using AiEngineeringLab.Api.Features.LanguageModelInference.Application;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Domain;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure.Ollama;
 using AiEngineeringLab.Api.Http;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -30,7 +31,7 @@ public static class LanguageModelInferenceEndpoints
             .ValidateOnStart();
         services.AddHttpClient<LanguageModelInferenceOllamaClient>((provider, httpClient) =>
         {
-            httpClient.BaseAddress = LanguageModelInferenceOptions.WithTrailingSlash(
+            httpClient.BaseAddress = LanguageModelInferenceOllamaClient.WithTrailingSlash(
                 provider.GetRequiredService<IOptions<LanguageModelInferenceOptions>>().Value.OllamaBaseUrl);
             // The endpoint applies the lab's own time limit, so it can tell a timeout from a cancelled request.
             httpClient.Timeout = System.Threading.Timeout.InfiniteTimeSpan;

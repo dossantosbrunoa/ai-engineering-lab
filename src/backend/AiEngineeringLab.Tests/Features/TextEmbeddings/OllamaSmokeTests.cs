@@ -2,6 +2,7 @@ using AiEngineeringLab.Api.Features.TextEmbeddings.Application;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Domain;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Endpoints;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure;
+using AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure.Ollama;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
@@ -37,11 +38,11 @@ public sealed class OllamaSmokeTests
     private static TextEmbeddingsRunner CreateRunner()
     {
         var options = Options.Create(Settings);
-        var client = new OllamaEmbeddingClient(
+        var client = new TextEmbeddingsOllamaClient(
             // The same base address rule as the app (AddTextEmbeddings).
-            new HttpClient { BaseAddress = TextEmbeddingsOptions.WithTrailingSlash(Settings.OllamaBaseUrl), Timeout = Timeout.InfiniteTimeSpan },
+            new HttpClient { BaseAddress = TextEmbeddingsOllamaClient.WithTrailingSlash(Settings.OllamaBaseUrl), Timeout = Timeout.InfiniteTimeSpan },
             options,
-            NullLogger<OllamaEmbeddingClient>.Instance);
+            NullLogger<TextEmbeddingsOllamaClient>.Instance);
         return new TextEmbeddingsRunner(client, options, NullLogger<TextEmbeddingsRunner>.Instance);
     }
 

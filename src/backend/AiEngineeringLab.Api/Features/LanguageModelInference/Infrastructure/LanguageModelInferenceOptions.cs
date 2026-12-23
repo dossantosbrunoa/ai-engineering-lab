@@ -25,25 +25,4 @@ public sealed class LanguageModelInferenceOptions
     /// 60 s, so nginx has a longer limit for this route only (ADR-012).
     /// </summary>
     public TimeSpan Timeout { get; set; } = TimeSpan.FromMinutes(5);
-
-    /// <summary>
-    /// The address to use as an HttpClient base address. A trailing slash keeps any path of the configured address
-    /// when "api/generate" is added to it.
-    /// </summary>
-    public static Uri WithTrailingSlash(Uri address)
-    {
-        if (address.AbsolutePath.EndsWith('/')) return address;
-        return new UriBuilder(address) { Path = address.AbsolutePath + "/" }.Uri;
-    }
-
-    /// <summary>
-    /// A digest without the optional "sha256:" prefix, in lower case, so both forms compare equal. A missing digest
-    /// becomes empty, so a model is then reported as not validated instead of failing the run.
-    /// </summary>
-    public static string NormalizeDigest(string? digest)
-    {
-        var value = (digest ?? string.Empty).Trim();
-        if (value.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase)) value = value["sha256:".Length..];
-        return value.ToLowerInvariant();
-    }
 }

@@ -1,7 +1,7 @@
 using System.Threading.Channels;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
-using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database;
 using AiEngineeringLab.Api.Http;
 
 namespace AiEngineeringLab.Api.Features.VectorSearch.Application;

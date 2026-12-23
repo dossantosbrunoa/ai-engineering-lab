@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 namespace AiEngineeringLab.Tests.Architecture;
 
 /// <summary>
-/// The folder and dependency rules of a feature slice (ADR-016), checked on the source files. The checks compare
+/// The folder and dependency rules of a feature slice (ADR-016, ADR-017), checked on the source files. The checks compare
 /// names in the text, not compiled references: they catch ordinary mistakes, not every possible way around a rule.
 /// </summary>
 public class FeatureLayoutTests
@@ -14,6 +14,14 @@ public class FeatureLayoutTests
         ["Infrastructure"] = ["Domain"],
         ["Application"] = ["Domain", "Infrastructure", "Endpoints"],
         ["Endpoints"] = ["Application", "Domain", "Infrastructure"],
+    };
+
+    // Infrastructure/ has one folder per external resource, and each one allows only these folders inside its own.
+    private static readonly Dictionary<string, string[]> ResourceFolders = new()
+    {
+        ["Database"] = ["Entities", "ReadModels", "Repositories", "Migrations"],
+        ["Ollama"] = ["Results"],
+        ["Files"] = ["Results"],
     };
 
     // HTTP, databases, options, logging, file access and the shared error type.
@@ -44,8 +52,18 @@ public class FeatureLayoutTests
     [InlineData("Domain/Sample.cs", "var x = Infrastructure.Reader.Read();")]
     [InlineData("Domain/Sample.cs", "using AiEngineeringLab.Api.Http;")]
     [InlineData("Domain/Sample.cs", "var x = File.ReadAllText(path);")]
-    [InlineData("Infrastructure/Sample.cs", "using AiEngineeringLab.Api.Features.Lab.Application;")]
-    [InlineData("Infrastructure/Sample.cs", "using AiEngineeringLab.Api.Features.Lab.Endpoints;")]
+    [InlineData("Infrastructure/Files/Sample.cs", "using AiEngineeringLab.Api.Features.Lab.Application;")]
+    [InlineData("Infrastructure/Files/Sample.cs", "using AiEngineeringLab.Api.Features.Lab.Endpoints;")]
+    [InlineData("Infrastructure/Sample.cs", "")]
+    [InlineData("Infrastructure/Helpers/Sample.cs", "")]
+    [InlineData("Infrastructure/Files/Helpers/Sample.cs", "")]
+    [InlineData("Infrastructure/Database/Helpers/Sample.cs", "")]
+    [InlineData("Infrastructure/Database/Entities/Helpers/Sample.cs", "")]
+    [InlineData("Infrastructure/Database/Results/Sample.cs", "")]
+    [InlineData("Infrastructure/LabOptions.cs", "using AiEngineeringLab.Api.Features.Lab.Infrastructure.Files;")]
+    [InlineData("Infrastructure/Files/Sample.cs", "using AiEngineeringLab.Api.Features.Lab.Infrastructure.Ollama;")]
+    [InlineData("Infrastructure/Ollama/Sample.cs", "using static AiEngineeringLab.Api.Features.Lab.Infrastructure.Files.Reader;")]
+    [InlineData("Infrastructure/Database/Repositories/Sample.cs", "var x = Ollama.Client.Name;")]
     [InlineData("Application/Sample.cs", "LabEndpoints.Map();")]
     [InlineData("Endpoints/Sample.cs", "using AiEngineeringLab.Api.Features.Other.Domain;")]
     public void Violation_IsReported(string path, string code) =>
@@ -53,14 +71,20 @@ public class FeatureLayoutTests
 
     [Theory]
     [InlineData("Domain/Sample.cs", "/// <see cref=\"Infrastructure.Reader\"/> reads the File")]
-    [InlineData("Infrastructure/Sample.cs", "using AiEngineeringLab.Api.Features.Lab.Domain;")]
+    [InlineData("Infrastructure/LabOptions.cs", "")]
+    [InlineData("Infrastructure/Files/Sample.cs", "using AiEngineeringLab.Api.Features.Lab.Domain;")]
+    [InlineData("Infrastructure/Database/Sample.cs", "using AiEngineeringLab.Api.Features.Lab.Infrastructure.Database.Entities;")]
+    [InlineData("Infrastructure/Database/Repositories/Sample.cs", "context.Database.Migrate();")]
+    [InlineData("Infrastructure/Database/ReadModels/Sample.cs", "using AiEngineeringLab.Api.Features.Lab.Domain;")]
+    [InlineData("Infrastructure/Files/Results/Sample.cs", "using AiEngineeringLab.Api.Features.Lab.Domain;")]
+    [InlineData("Infrastructure/Ollama/Results/Sample.cs", "")]
     [InlineData("Application/Sample.cs", "using AiEngineeringLab.Api.Features.Lab.Endpoints;")]
     [InlineData("Endpoints/Sample.cs", "using AiEngineeringLab.Api.Features.Lab.Infrastructure;")]
     public void AllowedCode_IsNotReported(string path, string code) =>
         Assert.Empty(Violations("Lab", path, WithNamespace(path, code)));
 
     private static string WithNamespace(string path, string code) =>
-        code.StartsWith("namespace") ? code : $"{code}\nnamespace AiEngineeringLab.Api.Features.Lab.{path.Split('/')[0]};";
+        code.StartsWith("namespace") ? code : $"{code}\nnamespace AiEngineeringLab.Api.Features.Lab.{string.Join('.', path.Split('/')[..^1])};";
 
     private static IEnumerable<string> Violations(string feature, string path, string source)
     {
@@ -92,6 +116,20 @@ public class FeatureLayoutTests
             if (Regex.IsMatch(code, $@"\bFeatures\.{feature}\.{other}\b|(?<!\.)\b{other}\.[A-Z]")) yield return $"{path}: uses {other}/";
         }
 
+        if (folder == "Infrastructure")
+        {
+            if (!IsInfrastructurePath(feature, parts))
+            {
+                yield return $"{path}: not the options class nor in a folder of an external resource";
+            }
+
+            // The options class is above the resource folders and uses none of them.
+            foreach (var other in ResourceFolders.Keys.Where(name => parts.Length == 2 || name != parts[1]))
+            {
+                if (Regex.IsMatch(code, $@"\bInfrastructure\.{other}\b|(?<!\.)\b{other}\.[A-Z]")) yield return $"{path}: uses Infrastructure/{other}/";
+            }
+        }
+
         if (folder == "Domain" && OutsideDomain.Match(code) is { Success: true } outside)
         {
             yield return $"{path}: uses {outside.Value}";
@@ -103,6 +141,14 @@ public class FeatureLayoutTests
             yield return $"{path}: uses {endpoint.Value}";
         }
     }
+
+    private static bool IsInfrastructurePath(string feature, string[] parts) => parts switch
+    {
+        [_, var file] => file == $"{feature}Options.cs",
+        [_, var resource, _] => ResourceFolders.ContainsKey(resource),
+        [_, var resource, var inner, _] => ResourceFolders.TryGetValue(resource, out var allowed) && allowed.Contains(inner),
+        _ => false,
+    };
 
     private static string FeaturesDirectory()
     {

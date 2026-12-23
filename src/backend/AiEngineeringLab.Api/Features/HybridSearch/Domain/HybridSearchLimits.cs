@@ -12,6 +12,9 @@ public static class HybridSearchLimits
     /// <summary>Each method's first passages that take part in the fusion.</summary>
     public const int Candidates = 20;
 
+    /// <summary>The fewest passages a usable corpus has, so the vector list always fills its candidates.</summary>
+    public const int MinimumCorpusPassages = Candidates;
+
     /// <summary>The RRF constant; 60 is the value of Cormack, Clarke and Büttcher (2009) and of Azure AI Search.</summary>
     public const int RrfConstant = 60;
 

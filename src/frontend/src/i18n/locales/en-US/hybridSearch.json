@@ -246,6 +246,7 @@
       "seedJob": "Runs the loading in the background, one at a time, keeps its progress in memory and cancels it when asked.",
       "corpus": "Reads and validates the local corpus and its manifest.",
       "ollama": "Sends the texts to Ollama with the document instruction or the search instruction and reads the model digest.",
+      "formats": "The instructions EmbeddingGemma receives before each text: one for stored passages, another for the search text.",
       "lexical": "Word extraction (LAB-002's policy), the BM25 statistics and score, and the order of ties.",
       "fusion": "Reciprocal Rank Fusion of the first 20 of each list, and its tie rules.",
       "search": "The order of one search: checks, lexical read, embedding, exact vector search, fusion, examples and times.",

@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Domain;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure;
+using AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure.Ollama;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -46,7 +47,7 @@ public sealed class TextEmbeddingsEndpointTests(WebApplicationFactory<Program> f
     private HttpClient CreateClient(FakeOllamaHandler handler, TimeSpan? timeout = null) =>
         factory.WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
         {
-            services.AddHttpClient<OllamaEmbeddingClient>().ConfigurePrimaryHttpMessageHandler(() => handler);
+            services.AddHttpClient<TextEmbeddingsOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => handler);
             if (timeout is { } value) services.PostConfigure<TextEmbeddingsOptions>(options => options.Timeout = value);
         })).CreateClient();
 
@@ -273,7 +274,7 @@ public sealed class TextEmbeddingsEndpointTests(WebApplicationFactory<Program> f
     [InlineData("http://proxy.test/x?k=v", "http://proxy.test/x/?k=v", "http://proxy.test/x/api/embed")]
     public void OllamaBaseUrl_AlwaysEndsWithASlash_SoItsPathIsKept(string configured, string expected, string embedUrl)
     {
-        var baseAddress = TextEmbeddingsOptions.WithTrailingSlash(new Uri(configured));
+        var baseAddress = TextEmbeddingsOllamaClient.WithTrailingSlash(new Uri(configured));
 
         Assert.Equal(expected, baseAddress.AbsoluteUri);
         Assert.Equal(embedUrl, new Uri(baseAddress, "api/embed").AbsoluteUri);
@@ -336,10 +337,10 @@ public sealed class TextEmbeddingsEndpointTests(WebApplicationFactory<Program> f
             await Task.Delay(Timeout.Infinite, cancellationToken);
             throw new InvalidOperationException("unreachable");
         });
-        var client = new OllamaEmbeddingClient(
+        var client = new TextEmbeddingsOllamaClient(
             new HttpClient(handler) { BaseAddress = new Uri("http://ollama.test/") },
             Options.Create(new TextEmbeddingsOptions { Timeout = TimeSpan.FromMinutes(1) }),
-            NullLogger<OllamaEmbeddingClient>.Instance);
+            NullLogger<TextEmbeddingsOllamaClient>.Instance);
         using var learner = new CancellationTokenSource(TimeSpan.FromMilliseconds(100));
 
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => client.EmbedAsync("A", "B", learner.Token));
@@ -364,7 +365,7 @@ public sealed class TextEmbeddingsEndpointTests(WebApplicationFactory<Program> f
             builder.ConfigureLogging(logging => logging.AddProvider(logs));
             builder.ConfigureTestServices(services =>
             {
-                services.AddHttpClient<OllamaEmbeddingClient>().ConfigurePrimaryHttpMessageHandler(() => handler);
+                services.AddHttpClient<TextEmbeddingsOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => handler);
                 services.PostConfigure<TextEmbeddingsOptions>(options => options.Timeout = TimeSpan.FromMinutes(5));
             });
         }).CreateClient();
@@ -397,7 +398,7 @@ public sealed class TextEmbeddingsEndpointTests(WebApplicationFactory<Program> f
         {
             builder.ConfigureLogging(logging => logging.AddProvider(logs));
             builder.ConfigureTestServices(services =>
-                services.AddHttpClient<OllamaEmbeddingClient>().ConfigurePrimaryHttpMessageHandler(() => handler));
+                services.AddHttpClient<TextEmbeddingsOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => handler));
         }).CreateClient();
 
         using var response = await client.PostAsJsonAsync(RunUrl, new { textA = "secret text", textB = "B" });

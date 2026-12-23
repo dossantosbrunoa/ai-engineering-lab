@@ -1,7 +1,7 @@
 using System.Threading.Channels;
 using AiEngineeringLab.Api.Features.HybridSearch.Domain;
 using AiEngineeringLab.Api.Features.HybridSearch.Endpoints;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
+using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database;
 using AiEngineeringLab.Api.Http;
 
 namespace AiEngineeringLab.Api.Features.HybridSearch.Application;

@@ -1,6 +1,7 @@
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
-using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database.Entities;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database.Repositories;
 
 namespace AiEngineeringLab.Api.Features.VectorSearch.Application;
 

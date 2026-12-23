@@ -5,6 +5,7 @@ using System.Text.Json;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Application;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Endpoints;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure.Ollama;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.Configuration;

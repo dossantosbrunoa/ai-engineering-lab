@@ -103,6 +103,7 @@
     "intro": "The backend files that ask the model for the embeddings and compare them:",
     "files": {
       "client": "the request to Ollama: the model, both texts with the similarity prefix, and truncate set to false, so a text that is too long causes an error instead of being cut",
+      "formats": "the similarity prefix that EmbeddingGemma receives before each text",
       "runner": "gets both embeddings, checks them and compares them",
       "cosine": "the cosine similarity, calculated step by step",
       "validator": "checks that both texts are present, not too long and valid",

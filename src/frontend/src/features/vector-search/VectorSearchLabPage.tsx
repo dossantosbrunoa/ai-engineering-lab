@@ -26,16 +26,17 @@ import {
 // "Under the hood" lists only the backend files: that is where vectors are stored, indexed and searched.
 const backend = 'src/backend/AiEngineeringLab.Api/Features/VectorSearch/'
 const sourceFiles = [
-  { key: 'migration', path: `${backend}Infrastructure/Migrations/20261203215112_InitialVectorSearch.cs`, symbol: 'InitialVectorSearch.Up' },
+  { key: 'migration', path: `${backend}Infrastructure/Database/Migrations/20261203215112_InitialVectorSearch.cs`, symbol: 'InitialVectorSearch.Up' },
   { key: 'collection', path: `${backend}Application/VectorCollection.cs`, symbol: 'VectorCollection.PrepareAsync, PrepareSeedAsync, RunSeedAsync, EmbedQueryAsync' },
-  { key: 'records', path: `${backend}Infrastructure/VectorRecordsRepository.cs`, symbol: 'VectorRecordsRepository.InsertBatchAsync, SearchSql, PlannerSettings, SearchAsync' },
+  { key: 'records', path: `${backend}Infrastructure/Database/Repositories/VectorRecordsRepository.cs`, symbol: 'VectorRecordsRepository.InsertBatchAsync, SearchSql, PlannerSettings, SearchAsync' },
   { key: 'seedJob', path: `${backend}Application/SeedJob.cs`, symbol: 'SeedJob.Start, Cancel, Progress' },
-  { key: 'corpus', path: `${backend}Infrastructure/CorpusReader.cs`, symbol: 'CorpusReader.LoadAsync' },
-  { key: 'ollama', path: `${backend}Infrastructure/VectorSearchOllamaClient.cs`, symbol: 'EmbedDocumentsAsync, EmbedQueryAsync, GetModelDigestAsync, DocumentPrefix, QueryPrefix' },
+  { key: 'corpus', path: `${backend}Infrastructure/Files/CorpusReader.cs`, symbol: 'CorpusReader.LoadAsync' },
+  { key: 'ollama', path: `${backend}Infrastructure/Ollama/VectorSearchOllamaClient.cs`, symbol: 'EmbedDocumentsAsync, EmbedQueryAsync, GetModelDigestAsync' },
+  { key: 'formats', path: `${backend}Domain/EmbeddingFormats.cs`, symbol: 'EmbeddingFormats.DocumentPrefix, QueryPrefix' },
   { key: 'indexes', path: `${backend}Application/VectorIndexes.cs`, symbol: 'VectorIndexes.BuildPendingAsync, StatusAsync, IsCurrent' },
-  { key: 'indexBuilds', path: `${backend}Infrastructure/VectorIndexBuildsRepository.cs`, symbol: 'VectorIndexBuildsRepository.CreateIndexSql, BuildAsync, DropAllAsync' },
+  { key: 'indexBuilds', path: `${backend}Infrastructure/Database/Repositories/VectorIndexBuildsRepository.cs`, symbol: 'VectorIndexBuildsRepository.CreateIndexSql, BuildAsync, DropAllAsync' },
   { key: 'search', path: `${backend}Application/NearestNeighborSearch.cs`, symbol: 'NearestNeighborSearch.SearchAsync' },
-  { key: 'plan', path: `${backend}Infrastructure/SearchPlanReader.cs`, symbol: 'SearchPlanReader.MethodUsed' },
+  { key: 'plan', path: `${backend}Infrastructure/Database/SearchPlanReader.cs`, symbol: 'SearchPlanReader.MethodUsed' },
   { key: 'metrics', path: `${backend}Domain/SearchMetrics.cs`, symbol: 'SearchMetrics.Recall, HasBoundaryTie, Median' },
 ] as const
 

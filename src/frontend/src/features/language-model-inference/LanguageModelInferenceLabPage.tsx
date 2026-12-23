@@ -39,7 +39,7 @@ const sourceFiles = [
   },
   {
     key: 'client',
-    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Infrastructure/LanguageModelInferenceOllamaClient.cs',
+    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Infrastructure/Ollama/LanguageModelInferenceOllamaClient.cs',
     symbol: 'LanguageModelInferenceOllamaClient.BuildRequest, GenerateAsync',
   },
   {

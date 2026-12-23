@@ -103,6 +103,7 @@
     "intro": "Os arquivos do backend que pedem os embeddings ao modelo e os comparam:",
     "files": {
       "client": "a requisição ao Ollama: o modelo, os dois textos com o prefixo de similaridade e truncate igual a false, para que um texto longo demais cause um erro em vez de ser cortado",
+      "formats": "o prefixo de similaridade que o EmbeddingGemma recebe antes de cada texto",
       "runner": "obtém os dois embeddings, verifica-os e os compara",
       "cosine": "a similaridade de cosseno, calculada passo a passo",
       "validator": "verifica se os dois textos existem, não são longos demais e são válidos",

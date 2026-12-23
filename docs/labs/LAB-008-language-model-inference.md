@@ -160,7 +160,8 @@ New slice `src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/`, r
 - `Application/LanguageModelInferenceValidator.cs`: the validation rules above.
 - `Application/LanguageModelInferenceRunner.cs` (moved out of the endpoint on 2026-12-23): one run, from the validated input to the trace or an error code.
 - `Domain/InferenceSettingsPolicy.cs`: the decoding settings of a run.
-- `Infrastructure/LanguageModelInferenceOllamaClient.cs` (since 2026-12-22, ADR-015): typed `HttpClient` (`Timeout = Timeout.InfiniteTimeSpan`; the endpoint's token applies the limit); `GET /api/tags` for the digest, then `POST /api/generate`.
+- `Infrastructure/Ollama/LanguageModelInferenceOllamaClient.cs` (since 2026-12-22, ADR-015): typed `HttpClient` (`Timeout = Timeout.InfiniteTimeSpan`; the endpoint's token applies the limit); `GET /api/tags` for the digest, then `POST /api/generate`.
+- `Domain/ModelDigest.cs` (since 2026-12-23, [ADR-017](../decisions/ADR-017.md)): the form in which two digests are compared.
 - `Application/InferenceTraceMapper.cs`: probabilities, remainder, selected rank and warnings.
 - `Endpoints/LanguageModelInferenceContracts.cs`, `Infrastructure/LanguageModelInferenceOptions.cs`, `Application/OperationGate.cs` (a copy of LAB-007's gate, no lock shared between labs).
 

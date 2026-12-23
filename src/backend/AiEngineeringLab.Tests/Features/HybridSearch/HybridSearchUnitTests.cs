@@ -4,7 +4,7 @@ using System.Text.Json;
 using AiEngineeringLab.Api.Features.HybridSearch.Application;
 using AiEngineeringLab.Api.Features.HybridSearch.Domain;
 using AiEngineeringLab.Api.Features.HybridSearch.Endpoints;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
+using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Files;
 
 namespace AiEngineeringLab.Tests.Features.HybridSearch;
 
@@ -212,11 +212,11 @@ public sealed class HybridSearchUnitTests
     [Fact]
     public void ExampleFile_Valid_IsRead()
     {
-        var result = ExampleSearches.Parse(ExampleBytes(new[] { Example("e1", "one"), Example("e2", "two", "no-relevant", Array.Empty<object>()) }));
+        var result = ExampleSearchesReader.Parse(ExampleBytes(new[] { Example("e1", "one"), Example("e2", "two", "no-relevant", Array.Empty<object>()) }));
 
         Assert.Null(result.Unavailable);
-        Assert.Equal(["e1", "e2"], result.File!.Examples.Select(example => example.Id));
-        Assert.Empty(result.File.Examples[1].Judgments);
+        Assert.Equal(["e1", "e2"], result.Set!.Examples.Select(example => example.Id));
+        Assert.Empty(result.Set.Examples[1].Judgments);
     }
 
     public static TheoryData<byte[]> InvalidExampleFiles() =>
@@ -243,16 +243,16 @@ public sealed class HybridSearchUnitTests
     [Theory]
     [MemberData(nameof(InvalidExampleFiles))]
     public void ExampleFile_Invalid_IsReported(byte[] bytes) =>
-        Assert.Equal(ExamplesUnavailableReasons.Invalid, ExampleSearches.Parse(bytes).Unavailable);
+        Assert.Equal(ExamplesUnavailableReasons.Invalid, ExampleSearchesReader.Parse(bytes).Unavailable);
 
     [Fact]
     public void ExampleFile_IsCheckedAgainstTheStoredCollection()
     {
-        var file = ExampleSearches.Parse(ExampleBytes(new[] { Example("e1", "one") })).File!;
+        var set = ExampleSearchesReader.Parse(ExampleBytes(new[] { Example("e1", "one") })).Set!;
 
-        Assert.Equal(ExamplesUnavailableReasons.CorpusMismatch, HybridCollection.CheckExamplesAgainst(file, new string('b', 64), new HashSet<string> { "en:1:0:x" }));
-        Assert.Equal(ExamplesUnavailableReasons.UnknownPassage, HybridCollection.CheckExamplesAgainst(file, Sha, new HashSet<string>()));
-        Assert.Null(HybridCollection.CheckExamplesAgainst(file, Sha.ToUpperInvariant(), new HashSet<string> { "en:1:0:x" }));
+        Assert.Equal(ExamplesUnavailableReasons.CorpusMismatch, HybridCollection.CheckExamplesAgainst(set, new string('b', 64), new HashSet<string> { "en:1:0:x" }));
+        Assert.Equal(ExamplesUnavailableReasons.UnknownPassage, HybridCollection.CheckExamplesAgainst(set, Sha, new HashSet<string>()));
+        Assert.Null(HybridCollection.CheckExamplesAgainst(set, Sha.ToUpperInvariant(), new HashSet<string> { "en:1:0:x" }));
     }
 
     /// <summary>
@@ -270,14 +270,14 @@ public sealed class HybridSearchUnitTests
         Assert.Equal(hybrid, vector);
         var folder = Path.GetFullPath(hybrid!, Path.GetDirectoryName(path)!);
         Assert.Equal("wikipedia", new DirectoryInfo(folder).Name);
-        Assert.True(File.Exists(Path.Combine(folder, ExampleSearches.FileName)));
+        Assert.True(File.Exists(Path.Combine(folder, ExampleSearchesReader.FileName)));
     }
 
     /// <summary>The committed example file (no Wikipedia text) is valid and follows the specification's quotas per language.</summary>
     [Fact]
     public void CommittedExampleFile_FollowsTheQuotas()
     {
-        var file = ExampleSearches.Parse(File.ReadAllBytes(RepositoryFile("datasets", "wikipedia", ExampleSearches.FileName))).File;
+        var file = ExampleSearchesReader.Parse(File.ReadAllBytes(RepositoryFile("datasets", "wikipedia", ExampleSearchesReader.FileName))).Set;
 
         Assert.NotNull(file);
         foreach (var language in new[] { "en", "pt" })
@@ -378,7 +378,7 @@ public static class HybridCorpusFixture
         {
             sha256 = Sha(corpus), source = "wikipedia-revisions", snapshot = "2025-01-01T00:00:00Z", revision = new string('c', 64), count = lines.Count,
         }));
-        if (examples is not null) File.WriteAllText(Path.Combine(directory, ExampleSearches.FileName), examples);
+        if (examples is not null) File.WriteAllText(Path.Combine(directory, ExampleSearchesReader.FileName), examples);
         return directory;
     }
 }
