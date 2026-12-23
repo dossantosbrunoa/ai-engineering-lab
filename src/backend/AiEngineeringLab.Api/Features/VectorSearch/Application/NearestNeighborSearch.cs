@@ -1,7 +1,7 @@
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
-using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
-using Pgvector;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database.Repositories;
 
 namespace AiEngineeringLab.Api.Features.VectorSearch.Application;
 
@@ -46,21 +46,18 @@ public sealed class NearestNeighborSearch(VectorRecordsRepository records, Vecto
         if (embedError is not null) return new(null, embedError);
 
         // First the baseline for recall: exact search, K + 1 rows so a tie at the boundary can be detected, untimed.
-        // Then each chosen method, timed.
-        var runs = await records.SearchAsync(
-            new Vector(embedding!), efSearch, probes,
-            [new SearchRun(VectorSearchMethods.Exact, k + 1, 0), .. methods.Select(method => new SearchRun(method, k, VectorSearchLimits.TimedRuns))],
-            cancellationToken);
-
-        var baseline = runs[0].Rows;
+        var baseline = (await records.SearchAsync(
+            VectorSearchMethods.Exact, embedding!, k + 1, timedRuns: 0, efSearch, probes, cancellationToken)).Rows;
         var exactIds = baseline.Take(k).Select(row => row.Id).ToList();
         var boundaryTie = SearchMetrics.HasBoundaryTie([.. baseline.Select(row => row.Distance)], k);
 
+        // Then each chosen method, timed, one after the other.
         var results = new List<MethodResult>();
-        foreach (var (method, run) in methods.Zip(runs.Skip(1)))
+        foreach (var method in methods)
         {
+            var run = await records.SearchAsync(method, embedding!, k, VectorSearchLimits.TimedRuns, efSearch, probes, cancellationToken);
             var methodUsed = SearchPlanReader.MethodUsed(run.PlanJson);
-            var planMatches = methodUsed == SearchPlanReader.Expected(method);
+            var planMatches = methodUsed == SearchPlanMethods.Expected(method);
             var ids = run.Rows.Select(row => row.Id).ToList();
             var isApproximate = method != VectorSearchMethods.Exact;
             results.Add(new MethodResult(
@@ -79,7 +76,7 @@ public sealed class NearestNeighborSearch(VectorRecordsRepository records, Vecto
         var exactNeighbors = baseline.Take(k)
             .Select((row, index) => new SearchResultItem(index + 1, row.Id, row.Kind, VectorCollection.TextStart(row.Content), row.Source, row.Distance))
             .ToList();
-        return Outcome<SearchResponse>.Success(new SearchResponse(k, count, VectorSearchOllamaClient.QueryProfile, exactNeighbors, results));
+        return Outcome<SearchResponse>.Success(new SearchResponse(k, count, EmbeddingFormats.QueryProfile, exactNeighbors, results));
     }
 
     private static IReadOnlyDictionary<string, int> Settings(string method, int efSearch, int probes, int lists) => method switch

@@ -1,7 +1,7 @@
 using AiEngineeringLab.Api.Features.LanguageModelInference.Application;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Domain;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Endpoints;
-using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure.Ollama;
 
 namespace AiEngineeringLab.Tests.Features.LanguageModelInference;
 

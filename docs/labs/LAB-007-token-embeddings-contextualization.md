@@ -464,14 +464,14 @@ Manual bilingual evaluation by the maintainer; a cold and a warm Run in Docker o
 ## Under the Hood
 
 The card lists these backend files and functions (`TokenEmbeddingsLabPage.tsx`, `sourceFiles`); no frontend files and no request/response JSON. The intro says that the page only counts characters, keeps the selections, decides which of the three requests to send and draws the chart, and that RMSNorm, RoPE and MLP are not explained in this lab.
-- [`QwenTokenizerLoader.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Infrastructure/QwenTokenizerLoader.cs): `QwenTokenizerLoader.Load`.
+- [`QwenTokenizerLoader.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Infrastructure/Files/QwenTokenizerLoader.cs): `QwenTokenizerLoader.Load`.
 - [`QwenTokenizer.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Domain/QwenTokenizer.cs): `QwenTokenizer.Encode` (named `QwenTokenizerFactory` in the plan).
-- [`SafetensorsReader.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Infrastructure/SafetensorsReader.cs): `SafetensorsReader.Open`, `SafetensorsReader.ReadBf16Row`.
-- [`Qwen3ModelLoader.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Infrastructure/Qwen3ModelLoader.cs): `Qwen3ModelLoader.Load`, `Qwen3ModelLoader.ReadEmbeddingRow`.
+- [`SafetensorsReader.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Infrastructure/Files/SafetensorsReader.cs): `SafetensorsReader.Open`, `SafetensorsReader.ReadBf16Row`.
+- [`Qwen3ModelLoader.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Infrastructure/Files/Qwen3ModelLoader.cs): `Qwen3ModelLoader.Load`, `Qwen3ModelLoader.ReadEmbeddingRow`.
 - [`Bf16.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Domain/Bf16.cs): `Bf16.ToSingle`.
 - [`Qwen3PartialModel.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Domain/Qwen3PartialModel.cs): `Qwen3PartialModel.Run`, `Qwen3PartialModel.CausalAttention`; the card says that code layers 0–7 are page layers 1–8.
 - [`VectorComparison.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Domain/VectorComparison.cs): `VectorComparison.Compare`, identified as lab calculations, not model outputs.
-- [`ModelHolder.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Infrastructure/ModelHolder.cs): `ModelHolder.GetOrLoadModel` (lazy load inside the gate).
+- [`ModelHolder.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Infrastructure/Files/ModelHolder.cs): `ModelHolder.GetOrLoadModel` (lazy load inside the gate).
 - [`TokenEmbeddingsService.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Application/TokenEmbeddingsService.cs): `TokenEmbeddingsService.RunLayers`, `TokenEmbeddingsService.ReferencePosition`.
 
 ## Implementation notes (2026-12-14)

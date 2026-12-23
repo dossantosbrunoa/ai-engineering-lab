@@ -1,6 +1,12 @@
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database.Repositories;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Files;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Files.Results;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Ollama;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Ollama.Results;
 using AiEngineeringLab.Api.Http;
 using Microsoft.Extensions.Options;
 
@@ -46,7 +52,7 @@ public sealed class VectorCollection(
             corpus?.Sha256, corpus?.Source, corpus?.Snapshot, corpus?.Revision);
         var empty = new StatusResponse(
             false, false, null, corpusStatus, 0, 0, false, settings.Model,
-            VectorSearchOllamaClient.DocumentProfile, null, [Unbuilt(VectorSearchMethods.Hnsw), Unbuilt(VectorSearchMethods.IvfFlat)],
+            EmbeddingFormats.DocumentProfile, null, [Unbuilt(VectorSearchMethods.Hnsw), Unbuilt(VectorSearchMethods.IvfFlat)],
             seedJob.Progress);
 
         try
@@ -74,7 +80,7 @@ public sealed class VectorCollection(
 
         return new StatusResponse(
             true, true, await database.PgvectorVersionAsync(cancellationToken), corpusStatus,
-            seedRecords, seedInTarget, storedMismatch, settings.Model, VectorSearchOllamaClient.DocumentProfile,
+            seedRecords, seedInTarget, storedMismatch, settings.Model, EmbeddingFormats.DocumentProfile,
             await records.StoredDigestAsync(cancellationToken), await indexes.StatusAsync(cancellationToken), seedJob.Progress);
     }
 

@@ -241,6 +241,7 @@
       "seedJob": "Runs the loading in the background, one at a time, keeps its progress in memory and cancels it when asked.",
       "corpus": "Reads and validates the local corpus and its manifest.",
       "ollama": "Sends the texts to Ollama with the document instruction or the search instruction and reads the model digest, the identifier of the model's exact version.",
+      "formats": "The instructions EmbeddingGemma receives before each text: one for stored passages, another for the search text.",
       "indexes": "Decides which index is ready (built for the passages stored now, with the lab's settings) and builds the others, one after the other, when the sample passages finish loading.",
       "indexBuilds": "The CREATE INDEX commands for HNSW (m = 16, ef_construction = 64) and IVFFlat (lists = 4 for the 573 passages), the time of each build and the table that records it.",
       "search": "The checks before a search, the exact search with K + 1 neighbors that serves as the baseline, and the comparison of each method with it.",

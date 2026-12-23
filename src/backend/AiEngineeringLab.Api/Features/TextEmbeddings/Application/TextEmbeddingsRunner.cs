@@ -1,6 +1,8 @@
 using AiEngineeringLab.Api.Features.TextEmbeddings.Domain;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Endpoints;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure;
+using AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure.Ollama;
+using AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure.Ollama.Results;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.TextEmbeddings.Application;
@@ -10,7 +12,7 @@ public sealed record TextEmbeddingsOutcome(TextEmbeddingsResponse? Response, str
 
 /// <summary>Gets the embeddings of both texts from the model, checks them and compares them.</summary>
 public sealed class TextEmbeddingsRunner(
-    OllamaEmbeddingClient client,
+    TextEmbeddingsOllamaClient client,
     IOptions<TextEmbeddingsOptions> options,
     ILogger<TextEmbeddingsRunner> logger)
 {

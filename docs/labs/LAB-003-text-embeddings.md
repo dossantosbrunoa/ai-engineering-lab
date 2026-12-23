@@ -179,14 +179,15 @@ No chart, angle simulation, history, comparison between runs or extra summary. T
 
 **Endpoint:** `POST /api/labs/text-embeddings/run` with `{ "textA": "Cachorro", "textB": "Cão" }`. Success response (schema illustration, not a real result): `{ "model": "<configured tag>", "dimensions": <positive integer>, "embeddingA": [<numbers>], "embeddingB": [<numbers>], "cosineSimilarity": <number> }`. The vectors are the real Ollama outputs in input order, not rounded or renormalized.
 
-**Backend slice** `AiEngineeringLab.Api/Features/TextEmbeddings/` (folders since 2026-12-23, [ADR-016](../decisions/ADR-016.md)):
+**Backend slice** `AiEngineeringLab.Api/Features/TextEmbeddings/` (folders since 2026-12-23, [ADR-016](../decisions/ADR-016.md) and [ADR-017](../decisions/ADR-017.md)):
 - `Endpoints/TextEmbeddingsEndpoints.cs`: `AddTextEmbeddings(IServiceCollection, IConfiguration)` registers the options and the typed client; `MapTextEmbeddingsEndpoints` maps the route, reads the body with `LabRequestReader`, validates and calls the runner.
 - `Endpoints/TextEmbeddingsContracts.cs`: request and response records. The limits and error codes are in `Domain/`.
 - `Application/TextEmbeddingsValidator.cs`: required, length, malformed Unicode. JSON can carry an unpaired surrogate only as an escape (`\uD800`), which the JSON reader rejects first, so over HTTP such a text gives `INVALID_REQUEST` with no field. The page checks the texts before sending them and shows `INVALID_TEXT` next to the right text; the validator stays as a second check for direct callers.
 - `Infrastructure/TextEmbeddingsOptions.cs`: `OllamaBaseUrl` (default `http://127.0.0.1:11434`), `Model`, `ExpectedDimensions` (768) and `Timeout` (45 s), bound from the `TextEmbeddings` configuration section.
-- `Infrastructure/OllamaEmbeddingClient.cs`: a typed `HttpClient` that sends one `POST /api/embed` with `model`, both prefixed texts in `input` and `truncate: false`, and maps the HTTP outcome. No interface, no other abstraction.
+- `Infrastructure/Ollama/TextEmbeddingsOllamaClient.cs`: a typed `HttpClient` that sends one `POST /api/embed` with `model`, both prefixed texts in `input` and `truncate: false`, and maps the HTTP outcome. No interface, no other abstraction.
 - `Application/TextEmbeddingsRunner.cs`: gets both embeddings, checks them (two vectors, expected dimensions, finite values, nonzero, response model equals the configured one) and calls `CosineSimilarity`.
 - `Domain/CosineSimilarity.cs`: the explicit calculation.
+- `Domain/EmbeddingFormats.cs`: the similarity prefix sent before each text (since 2026-12-23, [ADR-017](../decisions/ADR-017.md)).
 
 No new NuGet packages; no OllamaSharp, Microsoft.Extensions.AI, Semantic Kernel, caching, telemetry, retries or provider factories. `Program.cs` calls `builder.Services.AddTextEmbeddings(builder.Configuration)` and `app.MapTextEmbeddingsEndpoints()`.
 
@@ -239,7 +240,7 @@ Decisions taken during implementation, within the approved scope:
 - The page opens with the `paraphrase` sample of the interface language, the same sentences as the About text. The sample selector shows the sample whose two texts match the fields, and a placeholder otherwise.
 - Every vector value shown is formatted with four decimal places, and a rounded `-0.0000` is shown as `0.0000`.
 - The opt-in smoke tests run when `AI_LAB_OLLAMA_URL` is set (`[Trait("Category", "Ollama")]`). The 600 code unit test of rare characters (the CJK U+9F00 range; verification item 3 found CJK Extension A even longer for the model, and it was accepted too) uses a 2-minute time limit: it shows that the model accepts the longest allowed input, not that the app's 45 s limit is enough for it (see verification item 3).
-- `OllamaBaseUrl` always gets a trailing slash (`TextEmbeddingsOptions.WithTrailingSlash`, also used by the smoke tests), so a path in the configured address is kept when `api/embed` is added.
+- `OllamaBaseUrl` always gets a trailing slash (`TextEmbeddingsOllamaClient.WithTrailingSlash`, also used by the smoke tests), so a path in the configured address is kept when `api/embed` is added.
 - The model name in the left column is a frontend constant (`modelName` in `types.ts`), checked against `appsettings.json` by a test. A different model configured only through the environment would not change it; the backend still rejects answers from any model other than the configured one.
 - `src/lib/labApi.ts` returns the lab's own code for a 502/503/504 problem body. It still returns `NETWORK_ERROR` when the body has no code the lab knows.
 
@@ -297,7 +298,8 @@ One model and selected examples cannot establish general semantic quality. Relat
 Backend files only, reconciled with the actual file names after implementation:
 - `Endpoints/TextEmbeddingsEndpoints.cs` (HTTP boundary and registration)
 - `Application/TextEmbeddingsValidator.cs` (input limits)
-- `Infrastructure/OllamaEmbeddingClient.cs` (the exact request to Ollama: model, prefixed inputs, `truncate: false`)
+- `Infrastructure/Ollama/TextEmbeddingsOllamaClient.cs` (the exact request to Ollama: model, prefixed inputs, `truncate: false`)
+- `Domain/EmbeddingFormats.cs` (the similarity prefix)
 - `Application/TextEmbeddingsRunner.cs` (generate, check, compare)
 - `Domain/CosineSimilarity.cs` (the calculation)
 

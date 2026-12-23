@@ -1,8 +1,8 @@
 using System.Diagnostics;
 using AiEngineeringLab.Api.Features.HybridSearch.Domain;
 using AiEngineeringLab.Api.Features.HybridSearch.Endpoints;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
-using Pgvector;
+using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database.Repositories;
+using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Files;
 
 namespace AiEngineeringLab.Api.Features.HybridSearch.Application;
 
@@ -13,7 +13,7 @@ namespace AiEngineeringLab.Api.Features.HybridSearch.Application;
 /// reads is in <see cref="PassagesRepository"/>; each measured time includes only its own step.
 /// </summary>
 public sealed class HybridSearchService(
-    PassagesRepository passageRows, HybridCollection collection, ExampleSearches exampleSearches, CorpusReader corpusReader)
+    PassagesRepository passageRows, HybridCollection collection, ExampleSearchesReader exampleSearches, CorpusReader corpusReader)
 {
     public async Task<Outcome<SearchResponse>> SearchAsync(SearchRequest request, CancellationToken cancellationToken)
     {
@@ -68,13 +68,13 @@ public sealed class HybridSearchService(
 
         // Vector: executing the SQL and reading its rows.
         watch.Restart();
-        var vectorRows = await passageRows.NearestAsync(new Vector(embedding!), Math.Max(k, HybridSearchLimits.Candidates), cancellationToken);
+        var vectorRows = await passageRows.NearestAsync(embedding!, Math.Max(k, HybridSearchLimits.Candidates), cancellationToken);
         var vectorMs = watch.Elapsed.TotalMilliseconds;
 
         // Fusion: the in-memory RRF step.
         watch.Restart();
         var lexicalIds = scoring.Ranked.Select(item => passages[item.Index].Source.SourceId).ToList();
-        var vectorIds = vectorRows.Select(item => item.Row.Source.SourceId).ToList();
+        var vectorIds = vectorRows.Select(item => item.Source.SourceId).ToList();
         var fused = ReciprocalRankFusion.Fuse(lexicalIds, vectorIds);
         var fusionMs = watch.Elapsed.TotalMilliseconds;
 
@@ -85,7 +85,7 @@ public sealed class HybridSearchService(
             return new LexicalResult(index + 1, row.Id, row.Source.SourceId, row.Source, HybridCollection.TextStart(row.Content), item.Score, item.MatchedWords);
         }).ToList();
         var vector = vectorRows.Take(k).Select((item, index) =>
-            new VectorResult(index + 1, item.Row.Id, item.Row.Source.SourceId, item.Row.Source, HybridCollection.TextStart(item.Row.Content), item.Distance)).ToList();
+            new VectorResult(index + 1, item.Id, item.Source.SourceId, item.Source, HybridCollection.TextStart(item.Content), item.Distance)).ToList();
         var hybrid = fused.Take(k).Select((item, index) =>
         {
             var row = bySource[item.SourceId];
@@ -96,13 +96,13 @@ public sealed class HybridSearchService(
         var examples = await exampleSearches.LoadAsync(cancellationToken);
         var (_, unavailable) = await collection.UsableExamplesAsync(examples, stored, cancellationToken);
         Evaluation? evaluation = null;
-        if (unavailable is null && examples.File!.Examples.FirstOrDefault(example => string.Equals(example.Text, text, StringComparison.Ordinal)) is { } judged)
+        if (unavailable is null && examples.Set!.Examples.FirstOrDefault(example => string.Equals(example.Text, text, StringComparison.Ordinal)) is { } judged)
         {
             evaluation = Evaluate(judged, k, lexicalIds, vectorIds, [.. fused.Select(item => item.SourceId)]);
         }
 
         return Outcome<SearchResponse>.Success(new SearchResponse(
-            k, passages.Count, HybridSearchLimits.Settings, HybridSearchOllamaClient.QueryProfile,
+            k, passages.Count, HybridSearchLimits.Settings, EmbeddingFormats.QueryProfile,
             new LexicalSection(scoring.SearchWords, scoring.NotInCollection, lexical),
             new VectorSection(vector),
             new HybridSection(hybrid),

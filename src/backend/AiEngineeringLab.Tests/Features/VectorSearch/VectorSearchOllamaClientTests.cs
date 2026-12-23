@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Ollama;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 

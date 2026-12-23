@@ -1,6 +1,12 @@
 using AiEngineeringLab.Api.Features.HybridSearch.Domain;
 using AiEngineeringLab.Api.Features.HybridSearch.Endpoints;
 using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
+using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database;
+using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database.Entities;
+using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database.Repositories;
+using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Files;
+using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Files.Results;
+using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Ollama;
 using AiEngineeringLab.Api.Http;
 using Microsoft.Extensions.Options;
 
@@ -38,7 +44,7 @@ public sealed class HybridCollection(
     CollectionRepository collectionRows,
     PassagesRepository passages,
     CorpusReader corpusReader,
-    ExampleSearches exampleSearches,
+    ExampleSearchesReader exampleSearches,
     HybridSearchOllamaClient ollama,
     SeedJob seedJob,
     IOptions<HybridSearchOptions> options,
@@ -55,7 +61,7 @@ public sealed class HybridCollection(
         var examples = await exampleSearches.LoadAsync(cancellationToken);
         var empty = new StatusResponse(
             false, false, corpusStatus, new CollectionStatus(null, 0, null, null, null, null), false, settings.Model,
-            HybridSearchOllamaClient.DocumentProfile, seedJob.Progress, [],
+            EmbeddingFormats.DocumentProfile, seedJob.Progress, [],
             examples.Unavailable ?? ExamplesUnavailableReasons.CollectionNotReady);
 
         try
@@ -77,7 +83,7 @@ public sealed class HybridCollection(
         return new StatusResponse(
             true, true, corpusStatus,
             new CollectionStatus(info?.ExpectedCount, stored.StoredCount, info?.CorpusSha256, info?.ModelTag, info?.ModelDigest, info?.EmbeddingProfile),
-            mismatch, settings.Model, HybridSearchOllamaClient.DocumentProfile, seedJob.Progress, summaries, unavailable);
+            mismatch, settings.Model, EmbeddingFormats.DocumentProfile, seedJob.Progress, summaries, unavailable);
     }
 
     /// <summary>Applies this lab's pending EF Core migrations. Runs only when the learner presses "Prepare database" (ADR-008).</summary>
@@ -143,7 +149,7 @@ public sealed class HybridCollection(
             await collectionRows.AddAsync(new CollectionInfo
             {
                 Id = 1, CorpusSha256 = corpus.Sha256, ExpectedCount = corpus.Records.Count, ModelTag = options.Value.Model,
-                ModelDigest = digest!, EmbeddingProfile = HybridSearchOllamaClient.DocumentProfile,
+                ModelDigest = digest!, EmbeddingProfile = EmbeddingFormats.DocumentProfile,
             }, cancellationToken);
         }
 
@@ -202,24 +208,24 @@ public sealed class HybridCollection(
     public async Task<(IReadOnlyList<ExampleSummary> Examples, string? Unavailable)> UsableExamplesAsync(
         ExampleLoadResult examples, StoredCollection stored, CancellationToken cancellationToken)
     {
-        if (examples.File is not { } file) return ([], examples.Unavailable);
+        if (examples.Set is not { } set) return ([], examples.Unavailable);
         if (!stored.Complete) return ([], ExamplesUnavailableReasons.CollectionNotReady);
 
         var storedIds = await passages.SourceIdsAsync(cancellationToken);
-        var problem = CheckExamplesAgainst(file, stored.Info!.CorpusSha256, storedIds);
+        var problem = CheckExamplesAgainst(set, stored.Info!.CorpusSha256, storedIds);
         return problem is null
-            ? ([.. file.Examples.Select(example => new ExampleSummary(example.Id, example.Text, example.Language, example.Category))], null)
+            ? ([.. set.Examples.Select(example => new ExampleSummary(example.Id, example.Text, example.Language, example.Category))], null)
             : ([], problem);
     }
 
     /// <summary>
-    /// Checks the example file against the stored collection: it must have been judged for the stored corpus, and every
+    /// Checks the example searches against the stored collection: they must have been judged for the stored corpus, and every
     /// judged passage must be stored. Returns null when the examples can be used.
     /// </summary>
-    public static string? CheckExamplesAgainst(ExampleFile file, string storedCorpusSha256, IReadOnlySet<string> storedSourceIds)
+    public static string? CheckExamplesAgainst(ExampleSearchSet set, string storedCorpusSha256, IReadOnlySet<string> storedSourceIds)
     {
-        if (!string.Equals(file.CorpusSha256, storedCorpusSha256, StringComparison.OrdinalIgnoreCase)) return ExamplesUnavailableReasons.CorpusMismatch;
-        return file.Examples.SelectMany(example => example.Judgments).All(judgment => storedSourceIds.Contains(judgment.SourceId))
+        if (!string.Equals(set.CorpusSha256, storedCorpusSha256, StringComparison.OrdinalIgnoreCase)) return ExamplesUnavailableReasons.CorpusMismatch;
+        return set.Examples.SelectMany(example => example.Judgments).All(judgment => storedSourceIds.Contains(judgment.SourceId))
             ? null
             : ExamplesUnavailableReasons.UnknownPassage;
     }

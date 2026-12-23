@@ -22,8 +22,13 @@ import {
 const sourceFiles = [
   {
     key: 'client',
-    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/Infrastructure/OllamaEmbeddingClient.cs',
-    symbol: 'OllamaEmbeddingClient.EmbedAsync, SimilarityPrefix',
+    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/Infrastructure/Ollama/TextEmbeddingsOllamaClient.cs',
+    symbol: 'TextEmbeddingsOllamaClient.EmbedAsync',
+  },
+  {
+    key: 'formats',
+    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/Domain/EmbeddingFormats.cs',
+    symbol: 'EmbeddingFormats.SimilarityPrefix',
   },
   {
     key: 'runner',

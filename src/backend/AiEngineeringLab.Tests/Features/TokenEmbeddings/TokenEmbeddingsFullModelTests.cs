@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Domain;
-using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure.Files;
 using Xunit.Abstractions;
 using static AiEngineeringLab.Tests.Features.TokenEmbeddings.TokenEmbeddingsFixtures;
 

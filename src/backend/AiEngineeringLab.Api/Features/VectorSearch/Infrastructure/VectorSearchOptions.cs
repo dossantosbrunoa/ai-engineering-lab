@@ -56,14 +56,4 @@ public sealed class VectorSearchOptions
     /// the shared corpus it was not measured; the limit is kept for larger corpora and slower computers.
     /// </summary>
     public TimeSpan IndexBuildTimeout { get; set; } = TimeSpan.FromMinutes(10);
-
-    /// <summary>
-    /// The address to use as an HttpClient base address. A trailing slash keeps any path of the configured
-    /// address when "api/embed" is added to it.
-    /// </summary>
-    public static Uri WithTrailingSlash(Uri address)
-    {
-        if (address.AbsolutePath.EndsWith('/')) return address;
-        return new UriBuilder(address) { Path = address.AbsolutePath + "/" }.Uri;
-    }
 }

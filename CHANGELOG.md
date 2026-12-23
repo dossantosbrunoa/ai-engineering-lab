@@ -8,6 +8,16 @@ Each section summarizes the state a release delivered, not every intermediate st
 
 ## Unreleased
 
+## v0.10.3 — 2026-12-23
+
+Subfolders by external resource inside `Infrastructure/`, with no change in behaviour ([release notes](docs/releases/v0.10.3.md)).
+
+- **Subfolders by external resource inside `Infrastructure/`** ([ADR-017](docs/decisions/ADR-017.md)), phase 1: lab rules that were still in `Infrastructure/` moved to `Domain/`. No behaviour change. The EmbeddingGemma instructions of LAB-003, LAB-004 and LAB-005 are in `EmbeddingFormats`, which their "Under the hood" cards now list (en-US and pt-BR); LAB-004's rule for which plan counts for each method is in `SearchPlanMethods`; LAB-008's digest comparison is in `ModelDigest`. The database reachability check moved from the data sources to `VectorSearchDatabase` and `HybridSearchDatabase`, and the handling of Ollama's base address moved from the options to the Ollama clients. No file changed folder yet.
+- Subfolders by external resource inside `Infrastructure/`, phase 2: each public type of `Infrastructure/` has its own file, except the JSON types of Ollama's `POST /api/generate`, which stay together in `OllamaGenerateContracts.cs`. LAB-003's `OllamaEmbeddingClient` is now `TextEmbeddingsOllamaClient` and LAB-005's `ExampleSearches` is now `ExampleSearchesReader`; the "Under the hood" cards show the new names. No behaviour change.
+- Subfolders by external resource inside `Infrastructure/`, phase 3 (last): the files moved to `Database/` (with `Entities/`, `Repositories/` and `Migrations/`), `Ollama/` and `Files/`; only the options class stays at the root. `FeatureLayoutTests` now also checks these subfolders and that they do not use each other. The "Under the hood" paths, the README's migration commands, `CLAUDE.md` and the lab specifications were updated. No behaviour change; the migration IDs did not change, so existing databases are unaffected.
+- Subfolders by external resource inside `Infrastructure/`, after the maintainer's review: what the repositories return is in `Database/ReadModels/`, and what the Ollama clients and file readers return is in `Results/`. Repository searches receive simple parameters, and LAB-004's repository runs one search per call. The reasons for an invalid corpus (LAB-004 and LAB-005) and LAB-005's subjects, example categories, example set and minimum corpus size moved from the file readers to `Domain/`. `FeatureLayoutTests` checks the new subfolders. No change in search results, HTTP API or database.
+- README: the number of opt-in PostgreSQL tests of LAB-005 is seven, not four.
+
 ## v0.10.2 — 2026-12-23
 
 Four folders inside each backend feature, with no change in behaviour ([release notes](docs/releases/v0.10.2.md)).

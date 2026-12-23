@@ -2,7 +2,7 @@ using System.Text.Json;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Application;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Domain;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Endpoints;
-using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure.Ollama;
 using static AiEngineeringLab.Tests.Features.TokenEmbeddings.TokenEmbeddingsFixtures;
 
 namespace AiEngineeringLab.Tests.Features.LanguageModelInference;

@@ -1,6 +1,10 @@
 using AiEngineeringLab.Api.Features.HybridSearch.Application;
 using AiEngineeringLab.Api.Features.HybridSearch.Domain;
 using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
+using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database;
+using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database.Repositories;
+using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Files;
+using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Ollama;
 using AiEngineeringLab.Api.Http;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.EntityFrameworkCore;
@@ -29,14 +33,14 @@ public static class HybridSearchEndpoints
                 .MigrationsHistoryTable(HybridSearchDbContext.MigrationsHistoryTable, HybridSearchDbContext.Schema)));
         services.AddHttpClient<HybridSearchOllamaClient>((provider, httpClient) =>
         {
-            httpClient.BaseAddress = HybridSearchOptions.WithTrailingSlash(
+            httpClient.BaseAddress = HybridSearchOllamaClient.WithTrailingSlash(
                 provider.GetRequiredService<IOptions<HybridSearchOptions>>().Value.OllamaBaseUrl);
             // The client applies its own time limit, so it can tell a timeout from a cancelled request.
             httpClient.Timeout = Timeout.InfiniteTimeSpan;
         });
         services.AddSingleton<OperationGate>();
         services.AddSingleton<CorpusReader>();
-        services.AddSingleton<ExampleSearches>();
+        services.AddSingleton<ExampleSearchesReader>();
         services.AddSingleton<SeedJob>();
         services.AddHostedService(provider => provider.GetRequiredService<SeedJob>());
         services.AddScoped<HybridSearchDatabase>();

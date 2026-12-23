@@ -43,14 +43,4 @@ public sealed class HybridSearchOptions
 
     /// <summary>The time limit of one Ollama call of the background loading; no HTTP request waits for it.</summary>
     public TimeSpan SeedTimeout { get; set; } = TimeSpan.FromMinutes(10);
-
-    /// <summary>
-    /// The address to use as an HttpClient base address. A trailing slash keeps any path of the configured
-    /// address when "api/embed" is added to it.
-    /// </summary>
-    public static Uri WithTrailingSlash(Uri address)
-    {
-        if (address.AbsolutePath.EndsWith('/')) return address;
-        return new UriBuilder(address) { Path = address.AbsolutePath + "/" }.Uri;
-    }
 }

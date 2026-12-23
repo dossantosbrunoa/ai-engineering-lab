@@ -19,17 +19,18 @@ import { limits, type ApiError, type ExampleSummary, type Method, type SearchReq
 // "Under the hood" lists only the backend files: that is where the passages are stored and the searches run.
 const backend = 'src/backend/AiEngineeringLab.Api/Features/HybridSearch/'
 const sourceFiles = [
-  { key: 'migration', path: `${backend}Infrastructure/Migrations/20261209163842_InitialHybridSearch.cs`, symbol: 'InitialHybridSearch.Up' },
+  { key: 'migration', path: `${backend}Infrastructure/Database/Migrations/20261209163842_InitialHybridSearch.cs`, symbol: 'InitialHybridSearch.Up' },
   { key: 'lexical', path: `${backend}Domain/LexicalSearch.cs`, symbol: 'LexicalSearch.ExtractWords, Idf, WordScore, Score' },
   { key: 'fusion', path: `${backend}Domain/ReciprocalRankFusion.cs`, symbol: 'ReciprocalRankFusion.Fuse, Contribution' },
   { key: 'search', path: `${backend}Application/HybridSearchService.cs`, symbol: 'HybridSearchService.SearchAsync, Evaluate' },
-  { key: 'passages', path: `${backend}Infrastructure/PassagesRepository.cs`, symbol: 'PassagesRepository.LexicalSql, VectorSql, ReadAllAsync, NearestAsync, InsertBatchAsync' },
+  { key: 'passages', path: `${backend}Infrastructure/Database/Repositories/PassagesRepository.cs`, symbol: 'PassagesRepository.LexicalSql, VectorSql, ReadAllAsync, NearestAsync, InsertBatchAsync' },
   { key: 'measures', path: `${backend}Domain/SearchMeasures.cs`, symbol: 'SearchMeasures.Precision, Recall, ReciprocalRank' },
-  { key: 'examples', path: `${backend}Infrastructure/ExampleSearches.cs`, symbol: 'ExampleSearches.LoadAsync, Parse' },
+  { key: 'examples', path: `${backend}Infrastructure/Files/ExampleSearchesReader.cs`, symbol: 'ExampleSearchesReader.LoadAsync, Parse' },
   { key: 'collection', path: `${backend}Application/HybridCollection.cs`, symbol: 'HybridCollection.PrepareAsync, PrepareSeedAsync, RunSeedAsync, EmbedQueryAsync, CheckExamplesAgainst' },
   { key: 'seedJob', path: `${backend}Application/SeedJob.cs`, symbol: 'SeedJob.Start, Cancel, Progress' },
-  { key: 'corpus', path: `${backend}Infrastructure/CorpusReader.cs`, symbol: 'CorpusReader.LoadAsync, Parse' },
-  { key: 'ollama', path: `${backend}Infrastructure/HybridSearchOllamaClient.cs`, symbol: 'EmbedDocumentsAsync, EmbedQueryAsync, GetModelDigestAsync, DocumentPrefix, QueryPrefix' },
+  { key: 'corpus', path: `${backend}Infrastructure/Files/CorpusReader.cs`, symbol: 'CorpusReader.LoadAsync, Parse' },
+  { key: 'ollama', path: `${backend}Infrastructure/Ollama/HybridSearchOllamaClient.cs`, symbol: 'EmbedDocumentsAsync, EmbedQueryAsync, GetModelDigestAsync' },
+  { key: 'formats', path: `${backend}Domain/EmbeddingFormats.cs`, symbol: 'EmbeddingFormats.DocumentPrefix, QueryPrefix' },
 ] as const
 
 type Busy = 'prepare' | 'seed' | 'search' | null

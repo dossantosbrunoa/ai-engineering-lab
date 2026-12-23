@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using AiEngineeringLab.Api.Features.HybridSearch.Application;
 using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
+using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Ollama;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;

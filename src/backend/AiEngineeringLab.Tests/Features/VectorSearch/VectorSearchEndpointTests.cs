@@ -3,6 +3,8 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using AiEngineeringLab.Api.Features.VectorSearch.Application;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Ollama;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;

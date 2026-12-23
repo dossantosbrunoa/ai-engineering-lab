@@ -1,6 +1,7 @@
 using AiEngineeringLab.Api.Features.LanguageModelInference.Domain;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Endpoints;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure.Ollama;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.LanguageModelInference.Application;
@@ -26,9 +27,9 @@ public sealed class LanguageModelInferenceRunner(
         var result = await ollama.GenerateAsync(input.Text, effective, cancellationToken);
         if (result.ErrorCode is { } code) return new(null, code);
 
-        var evaluated = LanguageModelInferenceOptions.NormalizeDigest(settings.EvaluatedModelDigest);
+        var evaluated = ModelDigest.Normalize(settings.EvaluatedModelDigest);
         var validated = result.Digest is { } digest && evaluated.Length > 0 &&
-            LanguageModelInferenceOptions.NormalizeDigest(digest) == evaluated;
+            ModelDigest.Normalize(digest) == evaluated;
         // The configuration can leave the evaluated digest empty or null: the model is then reported as not validated.
         var model = new InferenceModel(settings.Model, result.Digest, settings.EvaluatedModelDigest ?? string.Empty, validated);
 

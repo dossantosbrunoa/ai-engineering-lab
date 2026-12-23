@@ -246,6 +246,7 @@
       "seedJob": "Executa a carga em segundo plano, uma de cada vez, guarda o progresso na memória e a cancela quando pedido.",
       "corpus": "Lê e valida o corpus local e o seu manifesto.",
       "ollama": "Envia os textos ao Ollama com a instrução de documento ou a de busca e lê o digest do modelo.",
+      "formats": "As instruções que o EmbeddingGemma recebe antes de cada texto: uma para os trechos armazenados, outra para o texto da busca.",
       "lexical": "A extração de palavras (a política do LAB-002), as estatísticas e a pontuação do BM25 e a ordem dos empates.",
       "fusion": "A Reciprocal Rank Fusion dos 20 primeiros de cada lista e as suas regras de desempate.",
       "search": "A ordem de uma busca: verificações, leitura lexical, embedding, busca vetorial exata, fusão, exemplos e tempos.",

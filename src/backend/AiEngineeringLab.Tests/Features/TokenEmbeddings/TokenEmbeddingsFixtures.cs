@@ -2,7 +2,7 @@ using System.Buffers.Binary;
 using System.Text;
 using System.Text.Json;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Domain;
-using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure.Files;
 
 namespace AiEngineeringLab.Tests.Features.TokenEmbeddings;
 

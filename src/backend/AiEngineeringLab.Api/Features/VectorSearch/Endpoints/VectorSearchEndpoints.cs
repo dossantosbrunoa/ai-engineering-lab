@@ -1,6 +1,10 @@
 using AiEngineeringLab.Api.Features.VectorSearch.Application;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database.Repositories;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Files;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Ollama;
 using AiEngineeringLab.Api.Http;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.EntityFrameworkCore;
@@ -26,7 +30,7 @@ public static class VectorSearchEndpoints
             options.UseNpgsql(provider.GetRequiredService<VectorSearchDataSource>().DataSource, npgsql => npgsql.UseVector()));
         services.AddHttpClient<VectorSearchOllamaClient>((provider, httpClient) =>
         {
-            httpClient.BaseAddress = VectorSearchOptions.WithTrailingSlash(
+            httpClient.BaseAddress = VectorSearchOllamaClient.WithTrailingSlash(
                 provider.GetRequiredService<IOptions<VectorSearchOptions>>().Value.OllamaBaseUrl);
             // The client applies its own time limit, so it can tell a timeout from a cancelled request.
             httpClient.Timeout = Timeout.InfiniteTimeSpan;
