@@ -241,7 +241,7 @@ describe('ChunkingLabPage — education', () => {
       .getAllByRole('listitem')
       .map((item) => item.querySelector('code')?.textContent)
     expect(paths).toHaveLength(7)
-    for (const path of paths) expect(path).toMatch(/^src\/backend\/AiEngineeringLab\.Api\/Features\/Chunking\/\w+\.cs$/)
+    for (const path of paths) expect(path).toMatch(/^src\/backend\/AiEngineeringLab\.Api\/Features\/Chunking\/(Endpoints|Application|Domain)\/\w+\.cs$/)
   })
 
   it.each([

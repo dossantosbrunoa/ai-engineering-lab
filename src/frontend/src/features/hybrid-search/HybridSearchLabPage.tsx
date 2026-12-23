@@ -20,14 +20,14 @@ import { limits, type ApiError, type ExampleSummary, type Method, type SearchReq
 const backend = 'src/backend/AiEngineeringLab.Api/Features/HybridSearch/'
 const sourceFiles = [
   { key: 'migration', path: `${backend}Infrastructure/Migrations/20261209163842_InitialHybridSearch.cs`, symbol: 'InitialHybridSearch.Up' },
-  { key: 'lexical', path: `${backend}LexicalSearch.cs`, symbol: 'LexicalSearch.ExtractWords, Idf, WordScore, Score' },
-  { key: 'fusion', path: `${backend}ReciprocalRankFusion.cs`, symbol: 'ReciprocalRankFusion.Fuse, Contribution' },
-  { key: 'search', path: `${backend}HybridSearchService.cs`, symbol: 'HybridSearchService.SearchAsync, Evaluate' },
+  { key: 'lexical', path: `${backend}Domain/LexicalSearch.cs`, symbol: 'LexicalSearch.ExtractWords, Idf, WordScore, Score' },
+  { key: 'fusion', path: `${backend}Domain/ReciprocalRankFusion.cs`, symbol: 'ReciprocalRankFusion.Fuse, Contribution' },
+  { key: 'search', path: `${backend}Application/HybridSearchService.cs`, symbol: 'HybridSearchService.SearchAsync, Evaluate' },
   { key: 'passages', path: `${backend}Infrastructure/PassagesRepository.cs`, symbol: 'PassagesRepository.LexicalSql, VectorSql, ReadAllAsync, NearestAsync, InsertBatchAsync' },
-  { key: 'measures', path: `${backend}SearchMeasures.cs`, symbol: 'SearchMeasures.Precision, Recall, ReciprocalRank' },
+  { key: 'measures', path: `${backend}Domain/SearchMeasures.cs`, symbol: 'SearchMeasures.Precision, Recall, ReciprocalRank' },
   { key: 'examples', path: `${backend}Infrastructure/ExampleSearches.cs`, symbol: 'ExampleSearches.LoadAsync, Parse' },
-  { key: 'collection', path: `${backend}HybridCollection.cs`, symbol: 'HybridCollection.PrepareAsync, PrepareSeedAsync, RunSeedAsync, EmbedQueryAsync, CheckExamplesAgainst' },
-  { key: 'seedJob', path: `${backend}SeedJob.cs`, symbol: 'SeedJob.Start, Cancel, Progress' },
+  { key: 'collection', path: `${backend}Application/HybridCollection.cs`, symbol: 'HybridCollection.PrepareAsync, PrepareSeedAsync, RunSeedAsync, EmbedQueryAsync, CheckExamplesAgainst' },
+  { key: 'seedJob', path: `${backend}Application/SeedJob.cs`, symbol: 'SeedJob.Start, Cancel, Progress' },
   { key: 'corpus', path: `${backend}Infrastructure/CorpusReader.cs`, symbol: 'CorpusReader.LoadAsync, Parse' },
   { key: 'ollama', path: `${backend}Infrastructure/HybridSearchOllamaClient.cs`, symbol: 'EmbedDocumentsAsync, EmbedQueryAsync, GetModelDigestAsync, DocumentPrefix, QueryPrefix' },
 ] as const

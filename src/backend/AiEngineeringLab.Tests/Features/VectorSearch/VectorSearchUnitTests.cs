@@ -1,7 +1,9 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using AiEngineeringLab.Api.Features.VectorSearch;
+using AiEngineeringLab.Api.Features.VectorSearch.Application;
+using AiEngineeringLab.Api.Features.VectorSearch.Domain;
+using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
 
 namespace AiEngineeringLab.Tests.Features.VectorSearch;
@@ -323,7 +325,7 @@ public sealed class CorpusReaderTests
         Assert.True(File.Exists(Path.Combine(reader.Directory, "prepare_corpus.mjs")));
         Assert.Equal(
             new VectorSearchOptions().CorpusDirectory,
-            new AiEngineeringLab.Api.Features.HybridSearch.HybridSearchOptions().CorpusDirectory);
+            new AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.HybridSearchOptions().CorpusDirectory);
     }
 
     [Fact]

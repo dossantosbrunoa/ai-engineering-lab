@@ -1,4 +1,4 @@
-using AiEngineeringLab.Api.Features.TokenEmbeddings;
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
 using static AiEngineeringLab.Tests.Features.TokenEmbeddings.TokenEmbeddingsFixtures;
 
 namespace AiEngineeringLab.Tests.Features.TokenEmbeddings;
@@ -106,7 +106,7 @@ public sealed class TokenEmbeddingsTokenizerTests
         var json = File.ReadAllText(Path.Combine(folder, "tokenizer.json"));
         File.WriteAllText(Path.Combine(folder, "tokenizer.json"), json.Replace("\\\\p{N}|", "\\\\p{N}+|"));
 
-        var exception = Assert.Throws<ModelFilesException>(() => QwenTokenizer.Load(folder));
+        var exception = Assert.Throws<ModelFilesException>(() => QwenTokenizerLoader.Load(folder));
         Assert.Equal("tokenizer", exception.Reason);
     }
 }

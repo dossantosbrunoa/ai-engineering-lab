@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using AiEngineeringLab.Api.Features.HybridSearch;
+using AiEngineeringLab.Api.Features.HybridSearch.Application;
 using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -57,7 +57,7 @@ public sealed class HybridSearchPostgresTests(WebApplicationFactory<Program> fac
                 options.CorpusDirectory = corpusDirectory;
                 options.SeedBatchSize = 8;
             });
-            services.PostConfigure<AiEngineeringLab.Api.Features.VectorSearch.VectorSearchOptions>(options => options.ConnectionString = connectionString!);
+            services.PostConfigure<AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.VectorSearchOptions>(options => options.ConnectionString = connectionString!);
             services.AddHttpClient<HybridSearchOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => ollama);
         }));
 

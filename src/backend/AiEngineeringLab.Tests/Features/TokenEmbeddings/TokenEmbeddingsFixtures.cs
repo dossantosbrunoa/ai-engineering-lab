@@ -1,7 +1,8 @@
 using System.Buffers.Binary;
 using System.Text;
 using System.Text.Json;
-using AiEngineeringLab.Api.Features.TokenEmbeddings;
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Domain;
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
 
 namespace AiEngineeringLab.Tests.Features.TokenEmbeddings;
 
@@ -30,7 +31,7 @@ public static class TokenEmbeddingsFixtures
         ValidIdCount: 512,
         SafetensorsSize: new FileInfo(Path.Combine(TinyFolder, "model.safetensors")).Length);
 
-    private static readonly Lazy<QwenTokenizer> SharedTokenizer = new(() => QwenTokenizer.Load(TokenizerFolder));
+    private static readonly Lazy<QwenTokenizer> SharedTokenizer = new(() => QwenTokenizerLoader.Load(TokenizerFolder));
 
     /// <summary>The real Qwen tokenizer, built from the committed files.</summary>
     public static QwenTokenizer Tokenizer => SharedTokenizer.Value;

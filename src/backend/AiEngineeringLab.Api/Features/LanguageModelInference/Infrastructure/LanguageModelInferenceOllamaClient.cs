@@ -2,8 +2,9 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Domain;
 using Microsoft.Extensions.Options;
-using static AiEngineeringLab.Api.Features.LanguageModelInference.LanguageModelInferenceErrorCodes;
+using static AiEngineeringLab.Api.Features.LanguageModelInference.Domain.LanguageModelInferenceErrorCodes;
 
 namespace AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure;
 

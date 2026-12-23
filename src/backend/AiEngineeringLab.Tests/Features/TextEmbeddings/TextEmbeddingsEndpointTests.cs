@@ -2,7 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
-using AiEngineeringLab.Api.Features.TextEmbeddings;
+using AiEngineeringLab.Api.Features.TextEmbeddings.Domain;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;

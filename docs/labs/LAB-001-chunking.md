@@ -416,15 +416,20 @@ Frontend-only codes: `NOT_A_WHOLE_NUMBER` (a decimal, or text that is not a numb
 ### Source layout
 ```
 src/backend/AiEngineeringLab.Api/Features/Chunking/
-  ChunkingEndpoints.cs        maps /api/labs/chunking/run
-  ChunkingContracts.cs        request/response records and constants
-  ChunkingValidator.cs        validation and error codes
-  ChunkingRunner.cs           validation + strategy dispatch + response
-  FixedSizeChunker.cs
-  ParagraphChunker.cs
-  SentenceChunker.cs
-  SpanTrimming.cs             shared whitespace trimming for paragraph/sentence
-  ChunkMetrics.cs
+  Endpoints/                  (folders since 2026-12-23, ADR-016)
+    ChunkingEndpoints.cs      maps /api/labs/chunking/run
+    ChunkingContracts.cs      request/response records
+  Application/
+    ChunkingValidator.cs      validation
+    ChunkingRunner.cs         validation + strategy dispatch + response
+  Domain/
+    FixedSizeChunker.cs
+    ParagraphChunker.cs
+    SentenceChunker.cs
+    SpanTrimming.cs           shared whitespace trimming for paragraph/sentence
+    ChunkMetrics.cs
+    SourceSpan.cs, Chunk.cs, ChunkingMetrics.cs
+    ChunkingStrategies.cs, ChunkingLimits.cs, ChunkingErrorCodes.cs
 src/backend/AiEngineeringLab.Tests/Features/Chunking/
 src/frontend/src/features/chunking/
   ChunkingLabPage.tsx         uses LabLayout
@@ -463,7 +468,7 @@ In order, inside `LabLayout`:
      - Difference = current − previous: signed integers, one decimal for the average, percentage points for the volume increase.
      - The difference is neutral: no colors, and no "better/worse" wording.
      - If the two runs used different texts, a discreet note says that this is not a controlled comparison on the same document.
-3. **Under the hood** card: repository-relative paths and function names of the **backend** implementation only (for example `Features/Chunking/FixedSizeChunker.cs — FixedSizeChunker.Split`).
+3. **Under the hood** card: repository-relative paths and function names of the **backend** implementation only (for example `Features/Chunking/Domain/FixedSizeChunker.cs — FixedSizeChunker.Split`).
 
 The text inside both cards lines up horizontally with the "About this lab" text. The subtitle, the About text, all text inside both cards (help lines, notes, legends, table, buttons, code paths, the text box and the chunk boxes) and the tooltips use the same size as the body text. Only the headings and the highlighted value of each summary metric are larger.
 
@@ -554,13 +559,13 @@ The same list is shown in the UI (`sourceFiles` in `ChunkingLabPage.tsx`). Only 
 
 | File (under `src/backend/AiEngineeringLab.Api/Features/Chunking/`) | Symbol | Role |
 |---|---|---|
-| `ChunkingEndpoints.cs` | `ChunkingEndpoints.RunAsync` | `POST /api/labs/chunking/run`: reads the body, returns problem details |
-| `ChunkingRunner.cs` | `ChunkingRunner.Run` | Validates, picks the strategy, builds the response |
-| `ChunkingValidator.cs` | `ChunkingValidator.Validate` | Rules, limits and error codes |
-| `FixedSizeChunker.cs` | `FixedSizeChunker.Split` | Fixed size, overlap, surrogate-pair rule, progress guard |
-| `ParagraphChunker.cs` | `ParagraphChunker.Split` | Blank-line rule |
-| `SentenceChunker.cs` | `SentenceChunker.Split` | Punctuation rule |
-| `ChunkMetrics.cs` | `ChunkMetrics.BuildChunks`, `ChunkMetrics.Calculate` | Chunk fields and summary metrics |
+| `Endpoints/ChunkingEndpoints.cs` | `ChunkingEndpoints.RunAsync` | `POST /api/labs/chunking/run`: reads the body, returns problem details |
+| `Application/ChunkingRunner.cs` | `ChunkingRunner.Run` | Validates, picks the strategy, builds the response |
+| `Application/ChunkingValidator.cs` | `ChunkingValidator.Validate` | Rules, limits and error codes |
+| `Domain/FixedSizeChunker.cs` | `FixedSizeChunker.Split` | Fixed size, overlap, surrogate-pair rule, progress guard |
+| `Domain/ParagraphChunker.cs` | `ParagraphChunker.Split` | Blank-line rule |
+| `Domain/SentenceChunker.cs` | `SentenceChunker.Split` | Punctuation rule |
+| `Domain/ChunkMetrics.cs` | `ChunkMetrics.BuildChunks`, `ChunkMetrics.Calculate` | Chunk fields and summary metrics |
 
 ## Reproduction
 

@@ -1,6 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
-using AiEngineeringLab.Api.Features.Health;
+using AiEngineeringLab.Api.Features.Health.Endpoints;
 using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace AiEngineeringLab.Tests.Features.Health;

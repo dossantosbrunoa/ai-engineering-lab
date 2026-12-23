@@ -1,4 +1,5 @@
-using AiEngineeringLab.Api.Features.LanguageModelInference;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Application;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Endpoints;
 
 namespace AiEngineeringLab.Tests.Features.LanguageModelInference;
 

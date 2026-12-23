@@ -1,5 +1,6 @@
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Domain;
 using Microsoft.Extensions.Options;
-using static AiEngineeringLab.Api.Features.TokenEmbeddings.ModelFilesException;
+using static AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure.ModelFilesException;
 
 namespace AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
 
@@ -45,8 +46,8 @@ public sealed class ModelHolder(IOptions<TokenEmbeddingsOptions> options, IWebHo
             if (new FileInfo(weightsPath).Length != spec.SafetensorsSize)
                 throw Invalid(Reasons.Size, "model.safetensors does not have the size of the pinned revision.");
 
-            var config = Qwen3PartialModel.ReadConfig(Path.Combine(directory, "config.json"), spec);
-            var tokenizer = QwenTokenizer.Load(directory);
+            var config = Qwen3ModelLoader.ReadConfig(Path.Combine(directory, "config.json"), spec);
+            var tokenizer = QwenTokenizerLoader.Load(directory);
             var reader = SafetensorsReader.Open(weightsPath);
             files = new ModelFiles(tokenizer, reader, config);
             return files;
@@ -54,14 +55,14 @@ public sealed class ModelHolder(IOptions<TokenEmbeddingsOptions> options, IWebHo
     }
 
     /// <summary>
-    /// The loaded layers. Must be called while holding the lab's <see cref="OperationGate"/>, which makes the load run
+    /// The loaded layers. Must be called while holding the lab's <c>OperationGate</c>, which makes the load run
     /// once at a time.
     /// </summary>
     public Qwen3PartialModel GetOrLoadModel(CancellationToken cancellationToken)
     {
         if (model is { } loaded) return loaded;
         var opened = GetFiles();
-        var created = Qwen3PartialModel.Load(opened.Reader, spec, opened.Config, cancellationToken);
+        var created = Qwen3ModelLoader.Load(opened.Reader, spec, opened.Config, cancellationToken);
         model = created; // published only after every tensor was read and checked
         return created;
     }

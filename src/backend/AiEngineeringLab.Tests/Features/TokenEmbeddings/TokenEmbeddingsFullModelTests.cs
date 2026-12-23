@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
-using AiEngineeringLab.Api.Features.TokenEmbeddings;
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Domain;
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
 using Xunit.Abstractions;
 using static AiEngineeringLab.Tests.Features.TokenEmbeddings.TokenEmbeddingsFixtures;
 
@@ -39,8 +40,8 @@ public sealed class TokenEmbeddingsFullModelTests(ITestOutputHelper output)
         var directory = Environment.GetEnvironmentVariable(Qwen3ModelFactAttribute.Variable)!;
         var spec = ModelSpec.Qwen3_0_6B_Base;
         var reader = SafetensorsReader.Open(Path.Combine(directory, "model.safetensors"));
-        var config = Qwen3PartialModel.ReadConfig(Path.Combine(directory, "config.json"), spec);
-        return (Qwen3PartialModel.Load(reader, spec, config, CancellationToken.None), QwenTokenizer.Load(directory));
+        var config = Qwen3ModelLoader.ReadConfig(Path.Combine(directory, "config.json"), spec);
+        return (Qwen3ModelLoader.Load(reader, spec, config, CancellationToken.None), QwenTokenizerLoader.Load(directory));
     });
 
     private static int[] Ids(string text) => [.. Real.Value.Tokenizer.Encode(text).Tokens.Select(token => token.Id)];
@@ -125,8 +126,8 @@ public sealed class TokenEmbeddingsFullModelTests(ITestOutputHelper output)
         var spec = ModelSpec.Qwen3_0_6B_Base;
 
         var comparison = VectorComparison.Compare(
-            Qwen3PartialModel.ReadEmbeddingRow(reader, spec, 6073),
-            Qwen3PartialModel.ReadEmbeddingRow(reader, spec, 6074));
+            Qwen3ModelLoader.ReadEmbeddingRow(reader, spec, 6073),
+            Qwen3ModelLoader.ReadEmbeddingRow(reader, spec, 6074));
 
         Assert.False(comparison.ExactlyIdentical);
         output.WriteLine($"IDs 6073 and 6074 ({Real.Value.Tokenizer.Decode([6074])}): cosine {comparison.Cosine:F6}");

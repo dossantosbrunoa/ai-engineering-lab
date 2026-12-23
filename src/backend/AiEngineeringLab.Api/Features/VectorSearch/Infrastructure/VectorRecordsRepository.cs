@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Npgsql;

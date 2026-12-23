@@ -1,7 +1,9 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using AiEngineeringLab.Api.Features.HybridSearch;
+using AiEngineeringLab.Api.Features.HybridSearch.Application;
+using AiEngineeringLab.Api.Features.HybridSearch.Domain;
+using AiEngineeringLab.Api.Features.HybridSearch.Endpoints;
 using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
 
 namespace AiEngineeringLab.Tests.Features.HybridSearch;
@@ -103,7 +105,7 @@ public sealed class HybridSearchUnitTests
         var start = HybridCollection.TextStart(content);
 
         Assert.Equal(new string('a', 299), start);
-        Assert.False(HybridSearchValidator.HasLoneSurrogate(start));
+        Assert.False(SearchTextRules.HasLoneSurrogate(start));
         Assert.Equal(300, HybridCollection.TextStart(new string('a', 300) + "😀").Length);
     }
 

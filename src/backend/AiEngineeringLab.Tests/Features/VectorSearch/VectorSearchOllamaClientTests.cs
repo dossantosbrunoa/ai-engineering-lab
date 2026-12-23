@@ -1,7 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using AiEngineeringLab.Api.Features.VectorSearch;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;

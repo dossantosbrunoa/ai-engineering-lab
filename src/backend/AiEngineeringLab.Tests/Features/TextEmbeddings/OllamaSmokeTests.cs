@@ -1,4 +1,6 @@
-using AiEngineeringLab.Api.Features.TextEmbeddings;
+using AiEngineeringLab.Api.Features.TextEmbeddings.Application;
+using AiEngineeringLab.Api.Features.TextEmbeddings.Domain;
+using AiEngineeringLab.Api.Features.TextEmbeddings.Endpoints;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;

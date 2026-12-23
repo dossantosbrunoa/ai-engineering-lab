@@ -1,4 +1,4 @@
-// Mirrors src/backend/AiEngineeringLab.Api/Features/Vectorization/VectorizationContracts.cs.
+// Mirrors src/backend/AiEngineeringLab.Api/Features/Vectorization (Endpoints/VectorizationContracts.cs and Domain/).
 // Text lengths are UTF-16 code units, the same unit as String.prototype.length.
 import type { LabApiError, LabRunResult } from '@/lib/labApi'
 

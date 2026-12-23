@@ -2,7 +2,8 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
-using AiEngineeringLab.Api.Features.LanguageModelInference;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Application;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Endpoints;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -377,10 +378,12 @@ public sealed class LanguageModelInferenceEndpointTests(WebApplicationFactory<Pr
     [Fact]
     public async Task ACancelledRequest_CancelsTheCallToOllama_AndReleasesTheGate()
     {
+        var generationStarted = new TaskCompletionSource();
         var generationCancelled = new TaskCompletionSource();
         var handler = new FakeGenerateHandler(async (request, token) =>
         {
             if (request.RequestUri!.AbsolutePath.EndsWith("/api/tags")) return FakeGenerateHandler.Json(FakeGenerateHandler.Tags());
+            generationStarted.TrySetResult();
             try
             {
                 await Task.Delay(Timeout.Infinite, token);
@@ -396,8 +399,12 @@ public sealed class LanguageModelInferenceEndpointTests(WebApplicationFactory<Pr
         using var app = App(handler, TimeSpan.FromMinutes(1));
         using var client = app.CreateClient();
 
-        using var learner = new CancellationTokenSource(TimeSpan.FromMilliseconds(300));
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => client.PostAsJsonAsync(RunUrl, GreedyRequest, learner.Token));
+        using var learner = new CancellationTokenSource();
+        var run = client.PostAsJsonAsync(RunUrl, GreedyRequest, learner.Token);
+        // Cancel only once the generation has started: after a fixed time, a slow first request may not be there yet.
+        await generationStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await learner.CancelAsync();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => run);
 
         await generationCancelled.Task.WaitAsync(TimeSpan.FromSeconds(10));
         // The gate is released once the endpoint has returned; give it a moment after the cancellation.

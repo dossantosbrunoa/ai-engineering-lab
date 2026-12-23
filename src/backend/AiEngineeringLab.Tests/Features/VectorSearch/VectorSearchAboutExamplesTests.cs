@@ -1,5 +1,5 @@
 using System.Text.Json;
-using AiEngineeringLab.Api.Features.VectorSearch;
+using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 
 namespace AiEngineeringLab.Tests.Features.VectorSearch;
 

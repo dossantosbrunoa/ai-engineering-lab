@@ -1,4 +1,4 @@
-using AiEngineeringLab.Api.Features.Chunking;
+using AiEngineeringLab.Api.Features.Chunking.Domain;
 
 namespace AiEngineeringLab.Tests.Features.Chunking;
 

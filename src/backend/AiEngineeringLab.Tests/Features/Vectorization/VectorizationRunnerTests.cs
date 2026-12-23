@@ -1,7 +1,9 @@
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text.Json;
-using AiEngineeringLab.Api.Features.Vectorization;
+using AiEngineeringLab.Api.Features.Vectorization.Application;
+using AiEngineeringLab.Api.Features.Vectorization.Domain;
+using AiEngineeringLab.Api.Features.Vectorization.Endpoints;
 
 namespace AiEngineeringLab.Tests.Features.Vectorization;
 
@@ -84,39 +86,39 @@ public sealed class VectorizationRunnerTests
     [InlineData("猫が犬を追いかける", "猫が犬を追いかける")] // Limitation: no spaces between words.
     public void ExtractWords_UsesLettersDigitsAndLowercase(string document, string expected)
     {
-        Assert.Equal(expected.Split('|', StringSplitOptions.RemoveEmptyEntries), VectorizationRunner.ExtractWords(document));
+        Assert.Equal(expected.Split('|', StringSplitOptions.RemoveEmptyEntries), TextVectorizer.ExtractWords(document));
     }
 
     [Fact]
     public void ExtractWords_KeepsAccentsAndMatchesBothWaysOfTypingThem()
     {
         // "café" with one character for "é", "café" with "e" + a separate accent, and "cafe".
-        Assert.Equal(["caf\u00E9", "caf\u00E9", "cafe"], VectorizationRunner.ExtractWords("caf\u00E9 cafe\u0301 cafe"));
+        Assert.Equal(["caf\u00E9", "caf\u00E9", "cafe"], TextVectorizer.ExtractWords("caf\u00E9 cafe\u0301 cafe"));
     }
 
     [Fact]
     public void ExtractWords_NormalizesAgainAfterLowercasing()
     {
         // "J" + U+030C has no single-character uppercase form, but its lowercase form is U+01F0.
-        Assert.Equal(["\u01F0"], VectorizationRunner.ExtractWords("J\u030C"));
-        Assert.Equal(["\u01F0"], VectorizationRunner.ExtractWords("\u01F0"));
+        Assert.Equal(["\u01F0"], TextVectorizer.ExtractWords("J\u030C"));
+        Assert.Equal(["\u01F0"], TextVectorizer.ExtractWords("\u01F0"));
     }
 
     [Fact]
     public void ExtractWords_CombiningMark_ContinuesAWordButDoesNotStartOne()
     {
         // "x" + U+0302 has no single-character form, so the mark stays as a separate character.
-        Assert.Equal(["x\u0302y"], VectorizationRunner.ExtractWords("x\u0302y"));
-        Assert.Equal(["abc"], VectorizationRunner.ExtractWords("\u0302abc"));
-        Assert.Equal(["a", "b"], VectorizationRunner.ExtractWords("a \u0302b"));
-        Assert.Equal(["1\u0302"], VectorizationRunner.ExtractWords("1\u0302"));
+        Assert.Equal(["x\u0302y"], TextVectorizer.ExtractWords("x\u0302y"));
+        Assert.Equal(["abc"], TextVectorizer.ExtractWords("\u0302abc"));
+        Assert.Equal(["a", "b"], TextVectorizer.ExtractWords("a \u0302b"));
+        Assert.Equal(["1\u0302"], TextVectorizer.ExtractWords("1\u0302"));
     }
 
     [Fact]
     public void ExtractWords_SupplementaryLetters_AreNotSplit()
     {
         // U+10400 (Deseret capital letter) takes two UTF-16 code units; its lowercase form is U+10428.
-        Assert.Equal(["\U00010428\U00010428"], VectorizationRunner.ExtractWords("\U00010400\U00010428"));
+        Assert.Equal(["\U00010428\U00010428"], TextVectorizer.ExtractWords("\U00010400\U00010428"));
     }
 
     [Theory]

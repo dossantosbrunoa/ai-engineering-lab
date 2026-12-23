@@ -8,6 +8,16 @@ Each section summarizes the state a release delivered, not every intermediate st
 
 ## Unreleased
 
+## v0.10.2 — 2026-12-23
+
+Four folders inside each backend feature, with no change in behaviour ([release notes](docs/releases/v0.10.2.md)).
+
+- **Folders inside each backend feature** ([ADR-016](docs/decisions/ADR-016.md)), phase 1: Health, Chunking, Vectorization and Tokenization are organized into `Endpoints/`, `Application/` and `Domain/`, created only when they have files. No behaviour change. The algorithms of LAB-002 and LAB-006 moved out of their runners into `TextVectorizer` and `TextTokenizer`, which the "Under the hood" cards now list (en-US and pt-BR). A new backend test, `FeatureLayoutTests`, checks the folders and the dependencies between them. The rules are in `CLAUDE.md`.
+- Folders inside each backend feature, phase 2: TextEmbeddings and LanguageModelInference. No behaviour change. The orchestration of a LAB-008 run moved out of the endpoint into `LanguageModelInferenceRunner`, which the "Under the hood" card now lists (en-US and pt-BR); the endpoint keeps the gate, the time limit and the HTTP responses.
+- Folders inside each backend feature, phase 3: VectorSearch and HybridSearch. No behaviour change; the entities, `DbContext` classes and migrations did not move, so existing databases are unaffected. LAB-004's reading of the PostgreSQL plan moved to `Infrastructure/SearchPlanReader`, which the "Under the hood" card now lists on its own (en-US and pt-BR), and LAB-005's rule for a valid search text moved to `Domain/SearchTextRules`, used by the validator and by the example searches.
+- Folders inside each backend feature, phase 4 (last): TokenEmbeddings. No behaviour change. LAB-007's reading of the model folder moved out of `Qwen3PartialModel` and `QwenTokenizer`, which now only calculate and encode, into `Infrastructure/Qwen3ModelLoader` and `Infrastructure/QwenTokenizerLoader`; the "Under the hood" card lists both (en-US and pt-BR). `FeatureLayoutTests` now checks every feature folder, so a new feature needs no registration there.
+- LAB-008: the backend test of a cancelled request now cancels once the generation has started, instead of after a fixed 300 ms, so it no longer fails intermittently. Only the test changed.
+
 ## v0.10.1 — 2026-12-22
 
 Infrastructure folders in the backend feature slices, with no change in behaviour ([release notes](docs/releases/v0.10.1.md)).

@@ -128,9 +128,10 @@
     }
   },
   "underTheHood": {
-    "intro": "Every vocabulary, vector, count and weight in the experiment result comes from the backend, and the values in the figures of the introduction were recorded from it. The page only counts the characters you type, checks the length and invalid characters before sending, checks the response, finds the documents whose vector has only zeros, formats numbers and checks whether you changed anything since the last successful run. VectorizationRunner.ExtractWords finds the words, BuildTerms creates the terms, BuildVocabulary builds the vocabulary, CountTerms counts the terms, and CalculateIdf and CalculateWeights apply TF-IDF. These are the files:",
+    "intro": "Every vocabulary, vector, count and weight in the experiment result comes from the backend, and the values in the figures of the introduction were recorded from it. The page only counts the characters you type, checks the length and invalid characters before sending, checks the response, finds the documents whose vector has only zeros, formats numbers and checks whether you changed anything since the last successful run. TextVectorizer.ExtractWords finds the words, BuildTerms creates the terms, BuildVocabulary builds the vocabulary, CountTerms counts the terms, and CalculateIdf and CalculateWeights apply TF-IDF. These are the files:",
     "files": {
-      "runner": "Extracts words, creates terms, builds the vocabulary and vectors, and applies TF-IDF",
+      "vectorizer": "Extracts words, creates terms, builds the vocabulary, counts the terms and calculates the TF-IDF weights",
+      "runner": "Validates the request, runs the steps of the selected strategy and builds the response",
       "validator": "Validation rules, limits and error codes",
       "endpoint": "HTTP endpoint POST /api/labs/vectorization/run, which receives the request and returns the result or errors"
     }

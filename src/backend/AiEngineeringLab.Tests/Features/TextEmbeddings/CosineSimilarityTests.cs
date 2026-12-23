@@ -1,4 +1,4 @@
-using AiEngineeringLab.Api.Features.TextEmbeddings;
+using AiEngineeringLab.Api.Features.TextEmbeddings.Domain;
 
 namespace AiEngineeringLab.Tests.Features.TextEmbeddings;
 

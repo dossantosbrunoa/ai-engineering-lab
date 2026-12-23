@@ -2,17 +2,10 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using AiEngineeringLab.Api.Features.HybridSearch.Domain;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
-
-/// <summary>One passage of the corpus, with everything needed to attribute it to its Wikipedia revision.</summary>
-public sealed record CorpusRecord(
-    string Id, string Language, string Title, string SourceUrl, string ArticleId, string RevisionId, string Theme, int ParagraphIndex,
-    string Text, string TextSha256);
-
-/// <summary>The validated corpus: its records in file order and the identity of its source.</summary>
-public sealed record Corpus(string Sha256, string Source, string Snapshot, string Revision, IReadOnlyList<CorpusRecord> Records);
 
 /// <summary>The corpus, or why it cannot be used: CORPUS_MISSING or CORPUS_INVALID with a stable reason.</summary>
 public sealed record CorpusLoadResult(Corpus? Corpus, string? ErrorCode, string? Reason)

@@ -83,9 +83,10 @@
     }
   },
   "underTheHood": {
-    "intro": "Todos os tokens, IDs e métricas do resumo desta página vêm do backend; a página só conta os caracteres digitados na caixa de texto, confere o tamanho máximo e caracteres inválidos antes de enviar, conta quantas vezes cada ID aparece e decide quais caixas destacar. A conversão em tokens acontece em TokenizationRunner.Encode, que chama EncodeToTokens em um único tokenizer criado com CreateForEncoding(\"o200k_base\"); a métrica Tokens é o tamanho dessa sequência. Estes são os arquivos:",
+    "intro": "Todos os tokens, IDs e métricas do resumo desta página vêm do backend; a página só conta os caracteres digitados na caixa de texto, confere o tamanho máximo e caracteres inválidos antes de enviar, conta quantas vezes cada ID aparece e decide quais caixas destacar. A conversão em tokens acontece em TextTokenizer.Encode, que chama EncodeToTokens em um único tokenizer criado com CreateForEncoding(\"o200k_base\"); a métrica Tokens é o tamanho dessa sequência. Estes são os arquivos:",
     "files": {
-      "runner": "Cria o tokenizer uma única vez, codifica o texto, decide quando um token pode ser exibido como texto e calcula as métricas",
+      "tokenizer": "Cria o tokenizer uma única vez, codifica o texto e decide quando um token pode ser exibido como texto",
+      "runner": "Valida o texto, chama o tokenizer e monta a resposta com as métricas",
       "validator": "Regras de validação (texto obrigatório, tamanho máximo, Unicode válido) e códigos de erro",
       "endpoint": "Endpoint HTTP POST /api/labs/tokenization/run, que lê o corpo da requisição e devolve os erros"
     }

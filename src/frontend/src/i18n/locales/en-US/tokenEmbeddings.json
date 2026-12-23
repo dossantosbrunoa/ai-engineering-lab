@@ -144,8 +144,10 @@
   "underTheHood": {
     "intro": "Every token, number and comparison on this page comes from the backend; the page only counts characters, keeps your selections, decides which of the three requests to send and draws the chart. The C# code reads the model's files and calculates the vectors itself, without an AI framework. RMSNorm, RoPE and MLP, below, are the technical names of steps inside a layer; this lab does not explain them. These are the files:",
     "files": {
-      "tokenizer": "Builds Qwen's tokenizer (Microsoft.ML.Tokenizers) from the model folder and applies LAB-006's rule for tokens that hold part of a character",
+      "tokenizerLoader": "Checks the tokenizer files in the model folder and builds Qwen's tokenizer from them (Microsoft.ML.Tokenizers)",
+      "tokenizer": "Splits a sentence into tokens and applies LAB-006's rule for tokens that hold part of a character",
       "reader": "Reads the safetensors file: checks the header, then reads one row of the embedding table or one tensor at its byte offset",
+      "modelLoader": "Checks the model's configuration, loads the weights of the layers that run and reads the embedding table row of a token ID",
       "bf16": "Widens the stored 16-bit numbers (BF16) to 32-bit numbers (float32) for the calculation",
       "model": "Runs layers 0 to 7 of the code (layers 1 to 8 on this page): RMSNorm, attention with the causal mask and RoPE, then the MLP",
       "comparison": "Cosine similarity, exact identity and largest difference: calculated by the lab, not output by the model",

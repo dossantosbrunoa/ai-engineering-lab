@@ -4,4 +4,4 @@ paths:
 ---
 # Backend
 
-Use Minimal APIs and feature slices. Validate requests and bound input sizes. Use explicit algorithms, cancellation for I/O, consistent errors and unit tests. Avoid MediatR and unnecessary layers. Do not add packages without justification. Follow the folder, naming and single-responsibility rules of "Backend feature layout" in CLAUDE.md (ADR-015): access to databases, external APIs and runtime files lives in the feature's own `Infrastructure/` folder.
+Use Minimal APIs and feature slices. Validate requests and bound input sizes. Use explicit algorithms, cancellation for I/O, consistent errors and unit tests. Avoid MediatR, shared layers and layers beyond the four folders of a feature. Do not add packages without justification. Follow the folder, naming and single-responsibility rules of "Backend feature layout" in CLAUDE.md (ADR-015, ADR-016): each feature has its own `Endpoints/`, `Application/`, `Domain/` and `Infrastructure/` folders, created only when they have files.

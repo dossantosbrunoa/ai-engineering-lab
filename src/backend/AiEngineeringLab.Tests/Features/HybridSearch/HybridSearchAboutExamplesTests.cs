@@ -1,5 +1,5 @@
 using System.Text.Json;
-using AiEngineeringLab.Api.Features.HybridSearch;
+using AiEngineeringLab.Api.Features.HybridSearch.Domain;
 
 namespace AiEngineeringLab.Tests.Features.HybridSearch;
 

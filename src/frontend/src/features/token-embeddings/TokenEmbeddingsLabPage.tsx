@@ -21,13 +21,15 @@ const maxTokens = 32
 // "Under the hood" lists only the backend files: that is where the calculation happens.
 const folder = 'src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/'
 const sourceFiles = [
-  { key: 'tokenizer', path: `${folder}QwenTokenizer.cs`, symbol: 'QwenTokenizer.Load, QwenTokenizer.Encode' },
-  { key: 'reader', path: `${folder}SafetensorsReader.cs`, symbol: 'SafetensorsReader.Open, SafetensorsReader.ReadBf16Row' },
-  { key: 'bf16', path: `${folder}Bf16.cs`, symbol: 'Bf16.ToSingle' },
-  { key: 'model', path: `${folder}Qwen3PartialModel.cs`, symbol: 'Qwen3PartialModel.Run, Qwen3PartialModel.CausalAttention' },
-  { key: 'comparison', path: `${folder}VectorComparison.cs`, symbol: 'VectorComparison.Compare' },
+  { key: 'tokenizerLoader', path: `${folder}Infrastructure/QwenTokenizerLoader.cs`, symbol: 'QwenTokenizerLoader.Load' },
+  { key: 'tokenizer', path: `${folder}Domain/QwenTokenizer.cs`, symbol: 'QwenTokenizer.Encode' },
+  { key: 'reader', path: `${folder}Infrastructure/SafetensorsReader.cs`, symbol: 'SafetensorsReader.Open, SafetensorsReader.ReadBf16Row' },
+  { key: 'modelLoader', path: `${folder}Infrastructure/Qwen3ModelLoader.cs`, symbol: 'Qwen3ModelLoader.Load, Qwen3ModelLoader.ReadEmbeddingRow' },
+  { key: 'bf16', path: `${folder}Domain/Bf16.cs`, symbol: 'Bf16.ToSingle' },
+  { key: 'model', path: `${folder}Domain/Qwen3PartialModel.cs`, symbol: 'Qwen3PartialModel.Run, Qwen3PartialModel.CausalAttention' },
+  { key: 'comparison', path: `${folder}Domain/VectorComparison.cs`, symbol: 'VectorComparison.Compare' },
   { key: 'holder', path: `${folder}Infrastructure/ModelHolder.cs`, symbol: 'ModelHolder.GetOrLoadModel' },
-  { key: 'service', path: `${folder}TokenEmbeddingsService.cs`, symbol: 'TokenEmbeddingsService.RunLayers, TokenEmbeddingsService.ReferencePosition' },
+  { key: 'service', path: `${folder}Application/TokenEmbeddingsService.cs`, symbol: 'TokenEmbeddingsService.RunLayers, TokenEmbeddingsService.ReferencePosition' },
 ] as const
 
 const emphasis = { strong: <strong /> }

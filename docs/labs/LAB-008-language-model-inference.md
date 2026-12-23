@@ -154,13 +154,15 @@ Architecture decision: [ADR-012](../decisions/ADR-012.md).
 
 ### Backend design
 
-New slice `src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/`, registered in `Program.cs` like the other slices:
+New slice `src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/`, registered in `Program.cs` like the other slices (folders since 2026-12-23, [ADR-016](../decisions/ADR-016.md)):
 
-- `LanguageModelInferenceEndpoints.cs`: maps the route, reads the request with `LabRequestReader`, applies the gate and the single time budget, maps errors.
-- `LanguageModelInferenceValidator.cs`: the validation rules above.
+- `Endpoints/LanguageModelInferenceEndpoints.cs`: maps the route, reads the request with `LabRequestReader`, applies the gate and the single time budget, maps errors.
+- `Application/LanguageModelInferenceValidator.cs`: the validation rules above.
+- `Application/LanguageModelInferenceRunner.cs` (moved out of the endpoint on 2026-12-23): one run, from the validated input to the trace or an error code.
+- `Domain/InferenceSettingsPolicy.cs`: the decoding settings of a run.
 - `Infrastructure/LanguageModelInferenceOllamaClient.cs` (since 2026-12-22, ADR-015): typed `HttpClient` (`Timeout = Timeout.InfiniteTimeSpan`; the endpoint's token applies the limit); `GET /api/tags` for the digest, then `POST /api/generate`.
-- `InferenceTraceMapper.cs`: probabilities, remainder, selected rank and warnings.
-- `LanguageModelInferenceContracts.cs`, `LanguageModelInferenceOptions.cs`, `OperationGate.cs` (a copy of LAB-007's gate, no lock shared between labs).
+- `Application/InferenceTraceMapper.cs`: probabilities, remainder, selected rank and warnings.
+- `Endpoints/LanguageModelInferenceContracts.cs`, `Infrastructure/LanguageModelInferenceOptions.cs`, `Application/OperationGate.cs` (a copy of LAB-007's gate, no lock shared between labs).
 
 No startup contact with Ollama, no preload, no new package, no SDK or AI framework. The embedding labs and LAB-007 are unchanged.
 
@@ -258,7 +260,7 @@ Provisioning: `docker compose --profile ai up -d ollama`, then `docker compose e
 
 ## Under the Hood
 
-Links to backend code only, following the existing source-link convention: the endpoint (validation, gate, time budget, error mapping), the Ollama client (the exact generate request and the digest lookup) and the trace mapper (probabilities, "Other tokens", selected rank, warnings). Verify the final paths and function names after implementation.
+Links to backend code only, following the existing source-link convention: the endpoint (validation, gate, time budget, error mapping), the runner (one run), the decoding settings, the Ollama client (the exact generate request and the digest lookup) and the trace mapper (probabilities, "Other tokens", selected rank, warnings). Verify the final paths and function names after implementation.
 
 ## Implementation notes (2026-12-16)
 
@@ -493,5 +495,7 @@ Established concepts: next-token prediction, logits and probabilities, greedy se
 | `errors.unknownError` | An unexpected error occurred. | Ocorreu um erro inesperado. |
 | `underTheHood.intro` | The backend code that runs this experiment: | O código do backend que executa este experimento: |
 | `underTheHood.files.endpoint` | Endpoint: validation, one run at a time, time limit and errors | Endpoint: validação, uma execução por vez, limite de tempo e erros |
+| `underTheHood.files.runner` | Runner: decides the settings, calls the Ollama client, compares the installed model with the evaluated one and maps the trace | Runner: define as configurações, chama o cliente do Ollama, compara o modelo instalado com o avaliado e mapeia os passos |
+| `underTheHood.files.settings` | Decoding settings: greedy selection is temperature 0 with a fixed seed; the fixed options of every run | Configurações de decodificação: a seleção greedy é temperatura 0 com uma seed fixa; as opções fixas de toda execução |
 | `underTheHood.files.client` | Ollama client: the exact generation request and the model check | Cliente do Ollama: a requisição exata de geração e a verificação do modelo |
 | `underTheHood.files.mapper` | Trace mapping: probabilities, other tokens, chosen position and warnings | Mapeamento dos passos: probabilidades, outros tokens, posição escolhida e avisos |

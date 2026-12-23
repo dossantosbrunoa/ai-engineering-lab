@@ -1,4 +1,5 @@
-using AiEngineeringLab.Api.Features.TokenEmbeddings;
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Domain;
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
 using static AiEngineeringLab.Tests.Features.TokenEmbeddings.TokenEmbeddingsFixtures;
 
 namespace AiEngineeringLab.Tests.Features.TokenEmbeddings;
@@ -18,8 +19,8 @@ public sealed class TokenEmbeddingsModelTests
     {
         var spec = TinySpec;
         var reader = SafetensorsReader.Open(Path.Combine(TinyFolder, "model.safetensors"));
-        var config = Qwen3PartialModel.ReadConfig(Path.Combine(TinyFolder, "config.json"), spec);
-        return (Qwen3PartialModel.Load(reader, spec, config, CancellationToken.None), reader);
+        var config = Qwen3ModelLoader.ReadConfig(Path.Combine(TinyFolder, "config.json"), spec);
+        return (Qwen3ModelLoader.Load(reader, spec, config, CancellationToken.None), reader);
     });
 
     private static Qwen3PartialModel Model => Tiny.Value.Model;
@@ -124,12 +125,12 @@ public sealed class TokenEmbeddingsModelTests
     public void Load_StopsWhenCancelled_AndChecksEveryTensorShape()
     {
         using var reader = SafetensorsReader.Open(Path.Combine(TinyFolder, "model.safetensors"));
-        var config = Qwen3PartialModel.ReadConfig(Path.Combine(TinyFolder, "config.json"), TinySpec);
+        var config = Qwen3ModelLoader.ReadConfig(Path.Combine(TinyFolder, "config.json"), TinySpec);
         using var cancelled = new CancellationTokenSource();
         cancelled.Cancel();
 
-        Assert.ThrowsAny<OperationCanceledException>(() => Qwen3PartialModel.Load(reader, TinySpec, config, cancelled.Token));
+        Assert.ThrowsAny<OperationCanceledException>(() => Qwen3ModelLoader.Load(reader, TinySpec, config, cancelled.Token));
         var wrongShape = TinySpec with { IntermediateSize = 64 };
-        Assert.Equal("shape", Assert.Throws<ModelFilesException>(() => Qwen3PartialModel.Load(reader, wrongShape, config, CancellationToken.None)).Reason);
+        Assert.Equal("shape", Assert.Throws<ModelFilesException>(() => Qwen3ModelLoader.Load(reader, wrongShape, config, CancellationToken.None)).Reason);
     }
 }

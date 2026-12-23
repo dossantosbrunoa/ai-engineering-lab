@@ -1,4 +1,6 @@
-using AiEngineeringLab.Api.Features.Vectorization;
+using AiEngineeringLab.Api.Features.Vectorization.Application;
+using AiEngineeringLab.Api.Features.Vectorization.Domain;
+using AiEngineeringLab.Api.Features.Vectorization.Endpoints;
 using AiEngineeringLab.Api.Http;
 
 namespace AiEngineeringLab.Tests.Features.Vectorization;

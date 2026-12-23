@@ -1,5 +1,7 @@
 using System.Text.Json;
-using AiEngineeringLab.Api.Features.Vectorization;
+using AiEngineeringLab.Api.Features.Vectorization.Application;
+using AiEngineeringLab.Api.Features.Vectorization.Domain;
+using AiEngineeringLab.Api.Features.Vectorization.Endpoints;
 
 namespace AiEngineeringLab.Tests.Features.Vectorization;
 
@@ -62,7 +64,7 @@ public sealed class VectorizationAboutExamplesTests
 
             // The terms of each document, in order. The API does not return them.
             Assert.Equal(
-                documents.Select(text => VectorizationRunner.BuildTerms(VectorizationRunner.ExtractWords(text), request.NgramSize ?? 1)),
+                documents.Select(text => TextVectorizer.BuildTerms(TextVectorizer.ExtractWords(text), request.NgramSize ?? 1)),
                 terms);
 
             var outcome = VectorizationRunner.Run(request);

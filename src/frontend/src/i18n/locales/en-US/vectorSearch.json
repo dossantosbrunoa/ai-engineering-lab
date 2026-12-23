@@ -244,7 +244,8 @@
       "indexes": "Decides which index is ready (built for the passages stored now, with the lab's settings) and builds the others, one after the other, when the sample passages finish loading.",
       "indexBuilds": "The CREATE INDEX commands for HNSW (m = 16, ef_construction = 64) and IVFFlat (lists = 4 for the 573 passages), the time of each build and the table that records it.",
       "search": "The checks before a search, the exact search with K + 1 neighbors that serves as the baseline, and the comparison of each method with it.",
-      "metrics": "Recall; the tie rule, which fetches K + 1 exact neighbors to notice when the last neighbor and the next one are at the same distance; the median; reading the plan."
+      "plan": "Reads the plan PostgreSQL executed, to find whether the search used the HNSW index, the IVFFlat index or a sequential scan.",
+      "metrics": "Recall; the tie rule, which fetches K + 1 exact neighbors to notice when the last neighbor and the next one are at the same distance; and the median."
     }
   }
 }

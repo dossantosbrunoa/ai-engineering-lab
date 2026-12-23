@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 
@@ -7,7 +8,7 @@ namespace AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
 /// <summary>
 /// The HNSW and IVFFlat indexes and the <c>vector_index_builds</c> table that records each build: the fixed SQL that
 /// builds and drops the indexes, the indexes PostgreSQL has, and the settings and time recorded by each build. The
-/// indexes are not created by the migrations; <see cref="VectorIndexes"/> decides when to build them.
+/// indexes are not created by the migrations; <c>VectorIndexes</c> decides when to build them.
 /// </summary>
 public sealed class VectorIndexBuildsRepository(VectorSearchDbContext context, VectorSearchDataSource database)
 {
