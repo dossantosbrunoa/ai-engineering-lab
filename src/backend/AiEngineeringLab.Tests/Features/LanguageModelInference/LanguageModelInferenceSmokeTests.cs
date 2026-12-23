@@ -1,7 +1,8 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using AiEngineeringLab.Api.Features.LanguageModelInference;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Application;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure;
 using AiEngineeringLab.Tests.Features.TextEmbeddings;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;

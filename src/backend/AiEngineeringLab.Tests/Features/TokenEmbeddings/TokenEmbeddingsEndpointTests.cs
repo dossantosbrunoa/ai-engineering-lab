@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using AiEngineeringLab.Api.Features.TokenEmbeddings;
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Application;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -144,7 +144,7 @@ public sealed class TokenEmbeddingsEndpointTests(WebApplicationFactory<Program> 
         using (var reader = SafetensorsReader.Open(Path.Combine(TinyFolder, "model.safetensors")))
         {
             var id = body.GetProperty("tokenA").GetProperty("id").GetInt32();
-            var row = Qwen3PartialModel.ReadEmbeddingRow(reader, TinySpec, id);
+            var row = Qwen3ModelLoader.ReadEmbeddingRow(reader, TinySpec, id);
             Assert.Equal(row[..8].Select(BitConverter.SingleToInt32Bits), Floats(body.GetProperty("previewA")).Select(BitConverter.SingleToInt32Bits));
             Assert.Equal(row[^3..].Select(BitConverter.SingleToInt32Bits), Floats(body.GetProperty("tailA")).Select(BitConverter.SingleToInt32Bits));
         }

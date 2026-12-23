@@ -27,15 +27,16 @@ import {
 const backend = 'src/backend/AiEngineeringLab.Api/Features/VectorSearch/'
 const sourceFiles = [
   { key: 'migration', path: `${backend}Infrastructure/Migrations/20261203215112_InitialVectorSearch.cs`, symbol: 'InitialVectorSearch.Up' },
-  { key: 'collection', path: `${backend}VectorCollection.cs`, symbol: 'VectorCollection.PrepareAsync, PrepareSeedAsync, RunSeedAsync, EmbedQueryAsync' },
+  { key: 'collection', path: `${backend}Application/VectorCollection.cs`, symbol: 'VectorCollection.PrepareAsync, PrepareSeedAsync, RunSeedAsync, EmbedQueryAsync' },
   { key: 'records', path: `${backend}Infrastructure/VectorRecordsRepository.cs`, symbol: 'VectorRecordsRepository.InsertBatchAsync, SearchSql, PlannerSettings, SearchAsync' },
-  { key: 'seedJob', path: `${backend}SeedJob.cs`, symbol: 'SeedJob.Start, Cancel, Progress' },
+  { key: 'seedJob', path: `${backend}Application/SeedJob.cs`, symbol: 'SeedJob.Start, Cancel, Progress' },
   { key: 'corpus', path: `${backend}Infrastructure/CorpusReader.cs`, symbol: 'CorpusReader.LoadAsync' },
   { key: 'ollama', path: `${backend}Infrastructure/VectorSearchOllamaClient.cs`, symbol: 'EmbedDocumentsAsync, EmbedQueryAsync, GetModelDigestAsync, DocumentPrefix, QueryPrefix' },
-  { key: 'indexes', path: `${backend}VectorIndexes.cs`, symbol: 'VectorIndexes.BuildPendingAsync, StatusAsync, IsCurrent' },
+  { key: 'indexes', path: `${backend}Application/VectorIndexes.cs`, symbol: 'VectorIndexes.BuildPendingAsync, StatusAsync, IsCurrent' },
   { key: 'indexBuilds', path: `${backend}Infrastructure/VectorIndexBuildsRepository.cs`, symbol: 'VectorIndexBuildsRepository.CreateIndexSql, BuildAsync, DropAllAsync' },
-  { key: 'search', path: `${backend}NearestNeighborSearch.cs`, symbol: 'NearestNeighborSearch.SearchAsync' },
-  { key: 'metrics', path: `${backend}SearchMetrics.cs`, symbol: 'SearchMetrics.Recall, HasBoundaryTie, Median; SearchPlanReader.MethodUsed' },
+  { key: 'search', path: `${backend}Application/NearestNeighborSearch.cs`, symbol: 'NearestNeighborSearch.SearchAsync' },
+  { key: 'plan', path: `${backend}Infrastructure/SearchPlanReader.cs`, symbol: 'SearchPlanReader.MethodUsed' },
+  { key: 'metrics', path: `${backend}Domain/SearchMetrics.cs`, symbol: 'SearchMetrics.Recall, HasBoundaryTie, Median' },
 ] as const
 
 type Busy = 'prepare' | 'seed' | 'search' | null

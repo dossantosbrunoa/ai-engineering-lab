@@ -83,9 +83,10 @@
     }
   },
   "underTheHood": {
-    "intro": "Every token, ID and summary metric on this page comes from the backend; the page only counts the characters typed in the text box, checks the maximum length and invalid characters before sending, counts how many times each ID occurs and decides which boxes to highlight. The text is converted into tokens in TokenizationRunner.Encode, which calls EncodeToTokens on one tokenizer created with CreateForEncoding(\"o200k_base\"); the Tokens metric is the length of that sequence. These are the files:",
+    "intro": "Every token, ID and summary metric on this page comes from the backend; the page only counts the characters typed in the text box, checks the maximum length and invalid characters before sending, counts how many times each ID occurs and decides which boxes to highlight. The text is converted into tokens in TextTokenizer.Encode, which calls EncodeToTokens on one tokenizer created with CreateForEncoding(\"o200k_base\"); the Tokens metric is the length of that sequence. These are the files:",
     "files": {
-      "runner": "Creates the tokenizer once, encodes the text, decides when a token can be shown as text and builds the metrics",
+      "tokenizer": "Creates the tokenizer once, encodes the text and decides when a token can be shown as text",
+      "runner": "Validates the text, calls the tokenizer and builds the response with the metrics",
       "validator": "Validation rules (required text, maximum length, valid Unicode) and error codes",
       "endpoint": "HTTP endpoint POST /api/labs/tokenization/run, reading the body and returning errors"
     }

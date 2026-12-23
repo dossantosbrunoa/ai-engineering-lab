@@ -169,7 +169,7 @@ describe('VectorizationLabPage — education', () => {
     const text = spec()
     const table = text.slice(text.indexOf('### Required additional UI copy'), text.indexOf('\n## API and architecture'))
     const rows = [...table.matchAll(/^\| `([^`]+)`[^|]*\| (.*) \| (.*) \|$/gm)]
-    expect(rows).toHaveLength(77)
+    expect(rows).toHaveLength(78)
     // Every table line except the header and the separator is a row the pattern read: none is skipped.
     expect(rows).toHaveLength(table.split('\n').filter((line) => line.startsWith('|')).length - 2)
     for (const [, key, en, pt] of rows) {
@@ -252,7 +252,12 @@ describe('VectorizationLabPage — education', () => {
     const folder = 'src/backend/AiEngineeringLab.Api/Features/Vectorization/'
     const listed = items.map((item) => [...item.querySelectorAll('code')].map((code) => code.textContent))
     expect(listed.map(([path]) => path)).toEqual(
-      ['VectorizationRunner.cs', 'VectorizationValidator.cs', 'VectorizationEndpoints.cs'].map((file) => folder + file),
+      [
+        'Domain/TextVectorizer.cs',
+        'Application/VectorizationRunner.cs',
+        'Application/VectorizationValidator.cs',
+        'Endpoints/VectorizationEndpoints.cs',
+      ].map((file) => folder + file),
     )
     for (const [path, symbols] of listed) {
       const source = repositoryFile(path!)
@@ -713,8 +718,8 @@ describe('VectorizationLabPage — documents and settings', () => {
   })
 
   it('uses the same limits as the API', () => {
-    const contracts = repositoryFile('src/backend/AiEngineeringLab.Api/Features/Vectorization/VectorizationContracts.cs')
-    const backendLimit = (name: string) => Number(new RegExp(`const int ${name} = (\\d+);`).exec(contracts)?.[1])
+    const backendLimits = repositoryFile('src/backend/AiEngineeringLab.Api/Features/Vectorization/Domain/VectorizationLimits.cs')
+    const backendLimit = (name: string) => Number(new RegExp(`const int ${name} = (\\d+);`).exec(backendLimits)?.[1])
     expect(limits.maxDocuments).toBe(backendLimit('MaxDocuments'))
     expect(limits.maxDocumentLength).toBe(backendLimit('MaxDocumentLength'))
   })

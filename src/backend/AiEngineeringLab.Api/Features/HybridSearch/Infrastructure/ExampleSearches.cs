@@ -1,11 +1,9 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using AiEngineeringLab.Api.Features.HybridSearch.Domain;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
-
-/// <summary>One judged example search: its exact text and the passages the project judged (unlisted ones are not relevant).</summary>
-public sealed record ExampleSearch(string Id, string Text, string Language, string Category, IReadOnlyList<JudgedPassage> Judgments);
 
 public sealed record ExampleFile(string CorpusSha256, IReadOnlyList<ExampleSearch> Examples);
 
@@ -72,7 +70,7 @@ public sealed class ExampleSearches(IOptions<HybridSearchOptions> options, IHost
         foreach (var item in items)
         {
             if (item is not { Id: { Length: > 0 } id, Text: { Length: > 0 } text, Language: "en" or "pt", Category: { } category, Judgments: { } judgments } ||
-                !Categories.Contains(category) || HybridSearchValidator.ValidateText(text).Count > 0 || !ids.Add(id) || !texts.Add(text))
+                !Categories.Contains(category) || SearchTextRules.Violation(text) is not null || !ids.Add(id) || !texts.Add(text))
             {
                 return Invalid();
             }

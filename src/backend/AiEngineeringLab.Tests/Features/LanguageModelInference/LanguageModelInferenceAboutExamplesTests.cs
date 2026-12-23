@@ -1,5 +1,7 @@
 using System.Text.Json;
-using AiEngineeringLab.Api.Features.LanguageModelInference;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Application;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Domain;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Endpoints;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure;
 using static AiEngineeringLab.Tests.Features.TokenEmbeddings.TokenEmbeddingsFixtures;
 

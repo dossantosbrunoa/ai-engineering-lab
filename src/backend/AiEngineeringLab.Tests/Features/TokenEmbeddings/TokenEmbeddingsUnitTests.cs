@@ -1,5 +1,7 @@
 using System.Runtime.InteropServices;
-using AiEngineeringLab.Api.Features.TokenEmbeddings;
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Application;
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Domain;
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
 using static AiEngineeringLab.Tests.Features.TokenEmbeddings.TokenEmbeddingsFixtures;
 
 namespace AiEngineeringLab.Tests.Features.TokenEmbeddings;
@@ -175,25 +177,25 @@ public sealed class TokenEmbeddingsUnitTests
         var spec = TinySpec with { ValidIdCount = 500 };
         using var reader = SafetensorsReader.Open(Path.Combine(TinyFolder, "model.safetensors"));
 
-        Assert.Equal(64, Qwen3PartialModel.ReadEmbeddingRow(reader, spec, 499).Length);
-        Assert.Throws<ArgumentOutOfRangeException>(() => Qwen3PartialModel.ReadEmbeddingRow(reader, spec, 500));
-        Assert.Throws<ArgumentOutOfRangeException>(() => Qwen3PartialModel.ReadEmbeddingRow(reader, spec, -1));
+        Assert.Equal(64, Qwen3ModelLoader.ReadEmbeddingRow(reader, spec, 499).Length);
+        Assert.Throws<ArgumentOutOfRangeException>(() => Qwen3ModelLoader.ReadEmbeddingRow(reader, spec, 500));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Qwen3ModelLoader.ReadEmbeddingRow(reader, spec, -1));
     }
 
     [Fact]
     public void Config_AcceptsTheSupportedCheckpoint_AndRejectsAnyOther()
     {
-        var real = Qwen3PartialModel.ReadConfig(Path.Combine(TokenizerFolder, "config.json"), ModelSpec.Qwen3_0_6B_Base);
+        var real = Qwen3ModelLoader.ReadConfig(Path.Combine(TokenizerFolder, "config.json"), ModelSpec.Qwen3_0_6B_Base);
         Assert.Equal(1_000_000, real.RopeTheta);
         Assert.Equal(1e-6, real.RmsNormEpsilon);
 
         var exception = Assert.Throws<ModelFilesException>(() =>
-            Qwen3PartialModel.ReadConfig(Path.Combine(TinyFolder, "config.json"), ModelSpec.Qwen3_0_6B_Base));
+            Qwen3ModelLoader.ReadConfig(Path.Combine(TinyFolder, "config.json"), ModelSpec.Qwen3_0_6B_Base));
         Assert.Equal("config", exception.Reason);
 
         var broken = Path.Combine(Directory.CreateTempSubdirectory("lab007-cfg-").FullName, "config.json");
         File.WriteAllText(broken, """{"model_type":"qwen3"}""");
-        Assert.Equal("config", Assert.Throws<ModelFilesException>(() => Qwen3PartialModel.ReadConfig(broken, ModelSpec.Qwen3_0_6B_Base)).Reason);
+        Assert.Equal("config", Assert.Throws<ModelFilesException>(() => Qwen3ModelLoader.ReadConfig(broken, ModelSpec.Qwen3_0_6B_Base)).Reason);
     }
 
     [Fact]

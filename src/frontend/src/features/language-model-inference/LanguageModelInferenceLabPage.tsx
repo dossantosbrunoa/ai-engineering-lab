@@ -24,12 +24,17 @@ import {
 const sourceFiles = [
   {
     key: 'endpoint',
-    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/LanguageModelInferenceEndpoints.cs',
+    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Endpoints/LanguageModelInferenceEndpoints.cs',
     symbol: 'LanguageModelInferenceEndpoints.RunAsync',
   },
   {
+    key: 'runner',
+    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Application/LanguageModelInferenceRunner.cs',
+    symbol: 'LanguageModelInferenceRunner.RunAsync',
+  },
+  {
     key: 'settings',
-    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/InferenceSettingsPolicy.cs',
+    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Domain/InferenceSettingsPolicy.cs',
     symbol: 'InferenceSettingsPolicy.Effective',
   },
   {
@@ -39,7 +44,7 @@ const sourceFiles = [
   },
   {
     key: 'mapper',
-    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/InferenceTraceMapper.cs',
+    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Application/InferenceTraceMapper.cs',
     symbol: 'InferenceTraceMapper.Map, FindSelectedRank',
   },
 ] as const

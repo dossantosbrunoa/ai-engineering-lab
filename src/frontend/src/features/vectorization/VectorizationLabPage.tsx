@@ -27,19 +27,23 @@ import {
 // "Under the hood" lists only the backend files: that is where the vectors are built.
 const sourceFiles = [
   {
+    key: 'vectorizer',
+    path: 'src/backend/AiEngineeringLab.Api/Features/Vectorization/Domain/TextVectorizer.cs',
+    symbol: 'TextVectorizer.ExtractWords, BuildTerms, BuildVocabulary, CountTerms, CalculateIdf, CalculateWeights',
+  },
+  {
     key: 'runner',
-    path: 'src/backend/AiEngineeringLab.Api/Features/Vectorization/VectorizationRunner.cs',
-    symbol:
-      'VectorizationRunner.Run, ExtractWords, BuildTerms, BuildVocabulary, CountTerms, CalculateIdf, CalculateWeights',
+    path: 'src/backend/AiEngineeringLab.Api/Features/Vectorization/Application/VectorizationRunner.cs',
+    symbol: 'VectorizationRunner.Run',
   },
   {
     key: 'validator',
-    path: 'src/backend/AiEngineeringLab.Api/Features/Vectorization/VectorizationValidator.cs',
+    path: 'src/backend/AiEngineeringLab.Api/Features/Vectorization/Application/VectorizationValidator.cs',
     symbol: 'VectorizationValidator.Validate',
   },
   {
     key: 'endpoint',
-    path: 'src/backend/AiEngineeringLab.Api/Features/Vectorization/VectorizationEndpoints.cs',
+    path: 'src/backend/AiEngineeringLab.Api/Features/Vectorization/Endpoints/VectorizationEndpoints.cs',
     symbol: 'VectorizationEndpoints.RunAsync',
   },
 ] as const

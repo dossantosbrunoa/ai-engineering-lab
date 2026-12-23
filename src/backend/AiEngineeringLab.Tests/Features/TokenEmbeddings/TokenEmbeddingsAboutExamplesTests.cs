@@ -1,4 +1,4 @@
-using AiEngineeringLab.Api.Features.TokenEmbeddings;
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Domain;
 using static AiEngineeringLab.Tests.Features.TokenEmbeddings.TokenEmbeddingsFixtures;
 
 namespace AiEngineeringLab.Tests.Features.TokenEmbeddings;

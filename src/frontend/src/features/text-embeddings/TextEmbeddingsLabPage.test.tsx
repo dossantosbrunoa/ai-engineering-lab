@@ -396,8 +396,8 @@ describe('TextEmbeddingsLabPage — experiment', () => {
   })
 
   it('uses the same text limit as the API', () => {
-    const contracts = repositoryFile('src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/TextEmbeddingsContracts.cs')
-    expect(contracts).toContain(`MaxTextLength = ${limits.maxTextLength};`)
+    const backendLimits = repositoryFile('src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/Domain/TextEmbeddingsLimits.cs')
+    expect(backendLimits).toContain(`MaxTextLength = ${limits.maxTextLength};`)
     const settings = repositoryFile('src/backend/AiEngineeringLab.Api/appsettings.json')
     expect(settings).toContain(`"Model": "${modelName}"`)
   })

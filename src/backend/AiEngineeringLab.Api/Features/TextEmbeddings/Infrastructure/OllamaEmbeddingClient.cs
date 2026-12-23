@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using AiEngineeringLab.Api.Features.TextEmbeddings.Domain;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure;

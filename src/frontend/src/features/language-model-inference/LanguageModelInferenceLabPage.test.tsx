@@ -220,7 +220,7 @@ describe('LanguageModelInferenceLabPage — educational text', () => {
     renderPage()
     const card = screen.getByRole('region', { name: 'Under the hood' })
     const paths = [...card.querySelectorAll('li > code')].map((code) => code.textContent)
-    expect(paths.length).toBe(4)
+    expect(paths.length).toBe(5)
     for (const path of paths) {
       expect(path).toMatch(/^src\/backend\/AiEngineeringLab\.Api\/Features\/LanguageModelInference\//)
       expect(() => repositoryFile(path!)).not.toThrow()

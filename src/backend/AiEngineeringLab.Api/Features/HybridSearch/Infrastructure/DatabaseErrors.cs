@@ -1,4 +1,5 @@
 using System.Net.Sockets;
+using AiEngineeringLab.Api.Features.HybridSearch.Domain;
 using Npgsql;
 
 namespace AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;

@@ -17,18 +17,23 @@ const maxTextLength = 5_000
 // "Under the hood" lists only the backend files: that is where the tokenization happens.
 const sourceFiles = [
   {
+    key: 'tokenizer',
+    path: 'src/backend/AiEngineeringLab.Api/Features/Tokenization/Domain/TextTokenizer.cs',
+    symbol: 'TextTokenizer.Encode',
+  },
+  {
     key: 'runner',
-    path: 'src/backend/AiEngineeringLab.Api/Features/Tokenization/TokenizationRunner.cs',
-    symbol: 'TokenizationRunner.Run, TokenizationRunner.Encode',
+    path: 'src/backend/AiEngineeringLab.Api/Features/Tokenization/Application/TokenizationRunner.cs',
+    symbol: 'TokenizationRunner.Run',
   },
   {
     key: 'validator',
-    path: 'src/backend/AiEngineeringLab.Api/Features/Tokenization/TokenizationValidator.cs',
+    path: 'src/backend/AiEngineeringLab.Api/Features/Tokenization/Application/TokenizationValidator.cs',
     symbol: 'TokenizationValidator.Validate',
   },
   {
     key: 'endpoint',
-    path: 'src/backend/AiEngineeringLab.Api/Features/Tokenization/TokenizationEndpoints.cs',
+    path: 'src/backend/AiEngineeringLab.Api/Features/Tokenization/Endpoints/TokenizationEndpoints.cs',
     symbol: 'TokenizationEndpoints.RunAsync',
   },
 ] as const

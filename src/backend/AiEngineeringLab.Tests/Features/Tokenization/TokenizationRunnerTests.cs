@@ -1,4 +1,6 @@
-using AiEngineeringLab.Api.Features.Tokenization;
+using AiEngineeringLab.Api.Features.Tokenization.Application;
+using AiEngineeringLab.Api.Features.Tokenization.Domain;
+using AiEngineeringLab.Api.Features.Tokenization.Endpoints;
 using Microsoft.ML.Tokenizers;
 
 namespace AiEngineeringLab.Tests.Features.Tokenization;
@@ -42,13 +44,13 @@ public sealed class TokenizationRunnerTests
         var ids = response.Tokens.Select(t => t.Id).ToArray();
 
         // The same sequence as EncodeToIds, the same count as CountTokens, and indices 0..n-1 in order.
-        Assert.Equal(TokenizationRunner.Tokenizer.EncodeToIds(text), ids);
-        Assert.Equal(TokenizationRunner.Tokenizer.CountTokens(text), response.Metrics.TokenCount);
+        Assert.Equal(TextTokenizer.Tokenizer.EncodeToIds(text), ids);
+        Assert.Equal(TextTokenizer.Tokenizer.CountTokens(text), response.Metrics.TokenCount);
         Assert.Equal(Enumerable.Range(0, ids.Length), response.Tokens.Select(t => t.Index));
         Assert.Equal(text.Length, response.Metrics.TextLength);
 
         // Decoding the complete sequence gives back the original text exactly.
-        Assert.Equal(text, TokenizationRunner.Tokenizer.Decode(ids));
+        Assert.Equal(text, TextTokenizer.Tokenizer.Decode(ids));
 
         // These samples have no partial characters, so every value is text and together they rebuild the input.
         Assert.All(response.Tokens, t => Assert.NotNull(t.Value));
@@ -258,7 +260,7 @@ public sealed class TokenizationRunnerTests
 
         Assert.All(response.Tokens, t => Assert.NotNull(t.Value));
         Assert.Equal(text, string.Concat(response.Tokens.Select(t => t.Value)));
-        Assert.Equal(text, TokenizationRunner.Tokenizer.Decode(response.Tokens.Select(t => t.Id)));
+        Assert.Equal(text, TextTokenizer.Tokenizer.Decode(response.Tokens.Select(t => t.Id)));
         Assert.Equal(text.Length, response.Metrics.TextLength);
     }
 
@@ -283,7 +285,7 @@ public sealed class TokenizationRunnerTests
         Assert.Equal(new string?[] { "Hi", null, null, null, null }, response.Tokens.Select(t => t.Value));
 
         // Token 61138 starts at the space (index 2): it holds the space plus the first bytes of 👋.
-        var library = TokenizationRunner.Tokenizer.EncodeToTokens(text, out _);
+        var library = TextTokenizer.Tokenizer.EncodeToTokens(text, out _);
         Assert.Equal(61138, library[1].Id);
         Assert.Equal(2, library[1].Offset.Start.Value);
         Assert.Equal(' ', text[2]);
@@ -291,9 +293,9 @@ public sealed class TokenizationRunnerTests
         Assert.DoesNotContain(response.Tokens, t => t.Value?.Contains('�') == true);
 
         // Nothing is lost: same IDs as EncodeToIds, and the complete sequence decodes to the input.
-        Assert.Equal(TokenizationRunner.Tokenizer.EncodeToIds(text), ids);
-        Assert.Equal(text, TokenizationRunner.Tokenizer.Decode(ids));
-        Assert.Equal(TokenizationRunner.Tokenizer.CountTokens(text), response.Metrics.TokenCount);
+        Assert.Equal(TextTokenizer.Tokenizer.EncodeToIds(text), ids);
+        Assert.Equal(text, TextTokenizer.Tokenizer.Decode(ids));
+        Assert.Equal(TextTokenizer.Tokenizer.CountTokens(text), response.Metrics.TokenCount);
     }
 
     [Fact]

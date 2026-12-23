@@ -247,9 +247,10 @@ describe('TokenizationLabPage — education', () => {
       .getAllByRole('listitem')
       .map((item) => item.querySelector('code')?.textContent)
     expect(paths).toEqual([
-      'src/backend/AiEngineeringLab.Api/Features/Tokenization/TokenizationRunner.cs',
-      'src/backend/AiEngineeringLab.Api/Features/Tokenization/TokenizationValidator.cs',
-      'src/backend/AiEngineeringLab.Api/Features/Tokenization/TokenizationEndpoints.cs',
+      'src/backend/AiEngineeringLab.Api/Features/Tokenization/Domain/TextTokenizer.cs',
+      'src/backend/AiEngineeringLab.Api/Features/Tokenization/Application/TokenizationRunner.cs',
+      'src/backend/AiEngineeringLab.Api/Features/Tokenization/Application/TokenizationValidator.cs',
+      'src/backend/AiEngineeringLab.Api/Features/Tokenization/Endpoints/TokenizationEndpoints.cs',
     ])
     for (const path of paths) expect(readFileSync(resolve(process.cwd(), '../..', path!), 'utf8')).toBeTruthy()
   })

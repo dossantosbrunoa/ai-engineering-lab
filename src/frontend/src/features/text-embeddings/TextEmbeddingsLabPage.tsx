@@ -27,22 +27,22 @@ const sourceFiles = [
   },
   {
     key: 'runner',
-    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/TextEmbeddingsRunner.cs',
+    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/Application/TextEmbeddingsRunner.cs',
     symbol: 'TextEmbeddingsRunner.RunAsync',
   },
   {
     key: 'cosine',
-    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/CosineSimilarity.cs',
+    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/Domain/CosineSimilarity.cs',
     symbol: 'CosineSimilarity.Calculate',
   },
   {
     key: 'validator',
-    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/TextEmbeddingsValidator.cs',
+    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/Application/TextEmbeddingsValidator.cs',
     symbol: 'TextEmbeddingsValidator.Validate',
   },
   {
     key: 'endpoint',
-    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/TextEmbeddingsEndpoints.cs',
+    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/Endpoints/TextEmbeddingsEndpoints.cs',
     symbol: 'TextEmbeddingsEndpoints.RunAsync',
   },
 ] as const

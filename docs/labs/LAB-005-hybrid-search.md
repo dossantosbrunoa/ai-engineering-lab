@@ -339,13 +339,13 @@ Example-file problems are not errors: `status` and `search` report `examplesUnav
 Implemented on 2026-12-09. The card lists only real backend files of `src/backend/AiEngineeringLab.Api/Features/HybridSearch/`, and a frontend test checks that every listed path exists:
 
 - `Infrastructure/Migrations/20261209163842_InitialHybridSearch.cs` — the `hybrid_search` schema, the passages table with its unique source ID, and the one-row collection table.
-- `LexicalSearch.cs` — `ExtractWords` (LAB-002's policy), `Idf`, `WordScore`, `Score` (BM25 over all passages, ties by source ID).
-- `ReciprocalRankFusion.cs` — `Fuse` and `Contribution` (first 20 of each list, tie rules).
-- `HybridSearchService.cs` — `SearchAsync` (the order of one search and its times), `Evaluate`.
+- `Domain/LexicalSearch.cs` — `ExtractWords` (LAB-002's policy), `Idf`, `WordScore`, `Score` (BM25 over all passages, ties by source ID).
+- `Domain/ReciprocalRankFusion.cs` — `Fuse` and `Contribution` (first 20 of each list, tie rules).
+- `Application/HybridSearchService.cs` — `SearchAsync` (the order of one search and its times), `Evaluate`.
 - `Infrastructure/PassagesRepository.cs` — `LexicalSql`, `VectorSql`, `ReadAllAsync`, `NearestAsync`, `InsertBatchAsync` (the SQL of both reads and of the loading).
-- `SearchMeasures.cs` — precision at K, recall at K, reciprocal rank.
+- `Domain/SearchMeasures.cs` — precision at K, recall at K, reciprocal rank.
 - `Infrastructure/ExampleSearches.cs` — reading and validating `evaluation_queries.json`.
-- `HybridCollection.cs`, `SeedJob.cs`, `Infrastructure/CorpusReader.cs`, `Infrastructure/HybridSearchOllamaClient.cs` — preparation, status, loading, the check of the example searches against the stored collection (`CheckExamplesAgainst`), corpus and Ollama (copied from LAB-004 where the specification says so). Since 2026-12-22 ([ADR-015](../decisions/ADR-015.md)), the database, Ollama and file access is in `Infrastructure/` (`HybridSearchDatabase`, `PassagesRepository`, `CollectionRepository`), and the other classes apply the lab's rules.
+- `Application/HybridCollection.cs`, `Application/SeedJob.cs`, `Infrastructure/CorpusReader.cs`, `Infrastructure/HybridSearchOllamaClient.cs` — preparation, status, loading, the check of the example searches against the stored collection (`CheckExamplesAgainst`), corpus and Ollama (copied from LAB-004 where the specification says so). Since 2026-12-22 ([ADR-015](../decisions/ADR-015.md)), the database, Ollama and file access is in `Infrastructure/` (`HybridSearchDatabase`, `PassagesRepository`, `CollectionRepository`), and the other classes apply the lab's rules. Since 2026-12-23 ([ADR-016](../decisions/ADR-016.md)), they are in `Application/`, `Domain/` and `Endpoints/`.
 
 ## Refinement of 2026-12-09 (formulas, introduction, figure, result cards, module recap)
 

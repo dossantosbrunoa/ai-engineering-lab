@@ -1,4 +1,4 @@
-// Mirrors the backend contracts in src/backend/AiEngineeringLab.Api/Features/Chunking/ChunkingContracts.cs.
+// Mirrors the backend contracts in src/backend/AiEngineeringLab.Api/Features/Chunking (Endpoints/ChunkingContracts.cs and Domain/).
 // All lengths and offsets are UTF-16 code units, the same unit as String.prototype.length.
 
 export const strategies = ['fixed', 'paragraph', 'sentence'] as const

@@ -128,9 +128,10 @@
     }
   },
   "underTheHood": {
-    "intro": "Todos os vocabulários, vetores, contagens e pesos do resultado do experimento vêm do backend, e os valores das figuras da introdução foram gravados a partir dele. A página só conta os caracteres que você digita, confere o tamanho e os caracteres inválidos antes de enviar, confere a resposta, identifica os documentos cujo vetor só tem zeros, formata os números e verifica se você alterou algo desde a última execução bem-sucedida. VectorizationRunner.ExtractWords encontra as palavras, BuildTerms cria os termos, BuildVocabulary monta o vocabulário, CountTerms conta os termos, e CalculateIdf e CalculateWeights aplicam o TF-IDF. Estes são os arquivos:",
+    "intro": "Todos os vocabulários, vetores, contagens e pesos do resultado do experimento vêm do backend, e os valores das figuras da introdução foram gravados a partir dele. A página só conta os caracteres que você digita, confere o tamanho e os caracteres inválidos antes de enviar, confere a resposta, identifica os documentos cujo vetor só tem zeros, formata os números e verifica se você alterou algo desde a última execução bem-sucedida. TextVectorizer.ExtractWords encontra as palavras, BuildTerms cria os termos, BuildVocabulary monta o vocabulário, CountTerms conta os termos, e CalculateIdf e CalculateWeights aplicam o TF-IDF. Estes são os arquivos:",
     "files": {
-      "runner": "Extrai as palavras, cria os termos, monta o vocabulário e os vetores e aplica o TF-IDF",
+      "vectorizer": "Extrai as palavras, cria os termos, monta o vocabulário, conta os termos e calcula os pesos TF-IDF",
+      "runner": "Valida a requisição, executa as etapas da estratégia escolhida e monta a resposta",
       "validator": "Regras de validação, limites e códigos de erro",
       "endpoint": "Endpoint HTTP POST /api/labs/vectorization/run, que recebe a requisição e devolve o resultado ou os erros"
     }

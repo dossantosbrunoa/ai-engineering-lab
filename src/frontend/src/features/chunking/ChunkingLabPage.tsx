@@ -17,13 +17,13 @@ const maxTextLength = 100_000
 
 // "Under the hood" lists only the backend files: that is where the algorithm lives.
 const sourceFiles = [
-  { key: 'endpoint', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/ChunkingEndpoints.cs', symbol: 'ChunkingEndpoints.RunAsync' },
-  { key: 'runner', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/ChunkingRunner.cs', symbol: 'ChunkingRunner.Run' },
-  { key: 'validator', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/ChunkingValidator.cs', symbol: 'ChunkingValidator.Validate' },
-  { key: 'fixed', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/FixedSizeChunker.cs', symbol: 'FixedSizeChunker.Split' },
-  { key: 'paragraph', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/ParagraphChunker.cs', symbol: 'ParagraphChunker.Split' },
-  { key: 'sentence', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/SentenceChunker.cs', symbol: 'SentenceChunker.Split' },
-  { key: 'metrics', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/ChunkMetrics.cs', symbol: 'ChunkMetrics.BuildChunks, ChunkMetrics.Calculate' },
+  { key: 'endpoint', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/Endpoints/ChunkingEndpoints.cs', symbol: 'ChunkingEndpoints.RunAsync' },
+  { key: 'runner', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/Application/ChunkingRunner.cs', symbol: 'ChunkingRunner.Run' },
+  { key: 'validator', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/Application/ChunkingValidator.cs', symbol: 'ChunkingValidator.Validate' },
+  { key: 'fixed', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/Domain/FixedSizeChunker.cs', symbol: 'FixedSizeChunker.Split' },
+  { key: 'paragraph', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/Domain/ParagraphChunker.cs', symbol: 'ParagraphChunker.Split' },
+  { key: 'sentence', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/Domain/SentenceChunker.cs', symbol: 'SentenceChunker.Split' },
+  { key: 'metrics', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/Domain/ChunkMetrics.cs', symbol: 'ChunkMetrics.BuildChunks, ChunkMetrics.Calculate' },
 ] as const
 
 const toNumberOrNull = (value: string) => (value.trim() === '' ? null : Number(value))
