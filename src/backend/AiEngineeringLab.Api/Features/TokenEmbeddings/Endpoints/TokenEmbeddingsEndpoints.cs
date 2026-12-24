@@ -1,4 +1,5 @@
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Application;
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Application.Results;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Domain;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure.Files;
@@ -32,7 +33,7 @@ public static class TokenEmbeddingsEndpoints
         services.TryAddSingleton(ModelSpec.Qwen3_0_6B_Base);
         services.AddSingleton<ModelHolder>();
         services.AddSingleton<OperationGate>();
-        services.AddSingleton<TokenEmbeddingsService>();
+        services.AddSingleton<TokenEmbeddingsRunner>();
         return services;
     }
 
@@ -41,17 +42,23 @@ public static class TokenEmbeddingsEndpoints
     {
         var group = endpoints.MapGroup(Prefix);
 
-        group.MapPost("/tokenize", (HttpContext http, TokenEmbeddingsService service, CancellationToken token) =>
-            HandleAsync<TokenizeRequest, TokenizeResponse>(http, token, (request, _) => service.Tokenize(request)));
+        group.MapPost("/tokenize", (HttpContext http, TokenEmbeddingsRunner runner, CancellationToken token) =>
+            HandleAsync<TokenizeRequest, TokenizeResponse>(http, token, ValidateTexts, (request, _) => runner.Tokenize(request)));
 
-        group.MapPost("/compare-rows", (HttpContext http, TokenEmbeddingsService service, CancellationToken token) =>
-            HandleAsync<SelectionRequest, CompareRowsResponse>(http, token, (request, _) => service.CompareRows(request)));
+        group.MapPost("/compare-rows", (HttpContext http, TokenEmbeddingsRunner runner, CancellationToken token) =>
+            HandleAsync<SelectionRequest, CompareRowsResponse>(http, token, ValidateTexts, (request, _) => runner.CompareRows(request)));
 
-        group.MapPost("/run-layers", (HttpContext http, TokenEmbeddingsService service, CancellationToken token) =>
-            HandleAsync<SelectionRequest, RunLayersResponse>(http, token, service.RunLayers, gated: true));
+        group.MapPost("/run-layers", (HttpContext http, TokenEmbeddingsRunner runner, CancellationToken token) =>
+            HandleAsync<SelectionRequest, RunLayersResponse>(http, token, ValidateTexts, runner.RunLayers, gated: true));
 
         return endpoints;
     }
+
+    private static IReadOnlyList<LabError> ValidateTexts(TokenizeRequest request) =>
+        TokenEmbeddingsValidator.ValidateTexts(request.TextA, request.TextB);
+
+    private static IReadOnlyList<LabError> ValidateTexts(SelectionRequest request) =>
+        TokenEmbeddingsValidator.ValidateTexts(request.TextA, request.TextB);
 
     /// <summary>
     /// The steps shared by the endpoints: read the body, check the texts, take the gate when needed, run under the time
@@ -60,6 +67,7 @@ public static class TokenEmbeddingsEndpoints
     private static async Task<IResult> HandleAsync<TRequest, TResponse>(
         HttpContext http,
         CancellationToken requestAborted,
+        Func<TRequest, IReadOnlyList<LabError>> validateTexts,
         Func<TRequest, CancellationToken, Outcome<TResponse>> run,
         bool gated = false)
         where TRequest : class
@@ -72,12 +80,7 @@ public static class TokenEmbeddingsEndpoints
         if (request is null) return problem!;
 
         // Text checks need no model files and no gate, so an invalid text is reported even while the model is busy.
-        var textErrors = request switch
-        {
-            TokenizeRequest r => TokenEmbeddingsService.ValidateTexts(r.TextA, r.TextB),
-            SelectionRequest r => TokenEmbeddingsService.ValidateTexts(r.TextA, r.TextB),
-            _ => [],
-        };
+        var textErrors = validateTexts(request);
         if (textErrors.Count > 0) return LabProblems.Validation(StatusCodes.Status400BadRequest, InvalidRequestTitle, textErrors);
 
         using var lease = gated ? services.GetRequiredService<OperationGate>().TryEnter() : null;

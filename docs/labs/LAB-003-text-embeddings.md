@@ -179,13 +179,13 @@ No chart, angle simulation, history, comparison between runs or extra summary. T
 
 **Endpoint:** `POST /api/labs/text-embeddings/run` with `{ "textA": "Cachorro", "textB": "Cão" }`. Success response (schema illustration, not a real result): `{ "model": "<configured tag>", "dimensions": <positive integer>, "embeddingA": [<numbers>], "embeddingB": [<numbers>], "cosineSimilarity": <number> }`. The vectors are the real Ollama outputs in input order, not rounded or renormalized.
 
-**Backend slice** `AiEngineeringLab.Api/Features/TextEmbeddings/` (folders since 2026-12-23, [ADR-016](../decisions/ADR-016.md) and [ADR-017](../decisions/ADR-017.md)):
+**Backend slice** `AiEngineeringLab.Api/Features/TextEmbeddings/` (folders since 2026-12-23, [ADR-016](../decisions/ADR-016.md), [ADR-017](../decisions/ADR-017.md) and [ADR-018](../decisions/ADR-018.md)):
 - `Endpoints/TextEmbeddingsEndpoints.cs`: `AddTextEmbeddings(IServiceCollection, IConfiguration)` registers the options and the typed client; `MapTextEmbeddingsEndpoints` maps the route, reads the body with `LabRequestReader`, validates and calls the runner.
 - `Endpoints/TextEmbeddingsContracts.cs`: request and response records. The limits and error codes are in `Domain/`.
 - `Application/TextEmbeddingsValidator.cs`: required, length, malformed Unicode. JSON can carry an unpaired surrogate only as an escape (`\uD800`), which the JSON reader rejects first, so over HTTP such a text gives `INVALID_REQUEST` with no field. The page checks the texts before sending them and shows `INVALID_TEXT` next to the right text; the validator stays as a second check for direct callers.
 - `Infrastructure/TextEmbeddingsOptions.cs`: `OllamaBaseUrl` (default `http://127.0.0.1:11434`), `Model`, `ExpectedDimensions` (768) and `Timeout` (45 s), bound from the `TextEmbeddings` configuration section.
 - `Infrastructure/Ollama/TextEmbeddingsOllamaClient.cs`: a typed `HttpClient` that sends one `POST /api/embed` with `model`, both prefixed texts in `input` and `truncate: false`, and maps the HTTP outcome. No interface, no other abstraction.
-- `Application/TextEmbeddingsRunner.cs`: gets both embeddings, checks them (two vectors, expected dimensions, finite values, nonzero, response model equals the configured one) and calls `CosineSimilarity`.
+- `Application/TextEmbeddingsRunner.cs`: gets both embeddings, checks them (two vectors, expected dimensions, finite values, nonzero, response model equals the configured one) and calls `CosineSimilarity`. It returns `Application/Results/TextEmbeddingsOutcome.cs`: the response or an error code.
 - `Domain/CosineSimilarity.cs`: the explicit calculation.
 - `Domain/EmbeddingFormats.cs`: the similarity prefix sent before each text (since 2026-12-23, [ADR-017](../decisions/ADR-017.md)).
 

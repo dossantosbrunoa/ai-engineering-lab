@@ -1,13 +1,8 @@
+using AiEngineeringLab.Api.Features.Chunking.Application.Results;
 using AiEngineeringLab.Api.Features.Chunking.Domain;
 using AiEngineeringLab.Api.Features.Chunking.Endpoints;
-using AiEngineeringLab.Api.Http;
 
 namespace AiEngineeringLab.Api.Features.Chunking.Application;
-
-public sealed record ChunkingOutcome(ChunkingResponse? Response, IReadOnlyList<LabError> Errors)
-{
-    public bool IsValid => Response is not null;
-}
 
 /// <summary>Validates a request, runs the selected strategy and builds the response.</summary>
 public static class ChunkingRunner

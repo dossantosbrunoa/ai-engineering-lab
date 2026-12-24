@@ -1,8 +1,5 @@
 using System.Text.Json;
-using AiEngineeringLab.Api.Features.LanguageModelInference.Application;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Domain;
-using AiEngineeringLab.Api.Features.LanguageModelInference.Endpoints;
-using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure.Ollama;
 using static AiEngineeringLab.Tests.Features.TokenEmbeddings.TokenEmbeddingsFixtures;
 
 namespace AiEngineeringLab.Tests.Features.LanguageModelInference;
@@ -10,7 +7,7 @@ namespace AiEngineeringLab.Tests.Features.LanguageModelInference;
 /// <summary>
 /// The figures of the About text show fixed examples (aboutExamples.json): the first steps of real greedy runs of this
 /// lab, recorded on 2026-12-16. These tests check every probability and "Other tokens" value the figures display with
-/// the lab's own <see cref="InferenceTraceMapper"/>, so the figures cannot say something the lab would not.
+/// the lab's own <see cref="InferenceStepRules"/>, so the figures cannot say something the lab would not.
 /// </summary>
 public sealed class LanguageModelInferenceAboutExamplesTests
 {
@@ -27,11 +24,11 @@ public sealed class LanguageModelInferenceAboutExamplesTests
         return JsonDocument.Parse(File.ReadAllText(path)).RootElement.Clone();
     }
 
-    private static OllamaTokenLogprob Entry(JsonElement item, JsonElement[]? candidates = null) => new(
-        item.GetProperty("text").GetString(),
-        item.GetProperty("logProbability").GetDouble(),
+    private static ReportedToken Entry(JsonElement item, JsonElement[]? candidates = null) => new(
+        item.GetProperty("text").GetString()!,
         null,
-        candidates?.Select(candidate => Entry(candidate)).ToArray());
+        item.GetProperty("logProbability").GetDouble(),
+        candidates?.Select(candidate => Entry(candidate)).ToArray() ?? []);
 
     [Theory]
     [InlineData("en-US")]
@@ -40,26 +37,14 @@ public sealed class LanguageModelInferenceAboutExamplesTests
     {
         var example = Examples().GetProperty(language);
         var steps = example.GetProperty("steps").EnumerateArray().ToArray();
-        var answer = new OllamaGenerateResponse(
-            "qwen3:4b",
-            string.Concat(steps.Select(step => step.GetProperty("text").GetString())),
-            Done: true,
-            DoneReason: "length",
-            EvalCount: steps.Length,
-            PromptEvalCount: null,
-            TotalDuration: null,
-            LoadDuration: null,
-            steps.Select(step => Entry(step, step.GetProperty("candidates").EnumerateArray().ToArray())).ToArray());
-        var input = new InferenceInput(example.GetProperty("text").GetString()!, InferenceSelections.Greedy, null, null, steps.Length);
+        var built = steps
+            .Select((step, index) => InferenceStepRules.Build(index, Entry(step, step.GetProperty("candidates").EnumerateArray().ToArray())))
+            .ToArray();
 
-        var mapped = InferenceTraceMapper.Map(
-            input, InferenceSettingsPolicy.Effective(input), new InferenceModel("qwen3:4b", null, "", false), answer)!;
-
-        Assert.Equal(steps.Length, mapped.Steps.Count);
         for (var i = 0; i < steps.Length; i++)
         {
             var shown = steps[i];
-            var step = mapped.Steps[i];
+            var step = built[i];
             Assert.Empty(step.Warnings);
             Assert.Equal(shown.GetProperty("probability").GetDouble(), step.Probability, 12);
             Assert.Equal(shown.GetProperty("otherProbability").GetDouble(), step.OtherProbability!.Value, 12);

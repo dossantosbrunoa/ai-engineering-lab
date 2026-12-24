@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using AiEngineeringLab.Api.Features.LanguageModelInference.Application;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Domain;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure;
 using AiEngineeringLab.Tests.Features.TextEmbeddings;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -41,7 +41,7 @@ public sealed class LanguageModelInferenceSmokeTests(WebApplicationFactory<Progr
         Assert.Contains(body.GetProperty("stopReason").GetString(), new[] { "length", "stop" });
         foreach (var step in steps)
         {
-            Assert.InRange(step.GetProperty("probability").GetDouble(), 0, 1 + InferenceTraceMapper.Tolerance);
+            Assert.InRange(step.GetProperty("probability").GetDouble(), 0, 1 + InferenceStepRules.Tolerance);
             Assert.InRange(step.GetProperty("candidates").GetArrayLength(), 1, 5);
         }
 

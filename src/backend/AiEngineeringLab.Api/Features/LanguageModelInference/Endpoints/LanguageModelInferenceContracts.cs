@@ -22,25 +22,6 @@ public sealed record LanguageModelInferenceRequest(
 /// </summary>
 public sealed record InferenceModel(string Tag, string? Digest, string EvaluatedDigest, bool Validated);
 
-/// <summary>A token as Ollama reported it. <c>Probability</c> = exp(<c>LogProbability</c>), not rounded.</summary>
-public sealed record InferenceCandidate(string Text, IReadOnlyList<int>? Bytes, double LogProbability, double Probability);
-
-/// <summary>
-/// One generation step: the chosen piece, the candidates in the order reported, the chosen piece's position among
-/// them (null when it is outside the list or cannot be told apart), the probability of the tokens not shown (null
-/// when the step's numbers are invalid) and the warnings about incomplete data.
-/// </summary>
-public sealed record InferenceStep(
-    int Index,
-    string Text,
-    IReadOnlyList<int>? Bytes,
-    double LogProbability,
-    double Probability,
-    IReadOnlyList<InferenceCandidate> Candidates,
-    int? SelectedRank,
-    double? OtherProbability,
-    IReadOnlyList<string> Warnings);
-
 public sealed record LanguageModelInferenceResponse(
     InferenceInput Input,
     InferenceSettings Settings,
@@ -54,20 +35,3 @@ public sealed record LanguageModelInferenceResponse(
     int? PromptTokenCount,
     double? TotalDurationSeconds,
     double? LoadDurationSeconds);
-
-public static class InferenceStopReasons
-{
-    public const string Length = "length";
-    public const string Stop = "stop";
-    public const string Unknown = "unknown";
-}
-
-/// <summary>Warnings about data the runtime reported incompletely. The page translates them.</summary>
-public static class InferenceWarnings
-{
-    public const string ReplacementCharacter = "replacementCharacter";
-    public const string EmptyPiece = "emptyPiece";
-    public const string AmbiguousSelection = "ambiguousSelection";
-    public const string InvalidProbability = "invalidProbability";
-    public const string CountMismatch = "countMismatch";
-}

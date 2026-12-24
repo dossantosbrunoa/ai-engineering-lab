@@ -1,3 +1,4 @@
+using AiEngineeringLab.Api.Features.TextEmbeddings.Application.Results;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Domain;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Endpoints;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure;
@@ -6,9 +7,6 @@ using AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure.Ollama.Results
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.TextEmbeddings.Application;
-
-/// <summary>The response, or the stable error code to send back.</summary>
-public sealed record TextEmbeddingsOutcome(TextEmbeddingsResponse? Response, string? ErrorCode);
 
 /// <summary>Gets the embeddings of both texts from the model, checks them and compares them.</summary>
 public sealed class TextEmbeddingsRunner(

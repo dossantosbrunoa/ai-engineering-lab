@@ -236,7 +236,8 @@
     "intro": "Estes arquivos do backend implementam o lab. A busca roda no PostgreSQL com o pgvector; a API aplica as configurações, verifica o plano e mede o tempo.",
     "files": {
       "migration": "Cria a extensão vector, a tabela com duas colunas de vetores e suas restrições.",
-      "collection": "As regras da preparação do banco, do status, das verificações antes da carga, da carga em lotes e do embedding do texto da busca, que não é armazenado.",
+      "status": "Reúne o estado do banco, do corpus, dos trechos armazenados, dos índices e da carga, e prepara o banco quando pedido.",
+      "seedRunner": "As verificações antes da carga e a carga em lotes: confere a versão do modelo, cria os embeddings, armazena o lote e, no fim, manda construir os índices.",
       "records": "O INSERT de cada lote (ON CONFLICT DO NOTHING), as contagens dos trechos armazenados, a consulta de busca, as configurações do planejador (enable_seqscan, enable_indexscan, hnsw.ef_search, ivfflat.probes), o EXPLAIN e as execuções cronometradas.",
       "seedJob": "Roda a carga em segundo plano, uma de cada vez, guarda o seu progresso na memória e a cancela quando pedido.",
       "corpus": "Lê e valida o corpus local e seu manifesto.",
@@ -244,7 +245,7 @@
       "formats": "As instruções que o EmbeddingGemma recebe antes de cada texto: uma para os trechos armazenados, outra para o texto da busca.",
       "indexes": "Decide qual índice está pronto (construído para os trechos armazenados agora, com as configurações do lab) e constrói os outros, um depois do outro, quando os trechos de exemplo terminam de carregar.",
       "indexBuilds": "Os comandos CREATE INDEX do HNSW (m = 16, ef_construction = 64) e do IVFFlat (lists = 4 para os 573 trechos), o tempo de cada construção e a tabela que a registra.",
-      "search": "As verificações antes de uma busca, a busca exata com K + 1 vizinhos que serve de referência e a comparação de cada método com ela.",
+      "search": "As verificações antes de uma busca, o embedding do texto da busca, que não é armazenado, a busca exata com K + 1 vizinhos que serve de referência e a comparação de cada método com ela.",
       "plan": "Lê o plano que o PostgreSQL executou, para saber se a busca usou o índice HNSW, o índice IVFFlat ou uma varredura sequencial.",
       "metrics": "Recall; a regra de empate, que busca K + 1 vizinhos exatos para perceber quando o último vizinho e o seguinte estão à mesma distância; e a mediana."
     }

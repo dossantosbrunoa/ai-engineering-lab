@@ -1,13 +1,8 @@
+using AiEngineeringLab.Api.Features.Vectorization.Application.Results;
 using AiEngineeringLab.Api.Features.Vectorization.Domain;
 using AiEngineeringLab.Api.Features.Vectorization.Endpoints;
-using AiEngineeringLab.Api.Http;
 
 namespace AiEngineeringLab.Api.Features.Vectorization.Application;
-
-public sealed record VectorizationOutcome(VectorizationResponse? Response, IReadOnlyList<LabError> Errors)
-{
-    public bool IsValid => Response is not null;
-}
 
 /// <summary>
 /// Validates a request, runs the steps of the selected strategy (<see cref="TextVectorizer"/>) and builds the

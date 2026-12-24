@@ -373,7 +373,7 @@ describe('VectorSearchLabPage — dependencies and setup', () => {
   it('asks for the corpus when a partial collection has no corpus files, and hides the search', async () => {
     mockApi({
       status: () =>
-        // Without a corpus, the API counts every stored passage (VectorCollection.StatusAsync). The indexes are built
+        // Without a corpus, the API counts every stored passage (StatusRunner.GetAsync). The indexes are built
         // only after the last passage of a loading, so a partial collection has none.
         jsonResponse(
           status({

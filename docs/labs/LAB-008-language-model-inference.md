@@ -65,7 +65,7 @@ Este lab encerra o Módulo 02, Fundamentos dos Modelos de Linguagem. No LAB-006,
 
 ### Figures (fixed examples)
 
-Three figures. The first, the inference path, is in part 1 before the alternatives; the other two are inside each alternative's bullet. All are always visible, use real translated text at the body size, and have no focusable elements. The greedy and sampling figures carry the label “Fixed example from one run of this lab, not a result of your input”; their values come from `src/frontend/src/features/language-model-inference/aboutExamples.json`: the first two steps of real greedy runs of this lab through nginx on 2026-12-16 (qwen3:4b, digest `359d7dd4bcda…`, Ollama 0.40.19), `The sky is` (en-US, from a 4-token run) and `O céu é` (pt-BR, a 2-token run, which shows the subword pieces " az" + "ul"). The model text in the figures is raw data and is not translated. `LanguageModelInferenceAboutExamplesTests` maps the recorded log probabilities with the lab's own `InferenceTraceMapper` and checks every probability, "Other tokens" value and the greedy choice; the page only formats them.
+Three figures. The first, the inference path, is in part 1 before the alternatives; the other two are inside each alternative's bullet. All are always visible, use real translated text at the body size, and have no focusable elements. The greedy and sampling figures carry the label “Fixed example from one run of this lab, not a result of your input”; their values come from `src/frontend/src/features/language-model-inference/aboutExamples.json`: the first two steps of real greedy runs of this lab through nginx on 2026-12-16 (qwen3:4b, digest `359d7dd4bcda…`, Ollama 0.40.19), `The sky is` (en-US, from a 4-token run) and `O céu é` (pt-BR, a 2-token run, which shows the subword pieces " az" + "ul"). The model text in the figures is raw data and is not translated. `LanguageModelInferenceAboutExamplesTests` maps the recorded log probabilities with the lab's own `InferenceStepRules` and checks every probability, "Other tokens" value and the greedy choice; the page only formats them.
 
 1. **Greedy selection (two steps).** For each step: the text so far, the five candidates as bars with their percentages and “Other tokens”, and the chosen (most likely) candidate marked with text, then added to the text.
 2. **Sampling (one draw).** The first step's candidates as one strip, each segment as wide as the candidate's probability, plus a segment for “Other tokens”, with a numbered legend. A marker shows where an **illustrative** draw lands (the second candidate); the figure labels this draw as illustrative, because it is not a sampled result. Temperature and the filters are explained in the text only; the caption says that the probabilities come from a greedy run, are the same before the draw, and that the figure does not simulate temperature or the filters (review fix of 2026-12-21).
@@ -154,7 +154,7 @@ Architecture decision: [ADR-012](../decisions/ADR-012.md).
 
 ### Backend design
 
-New slice `src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/`, registered in `Program.cs` like the other slices (folders since 2026-12-23, [ADR-016](../decisions/ADR-016.md)):
+New slice `src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/`, registered in `Program.cs` like the other slices (folders since 2026-12-23, [ADR-016](../decisions/ADR-016.md) and [ADR-018](../decisions/ADR-018.md)):
 
 - `Endpoints/LanguageModelInferenceEndpoints.cs`: maps the route, reads the request with `LabRequestReader`, applies the gate and the single time budget, maps errors.
 - `Application/LanguageModelInferenceValidator.cs`: the validation rules above.
@@ -162,8 +162,8 @@ New slice `src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/`, r
 - `Domain/InferenceSettingsPolicy.cs`: the decoding settings of a run.
 - `Infrastructure/Ollama/LanguageModelInferenceOllamaClient.cs` (since 2026-12-22, ADR-015): typed `HttpClient` (`Timeout = Timeout.InfiniteTimeSpan`; the endpoint's token applies the limit); `GET /api/tags` for the digest, then `POST /api/generate`.
 - `Domain/ModelDigest.cs` (since 2026-12-23, [ADR-017](../decisions/ADR-017.md)): the form in which two digests are compared.
-- `Application/InferenceTraceMapper.cs`: probabilities, remainder, selected rank and warnings.
-- `Endpoints/LanguageModelInferenceContracts.cs`, `Infrastructure/LanguageModelInferenceOptions.cs`, `Application/OperationGate.cs` (a copy of LAB-007's gate, no lock shared between labs).
+- `Domain/InferenceStepRules.cs`: probabilities, remainder, selected rank and warnings.
+- `Endpoints/LanguageModelInferenceContracts.cs`, `Infrastructure/LanguageModelInferenceOptions.cs`, `Endpoints/OperationGate.cs` (a copy of LAB-007's gate, no lock shared between labs).
 
 No startup contact with Ollama, no preload, no new package, no SDK or AI framework. The embedding labs and LAB-007 are unchanged.
 

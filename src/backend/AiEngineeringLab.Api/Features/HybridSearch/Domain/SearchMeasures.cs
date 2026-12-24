@@ -7,6 +7,10 @@ namespace AiEngineeringLab.Api.Features.HybridSearch.Domain;
 /// </summary>
 public static class SearchMeasures
 {
+    /// <summary>R: the source IDs of the passages judged directly relevant (grade 2).</summary>
+    public static IReadOnlySet<string> Relevant(IEnumerable<JudgedPassage> judgments) =>
+        judgments.Where(judgment => judgment.Grade == 2).Select(judgment => judgment.SourceId).ToHashSet(StringComparer.Ordinal);
+
     /// <summary>|T ∩ R| / K. Missing results count as not relevant, so a list shorter than K is not rewarded.</summary>
     public static double Precision(IReadOnlyList<string> results, IReadOnlySet<string> relevant, int k) =>
         (double)results.Take(k).Count(relevant.Contains) / k;

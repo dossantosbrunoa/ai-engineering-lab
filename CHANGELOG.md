@@ -8,6 +8,19 @@ Each section summarizes the state a release delivered, not every intermediate st
 
 ## Unreleased
 
+## v0.10.4 — 2026-12-23
+
+Only orchestrating classes, validators and background jobs in `Application/`, with no change in behaviour ([release notes](docs/releases/v0.10.4.md)).
+
+- The class in `Application/` that runs a lab's main operations has the suffix `Runner` in every lab: LAB-004's `NearestNeighborSearch` is now `VectorSearchRunner`, LAB-005's `HybridSearchService` is now `HybridSearchRunner` and LAB-007's `TokenEmbeddingsService` is now `TokenEmbeddingsRunner`. The "Under the hood" cards show the new names. No behaviour change.
+- LAB-004's `VectorCollection` was split by operation: `StatusRunner` (status and database preparation) and `SeedRunner` (the checks before the loading and the loading, run by `SeedJob`); `VectorSearchRunner` now embeds the search text. The comparison of model digests and the start of a passage moved to `Domain/` (`ModelDigest`, `PassageText`). The "Under the hood" card lists the new classes (en-US and pt-BR). No behaviour change.
+- LAB-004's `Application/` keeps only runners, the background job and the validator at its root. `VectorIndexes` is now `IndexRunner`, and its rule for an index that is up to date moved to `Domain/VectorIndexRules`; `Outcome`, `SeedPlan` and `VectorSearchErrors` are in `Application/Results/`; `OperationGate` moved to `Endpoints/`. `FeatureLayoutTests` allows only `Results/` as a subfolder of `Application/`. No behaviour change.
+- LAB-005 has the same organization: `HybridCollection` was split into `StatusRunner`, `SeedRunner` and `CollectionRunner` (the state of the stored collection, whether a search can use it and which example searches can be offered), and `HybridSearchRunner` now embeds the search text. The rules moved to `Domain/` (`CollectionRules`, `ModelDigest`, `PassageText`, `SearchMeasures.Relevant`), the results to `Application/Results/` and `OperationGate` to `Endpoints/`. The "Under the hood" card lists the new classes (en-US and pt-BR). No behaviour change.
+- LAB-007's `TokenEmbeddingsRunner` keeps only the steps of its three operations: the checks moved to `TokenEmbeddingsValidator`, the choice of the reference token to `Domain/ReferenceToken`, `Outcome` to `Application/Results/` and `OperationGate` to `Endpoints/`. The texts are now checked once, in the endpoint, instead of twice. The "Under the hood" card lists the new classes (en-US and pt-BR). No behaviour change.
+- LAB-008's `InferenceTraceMapper` was removed: the Ollama client checks and converts Ollama's answer, so its JSON no longer leaves `Infrastructure/Ollama/`; the probabilities, the chosen position and the warnings are in `Domain/InferenceStepRules`; and `LanguageModelInferenceRunner` builds the response. The types of the trace moved from the contracts to `Domain/`, `LanguageModelInferenceOutcome` to `Application/Results/` and `OperationGate` to `Endpoints/`. The "Under the hood" card shows the new class (en-US and pt-BR). No behaviour change.
+- In LAB-001, LAB-002, LAB-003 and LAB-006, the outcome of a run (`ChunkingOutcome`, `VectorizationOutcome`, `TextEmbeddingsOutcome` and `TokenizationOutcome`) has its own file in `Application/Results/`, as in the other labs. No behaviour change.
+- The organization of `Application/` in the changes above is recorded in [ADR-018](docs/decisions/ADR-018.md), which amends ADR-016. `CLAUDE.md`, `docs/architecture.md`, the README and the lab specifications refer to it.
+
 ## v0.10.3 — 2026-12-23
 
 Subfolders by external resource inside `Infrastructure/`, with no change in behaviour ([release notes](docs/releases/v0.10.3.md)).

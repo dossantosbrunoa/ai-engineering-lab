@@ -1,4 +1,5 @@
 using AiEngineeringLab.Api.Features.HybridSearch.Application;
+using AiEngineeringLab.Api.Features.HybridSearch.Application.Results;
 using AiEngineeringLab.Api.Features.HybridSearch.Domain;
 using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
 using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database;
@@ -46,8 +47,10 @@ public static class HybridSearchEndpoints
         services.AddScoped<HybridSearchDatabase>();
         services.AddScoped<CollectionRepository>();
         services.AddScoped<PassagesRepository>();
-        services.AddScoped<HybridCollection>();
-        services.AddScoped<HybridSearchService>();
+        services.AddScoped<CollectionRunner>();
+        services.AddScoped<StatusRunner>();
+        services.AddScoped<SeedRunner>();
+        services.AddScoped<HybridSearchRunner>();
         return services;
     }
 
@@ -56,18 +59,18 @@ public static class HybridSearchEndpoints
     {
         var group = endpoints.MapGroup(Prefix);
 
-        group.MapPost("/status", (HttpContext http, HybridCollection collection, CancellationToken token) =>
-            Handle<EmptyRequest>(http, token, gated: false, _ => [], async (_, _) => Ok(await collection.StatusAsync(token))));
+        group.MapPost("/status", (HttpContext http, StatusRunner runner, CancellationToken token) =>
+            Handle<EmptyRequest>(http, token, gated: false, _ => [], async (_, _) => Ok(await runner.GetAsync(token))));
 
-        group.MapPost("/setup", (HttpContext http, HybridCollection collection, CancellationToken token) =>
-            Handle<EmptyRequest>(http, token, gated: true, _ => [], async (_, _) => Ok(await collection.PrepareAsync(token))));
+        group.MapPost("/setup", (HttpContext http, StatusRunner runner, CancellationToken token) =>
+            Handle<EmptyRequest>(http, token, gated: true, _ => [], async (_, _) => Ok(await runner.PrepareDatabaseAsync(token))));
 
         // The loading runs in the background (SeedJob, ADR-009): start checks what it can at once, writes the collection
         // row, then answers while the loading goes on, holding the operation gate until it ends.
-        group.MapPost("/seed/start", (HttpContext http, HybridCollection collection, SeedJob job, CancellationToken token) =>
+        group.MapPost("/seed/start", (HttpContext http, SeedRunner runner, SeedJob job, CancellationToken token) =>
             Handle<EmptyRequest>(http, token, gated: true, _ => [], async (_, gate) =>
             {
-                var plan = await collection.PrepareSeedAsync(token);
+                var plan = await runner.PrepareAsync(token);
                 return plan.Value is { } value ? Ok(job.Start(value, gate.Take())) : Problem(plan.Error!);
             }));
 
@@ -77,11 +80,9 @@ public static class HybridSearchEndpoints
         group.MapPost("/seed/cancel", (HttpContext http, SeedJob job, CancellationToken token) =>
             Handle<EmptyRequest>(http, token, gated: false, _ => [], (_, _) => Task.FromResult(Ok(job.Cancel()))));
 
-        group.MapPost("/search", (HttpContext http, HybridCollection collection, HybridSearchService search, CancellationToken token) =>
+        group.MapPost("/search", (HttpContext http, HybridSearchRunner runner, CancellationToken token) =>
             Handle<SearchRequest>(http, token, gated: true, HybridSearchValidator.ValidateSearch, async (request, _) =>
-                await collection.IsPreparedAsync(token)
-                    ? ToResult(await search.SearchAsync(request, token))
-                    : Problem(new LabError(HybridSearchErrorCodes.DatabaseNotPrepared))));
+                ToResult(await runner.SearchAsync(request, token))));
 
         return endpoints;
     }

@@ -576,7 +576,7 @@ describe('HybridSearchLabPage — search', () => {
     ['en-US', 'The sample passages cannot be used: a SHA-256 checksum does not match. See README.'],
     ['pt-BR', 'Os trechos de exemplo não podem ser usados: um checksum SHA-256 não confere. Veja o README.'],
   ] as const)('translates the reason of an invalid corpus returned when the loading starts (%s)', async (language, message) => {
-    // The corpus is read when the loading starts (HybridCollection.PrepareSeedAsync), so this is where the error comes from.
+    // The corpus is read when the loading starts (SeedRunner.PrepareAsync), so this is where the error comes from.
     mockApi({
       status: () => jsonResponse(status({ collection: { ...status().collection, storedCount: 12 } })),
       'seed/start': () => problem('CORPUS_INVALID', 409, { reason: 'checksum' }),

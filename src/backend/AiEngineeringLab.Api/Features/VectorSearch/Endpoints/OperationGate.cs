@@ -1,4 +1,4 @@
-namespace AiEngineeringLab.Api.Features.VectorSearch.Application;
+namespace AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
 
 /// <summary>
 /// Lets one seed batch, text insertion, index build, database preparation or search run at a time, so an index is

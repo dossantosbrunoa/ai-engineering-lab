@@ -152,7 +152,9 @@
       "model": "Executa as camadas 0 a 7 do código (camadas 1 a 8 nesta página): RMSNorm, atenção com a máscara causal e RoPE, e depois o MLP",
       "comparison": "Similaridade de cosseno, identidade exata e maior diferença: calculadas pelo lab, não produzidas pelo modelo",
       "holder": "Abre os arquivos quando são necessários pela primeira vez e carrega as camadas uma vez, dentro da trava que permite um cálculo por vez",
-      "service": "Tokeniza de novo, confere as posições, executa as duas frases e escolhe o token de referência"
+      "runner": "Os passos de cada solicitação: tokeniza de novo, lê as duas linhas da tabela ou executa as camadas nas duas frases, e compara os vetores",
+      "validator": "Confere o número de tokens e as posições selecionadas; para executar as camadas, os dois tokens precisam ter o mesmo ID",
+      "reference": "Escolhe o token de referência: o mais próximo com um ID diferente, nunca a posição 0"
     }
   },
   "errors": {

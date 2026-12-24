@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using AiEngineeringLab.Api.Features.VectorSearch.Application;
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Results;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
@@ -81,6 +82,24 @@ public sealed class VectorSearchValidatorTests
     }
 }
 
+public sealed class VectorSearchRulesTests
+{
+    [Fact]
+    public void ModelDigest_MatchesTheSameVersion_OrAnEmptyCollection()
+    {
+        Assert.True(ModelDigest.Matches(null, "abc"));
+        Assert.True(ModelDigest.Matches("abc", "abc"));
+        Assert.False(ModelDigest.Matches("abc", "abd"));
+    }
+
+    [Fact]
+    public void PassageText_ShowsOnlyTheStart()
+    {
+        Assert.Equal("short", PassageText.Start("short"));
+        Assert.Equal(VectorSearchLimits.TextStartLength, PassageText.Start(new string('a', VectorSearchLimits.TextStartLength + 1)).Length);
+    }
+}
+
 public sealed class VectorIndexSettingsTests
 {
     [Theory]
@@ -97,17 +116,19 @@ public sealed class VectorIndexSettingsTests
     [Fact]
     public void AnIndex_IsCurrentOnlyForTheRecordsItWasBuiltFrom_WithTheirSettings()
     {
-        var ivfflat = new VectorIndexBuild { Method = "ivfflat", Lists = 4, RecordCount = 100 };
-        var hnsw = new VectorIndexBuild { Method = "hnsw", M = 16, EfConstruction = 64, RecordCount = 100 };
+        static bool IvfflatIsCurrent(int lists, int builtFrom, int records) =>
+            VectorIndexRules.IsCurrent(VectorSearchMethods.IvfFlat, builtFrom, lists, null, null, records);
+        static bool HnswIsCurrent(int m, int builtFrom, int records) =>
+            VectorIndexRules.IsCurrent(VectorSearchMethods.Hnsw, builtFrom, null, m, 64, records);
 
-        Assert.True(VectorIndexes.IsCurrent(ivfflat, 100));
-        Assert.True(VectorIndexes.IsCurrent(hnsw, 100));
+        Assert.True(IvfflatIsCurrent(4, 100, 100));
+        Assert.True(HnswIsCurrent(16, 100, 100));
         // After the collection grows to 10,000, both are rebuilt; IVFFlat then needs 10 lists.
-        Assert.False(VectorIndexes.IsCurrent(ivfflat, 10000));
-        Assert.False(VectorIndexes.IsCurrent(hnsw, 10000));
-        Assert.False(VectorIndexes.IsCurrent(new VectorIndexBuild { Method = "ivfflat", Lists = 4, RecordCount = 10000 }, 10000));
-        Assert.True(VectorIndexes.IsCurrent(new VectorIndexBuild { Method = "ivfflat", Lists = 10, RecordCount = 10000 }, 10000));
-        Assert.False(VectorIndexes.IsCurrent(new VectorIndexBuild { Method = "hnsw", M = 8, EfConstruction = 64, RecordCount = 100 }, 100));
+        Assert.False(IvfflatIsCurrent(4, 100, 10000));
+        Assert.False(HnswIsCurrent(16, 100, 10000));
+        Assert.False(IvfflatIsCurrent(4, 10000, 10000));
+        Assert.True(IvfflatIsCurrent(10, 10000, 10000));
+        Assert.False(HnswIsCurrent(8, 100, 100));
     }
 }
 
