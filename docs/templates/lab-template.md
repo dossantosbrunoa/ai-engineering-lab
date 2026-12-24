@@ -54,7 +54,19 @@ Pending.
 
 ## API and architecture
 
-Pending.
+Pending. Include:
+
+- the endpoints, with their requests, responses and stable error codes;
+- the backend classes, following "Backend feature layout" in `CLAUDE.md` ([ADR-021](../decisions/ADR-021.md)):
+
+| Folder | Class | Responsibility (one sentence) | Interface | Lifetime |
+|---|---|---|---|---|
+| `Endpoints/` | | | — | static |
+| `Application/` | `<Feature>Runner` | | none | Scoped |
+| `Domain/` | | | — | static or data |
+| `Infrastructure/<Resource>/` | | | `I<Class>` in `Application/Interfaces/` | |
+
+- a concrete reason for any other interface, new package or exception to the rules.
 
 ## Acceptance criteria
 

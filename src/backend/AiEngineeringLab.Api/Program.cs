@@ -10,6 +10,10 @@ using AiEngineeringLab.Api.Features.Vectorization.Endpoints;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// These labs only calculate: they use no resource outside the API process.
+builder.Services.AddChunking();
+builder.Services.AddVectorization();
+builder.Services.AddTokenization();
 // LAB-003 calls a local Ollama. Nothing is contacted at startup, so the other labs work without it.
 builder.Services.AddTextEmbeddings(builder.Configuration);
 // LAB-004 uses a local PostgreSQL with pgvector and Ollama. Neither is contacted at startup either.

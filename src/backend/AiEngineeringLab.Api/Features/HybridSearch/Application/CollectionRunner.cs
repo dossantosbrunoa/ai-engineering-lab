@@ -1,17 +1,16 @@
+using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces;
+using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces.Results;
 using AiEngineeringLab.Api.Features.HybridSearch.Application.Results;
 using AiEngineeringLab.Api.Features.HybridSearch.Domain;
 using AiEngineeringLab.Api.Features.HybridSearch.Endpoints;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database.Repositories;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Files;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Files.Results;
 
 namespace AiEngineeringLab.Api.Features.HybridSearch.Application;
 
 /// <summary>
 /// The stored collection as a whole: its state, whether a search can use it and which example searches fit it. Used by
-/// the status and by the search. The SQL is in <see cref="CollectionRepository"/> and <see cref="PassagesRepository"/>.
+/// the status and by the search. The SQL is in <c>CollectionRepository</c> and <c>PassagesRepository</c>.
 /// </summary>
-public sealed class CollectionRunner(CollectionRepository collectionRows, PassagesRepository passages, CorpusReader corpusReader)
+public sealed class CollectionRunner(ICollectionRepository collectionRows, IPassagesRepository passages, ICorpusReader corpusReader)
 {
     /// <summary>The collection row, the stored count and where the stored passages came from.</summary>
     public async Task<StoredCollection> GetStoredAsync(CancellationToken cancellationToken)

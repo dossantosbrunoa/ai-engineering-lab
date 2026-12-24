@@ -1,4 +1,5 @@
 using AiEngineeringLab.Api.Features.HybridSearch.Application;
+using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces;
 using AiEngineeringLab.Api.Features.HybridSearch.Application.Results;
 using AiEngineeringLab.Api.Features.HybridSearch.Domain;
 using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
@@ -33,7 +34,7 @@ public static class HybridSearchEndpoints
             options.UseNpgsql(provider.GetRequiredService<HybridSearchDataSource>().DataSource, npgsql => npgsql
                 .UseVector()
                 .MigrationsHistoryTable(HybridSearchDbContext.MigrationsHistoryTable, HybridSearchDbContext.Schema)));
-        services.AddHttpClient<HybridSearchOllamaClient>((provider, httpClient) =>
+        services.AddHttpClient<IHybridSearchOllamaClient, HybridSearchOllamaClient>((provider, httpClient) =>
         {
             httpClient.BaseAddress = HybridSearchOllamaClient.WithTrailingSlash(
                 provider.GetRequiredService<IOptions<HybridSearchOptions>>().Value.OllamaBaseUrl);
@@ -41,13 +42,13 @@ public static class HybridSearchEndpoints
             httpClient.Timeout = Timeout.InfiniteTimeSpan;
         });
         services.AddSingleton<OperationGate>();
-        services.AddSingleton<CorpusReader>();
-        services.AddSingleton<ExampleSearchesReader>();
+        services.AddSingleton<ICorpusReader, CorpusReader>();
+        services.AddSingleton<IExampleSearchesReader, ExampleSearchesReader>();
         services.AddSingleton<SeedJob>();
         services.AddHostedService(provider => provider.GetRequiredService<SeedJob>());
-        services.AddScoped<HybridSearchDatabase>();
-        services.AddScoped<CollectionRepository>();
-        services.AddScoped<PassagesRepository>();
+        services.AddScoped<IHybridSearchDatabase, HybridSearchDatabase>();
+        services.AddScoped<ICollectionRepository, CollectionRepository>();
+        services.AddScoped<IPassagesRepository, PassagesRepository>();
         services.AddScoped<CollectionRunner>();
         services.AddScoped<StatusRunner>();
         services.AddScoped<SeedRunner>();

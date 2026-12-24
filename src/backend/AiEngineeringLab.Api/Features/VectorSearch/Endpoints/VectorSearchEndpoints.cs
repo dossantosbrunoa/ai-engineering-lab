@@ -1,4 +1,5 @@
 using AiEngineeringLab.Api.Features.VectorSearch.Application;
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Interfaces;
 using AiEngineeringLab.Api.Features.VectorSearch.Application.Results;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
@@ -30,7 +31,7 @@ public static class VectorSearchEndpoints
         services.AddSingleton<VectorSearchDataSource>();
         services.AddDbContext<VectorSearchDbContext>((provider, options) =>
             options.UseNpgsql(provider.GetRequiredService<VectorSearchDataSource>().DataSource, npgsql => npgsql.UseVector()));
-        services.AddHttpClient<VectorSearchOllamaClient>((provider, httpClient) =>
+        services.AddHttpClient<IVectorSearchOllamaClient, VectorSearchOllamaClient>((provider, httpClient) =>
         {
             httpClient.BaseAddress = VectorSearchOllamaClient.WithTrailingSlash(
                 provider.GetRequiredService<IOptions<VectorSearchOptions>>().Value.OllamaBaseUrl);
@@ -38,12 +39,12 @@ public static class VectorSearchEndpoints
             httpClient.Timeout = Timeout.InfiniteTimeSpan;
         });
         services.AddSingleton<OperationGate>();
-        services.AddSingleton<CorpusReader>();
+        services.AddSingleton<ICorpusReader, CorpusReader>();
         services.AddSingleton<SeedJob>();
         services.AddHostedService(provider => provider.GetRequiredService<SeedJob>());
-        services.AddScoped<VectorSearchDatabase>();
-        services.AddScoped<VectorRecordsRepository>();
-        services.AddScoped<VectorIndexBuildsRepository>();
+        services.AddScoped<IVectorSearchDatabase, VectorSearchDatabase>();
+        services.AddScoped<IVectorRecordsRepository, VectorRecordsRepository>();
+        services.AddScoped<IVectorIndexBuildsRepository, VectorIndexBuildsRepository>();
         services.AddScoped<IndexRunner>();
         services.AddScoped<StatusRunner>();
         services.AddScoped<SeedRunner>();

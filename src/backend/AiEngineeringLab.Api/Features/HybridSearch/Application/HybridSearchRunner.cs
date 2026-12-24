@@ -1,12 +1,9 @@
 using System.Diagnostics;
+using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces;
 using AiEngineeringLab.Api.Features.HybridSearch.Application.Results;
 using AiEngineeringLab.Api.Features.HybridSearch.Domain;
 using AiEngineeringLab.Api.Features.HybridSearch.Endpoints;
 using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database.Repositories;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Files;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Ollama;
 using AiEngineeringLab.Api.Http;
 using Microsoft.Extensions.Options;
 
@@ -16,14 +13,14 @@ namespace AiEngineeringLab.Api.Features.HybridSearch.Application;
 /// One search with the three methods over the same stored collection: lexical (BM25 in memory), exact vector search
 /// (pgvector, cosine distance, no index) and hybrid (RRF of the first 20 of each). Every search runs the three: when
 /// the embedding fails, the whole search fails, so no partial result is presented as a hybrid search. The SQL of both
-/// reads is in <see cref="PassagesRepository"/>; each measured time includes only its own step.
+/// reads is in <c>PassagesRepository</c>; each measured time includes only its own step.
 /// </summary>
 public sealed class HybridSearchRunner(
-    HybridSearchDatabase database,
-    PassagesRepository passageRows,
+    IHybridSearchDatabase database,
+    IPassagesRepository passageRows,
     CollectionRunner collection,
-    ExampleSearchesReader exampleSearches,
-    HybridSearchOllamaClient ollama,
+    IExampleSearchesReader exampleSearches,
+    IHybridSearchOllamaClient ollama,
     IOptions<HybridSearchOptions> options)
 {
     private static readonly FixedSettings Settings = new(

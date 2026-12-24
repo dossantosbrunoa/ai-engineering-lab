@@ -1,4 +1,5 @@
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Application;
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Application.Interfaces;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Application.Results;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Domain;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
@@ -32,9 +33,9 @@ public static class TokenEmbeddingsEndpoints
             .ValidateOnStart();
         // Tests replace the checkpoint shape with the one of their tiny checkpoint.
         services.TryAddSingleton(ModelSpec.Qwen3_0_6B_Base);
-        services.AddSingleton<ModelHolder>();
+        services.AddSingleton<IModelHolder, ModelHolder>();
         services.AddSingleton<OperationGate>();
-        services.AddSingleton<TokenEmbeddingsRunner>();
+        services.AddScoped<TokenEmbeddingsRunner>();
         return services;
     }
 

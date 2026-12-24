@@ -1,4 +1,5 @@
 using AiEngineeringLab.Api.Features.LanguageModelInference.Application;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Application.Interfaces;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Domain;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure.Ollama;
@@ -30,14 +31,14 @@ public static class LanguageModelInferenceEndpoints
             .Validate(options => !string.IsNullOrWhiteSpace(options.Model), "LanguageModelInference:Model is required.")
             .Validate(options => options.Timeout > TimeSpan.Zero, "LanguageModelInference:Timeout must be greater than zero.")
             .ValidateOnStart();
-        services.AddHttpClient<LanguageModelInferenceOllamaClient>((provider, httpClient) =>
+        services.AddHttpClient<ILanguageModelInferenceOllamaClient, LanguageModelInferenceOllamaClient>((provider, httpClient) =>
         {
             httpClient.BaseAddress = LanguageModelInferenceOllamaClient.WithTrailingSlash(
                 provider.GetRequiredService<IOptions<LanguageModelInferenceOptions>>().Value.OllamaBaseUrl);
             // The endpoint applies the lab's own time limit, so it can tell a timeout from a cancelled request.
             httpClient.Timeout = System.Threading.Timeout.InfiniteTimeSpan;
         });
-        services.AddTransient<LanguageModelInferenceRunner>();
+        services.AddScoped<LanguageModelInferenceRunner>();
         services.AddSingleton<OperationGate>();
         // The budget's clock; tests replace it with a fake one so the timeout does not depend on machine speed.
         services.TryAddSingleton(TimeProvider.System);

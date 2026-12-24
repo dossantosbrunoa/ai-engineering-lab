@@ -1,4 +1,5 @@
 using System.Net.Sockets;
+using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 
@@ -8,7 +9,7 @@ namespace AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database;
 /// Operations on this lab's database schema as a whole, not on one table: whether the database can be reached, whether
 /// this lab's EF Core migrations are applied, and applying them.
 /// </summary>
-public sealed class HybridSearchDatabase(HybridSearchDbContext context, HybridSearchDataSource database)
+public sealed class HybridSearchDatabase(HybridSearchDbContext context, HybridSearchDataSource database) : IHybridSearchDatabase
 {
     /// <summary>
     /// Opens and closes one connection. Any failure here means the database cannot be reached, even when it shows up

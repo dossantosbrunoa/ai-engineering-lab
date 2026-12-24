@@ -5,11 +5,11 @@ using AiEngineeringLab.Api.Features.Tokenization.Endpoints;
 namespace AiEngineeringLab.Api.Features.Tokenization.Application;
 
 /// <summary>Validates a request, encodes the text with the real tokenizer and builds the response.</summary>
-public static class TokenizationRunner
+public sealed class TokenizationRunner
 {
     public const string CountingUnit = "utf16-code-unit";
 
-    public static TokenizationOutcome Run(TokenizationRequest request)
+    public TokenizationOutcome Run(TokenizationRequest request)
     {
         var errors = TokenizationValidator.Validate(request);
         if (errors.Count > 0) return new TokenizationOutcome(null, errors);

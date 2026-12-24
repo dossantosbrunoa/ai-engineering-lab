@@ -1,7 +1,8 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces;
+using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces.Results;
 using AiEngineeringLab.Api.Features.HybridSearch.Domain;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Files.Results;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Files;
@@ -11,7 +12,7 @@ namespace AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Files;
 /// read and validated again on every status and search request. Problems with it are never errors: the search still
 /// works, and the page says why the examples are not offered.
 /// </summary>
-public sealed class ExampleSearchesReader(IOptions<HybridSearchOptions> options, IHostEnvironment environment)
+public sealed class ExampleSearchesReader(IOptions<HybridSearchOptions> options, IHostEnvironment environment) : IExampleSearchesReader
 {
     public const string FileName = "evaluation_queries.json";
 

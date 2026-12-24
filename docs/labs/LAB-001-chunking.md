@@ -446,7 +446,7 @@ src/frontend/src/i18n/locales/{en-US,pt-BR}/chunking.json
 
 *(2026-11-30: reading the request and returning problem details moved to the API's `Http/` folder, and sending the request and reading its errors moved to `src/frontend/src/lib/labApi.ts`. All labs share this code, and this lab's behavior did not change. See [Shared HTTP code](LAB-002-text-vectorization.md#shared-http-code).)*
 
-Plain functions, no interfaces or DI beyond what Minimal APIs need. No new NuGet or npm packages: the chunk boxes use plain CSS and the tooltips use the shadcn/ui Tooltip already in the project.
+Plain functions, no interfaces or DI beyond what Minimal APIs need. Since 2026-12-24 ([ADR-021](../decisions/ADR-021.md)), `ChunkingRunner` is a class injected into the endpoint, like the runners of the other labs; the algorithms are still plain functions. No new NuGet or npm packages: the chunk boxes use plain CSS and the tooltips use the shadcn/ui Tooltip already in the project.
 
 Infrastructure changes (approved):
 - **API Docker build: unchanged.** Its context stays `src/backend`.

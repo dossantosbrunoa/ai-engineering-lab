@@ -23,7 +23,7 @@ public sealed class VectorizationRunnerTests
 
     private static VectorizationResponse RunOk(string strategy, int? ngramSize, params string[] documents)
     {
-        var outcome = VectorizationRunner.Run(new VectorizationRequest(documents, strategy, ngramSize));
+        var outcome = new VectorizationRunner().Run(new VectorizationRequest(documents, strategy, ngramSize));
         Assert.True(outcome.IsValid, string.Join(", ", outcome.Errors.Select(e => e.Code)));
         return outcome.Response!;
     }
@@ -64,7 +64,7 @@ public sealed class VectorizationRunnerTests
     [Fact]
     public void InvalidRequest_HasNoResponse()
     {
-        var outcome = VectorizationRunner.Run(new VectorizationRequest(["\uFFFE"], VectorizationStrategies.Tfidf, null));
+        var outcome = new VectorizationRunner().Run(new VectorizationRequest(["\uFFFE"], VectorizationStrategies.Tfidf, null));
 
         Assert.False(outcome.IsValid);
         Assert.Null(outcome.Response);

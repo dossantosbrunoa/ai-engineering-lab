@@ -1,4 +1,5 @@
 using AiEngineeringLab.Api.Features.TextEmbeddings.Application;
+using AiEngineeringLab.Api.Features.TextEmbeddings.Application.Interfaces;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Application.Results;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Domain;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure;
@@ -18,14 +19,14 @@ public static class TextEmbeddingsEndpoints
     public static IServiceCollection AddTextEmbeddings(this IServiceCollection services, IConfiguration configuration)
     {
         services.Configure<TextEmbeddingsOptions>(configuration.GetSection(TextEmbeddingsOptions.SectionName));
-        services.AddHttpClient<TextEmbeddingsOllamaClient>((provider, httpClient) =>
+        services.AddHttpClient<ITextEmbeddingsOllamaClient, TextEmbeddingsOllamaClient>((provider, httpClient) =>
         {
             httpClient.BaseAddress = TextEmbeddingsOllamaClient.WithTrailingSlash(
                 provider.GetRequiredService<IOptions<TextEmbeddingsOptions>>().Value.OllamaBaseUrl);
             // The client applies its own time limit, so it can tell a timeout from a cancelled request.
             httpClient.Timeout = Timeout.InfiniteTimeSpan;
         });
-        services.AddTransient<TextEmbeddingsRunner>();
+        services.AddScoped<TextEmbeddingsRunner>();
         return services;
     }
 

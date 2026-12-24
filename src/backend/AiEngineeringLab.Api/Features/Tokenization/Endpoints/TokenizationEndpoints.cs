@@ -14,6 +14,13 @@ public static class TokenizationEndpoints
     private const string InvalidRequestTitle = "Invalid tokenization request";
     private const long MaxRequestBodyBytes = 1_048_576; // 1 MiB, the same transport limit as LAB-001.
 
+    /// <summary>Registers the services of the tokenization lab.</summary>
+    public static IServiceCollection AddTokenization(this IServiceCollection services)
+    {
+        services.AddScoped<TokenizationRunner>();
+        return services;
+    }
+
     public static IEndpointRouteBuilder MapTokenizationEndpoints(this IEndpointRouteBuilder endpoints)
     {
         endpoints.MapPost("/api/labs/tokenization/run", RunAsync).WithName("RunTokenization");
@@ -23,6 +30,7 @@ public static class TokenizationEndpoints
     private static async Task<IResult> RunAsync(
         HttpRequest httpRequest,
         IOptions<JsonOptions> jsonOptions,
+        TokenizationRunner runner,
         ILoggerFactory loggerFactory,
         CancellationToken cancellationToken)
     {
@@ -33,7 +41,7 @@ public static class TokenizationEndpoints
         TokenizationOutcome outcome;
         try
         {
-            outcome = TokenizationRunner.Run(request);
+            outcome = runner.Run(request);
         }
         catch (Exception exception)
         {

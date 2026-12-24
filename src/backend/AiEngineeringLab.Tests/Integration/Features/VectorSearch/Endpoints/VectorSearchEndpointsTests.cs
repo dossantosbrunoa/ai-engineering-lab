@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Interfaces;
 using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Ollama;
@@ -31,7 +32,7 @@ public sealed class VectorSearchEndpointsTests(WebApplicationFactory<Program> fa
                 options.ConnectionString = ClosedDatabase;
                 if (corpusDirectory is not null) options.CorpusDirectory = corpusDirectory;
             });
-            services.AddHttpClient<VectorSearchOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => ollama ?? new FakeVectorOllama());
+            services.AddHttpClient<IVectorSearchOllamaClient, VectorSearchOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => ollama ?? new FakeVectorOllama());
         }));
 
     private static async Task<(HttpStatusCode Status, JsonElement Body)> Post(HttpClient client, string path, object body)

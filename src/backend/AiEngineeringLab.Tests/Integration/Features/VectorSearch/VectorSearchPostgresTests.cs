@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using AiEngineeringLab.Api.Features.VectorSearch.Application;
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Interfaces;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
@@ -61,7 +62,7 @@ public sealed class VectorSearchPostgresTests(WebApplicationFactory<Program> fac
                 options.CorpusDirectory = corpusDirectory;
                 options.SeedBatchSize = 40;
             });
-            services.AddHttpClient<VectorSearchOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => ollama);
+            services.AddHttpClient<IVectorSearchOllamaClient, VectorSearchOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => ollama);
         }));
 
     private static async Task<(HttpStatusCode Status, JsonElement Body)> Post(HttpClient client, string path, object body)
@@ -308,7 +309,7 @@ public sealed class VectorSearchPostgresTests(WebApplicationFactory<Program> fac
                 options.CorpusDirectory = corpusDirectory;
                 options.SeedBatchSize = 40;
             });
-            services.AddHttpClient<VectorSearchOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => blocking);
+            services.AddHttpClient<IVectorSearchOllamaClient, VectorSearchOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => blocking);
         }));
         using var cancelClient = cancelApp.CreateClient();
         var started = await Ok(cancelClient, "seed/start", new { });

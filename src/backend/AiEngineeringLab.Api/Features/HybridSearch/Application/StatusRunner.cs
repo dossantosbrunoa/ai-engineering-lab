@@ -1,9 +1,8 @@
+using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces;
 using AiEngineeringLab.Api.Features.HybridSearch.Domain;
 using AiEngineeringLab.Api.Features.HybridSearch.Endpoints;
 using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
 using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database.Repositories;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Files;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.HybridSearch.Application;
@@ -13,10 +12,10 @@ namespace AiEngineeringLab.Api.Features.HybridSearch.Application;
 /// searches and the loading. It also prepares the database, which ends with the new status.
 /// </summary>
 public sealed class StatusRunner(
-    HybridSearchDatabase database,
+    IHybridSearchDatabase database,
     CollectionRunner collection,
-    CorpusReader corpusReader,
-    ExampleSearchesReader exampleSearches,
+    ICorpusReader corpusReader,
+    IExampleSearchesReader exampleSearches,
     SeedJob seedJob,
     IOptions<HybridSearchOptions> options,
     ILogger<StatusRunner> logger)

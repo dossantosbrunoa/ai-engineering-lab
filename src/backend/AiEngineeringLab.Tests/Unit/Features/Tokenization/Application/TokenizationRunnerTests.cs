@@ -11,7 +11,7 @@ public sealed class TokenizationRunnerTests
 {
     private static TokenizationResponse RunOk(string text)
     {
-        var outcome = TokenizationRunner.Run(new TokenizationRequest(text));
+        var outcome = new TokenizationRunner().Run(new TokenizationRequest(text));
         Assert.True(outcome.IsValid, string.Join(", ", outcome.Errors.Select(e => e.Code)));
         return outcome.Response!;
     }

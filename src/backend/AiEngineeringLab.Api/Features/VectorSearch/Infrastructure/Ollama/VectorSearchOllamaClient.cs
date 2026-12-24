@@ -1,8 +1,9 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Interfaces;
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Interfaces.Results;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
-using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Ollama.Results;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Ollama;
@@ -15,7 +16,7 @@ namespace AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Ollama;
 public sealed class VectorSearchOllamaClient(
     HttpClient httpClient,
     IOptions<VectorSearchOptions> options,
-    ILogger<VectorSearchOllamaClient> logger)
+    ILogger<VectorSearchOllamaClient> logger) : IVectorSearchOllamaClient
 {
     /// <summary>
     /// The address to use as an HttpClient base address. A trailing slash keeps any path of the configured

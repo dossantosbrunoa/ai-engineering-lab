@@ -1,8 +1,8 @@
+using AiEngineeringLab.Api.Features.LanguageModelInference.Application.Interfaces;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Application.Results;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Domain;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Endpoints;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure;
-using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure.Ollama;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.LanguageModelInference.Application;
@@ -13,7 +13,7 @@ namespace AiEngineeringLab.Api.Features.LanguageModelInference.Application;
 /// <see cref="OperationGate"/>, and its token carries the time budget and the learner's cancellation.
 /// </summary>
 public sealed class LanguageModelInferenceRunner(
-    LanguageModelInferenceOllamaClient ollama,
+    ILanguageModelInferenceOllamaClient ollama,
     IOptions<LanguageModelInferenceOptions> options)
 {
     /// <summary>Expects an input from <see cref="LanguageModelInferenceValidator"/>.</summary>

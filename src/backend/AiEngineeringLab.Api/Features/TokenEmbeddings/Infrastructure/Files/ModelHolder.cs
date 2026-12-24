@@ -1,3 +1,4 @@
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Application.Interfaces;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Domain;
 using Microsoft.Extensions.Options;
 using static AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure.Files.ModelFilesException;
@@ -11,7 +12,8 @@ namespace AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure.Files;
 /// a failed or cancelled load leaves nothing, and the next request starts over. The layers then stay loaded until the
 /// API stops; there is no unload. A failure to open the files is not remembered, so files added later are found.
 /// </summary>
-public sealed class ModelHolder(IOptions<TokenEmbeddingsOptions> options, IWebHostEnvironment environment, ModelSpec spec) : IDisposable
+public sealed class ModelHolder(IOptions<TokenEmbeddingsOptions> options, IWebHostEnvironment environment, ModelSpec spec)
+    : IModelHolder, IDisposable
 {
     /// <summary>The files the API reads. The download also keeps LICENSE and generation_config.json.</summary>
     public static readonly string[] RequiredFiles =
@@ -21,7 +23,7 @@ public sealed class ModelHolder(IOptions<TokenEmbeddingsOptions> options, IWebHo
     private ModelFiles? files;
     private volatile Qwen3PartialModel? model;
 
-    public sealed record ModelFiles(QwenTokenizer Tokenizer, SafetensorsReader Reader, Qwen3PartialModel.Config Config);
+    private sealed record ModelFiles(QwenTokenizer Tokenizer, SafetensorsReader Reader, Qwen3PartialModel.Config Config);
 
     public ModelSpec Spec => spec;
 
@@ -30,8 +32,17 @@ public sealed class ModelHolder(IOptions<TokenEmbeddingsOptions> options, IWebHo
     /// <summary>True once the layers are loaded (for tests and logs).</summary>
     public bool IsLoaded => model is not null;
 
+    /// <summary>The tokenizer; throws <see cref="ModelFilesException"/>.</summary>
+    public QwenTokenizer GetTokenizer() => GetFiles().Tokenizer;
+
+    /// <summary>
+    /// One row of the embedding table (<see cref="Qwen3ModelLoader.ReadEmbeddingRow"/>); throws
+    /// <see cref="ModelFilesException"/>.
+    /// </summary>
+    public float[] ReadEmbeddingRow(int id) => Qwen3ModelLoader.ReadEmbeddingRow(GetFiles().Reader, spec, id);
+
     /// <summary>The tokenizer, the reader and the checked configuration; throws <see cref="ModelFilesException"/>.</summary>
-    public ModelFiles GetFiles()
+    private ModelFiles GetFiles()
     {
         if (files is { } existing) return existing;
         lock (filesLock)

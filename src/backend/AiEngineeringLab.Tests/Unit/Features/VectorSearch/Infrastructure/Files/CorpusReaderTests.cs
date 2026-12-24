@@ -1,8 +1,8 @@
 using System.Text.Json;
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Interfaces.Results;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Files;
-using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Files.Results;
 using AiEngineeringLab.Tests.TestSupport.Features.VectorSearch;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;

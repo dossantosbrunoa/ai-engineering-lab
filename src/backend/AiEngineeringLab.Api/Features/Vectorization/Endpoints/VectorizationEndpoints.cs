@@ -12,6 +12,13 @@ public static class VectorizationEndpoints
     private const string InvalidRequestTitle = "Invalid vectorization request";
     private const long MaxRequestBodyBytes = 1_048_576; // 1 MiB, the same transport limit as the other labs.
 
+    /// <summary>Registers the services of the vectorization lab.</summary>
+    public static IServiceCollection AddVectorization(this IServiceCollection services)
+    {
+        services.AddScoped<VectorizationRunner>();
+        return services;
+    }
+
     public static IEndpointRouteBuilder MapVectorizationEndpoints(this IEndpointRouteBuilder endpoints)
     {
         endpoints.MapPost("/api/labs/vectorization/run", RunAsync).WithName("RunVectorization");
@@ -21,6 +28,7 @@ public static class VectorizationEndpoints
     private static async Task<IResult> RunAsync(
         HttpRequest httpRequest,
         IOptions<JsonOptions> jsonOptions,
+        VectorizationRunner runner,
         ILoggerFactory loggerFactory,
         CancellationToken cancellationToken)
     {
@@ -31,7 +39,7 @@ public static class VectorizationEndpoints
         VectorizationOutcome outcome;
         try
         {
-            outcome = VectorizationRunner.Run(request);
+            outcome = runner.Run(request);
         }
         catch (Exception exception)
         {

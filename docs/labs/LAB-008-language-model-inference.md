@@ -160,7 +160,7 @@ New slice `src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/`, r
 - `Application/LanguageModelInferenceValidator.cs`: the validation rules above.
 - `Application/LanguageModelInferenceRunner.cs` (moved out of the endpoint on 2026-12-23): one run, from the validated input to the trace or an error code.
 - `Domain/InferenceSettings.cs`: the decoding settings of a run (`For`).
-- `Infrastructure/Ollama/LanguageModelInferenceOllamaClient.cs` (since 2026-12-22, ADR-015): typed `HttpClient` (`Timeout = Timeout.InfiniteTimeSpan`; the endpoint's token applies the limit); `GET /api/tags` for the digest, then `POST /api/generate`.
+- `Infrastructure/Ollama/LanguageModelInferenceOllamaClient.cs` (since 2026-12-22, ADR-015): typed `HttpClient` (`Timeout = Timeout.InfiniteTimeSpan`; the endpoint's token applies the limit); `GET /api/tags` for the digest, then `POST /api/generate`. Since 2026-12-24 ([ADR-021](../decisions/ADR-021.md)), the runner uses it through `Application/Interfaces/ILanguageModelInferenceOllamaClient.cs`.
 - `Domain/InferenceModel.cs` (since 2026-12-23): the model that answered and whether it is the evaluated one.
 - `Domain/InferenceStep.cs`: one step, with its probabilities, remainder, selected rank and warnings (`From`, `FindSelectedRank`).
 - `Domain/InferenceTrace.cs`: the whole generation, with its stop reason and the warning about the token count.

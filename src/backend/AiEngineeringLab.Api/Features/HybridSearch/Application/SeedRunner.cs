@@ -1,11 +1,7 @@
+using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces;
 using AiEngineeringLab.Api.Features.HybridSearch.Application.Results;
 using AiEngineeringLab.Api.Features.HybridSearch.Domain;
 using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database.Entities;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database.Repositories;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Files;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Ollama;
 using AiEngineeringLab.Api.Http;
 using Microsoft.Extensions.Options;
 
@@ -13,16 +9,16 @@ namespace AiEngineeringLab.Api.Features.HybridSearch.Application;
 
 /// <summary>
 /// The loading of the sample passages: the checks before it and its steps, in batches. <see cref="SeedJob"/> decides
-/// when it runs, follows its progress and cancels it. The SQL is in <see cref="PassagesRepository"/> and
-/// <see cref="CollectionRepository"/>.
+/// when it runs, follows its progress and cancels it. The SQL is in <c>PassagesRepository</c> and
+/// <c>CollectionRepository</c>.
 /// </summary>
 public sealed class SeedRunner(
-    HybridSearchDatabase database,
+    IHybridSearchDatabase database,
     CollectionRunner collection,
-    CollectionRepository collectionRows,
-    PassagesRepository passages,
-    CorpusReader corpusReader,
-    HybridSearchOllamaClient ollama,
+    ICollectionRepository collectionRows,
+    IPassagesRepository passages,
+    ICorpusReader corpusReader,
+    IHybridSearchOllamaClient ollama,
     IOptions<HybridSearchOptions> options)
 {
     /// <summary>
@@ -45,11 +41,8 @@ public sealed class SeedRunner(
 
         if (!stored.Started)
         {
-            await collectionRows.AddAsync(new CollectionInfo
-            {
-                Id = 1, CorpusSha256 = corpus.Sha256, ExpectedCount = corpus.Passages.Count, ModelTag = options.Value.Model,
-                ModelDigest = digest!, EmbeddingProfile = EmbeddingFormats.DocumentProfile,
-            }, cancellationToken);
+            await collectionRows.AddAsync(
+                corpus.Sha256, corpus.Passages.Count, options.Value.Model, digest!, EmbeddingFormats.DocumentProfile, cancellationToken);
         }
 
         var missing = corpus.MissingFrom(await passages.SourceIdsAsync(cancellationToken));
@@ -58,7 +51,7 @@ public sealed class SeedRunner(
 
     /// <summary>
     /// Embeds the missing passages in batches of <see cref="HybridSearchOptions.SeedBatchSize"/> with the document
-    /// profile and stores each batch in one transaction (<see cref="PassagesRepository.InsertBatchAsync"/>). No
+    /// profile and stores each batch in one transaction (<see cref="IPassagesRepository.InsertBatchAsync"/>). No
     /// transaction is held while Ollama works. Inserting the same passage twice is impossible (unique source ID, ON
     /// CONFLICT DO NOTHING), so a repeated or interrupted loading never duplicates rows, and a cancelled loading keeps
     /// every committed batch. Returns the error that stopped it, or null.

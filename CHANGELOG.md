@@ -8,6 +8,16 @@ Each section summarizes the state a release delivered, not every intermediate st
 
 ## Unreleased
 
+## v0.10.7 — 2026-12-24
+
+Interfaces for external access, injected runners and tests of the architecture, with no change in behaviour ([release notes](docs/releases/v0.10.7.md)).
+
+- **Interfaces** ([ADR-021](docs/decisions/ADR-021.md)): `Application/` uses the Ollama clients, repositories, databases and file readers of LAB-003, LAB-004, LAB-005, LAB-007 and LAB-008 through interfaces in `Application/Interfaces/`, which `Infrastructure/` implements. What they return is in `Application/Interfaces/Results/`, so `Infrastructure/` no longer has `ReadModels/` or `Results/`.
+- **Injected runners:** the runners of LAB-001, LAB-002 and LAB-006 are no longer static, and every runner is registered as `Scoped`.
+- **Tests:** the runners of LAB-004 and LAB-005 have 44 unit test cases that need no database, so they run in CI. One LAB-002 page test now accepts methods that are not static in the "Under the hood" references. 15 architecture tests check the folders, dependencies, interfaces and registrations of every feature, including future ones.
+- **Rules for the next labs:** `CLAUDE.md` has the new rules and a "Backend code quality" section (Clean Code and SOLID). The skills, the rules, the `architecture-reviewer` agent and the lab template refer to them.
+- No change in routes, JSON, error codes, database schema, SQL, calculations or pages.
+
 ## v0.10.6 — 2026-12-24
 
 Backend unit and integration tests in separate folders ([release notes](docs/releases/v0.10.6.md)).

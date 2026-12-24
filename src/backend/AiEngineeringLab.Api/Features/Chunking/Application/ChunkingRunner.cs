@@ -5,11 +5,11 @@ using AiEngineeringLab.Api.Features.Chunking.Endpoints;
 namespace AiEngineeringLab.Api.Features.Chunking.Application;
 
 /// <summary>Validates a request, runs the selected strategy and builds the response.</summary>
-public static class ChunkingRunner
+public sealed class ChunkingRunner
 {
     public const string CountingUnit = "utf16-code-unit";
 
-    public static ChunkingOutcome Run(ChunkingRequest request)
+    public ChunkingOutcome Run(ChunkingRequest request)
     {
         var errors = ChunkingValidator.Validate(request);
         if (errors.Count > 0) return new ChunkingOutcome(null, errors);

@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
+using AiEngineeringLab.Api.Features.TextEmbeddings.Application.Interfaces;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Domain;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure.Ollama;
@@ -23,7 +24,7 @@ public sealed class TextEmbeddingsEndpointsTests(WebApplicationFactory<Program> 
     private HttpClient CreateClient(FakeOllamaHandler handler, TimeSpan? timeout = null) =>
         factory.WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
         {
-            services.AddHttpClient<TextEmbeddingsOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => handler);
+            services.AddHttpClient<ITextEmbeddingsOllamaClient, TextEmbeddingsOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => handler);
             if (timeout is { } value) services.PostConfigure<TextEmbeddingsOptions>(options => options.Timeout = value);
         })).CreateClient();
 
@@ -309,7 +310,7 @@ public sealed class TextEmbeddingsEndpointsTests(WebApplicationFactory<Program> 
             builder.ConfigureLogging(logging => logging.AddProvider(logs));
             builder.ConfigureTestServices(services =>
             {
-                services.AddHttpClient<TextEmbeddingsOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => handler);
+                services.AddHttpClient<ITextEmbeddingsOllamaClient, TextEmbeddingsOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => handler);
                 services.PostConfigure<TextEmbeddingsOptions>(options => options.Timeout = TimeSpan.FromMinutes(5));
             });
         }).CreateClient();
@@ -342,7 +343,7 @@ public sealed class TextEmbeddingsEndpointsTests(WebApplicationFactory<Program> 
         {
             builder.ConfigureLogging(logging => logging.AddProvider(logs));
             builder.ConfigureTestServices(services =>
-                services.AddHttpClient<TextEmbeddingsOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => handler));
+                services.AddHttpClient<ITextEmbeddingsOllamaClient, TextEmbeddingsOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => handler));
         }).CreateClient();
 
         using var response = await client.PostAsJsonAsync(RunUrl, new { textA = "secret text", textB = "B" });

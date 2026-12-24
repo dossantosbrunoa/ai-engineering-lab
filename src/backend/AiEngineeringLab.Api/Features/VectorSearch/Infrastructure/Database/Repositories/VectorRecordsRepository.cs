@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Interfaces;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -14,6 +15,7 @@ namespace AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database.Rep
 /// </summary>
 public sealed class VectorRecordsRepository(
     VectorSearchDbContext context, VectorSearchDataSource database, IOptions<VectorSearchOptions> options)
+    : IVectorRecordsRepository
 {
     /// <summary>
     /// The search query. The vector of the search text is a parameter and the ORDER BY is the bare distance operator,
