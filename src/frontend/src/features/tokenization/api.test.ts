@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { hasLoneSurrogate } from './api'
 
-// Same cases as TokenizationRunnerTests.LoneSurrogate_ReturnsInvalidUnicode in the backend.
+// Same cases as TokenizationValidatorTests.LoneSurrogate_ReturnsInvalidUnicode in the backend.
 describe('hasLoneSurrogate', () => {
   it.each([
     ['a lone high surrogate', 'a\uD800b'],

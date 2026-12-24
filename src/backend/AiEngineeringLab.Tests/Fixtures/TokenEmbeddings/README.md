@@ -1,6 +1,6 @@
 # LAB-007 test fixtures
 
-Used by `Features/TokenEmbeddings` tests. `qwen3-tokenizer/` is also read by the LAB-008 figure test (`Features/LanguageModelInference/LanguageModelInferenceAboutExamplesTests.cs`), which checks the tokens and IDs of an About figure: Qwen3-4B-Thinking-2507 (LAB-008's model) has the same vocabulary and merges (see the LAB-008 specification). A change to these files must keep that test passing. Git keeps these files byte for byte (`.gitattributes`, `-text`).
+Used by the LAB-007 tests in `Unit/` and `Integration/`, through `TestSupport/Features/TokenEmbeddings/TokenEmbeddingsFixtures.cs`. `qwen3-tokenizer/` is also read by the LAB-008 figure test (`Unit/Features/LanguageModelInference/LanguageModelInferenceAboutExamplesTests.cs`), which checks the tokens and IDs of an About figure: Qwen3-4B-Thinking-2507 (LAB-008's model) has the same vocabulary and merges (see the LAB-008 specification). A change to these files must keep that test passing. Git keeps these files byte for byte (`.gitattributes`, `-text`).
 
 | Path | What it is | Source |
 |---|---|---|
@@ -23,4 +23,4 @@ docker run --rm `
   ai-lab-lab007-pyref:1 python /work/generate_fixtures.py
 ```
 
-The image pins Python 3.12, torch 2.15.0+cpu, transformers 4.57.6 and tokenizers 0.22.2 (`reference/requirements.lock`). The cases are fixed in the script before any output is produced. After regenerating, update `TinySpec` in the tests if the size of `tiny-qwen3/model.safetensors` changes, and record the change in the LAB-007 specification.
+The image pins Python 3.12, torch 2.15.0+cpu, transformers 4.57.6 and tokenizers 0.22.2 (`reference/requirements.lock`). The cases are fixed in the script before any output is produced. After regenerating, update `TinySpec` in `TokenEmbeddingsFixtures` if the size of `tiny-qwen3/model.safetensors` changes, and record the change in the LAB-007 specification.

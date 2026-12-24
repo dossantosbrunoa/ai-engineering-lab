@@ -431,7 +431,8 @@ src/backend/AiEngineeringLab.Api/Features/Chunking/
     Chunk.cs                  one chunk, and the chunks of a list of spans
     ChunkingMetrics.cs        the summary metrics and their calculation
     ChunkingStrategies.cs, ChunkingErrorCodes.cs
-src/backend/AiEngineeringLab.Tests/Features/Chunking/
+src/backend/AiEngineeringLab.Tests/Unit/Features/Chunking/         same folders as the API
+src/backend/AiEngineeringLab.Tests/Integration/Features/Chunking/  the endpoint, through HTTP
 src/frontend/src/features/chunking/
   ChunkingLabPage.tsx         uses LabLayout
   api.ts                      typed fetch call and error parsing

@@ -1,4 +1,4 @@
-namespace AiEngineeringLab.Tests;
+namespace AiEngineeringLab.Tests.TestSupport;
 
 /// <summary>
 /// Skipped unless AI_LAB_POSTGRES_URL is set to a connection string for a PostgreSQL server with pgvector (for example

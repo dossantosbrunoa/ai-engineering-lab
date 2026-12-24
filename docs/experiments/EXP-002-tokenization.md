@@ -108,7 +108,7 @@ Script output (one line per case, then the A summary):
 {"investigation":"A","sameLength":true,"tokenCountDifference":3}
 ```
 
-These IDs match the values recorded in the LAB-XXX backend tests (`TokenizationRunnerTests.Samples_ProduceTheRecordedIds`) and in the specification's "Static samples".
+These IDs match the values recorded in the LAB-XXX backend tests (`TextTokenizerTests.Samples_ProduceTheRecordedIds`) and in the specification's "Static samples".
 
 ## Findings
 
