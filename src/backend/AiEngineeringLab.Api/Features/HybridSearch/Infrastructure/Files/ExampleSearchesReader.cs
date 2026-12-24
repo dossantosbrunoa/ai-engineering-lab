@@ -35,7 +35,7 @@ public sealed class ExampleSearchesReader(IOptions<HybridSearchOptions> options,
     public async Task<ExampleLoadResult> LoadAsync(CancellationToken cancellationToken)
     {
         var path = Path.Combine(Path.GetFullPath(options.Value.CorpusDirectory, environment.ContentRootPath), FileName);
-        if (!File.Exists(path)) return new(null, ExamplesUnavailableReasons.Missing);
+        if (!File.Exists(path)) return new(null, ExampleSearchSet.Missing);
         return Parse(await File.ReadAllBytesAsync(path, cancellationToken));
     }
 
@@ -63,7 +63,7 @@ public sealed class ExampleSearchesReader(IOptions<HybridSearchOptions> options,
         foreach (var item in items)
         {
             if (item is not { Id: { Length: > 0 } id, Text: { Length: > 0 } text, Language: "en" or "pt", Category: { } category, Judgments: { } judgments } ||
-                !ExampleCategories.All.Contains(category) || SearchTextRules.Violation(text) is not null || !ids.Add(id) || !texts.Add(text))
+                !ExampleSearch.Categories.Contains(category) || SearchTextRules.Violation(text) is not null || !ids.Add(id) || !texts.Add(text))
             {
                 return Invalid();
             }
@@ -82,5 +82,5 @@ public sealed class ExampleSearchesReader(IOptions<HybridSearchOptions> options,
         return new(new ExampleSearchSet(sha.ToLowerInvariant(), examples), null);
     }
 
-    private static ExampleLoadResult Invalid() => new(null, ExamplesUnavailableReasons.Invalid);
+    private static ExampleLoadResult Invalid() => new(null, ExampleSearchSet.Invalid);
 }

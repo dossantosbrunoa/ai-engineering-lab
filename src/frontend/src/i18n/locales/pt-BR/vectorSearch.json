@@ -244,6 +244,7 @@
       "ollama": "Envia os textos ao Ollama com a instrução de documento ou a instrução de busca e lê o digest do modelo, a identificação da versão exata do modelo.",
       "formats": "As instruções que o EmbeddingGemma recebe antes de cada texto: uma para os trechos armazenados, outra para o texto da busca.",
       "indexes": "Decide qual índice está pronto (construído para os trechos armazenados agora, com as configurações do lab) e constrói os outros, um depois do outro, quando os trechos de exemplo terminam de carregar.",
+      "vectorIndex": "As configurações de cada índice para a quantidade de trechos armazenados e se um índice existente ainda corresponde a elas.",
       "indexBuilds": "Os comandos CREATE INDEX do HNSW (m = 16, ef_construction = 64) e do IVFFlat (lists = 4 para os 573 trechos), o tempo de cada construção e a tabela que a registra.",
       "search": "As verificações antes de uma busca, o embedding do texto da busca, que não é armazenado, a busca exata com K + 1 vizinhos que serve de referência e a comparação de cada método com ela.",
       "plan": "Lê o plano que o PostgreSQL executou, para saber se a busca usou o índice HNSW, o índice IVFFlat ou uma varredura sequencial.",

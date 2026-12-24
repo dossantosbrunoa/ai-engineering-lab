@@ -14,7 +14,7 @@ import { TokenText } from './components/TokenText'
 import { useErrorMessage, useLocaleFormat } from './format'
 import type { ApiError, CompareRowsResponse, RunLayersResponse, SentenceKey, Token, TokenizeResponse } from './types'
 
-// Must match TokenEmbeddingsLimits in the backend; shown as hints and checked before a request (the API checks too).
+// Must match TokenEmbeddingsValidator and SentenceTokens in the backend; shown as hints and checked before a request (the API checks too).
 const maxTextLength = 400
 const maxTokens = 32
 
@@ -31,7 +31,7 @@ const sourceFiles = [
   { key: 'holder', path: `${folder}Infrastructure/Files/ModelHolder.cs`, symbol: 'ModelHolder.GetOrLoadModel' },
   { key: 'runner', path: `${folder}Application/TokenEmbeddingsRunner.cs`, symbol: 'TokenEmbeddingsRunner.Tokenize, TokenEmbeddingsRunner.CompareRows, TokenEmbeddingsRunner.RunLayers' },
   { key: 'validator', path: `${folder}Application/TokenEmbeddingsValidator.cs`, symbol: 'TokenEmbeddingsValidator.ValidateCounts, TokenEmbeddingsValidator.ValidateSelection' },
-  { key: 'reference', path: `${folder}Domain/ReferenceToken.cs`, symbol: 'ReferenceToken.Position' },
+  { key: 'reference', path: `${folder}Domain/SentenceTokens.cs`, symbol: 'SentenceTokens.ReferenceFor' },
 ] as const
 
 const emphasis = { strong: <strong /> }

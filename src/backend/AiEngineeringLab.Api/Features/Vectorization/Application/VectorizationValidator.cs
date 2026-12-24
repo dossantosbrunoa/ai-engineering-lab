@@ -11,6 +11,12 @@ namespace AiEngineeringLab.Api.Features.Vectorization.Application;
 /// </summary>
 public static class VectorizationValidator
 {
+    // Educational safeguards that keep the result small enough to read, not limits of the algorithms.
+    private const int MaxDocuments = 6;
+    private const int MaxDocumentLength = 60;
+    private const int MinNgramSize = 2;
+    private const int MaxNgramSize = 3;
+
     public static IReadOnlyList<LabError> Validate(VectorizationRequest request)
     {
         var errors = new List<LabError>();
@@ -29,10 +35,10 @@ public static class VectorizationValidator
 
         // Stop here: a body below 1 MiB can hold about 200,000 invalid documents, and one error for each
         // would make a very large response.
-        if (documents.Count > VectorizationLimits.MaxDocuments)
+        if (documents.Count > MaxDocuments)
         {
             errors.Add(new(VectorizationErrorCodes.TooManyDocuments, "documents", Parameters(
-                ("max", VectorizationLimits.MaxDocuments), ("actual", documents.Count))));
+                ("max", MaxDocuments), ("actual", documents.Count))));
             return;
         }
 
@@ -52,10 +58,10 @@ public static class VectorizationValidator
             return new(VectorizationErrorCodes.DocumentRequired, field, Parameters(("index", index)));
         }
 
-        if (document.Length > VectorizationLimits.MaxDocumentLength)
+        if (document.Length > MaxDocumentLength)
         {
             return new(VectorizationErrorCodes.DocumentTooLong, field, Parameters(
-                ("index", index), ("max", VectorizationLimits.MaxDocumentLength), ("actual", document.Length)));
+                ("index", index), ("max", MaxDocumentLength), ("actual", document.Length)));
         }
 
         return IsSupportedUnicode(document)
@@ -85,10 +91,10 @@ public static class VectorizationValidator
         {
             errors.Add(new(VectorizationErrorCodes.NgramSizeRequired, "ngramSize"));
         }
-        else if (size is < VectorizationLimits.MinNgramSize or > VectorizationLimits.MaxNgramSize)
+        else if (size is < MinNgramSize or > MaxNgramSize)
         {
             errors.Add(new(VectorizationErrorCodes.NgramSizeOutOfRange, "ngramSize", Parameters(
-                ("min", VectorizationLimits.MinNgramSize), ("max", VectorizationLimits.MaxNgramSize), ("actual", size))));
+                ("min", MinNgramSize), ("max", MaxNgramSize), ("actual", size))));
         }
     }
 

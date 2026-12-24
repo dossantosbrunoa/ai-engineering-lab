@@ -29,7 +29,7 @@ public sealed class HybridSearchAboutExamplesTests
     public void RrfFigure_MatchesTheLabsFusion()
     {
         var examples = Read();
-        Assert.Equal(HybridSearchLimits.RrfConstant, examples.Rrf.Constant);
+        Assert.Equal(ReciprocalRankFusion.RrfConstant, examples.Rrf.Constant);
 
         var fused = ReciprocalRankFusion.Fuse(examples.Rrf.Lexical, examples.Rrf.Vector, examples.Rrf.Constant);
 
@@ -49,7 +49,7 @@ public sealed class HybridSearchAboutExamplesTests
     public void SaturationValues_MatchTheLabsBm25_InAPassageOfAverageLength()
     {
         var saturation = Read().Saturation;
-        Assert.Equal((HybridSearchLimits.K1, HybridSearchLimits.B), (saturation.K1, saturation.B));
+        Assert.Equal((LexicalSearch.K1, LexicalSearch.B), (saturation.K1, saturation.B));
 
         Assert.Equal([1, 3, 10], saturation.Values.Select(value => value.TermFrequency));
         foreach (var value in saturation.Values)

@@ -8,7 +8,7 @@ export type Strategy = (typeof strategies)[number]
 export const ngramSizes = [2, 3] as const
 export type NgramSize = (typeof ngramSizes)[number]
 
-// Must match VectorizationLimits in the backend. The API is authoritative.
+// Must match VectorizationValidator in the backend. The API is authoritative.
 export const limits = { minDocuments: 1, maxDocuments: 6, maxDocumentLength: 60 } as const
 
 export interface VectorizationRequest {

@@ -15,6 +15,12 @@ namespace AiEngineeringLab.Api.Features.TokenEmbeddings.Application;
 /// </summary>
 public sealed class TokenEmbeddingsRunner(ModelHolder holder, IOptions<TokenEmbeddingsOptions> options)
 {
+    /// <summary>Numbers of each table row shown in the comparison of table rows.</summary>
+    private const int PreviewLength = 8;
+
+    /// <summary>Last numbers of each table row, shown after the preview so both ends of the row are visible.</summary>
+    private const int TailLength = 3;
+
     private ModelSpec Spec => holder.Spec;
 
     public Outcome<TokenizeResponse> Tokenize(TokenizeRequest request)
@@ -22,7 +28,7 @@ public sealed class TokenEmbeddingsRunner(ModelHolder holder, IOptions<TokenEmbe
         var (a, b, countErrors) = EncodeBoth(request.TextA!, request.TextB!);
         return countErrors.Count > 0
             ? Outcome<TokenizeResponse>.Fail([.. countErrors])
-            : Outcome<TokenizeResponse>.Ok(new TokenizeResponse(Spec.Identity, a, b, TokenEmbeddingsLimits.MaxTokens));
+            : Outcome<TokenizeResponse>.Ok(new TokenizeResponse(Spec.Identity, a, b, SentenceTokens.MaxTokens));
     }
 
     /// <summary>Compares the table rows of two selected tokens. Any IDs and positions, including 0; no layers are loaded.</summary>
@@ -40,10 +46,10 @@ public sealed class TokenEmbeddingsRunner(ModelHolder holder, IOptions<TokenEmbe
             Spec.Identity,
             tokenA,
             tokenB,
-            rowA[..TokenEmbeddingsLimits.PreviewLength],
-            rowB[..TokenEmbeddingsLimits.PreviewLength],
-            rowA[^TokenEmbeddingsLimits.TailLength..],
-            rowB[^TokenEmbeddingsLimits.TailLength..],
+            rowA[..PreviewLength],
+            rowB[..PreviewLength],
+            rowA[^TailLength..],
+            rowB[^TailLength..],
             comparison.Cosine,
             comparison.ZeroVector,
             comparison.ExactlyIdentical,
@@ -67,7 +73,7 @@ public sealed class TokenEmbeddingsRunner(ModelHolder holder, IOptions<TokenEmbe
         var statesA = model.Run(a.Tokens.Select(token => token.Id).ToArray(), parallelism, cancellationToken);
         var statesB = model.Run(b.Tokens.Select(token => token.Id).ToArray(), parallelism, cancellationToken);
 
-        var reference = ReferenceToken.Position(a.Tokens, tokenA.Position) is { } r ? a.Tokens[r] : null;
+        var reference = a.ReferenceFor(tokenA.Position);
         var d = Spec.HiddenSize;
         var states = new StateComparison[statesA.Length];
         for (var s = 0; s < statesA.Length; s++)
@@ -77,7 +83,7 @@ public sealed class TokenEmbeddingsRunner(ModelHolder holder, IOptions<TokenEmbe
             var comparison = VectorComparison.Compare(vectorA, vectorB);
             var referenceCosine = reference is null
                 ? null
-                : VectorComparison.Cosine(vectorA, statesA[s].AsSpan(reference.Position * d, d));
+                : VectorComparison.Compare(vectorA, statesA[s].AsSpan(reference.Position * d, d)).Cosine;
             states[s] = new StateComparison(s, comparison.Cosine, comparison.ExactlyIdentical, comparison.MaxAbsDifference, referenceCosine);
         }
         return Outcome<RunLayersResponse>.Ok(new RunLayersResponse(Spec.Identity, tokenA, tokenB, reference, states));

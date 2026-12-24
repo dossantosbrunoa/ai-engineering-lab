@@ -427,10 +427,10 @@ src/backend/AiEngineeringLab.Api/Features/Chunking/
     FixedSizeChunker.cs
     ParagraphChunker.cs
     SentenceChunker.cs
-    SpanTrimming.cs           shared whitespace trimming for paragraph/sentence
-    ChunkMetrics.cs
-    SourceSpan.cs, Chunk.cs, ChunkingMetrics.cs
-    ChunkingStrategies.cs, ChunkingLimits.cs, ChunkingErrorCodes.cs
+    SourceSpan.cs             a range of the text, and its whitespace trimming
+    Chunk.cs                  one chunk, and the chunks of a list of spans
+    ChunkingMetrics.cs        the summary metrics and their calculation
+    ChunkingStrategies.cs, ChunkingErrorCodes.cs
 src/backend/AiEngineeringLab.Tests/Features/Chunking/
 src/frontend/src/features/chunking/
   ChunkingLabPage.tsx         uses LabLayout
@@ -566,7 +566,8 @@ The same list is shown in the UI (`sourceFiles` in `ChunkingLabPage.tsx`). Only 
 | `Domain/FixedSizeChunker.cs` | `FixedSizeChunker.Split` | Fixed size, overlap, surrogate-pair rule, progress guard |
 | `Domain/ParagraphChunker.cs` | `ParagraphChunker.Split` | Blank-line rule |
 | `Domain/SentenceChunker.cs` | `SentenceChunker.Split` | Punctuation rule |
-| `Domain/ChunkMetrics.cs` | `ChunkMetrics.BuildChunks`, `ChunkMetrics.Calculate` | Chunk fields and summary metrics |
+| `Domain/Chunk.cs` | `Chunk.FromSpans` | Chunk fields, such as position, length and overlap |
+| `Domain/ChunkingMetrics.cs` | `ChunkingMetrics.For` | Summary metrics |
 
 ## Reproduction
 

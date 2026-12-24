@@ -325,6 +325,15 @@ public sealed class LanguageModelInferenceEndpointTests(WebApplicationFactory<Pr
         Assert.Equal(HttpStatusCode.BadGateway, status);
         Assert.Equal(["INVALID_INFERENCE_RESPONSE"], Codes(body));
 
+        // exp(800) is not a finite number, so there is no probability to show.
+        using var impossible = App(FakeGenerateHandler.Ollama(generated: new
+        {
+            response = "x", done = true, logprobs = new[] { new { token = "x", logprob = 800.0 } },
+        }));
+        (status, body) = await Send(impossible.CreateClient(), GreedyRequest);
+        Assert.Equal(HttpStatusCode.BadGateway, status);
+        Assert.Equal(["INVALID_INFERENCE_RESPONSE"], Codes(body));
+
         using var noList = App(FakeGenerateHandler.Ollama(tags: new { }));
         (status, body) = await Send(noList.CreateClient(), GreedyRequest);
         Assert.Equal(HttpStatusCode.BadGateway, status);

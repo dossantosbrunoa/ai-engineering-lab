@@ -1,7 +1,7 @@
 // The fixed, invented example shown by the figures of the About text. It is not a result of the lab. A backend test
 // (VectorSearchAboutExamplesTests) checks every value: the exact order, circle and comparisons; the HNSW links, steps
 // and comparisons with the search algorithm of the HNSW paper; the IVFFlat lists, centers, ellipses and comparisons;
-// and the recalls with the lab's own SearchMetrics.Recall. The page only displays and positions these values; it
+// and the recalls with the lab's own SearchRun.Recall. The page only displays and positions these values; it
 // calculates none of them.
 import examples from './aboutExamples.json'
 

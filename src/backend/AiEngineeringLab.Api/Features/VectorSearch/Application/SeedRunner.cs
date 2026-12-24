@@ -34,15 +34,14 @@ public sealed class SeedRunner(
         var corpusResult = await corpusReader.LoadAsync(cancellationToken);
         if (corpusResult.Corpus is not { } corpus) return new(null, VectorSearchErrors.Corpus(corpusResult));
 
-        var storedCorpora = await records.SeedCorporaAsync(cancellationToken);
-        if (storedCorpora.Any(sha => sha != corpus.Sha256)) return Outcome<SeedPlan>.Failure(VectorSearchErrorCodes.CorpusMismatch);
+        var collection = await records.GetCollectionAsync(cancellationToken);
+        if (collection.ComesFromAnotherCorpus(corpus.Sha256)) return Outcome<SeedPlan>.Failure(VectorSearchErrorCodes.CorpusMismatch);
 
         var (_, digestError) = await CheckDigestAsync(cancellationToken);
         if (digestError is not null) return new(null, digestError);
 
-        var target = corpus.Records;
-        var stored = await records.StoredSourceIdsAsync([.. target.Select(record => record.Id)], cancellationToken);
-        var missing = target.Where(record => !stored.Contains(record.Id)).ToList();
+        var target = corpus.Passages;
+        var missing = corpus.MissingFrom(await records.StoredSourceIdsAsync([.. target.Select(passage => passage.SourceId)], cancellationToken));
         return Outcome<SeedPlan>.Success(new SeedPlan(target.Count, corpus, missing, target.Count - missing.Count));
     }
 
@@ -66,11 +65,11 @@ public sealed class SeedRunner(
             var (digest, digestError) = await CheckDigestAsync(cancellationToken);
             if (digestError is not null) return digestError;
 
-            var result = await ollama.EmbedDocumentsAsync([.. batch.Select(record => record.Text)], cancellationToken, settings.SeedTimeout);
+            var result = await ollama.EmbedDocumentsAsync([.. batch.Select(passage => passage.Content)], cancellationToken, settings.SeedTimeout);
             if (result.ErrorCode is { } embedError) return VectorSearchErrors.Ollama(embedError, settings.Model);
 
             // The indexes are dropped in the transaction of the first batch, so only if that batch is stored.
-            await records.InsertBatchAsync(batch, plan.Corpus, result.Embeddings!, digest!, dropIndexesFirst: !indexesDropped, cancellationToken);
+            await records.InsertBatchAsync(batch, plan.Corpus.Sha256, result.Embeddings!, digest!, dropIndexesFirst: !indexesDropped, cancellationToken);
 
             indexesDropped = true;
             committed += batch.Length;
@@ -87,9 +86,9 @@ public sealed class SeedRunner(
         var current = await ollama.GetModelDigestAsync(cancellationToken);
         if (current.ErrorCode is { } error) return (null, VectorSearchErrors.Ollama(error, options.Value.Model));
 
-        var stored = await records.StoredDigestAsync(cancellationToken);
-        return ModelDigest.Matches(stored, current.Digest)
+        var stored = await records.GetCollectionAsync(cancellationToken);
+        return stored.AcceptsModel(current.Digest)
             ? (current.Digest, null)
-            : (null, VectorSearchErrors.ModelChanged(stored!, current.Digest!));
+            : (null, VectorSearchErrors.ModelChanged(stored.ModelDigest!, current.Digest!));
     }
 }

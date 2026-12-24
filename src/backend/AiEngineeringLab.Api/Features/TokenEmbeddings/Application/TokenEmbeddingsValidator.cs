@@ -11,6 +11,9 @@ namespace AiEngineeringLab.Api.Features.TokenEmbeddings.Application;
 /// </summary>
 public static class TokenEmbeddingsValidator
 {
+    /// <summary>Raw text bound per sentence, checked before tokenization (UTF-16 code units).</summary>
+    public const int MaxTextLength = 400;
+
     /// <summary>Checks done before tokenization, so they never need the model files.</summary>
     public static IReadOnlyList<LabError> ValidateTexts(string? textA, string? textB)
     {
@@ -50,11 +53,11 @@ public static class TokenEmbeddingsValidator
         {
             errors.Add(new LabError(TextRequired, field));
         }
-        else if (text.Length > TokenEmbeddingsLimits.MaxTextLength)
+        else if (text.Length > MaxTextLength)
         {
             errors.Add(new LabError(TextTooLong, field, new Dictionary<string, object>
             {
-                ["max"] = TokenEmbeddingsLimits.MaxTextLength,
+                ["max"] = MaxTextLength,
                 ["actual"] = text.Length,
             }));
         }
@@ -62,11 +65,11 @@ public static class TokenEmbeddingsValidator
 
     private static void CheckCount(SentenceTokens sentence, string field, List<LabError> errors)
     {
-        if (sentence.Tokens.Count > TokenEmbeddingsLimits.MaxTokens)
+        if (sentence.Tokens.Count > SentenceTokens.MaxTokens)
         {
             errors.Add(new LabError(TooManyTokens, field, new Dictionary<string, object>
             {
-                ["max"] = TokenEmbeddingsLimits.MaxTokens,
+                ["max"] = SentenceTokens.MaxTokens,
                 ["actual"] = sentence.Tokens.Count,
             }));
         }

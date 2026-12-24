@@ -34,8 +34,8 @@ const sourceFiles = [
   },
   {
     key: 'settings',
-    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Domain/InferenceSettingsPolicy.cs',
-    symbol: 'InferenceSettingsPolicy.Effective',
+    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Domain/InferenceSettings.cs',
+    symbol: 'InferenceSettings.For',
   },
   {
     key: 'client',
@@ -43,9 +43,14 @@ const sourceFiles = [
     symbol: 'LanguageModelInferenceOllamaClient.BuildRequest, GenerateAsync, ToResult',
   },
   {
-    key: 'stepRules',
-    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Domain/InferenceStepRules.cs',
-    symbol: 'InferenceStepRules.Build, FindSelectedRank',
+    key: 'step',
+    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Domain/InferenceStep.cs',
+    symbol: 'InferenceStep.From, FindSelectedRank',
+  },
+  {
+    key: 'trace',
+    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Domain/InferenceTrace.cs',
+    symbol: 'InferenceTrace.StopReason, Warnings',
   },
 ] as const
 

@@ -6,7 +6,7 @@ namespace AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database;
 /// <summary>Reads PostgreSQL's EXPLAIN (FORMAT JSON) output to find how a search was actually executed.</summary>
 public static class SearchPlanReader
 {
-    /// <summary>One of <see cref="SearchPlanMethods"/>.</summary>
+    /// <summary>One of the plan constants of <see cref="SearchRun"/>.</summary>
     public static string MethodUsed(string explainJson)
     {
         using var document = JsonDocument.Parse(explainJson);
@@ -21,10 +21,10 @@ public static class SearchPlanReader
         string? Relation(JsonElement node) => node.TryGetProperty("Relation Name", out var relation) ? relation.GetString() : null;
 
         var onRecords = nodes.Where(node => Relation(node) == VectorSearchDbContext.RecordsTable).ToList();
-        if (onRecords.Any(node => IndexName(node) == VectorSearchDbContext.HnswIndex)) return SearchPlanMethods.HnswIndex;
-        if (onRecords.Any(node => IndexName(node) == VectorSearchDbContext.IvfflatIndex)) return SearchPlanMethods.IvfflatIndex;
-        if (onRecords.Count > 0 && onRecords.All(node => NodeType(node) == "Seq Scan")) return SearchPlanMethods.SequentialScan;
-        return SearchPlanMethods.Other;
+        if (onRecords.Any(node => IndexName(node) == VectorSearchDbContext.HnswIndex)) return SearchRun.HnswIndex;
+        if (onRecords.Any(node => IndexName(node) == VectorSearchDbContext.IvfflatIndex)) return SearchRun.IvfflatIndex;
+        if (onRecords.Count > 0 && onRecords.All(node => NodeType(node) == "Seq Scan")) return SearchRun.SequentialScan;
+        return SearchRun.OtherPlan;
     }
 
     private static void Collect(JsonElement node, List<JsonElement> nodes)

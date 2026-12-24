@@ -54,7 +54,7 @@ public sealed class TokenEmbeddingsModelTests
                 var reference = expected[s][p];
                 var actual = states[s].AsSpan(p * d, d);
                 var scale = reference.Max(value => Math.Abs((double)value));
-                var maxDifference = VectorComparison.MaxAbsDifference(actual, reference);
+                var maxDifference = VectorComparison.Compare(actual, reference).MaxAbsDifference;
                 Assert.True(
                     maxDifference <= RelativeTolerance * scale + AbsoluteTolerance,
                     $"{name}: state {s}, position {p}: max |diff| {maxDifference:E2} with max |reference| {scale:E2}");
@@ -68,9 +68,9 @@ public sealed class TokenEmbeddingsModelTests
         var states = Model.Run([42, 42, 42, 42], 2, CancellationToken.None);
         var d = TinySpec.HiddenSize;
 
-        for (var p = 1; p < 4; p++) Assert.True(VectorComparison.ExactlyIdentical(states[0].AsSpan(0, d), states[0].AsSpan(p * d, d)));
+        for (var p = 1; p < 4; p++) Assert.True(VectorComparison.Compare(states[0].AsSpan(0, d), states[0].AsSpan(p * d, d)).ExactlyIdentical);
         // After the layers, the same ID at another position differs (position and earlier tokens).
-        Assert.False(VectorComparison.ExactlyIdentical(states[1].AsSpan(0, d), states[1].AsSpan(3 * d, d)));
+        Assert.False(VectorComparison.Compare(states[1].AsSpan(0, d), states[1].AsSpan(3 * d, d)).ExactlyIdentical);
     }
 
     [Fact]
@@ -84,9 +84,9 @@ public sealed class TokenEmbeddingsModelTests
         {
             for (var p = 0; p <= 3; p++)
             {
-                Assert.True(VectorComparison.ExactlyIdentical(baseStates[s].AsSpan(p * d, d), changed[s].AsSpan(p * d, d)), $"state {s}, position {p}");
+                Assert.True(VectorComparison.Compare(baseStates[s].AsSpan(p * d, d), changed[s].AsSpan(p * d, d)).ExactlyIdentical, $"state {s}, position {p}");
             }
-            if (s > 0) Assert.False(VectorComparison.ExactlyIdentical(baseStates[s].AsSpan(4 * d, d), changed[s].AsSpan(4 * d, d)));
+            if (s > 0) Assert.False(VectorComparison.Compare(baseStates[s].AsSpan(4 * d, d), changed[s].AsSpan(4 * d, d)).ExactlyIdentical);
         }
     }
 
@@ -97,9 +97,9 @@ public sealed class TokenEmbeddingsModelTests
         var changed = Model.Run([6, 17, 99, 300], 2, CancellationToken.None);
         var d = TinySpec.HiddenSize;
 
-        Assert.True(VectorComparison.ExactlyIdentical(baseStates[0].AsSpan(3 * d, d), changed[0].AsSpan(3 * d, d)));
+        Assert.True(VectorComparison.Compare(baseStates[0].AsSpan(3 * d, d), changed[0].AsSpan(3 * d, d)).ExactlyIdentical);
         for (var s = 1; s < baseStates.Length; s++)
-            Assert.False(VectorComparison.ExactlyIdentical(baseStates[s].AsSpan(3 * d, d), changed[s].AsSpan(3 * d, d)), $"state {s}");
+            Assert.False(VectorComparison.Compare(baseStates[s].AsSpan(3 * d, d), changed[s].AsSpan(3 * d, d)).ExactlyIdentical, $"state {s}");
     }
 
     [Fact]
@@ -109,7 +109,7 @@ public sealed class TokenEmbeddingsModelTests
         var first = Model.Run(ids, 1, CancellationToken.None);
         var second = Model.Run(ids, 4, CancellationToken.None);
 
-        for (var s = 0; s < first.Length; s++) Assert.True(VectorComparison.ExactlyIdentical(first[s], second[s]));
+        for (var s = 0; s < first.Length; s++) Assert.True(VectorComparison.Compare(first[s], second[s]).ExactlyIdentical);
     }
 
     [Fact]

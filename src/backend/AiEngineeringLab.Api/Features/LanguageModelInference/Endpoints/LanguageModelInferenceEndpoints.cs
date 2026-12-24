@@ -16,6 +16,7 @@ namespace AiEngineeringLab.Api.Features.LanguageModelInference.Endpoints;
 /// </summary>
 public static class LanguageModelInferenceEndpoints
 {
+    private const long MaxRequestBodyBytes = 32 * 1024;
     private const string Route = "/api/labs/language-model-inference/run";
     private const string InvalidRequestTitle = "Invalid language model inference request";
 
@@ -60,7 +61,7 @@ public static class LanguageModelInferenceEndpoints
         CancellationToken requestAborted)
     {
         var (request, problem) = await LabRequestReader.ReadAsync<LanguageModelInferenceRequest>(
-            httpRequest, jsonOptions, InferenceLimits.MaxRequestBodyBytes, InvalidRequestTitle, requestAborted);
+            httpRequest, jsonOptions, MaxRequestBodyBytes, InvalidRequestTitle, requestAborted);
         if (request is null) return problem!;
 
         var (input, errors) = LanguageModelInferenceValidator.Validate(request);

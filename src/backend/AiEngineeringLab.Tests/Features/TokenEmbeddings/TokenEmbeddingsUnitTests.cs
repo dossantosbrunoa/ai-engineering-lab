@@ -47,9 +47,9 @@ public sealed class TokenEmbeddingsUnitTests
     [Fact]
     public void Cosine_IsOne_ForTheSameDirection_MinusOne_ForOpposite_AndZero_ForOrthogonal()
     {
-        Assert.Equal(1.0, VectorComparison.Cosine([1, 2, 3], [2, 4, 6])!.Value, 12);
-        Assert.Equal(-1.0, VectorComparison.Cosine([1, 2, 3], [-1, -2, -3])!.Value, 12);
-        Assert.Equal(0.0, VectorComparison.Cosine([1, 0], [0, 5])!.Value, 12);
+        Assert.Equal(1.0, VectorComparison.Compare([1, 2, 3], [2, 4, 6]).Cosine!.Value, 12);
+        Assert.Equal(-1.0, VectorComparison.Compare([1, 2, 3], [-1, -2, -3]).Cosine!.Value, 12);
+        Assert.Equal(0.0, VectorComparison.Compare([1, 0], [0, 5]).Cosine!.Value, 12);
     }
 
     [Fact]
@@ -75,40 +75,41 @@ public sealed class TokenEmbeddingsUnitTests
         Assert.Equal(1.0, result.Cosine!.Value, 9); // rounds to 1, yet the vectors differ
         Assert.True(result.MaxAbsDifference > 0);
         // +0 and −0 are equal numbers with different bits: not "exactly identical".
-        Assert.False(VectorComparison.ExactlyIdentical([0f], [-0f]));
+        Assert.False(VectorComparison.Compare([0f], [-0f]).ExactlyIdentical);
     }
 
     [Fact]
     public void MaxAbsDifference_IsTheLargestDifferenceBetweenCorrespondingNumbers()
     {
-        Assert.Equal(4.5, VectorComparison.MaxAbsDifference([1f, -2f, 3f], [1.5f, 2.5f, 3f]));
+        Assert.Equal(4.5, VectorComparison.Compare([1f, -2f, 3f], [1.5f, 2.5f, 3f]).MaxAbsDifference);
         Assert.Throws<ArgumentException>(() => VectorComparison.Compare([1f], [1f, 2f]));
     }
 
-    private static TokenItem[] Tokens(params int[] ids) => [.. ids.Select((id, position) => new TokenItem(position, id, null))];
+    private static SentenceTokens Sentence(params int[] ids) =>
+        new("text", [.. ids.Select((id, position) => new TokenItem(position, id, null))]);
 
     [Fact]
     public void ReferencePosition_IsTheNearestEarlierDifferentToken_NeverPositionZero()
     {
-        Assert.Equal(2, ReferenceToken.Position(Tokens(10, 11, 12, 13), 3));
+        Assert.Equal(2, Sentence(10, 11, 12, 13).ReferenceFor(3)!.Position);
         // Repeated IDs are skipped.
-        Assert.Equal(1, ReferenceToken.Position(Tokens(10, 11, 13, 13), 3));
+        Assert.Equal(1, Sentence(10, 11, 13, 13).ReferenceFor(3)!.Position);
         // Position 0 is never the reference: the nearest later different token is used instead.
-        Assert.Equal(2, ReferenceToken.Position(Tokens(10, 13, 14), 1));
+        Assert.Equal(2, Sentence(10, 13, 14).ReferenceFor(1)!.Position);
         // No other token except position 0: no reference.
-        Assert.Null(ReferenceToken.Position(Tokens(10, 13), 1));
-        Assert.Null(ReferenceToken.Position(Tokens(10, 13, 13), 1));
+        Assert.Null(Sentence(10, 13).ReferenceFor(1));
+        Assert.Null(Sentence(10, 13, 13).ReferenceFor(1));
     }
 
     [Fact]
     public void ValidateTexts_ReportsEachSentence()
     {
-        var codes = TokenEmbeddingsValidator.ValidateTexts(null, new string('a', TokenEmbeddingsLimits.MaxTextLength + 1));
+        var codes = TokenEmbeddingsValidator.ValidateTexts(null, new string('a', TokenEmbeddingsValidator.MaxTextLength + 1));
 
         Assert.Equal(["TEXT_REQUIRED", "TEXT_TOO_LONG"], codes.Select(error => error.Code));
         Assert.Equal(["textA", "textB"], codes.Select(error => error.Field));
-        Assert.Equal(TokenEmbeddingsLimits.MaxTextLength + 1, codes[1].Parameters!["actual"]);
-        Assert.Empty(TokenEmbeddingsValidator.ValidateTexts("a", new string('a', TokenEmbeddingsLimits.MaxTextLength)));
+        Assert.Equal(TokenEmbeddingsValidator.MaxTextLength + 1, codes[1].Parameters!["actual"]);
+        Assert.Empty(TokenEmbeddingsValidator.ValidateTexts("a", new string('a', TokenEmbeddingsValidator.MaxTextLength)));
         Assert.Equal(["TEXT_REQUIRED"], TokenEmbeddingsValidator.ValidateTexts("", "b").Select(error => error.Code));
     }
 

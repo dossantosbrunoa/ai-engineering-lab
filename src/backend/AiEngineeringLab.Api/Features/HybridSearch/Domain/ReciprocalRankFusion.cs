@@ -12,6 +12,12 @@ public sealed record FusedPassage(string SourceId, double Score, int? LexicalRan
 /// </summary>
 public static class ReciprocalRankFusion
 {
+    /// <summary>The RRF constant; 60 is the value of Cormack, Clarke and Büttcher (2009) and of Azure AI Search.</summary>
+    public const int RrfConstant = 60;
+
+    /// <summary>Each method's first passages that take part in the fusion.</summary>
+    public const int Candidates = 20;
+
     /// <summary>The value one list gives a passage at this position (from 1): 1 / (constant + position).</summary>
     public static double Contribution(int position, int constant) => 1.0 / (constant + position);
 
@@ -22,7 +28,7 @@ public static class ReciprocalRankFusion
     /// (ordinal), so ties always come out in the same order.
     /// </summary>
     public static IReadOnlyList<FusedPassage> Fuse(
-        IReadOnlyList<string> lexical, IReadOnlyList<string> vector, int constant = HybridSearchLimits.RrfConstant, int candidates = HybridSearchLimits.Candidates)
+        IReadOnlyList<string> lexical, IReadOnlyList<string> vector, int constant = RrfConstant, int candidates = Candidates)
     {
         var lexicalRanks = Ranks(lexical, candidates);
         var vectorRanks = Ranks(vector, candidates);

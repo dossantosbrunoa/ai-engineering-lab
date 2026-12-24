@@ -40,7 +40,7 @@ public sealed class LanguageModelInferenceOllamaClient(
 
     /// <summary>
     /// The exact request this lab sends: the text, unchanged, and the decoding settings chosen by
-    /// <see cref="InferenceSettingsPolicy.Effective"/>. Public so tests can check every value.
+    /// <see cref="InferenceSettings.For"/>. Public so tests can check every value.
     /// </summary>
     public static OllamaGenerateRequest BuildRequest(string model, string text, InferenceSettings settings) =>
         new(
@@ -107,7 +107,7 @@ public sealed class LanguageModelInferenceOllamaClient(
                 var body = await ReadJsonAsync<OllamaGenerateResponse>(response.Content, cancellationToken);
                 if (body is null) return OllamaGenerationResult.Failure(InvalidResponse);
                 var result = ToResult(digest, body);
-                if (result.ErrorCode is not null) logger.LogWarning("Ollama's generation answer is missing required fields");
+                if (result.ErrorCode is not null) logger.LogWarning("Ollama's generation answer is missing required fields or has an impossible log probability");
                 return result;
             }
         }
@@ -135,32 +135,42 @@ public sealed class LanguageModelInferenceOllamaClient(
     }
 
     /// <summary>
-    /// Checks Ollama's answer and takes it out of Ollama's own JSON. An answer without what every one must have (a
-    /// finished generation with text and, for each token, a piece and a log probability) is INVALID_INFERENCE_RESPONSE.
+    /// Checks Ollama's answer and turns it into the lab's trace (<see cref="InferenceStep.From"/> calculates each step).
+    /// An answer without what every one must have (a finished generation with text and, for each token, a piece and a
+    /// log probability that gives a finite probability) is INVALID_INFERENCE_RESPONSE. A finite probability above 1 is
+    /// kept as reported, and the step gets a warning.
     /// Public so tests can check every field.
     /// </summary>
     public static OllamaGenerationResult ToResult(string? digest, OllamaGenerateResponse answer)
     {
         if (answer.Done is not true || answer.Response is null) return OllamaGenerationResult.Failure(InvalidResponse);
 
-        var tokens = new List<ReportedToken>();
+        var steps = new List<InferenceStep>();
         foreach (var entry in answer.Logprobs ?? [])
         {
             var candidates = new List<ReportedToken>();
             foreach (var item in entry.TopLogprobs ?? [])
             {
                 if (item.Token is null || item.Logprob is not { } candidateLogprob) return OllamaGenerationResult.Failure(InvalidResponse);
-                candidates.Add(new ReportedToken(item.Token, item.Bytes, candidateLogprob, []));
+                var candidate = new ReportedToken(item.Token, item.Bytes, candidateLogprob);
+                if (!HasFiniteNumbers(candidate)) return OllamaGenerationResult.Failure(InvalidResponse);
+                candidates.Add(candidate);
             }
 
             if (entry.Token is null || entry.Logprob is not { } logprob) return OllamaGenerationResult.Failure(InvalidResponse);
-            tokens.Add(new ReportedToken(entry.Token, entry.Bytes, logprob, candidates));
+            var chosen = new ReportedToken(entry.Token, entry.Bytes, logprob);
+            if (!HasFiniteNumbers(chosen)) return OllamaGenerationResult.Failure(InvalidResponse);
+            steps.Add(InferenceStep.From(steps.Count, chosen, candidates));
         }
 
-        return new OllamaGenerationResult(
-            null, digest, answer.Response, tokens, answer.DoneReason, answer.EvalCount, answer.PromptEvalCount,
-            ToSeconds(answer.TotalDuration), ToSeconds(answer.LoadDuration));
+        return new OllamaGenerationResult(null, digest, new InferenceTrace(
+            answer.Response, steps, answer.DoneReason, answer.EvalCount, answer.PromptEvalCount,
+            ToSeconds(answer.TotalDuration), ToSeconds(answer.LoadDuration)));
     }
+
+    /// <summary>False when the numbers are too large to be a probability at all; JSON cannot carry an infinite value.</summary>
+    private static bool HasFiniteNumbers(ReportedToken token) =>
+        double.IsFinite(token.LogProbability) && double.IsFinite(token.Probability);
 
     /// <summary>Ollama reports durations in nanoseconds.</summary>
     private static double? ToSeconds(long? nanoseconds) => nanoseconds is { } value ? value / 1e9 : null;

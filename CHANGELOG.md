@@ -8,6 +8,26 @@ Each section summarizes the state a release delivered, not every intermediate st
 
 ## Unreleased
 
+## v0.10.5 — 2026-12-23
+
+Domain concepts in `Domain/`, and an error fix in LAB-008 ([release notes](docs/releases/v0.10.5.md)).
+
+- LAB-005's `Domain/` is organized around the lab's concepts, as a pilot for the other labs: 16 types in 11 files instead of 27 in 23. `StoredCollection` (from `Application/Results/`) now holds the rules of `CollectionRules` and `ModelDigest`; `CorpusPassage` is one passage, stored or not, and replaces `CorpusRecord`, `LexicalPassage`, `PassageReadModel` and `PassageText`; `ExampleSearch` and `ExampleSearchSet` evaluate and check the examples. `HybridSearchLimits` was removed: each constant is with the concept it belongs to. The "Under the hood" card shows the new classes (en-US and pt-BR). No change in routes, JSON, error codes, database schema or calculations. `CLAUDE.md` has the new rules.
+
+- LAB-004's `Domain/` follows the same rules: 10 types in 8 files instead of 13 in 13. `VectorIndex` has an index's settings and says whether it is up to date; `SearchRun` is one executed search, with its recall, tie rule and median, and its `Neighbor`s; `StoredCollection` replaces `ModelDigest` and the checks of the stored passages. The repository returns `SearchRun` directly, so PostgreSQL's plan no longer leaves `Infrastructure/Database/`, and LAB-004 has no `ReadModels/`. `VectorSearchLimits` was removed. The "Under the hood" card shows the new classes (en-US and pt-BR). No change in routes, JSON, error codes, database schema, search SQL or calculations.
+
+- LAB-008's `Domain/` follows the same rules: 7 types in 6 files instead of 13 in 13. `InferenceTrace` is the whole generation, `InferenceStep` calculates its own values (`InferenceStepRules` was removed), `InferenceSettings.For` replaces `InferenceSettingsPolicy`, and `InferenceModel` says whether the installed model is the evaluated one. `ReportedToken` is now one type for chosen and candidate tokens. The Ollama client returns the trace. The "Under the hood" card shows the new classes (en-US and pt-BR). No change in routes, JSON, error codes, the request sent to Ollama or calculations.
+
+- LAB-007's `Domain/` follows the same rules: 9 types in 7 files instead of 11 in 11. `SentenceTokens.ReferenceFor` finds the reference token (`ReferenceToken` was removed), `VectorComparison` is the result of a comparison, and `TokenEmbeddingsLimits` was removed. The model and the tokenizer did not change. The "Under the hood" card shows the new class. No change in routes, JSON, error codes or calculations.
+
+- The `Domain/` of LAB-001, LAB-002, LAB-003 and LAB-006 follows the same rules: 17 types in 16 files instead of 23 in 23. In LAB-001, `Chunk.FromSpans` and `ChunkingMetrics.For` replace `ChunkMetrics`, and `SourceSpan.Trim` replaces `SpanTrimming`; its "Under the hood" card shows the new classes (en-US and pt-BR). The four `Limits` classes were removed: the limits of the input are in the validators, and the size of the request body is in the endpoints. No change in routes, JSON, error codes or calculations.
+
+- The organization of `Domain/` in the changes above is recorded in [ADR-019](docs/decisions/ADR-019.md), which amends ADR-016, ADR-017 and ADR-018. `CLAUDE.md`, `docs/architecture.md` and the README refer to it.
+
+- LAB-003's Ollama client now checks the answer (two vectors, model, dimensions, finite and nonzero values), as ADR-018 says; `TextEmbeddingsRunner` only gets the embeddings and compares them. The "Under the hood" card describes it (en-US and pt-BR). No behaviour change.
+
+- **Fixed in LAB-008:** a log probability from Ollama too large to give a finite probability (800, for example) now returns `INVALID_INFERENCE_RESPONSE` (HTTP 502) instead of a generic HTTP 500. A finite probability above 1 still gives the step a warning.
+
 ## v0.10.4 — 2026-12-23
 
 Only orchestrating classes, validators and background jobs in `Application/`, with no change in behaviour ([release notes](docs/releases/v0.10.4.md)).

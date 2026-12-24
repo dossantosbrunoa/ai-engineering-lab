@@ -8,7 +8,7 @@ namespace AiEngineeringLab.Api.Features.VectorSearch.Application;
 /// Decides which of the HNSW and IVFFlat indexes are ready and builds the others. The indexes are not created by the
 /// migrations: the background loading builds them when every passage of the corpus is loaded, because IVFFlat forms its
 /// lists from the data that exists when it is built, and its number of lists depends on the size of the collection
-/// (<see cref="VectorSearchLimits.IvfflatListsFor"/>). The SQL is in <see cref="VectorIndexBuildsRepository"/>.
+/// (<see cref="VectorIndex.IvfflatListsFor"/>). The SQL is in <see cref="VectorIndexBuildsRepository"/>.
 /// </summary>
 public sealed class IndexRunner(VectorIndexBuildsRepository builds, VectorRecordsRepository records)
 {
@@ -45,7 +45,8 @@ public sealed class IndexRunner(VectorIndexBuildsRepository builds, VectorRecord
         {
             var exists = sizes.TryGetValue(VectorIndexBuildsRepository.IndexName(method), out var size);
             recorded.TryGetValue(method, out var build);
-            return exists && build is not null && VectorIndexRules.IsCurrent(method, build.RecordCount, build.Lists, build.M, build.EfConstruction, count)
+            return exists && build is not null &&
+                new VectorIndex(method, build.RecordCount, build.Lists, build.M, build.EfConstruction).IsCurrent(count)
                 ? new IndexStatus(method, true, build.Lists, build.M, build.EfConstruction, size, build.BuildMilliseconds, build.RecordCount)
                 : new IndexStatus(method, false, null, null, null, null, null, null);
         })];

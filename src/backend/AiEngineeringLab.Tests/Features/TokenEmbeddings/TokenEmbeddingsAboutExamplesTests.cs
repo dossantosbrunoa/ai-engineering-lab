@@ -28,7 +28,7 @@ public sealed class TokenEmbeddingsAboutExamplesTests
             Assert.Equal(id, tokens[position].Id);
             Assert.Equal(token, tokens[position].Value);
             Assert.True(position >= 1, "Run layers needs a position after 0");
-            Assert.True(tokens.Count <= TokenEmbeddingsLimits.MaxTokens);
+            Assert.True(tokens.Count <= SentenceTokens.MaxTokens);
         }
     }
 
@@ -81,7 +81,7 @@ public sealed class TokenEmbeddingsAboutExamplesTests
             var positions = experiment.GetProperty("positions").EnumerateArray().Select(item => item.GetInt32()).ToArray();
             var a = Tokenizer.Encode(sentences[0]).Tokens;
             var b = Tokenizer.Encode(sentences[1]).Tokens;
-            Assert.True(a.Count <= TokenEmbeddingsLimits.MaxTokens && b.Count <= TokenEmbeddingsLimits.MaxTokens);
+            Assert.True(a.Count <= SentenceTokens.MaxTokens && b.Count <= SentenceTokens.MaxTokens);
             Assert.InRange(positions[0], 1, a.Count - 1);
             Assert.InRange(positions[1], 1, b.Count - 1);
             var (tokenA, tokenB) = (a[positions[0]], b[positions[1]]);

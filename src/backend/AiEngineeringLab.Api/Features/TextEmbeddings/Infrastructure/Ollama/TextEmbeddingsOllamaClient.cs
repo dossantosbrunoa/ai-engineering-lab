@@ -8,7 +8,7 @@ using Microsoft.Extensions.Options;
 namespace AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure.Ollama;
 
 /// <summary>
-/// Asks a local Ollama for the embeddings of two texts with one POST /api/embed request.
+/// Asks a local Ollama for the embeddings of two texts with one POST /api/embed request, and checks the answer.
 /// This class is the whole integration: no SDK and no AI framework, so the request is easy to read.
 /// </summary>
 public sealed class TextEmbeddingsOllamaClient(
@@ -72,9 +72,15 @@ public sealed class TextEmbeddingsOllamaClient(
             }
 
             var body = await ReadJsonAsync<EmbedResponse>(response.Content, timeout.Token);
-            return body?.Embeddings is null
-                ? OllamaEmbeddingResult.Failure(TextEmbeddingsErrorCodes.InvalidResponse)
-                : new OllamaEmbeddingResult(body.Model, body.Embeddings, null);
+            if (body is null || !IsValid(body, settings))
+            {
+                logger.LogWarning(
+                    "Ollama returned {Count} embeddings from model {Model}; expected 2 from {ExpectedModel} with {Dimensions} finite, nonzero values",
+                    body?.Embeddings?.Length, body?.Model, settings.Model, settings.ExpectedDimensions);
+                return OllamaEmbeddingResult.Failure(TextEmbeddingsErrorCodes.InvalidResponse);
+            }
+
+            return new OllamaEmbeddingResult(body.Model, body.Embeddings, null);
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
@@ -98,6 +104,16 @@ public sealed class TextEmbeddingsOllamaClient(
             return OllamaEmbeddingResult.Failure(TextEmbeddingsErrorCodes.InvalidResponse);
         }
     }
+
+    /// <summary>Exactly two vectors from the configured model, with the expected size, finite values and some direction.</summary>
+    private static bool IsValid(EmbedResponse body, TextEmbeddingsOptions settings) =>
+        body.Model == settings.Model &&
+        body.Embeddings is { Length: 2 } embeddings &&
+        embeddings.All(vector =>
+            vector is not null &&
+            vector.Length == settings.ExpectedDimensions &&
+            vector.All(float.IsFinite) &&
+            vector.Any(value => value != 0));
 
     /// <summary>
     /// True when the 404 body is one of Ollama's missing-model errors, such as <c>model '&lt;tag&gt;' not found</c> or

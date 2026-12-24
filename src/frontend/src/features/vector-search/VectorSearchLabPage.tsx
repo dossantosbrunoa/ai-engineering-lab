@@ -35,10 +35,11 @@ const sourceFiles = [
   { key: 'ollama', path: `${backend}Infrastructure/Ollama/VectorSearchOllamaClient.cs`, symbol: 'EmbedDocumentsAsync, EmbedQueryAsync, GetModelDigestAsync' },
   { key: 'formats', path: `${backend}Domain/EmbeddingFormats.cs`, symbol: 'EmbeddingFormats.DocumentPrefix, QueryPrefix' },
   { key: 'indexes', path: `${backend}Application/IndexRunner.cs`, symbol: 'IndexRunner.BuildPendingAsync, GetStatusAsync' },
+  { key: 'vectorIndex', path: `${backend}Domain/VectorIndex.cs`, symbol: 'VectorIndex.For, IvfflatListsFor, IsCurrent' },
   { key: 'indexBuilds', path: `${backend}Infrastructure/Database/Repositories/VectorIndexBuildsRepository.cs`, symbol: 'VectorIndexBuildsRepository.CreateIndexSql, BuildAsync, DropAllAsync' },
   { key: 'search', path: `${backend}Application/VectorSearchRunner.cs`, symbol: 'VectorSearchRunner.SearchAsync' },
   { key: 'plan', path: `${backend}Infrastructure/Database/SearchPlanReader.cs`, symbol: 'SearchPlanReader.MethodUsed' },
-  { key: 'metrics', path: `${backend}Domain/SearchMetrics.cs`, symbol: 'SearchMetrics.Recall, HasBoundaryTie, Median' },
+  { key: 'metrics', path: `${backend}Domain/SearchRun.cs`, symbol: 'SearchRun.Recall, HasBoundaryTie, Median' },
 ] as const
 
 type Busy = 'prepare' | 'seed' | 'search' | null

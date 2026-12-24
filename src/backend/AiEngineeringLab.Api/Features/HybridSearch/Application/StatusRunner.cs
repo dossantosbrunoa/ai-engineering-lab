@@ -14,7 +14,6 @@ namespace AiEngineeringLab.Api.Features.HybridSearch.Application;
 /// </summary>
 public sealed class StatusRunner(
     HybridSearchDatabase database,
-    PassagesRepository passages,
     CollectionRunner collection,
     CorpusReader corpusReader,
     ExampleSearchesReader exampleSearches,
@@ -29,13 +28,13 @@ public sealed class StatusRunner(
         var corpusResult = await corpusReader.LoadAsync(cancellationToken);
         var corpus = corpusResult.Corpus;
         var corpusStatus = new CorpusStatus(
-            corpus is not null, corpusResult.ErrorCode, corpusResult.Reason, corpus?.Records.Count ?? 0,
+            corpus is not null, corpusResult.ErrorCode, corpusResult.Reason, corpus?.Passages.Count ?? 0,
             corpus?.Sha256, corpus?.Source, corpus?.Snapshot, corpus?.Revision);
         var examples = await exampleSearches.LoadAsync(cancellationToken);
         var empty = new StatusResponse(
             false, false, corpusStatus, new CollectionStatus(null, 0, null, null, null, null), false, settings.Model,
             EmbeddingFormats.DocumentProfile, seedJob.Progress, [],
-            examples.Unavailable ?? ExamplesUnavailableReasons.CollectionNotReady);
+            examples.Unavailable ?? ExampleSearchSet.CollectionNotReady);
 
         try
         {
@@ -50,13 +49,12 @@ public sealed class StatusRunner(
         if (!await database.IsPreparedAsync(cancellationToken)) return empty with { DatabaseReachable = true };
 
         var stored = await collection.GetStoredAsync(cancellationToken);
-        var info = stored.Info;
         var (summaries, unavailable) = await collection.GetUsableExamplesAsync(examples, stored, cancellationToken);
-        var mismatch = corpus is not null &&
-            CollectionRules.ComesFromAnotherCorpus(info?.CorpusSha256, await passages.CorporaAsync(cancellationToken), corpus.Sha256);
+        var mismatch = corpus is not null && stored.ComesFromAnotherCorpus(corpus.Sha256);
         return new StatusResponse(
             true, true, corpusStatus,
-            new CollectionStatus(info?.ExpectedCount, stored.StoredCount, info?.CorpusSha256, info?.ModelTag, info?.ModelDigest, info?.EmbeddingProfile),
+            new CollectionStatus(
+                stored.ExpectedCount, stored.StoredCount, stored.CorpusSha256, stored.ModelTag, stored.ModelDigest, stored.EmbeddingProfile),
             mismatch, settings.Model, EmbeddingFormats.DocumentProfile, seedJob.Progress, summaries, unavailable);
     }
 

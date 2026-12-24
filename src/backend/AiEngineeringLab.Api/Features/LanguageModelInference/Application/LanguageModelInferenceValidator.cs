@@ -11,6 +11,17 @@ namespace AiEngineeringLab.Api.Features.LanguageModelInference.Application;
 /// </summary>
 public static class LanguageModelInferenceValidator
 {
+    public const int MaxTextLength = 300;
+
+    public const double MinTemperature = 0.1;
+    public const double MaxTemperature = 1.0;
+
+    public const long MinSeed = 0;
+    public const long MaxSeed = int.MaxValue;
+
+    public const int MinNewTokens = 1;
+    public const int MaxNewTokens = 16;
+
     public static (InferenceInput? Input, IReadOnlyList<LabError> Errors) Validate(LanguageModelInferenceRequest request)
     {
         var errors = new List<LabError>();
@@ -18,8 +29,8 @@ public static class LanguageModelInferenceValidator
         if (ValidateText(request.Text) is { } textError) errors.Add(textError);
 
         var selection = request.Selection;
-        var isSampling = selection == InferenceSelections.Sampling;
-        if (selection is not (InferenceSelections.Greedy or InferenceSelections.Sampling))
+        var isSampling = selection == InferenceInput.Sampling;
+        if (selection is not (InferenceInput.Greedy or InferenceInput.Sampling))
         {
             errors.Add(new(SelectionUnsupported, "selection"));
         }
@@ -31,28 +42,28 @@ public static class LanguageModelInferenceValidator
             {
                 errors.Add(new(TemperatureOutOfRange, "temperature", new Dictionary<string, object>
                 {
-                    ["min"] = InferenceLimits.MinTemperature,
-                    ["max"] = InferenceLimits.MaxTemperature,
+                    ["min"] = MinTemperature,
+                    ["max"] = MaxTemperature,
                 }));
             }
 
-            if (request.Seed is not { } seed || seed < InferenceLimits.MinSeed || seed > InferenceLimits.MaxSeed)
+            if (request.Seed is not { } seed || seed < MinSeed || seed > MaxSeed)
             {
                 errors.Add(new(SeedOutOfRange, "seed", new Dictionary<string, object>
                 {
-                    ["min"] = InferenceLimits.MinSeed,
-                    ["max"] = InferenceLimits.MaxSeed,
+                    ["min"] = MinSeed,
+                    ["max"] = MaxSeed,
                 }));
             }
         }
 
         if (request.MaxNewTokens is not { } maxNewTokens ||
-            maxNewTokens < InferenceLimits.MinNewTokens || maxNewTokens > InferenceLimits.MaxNewTokens)
+            maxNewTokens < MinNewTokens || maxNewTokens > MaxNewTokens)
         {
             errors.Add(new(MaxNewTokensOutOfRange, "maxNewTokens", new Dictionary<string, object>
             {
-                ["min"] = InferenceLimits.MinNewTokens,
-                ["max"] = InferenceLimits.MaxNewTokens,
+                ["min"] = MinNewTokens,
+                ["max"] = MaxNewTokens,
             }));
         }
 
@@ -68,11 +79,11 @@ public static class LanguageModelInferenceValidator
     {
         if (string.IsNullOrWhiteSpace(text)) return new(TextRequired, "text");
 
-        if (text.Length > InferenceLimits.MaxTextLength)
+        if (text.Length > MaxTextLength)
         {
             return new(TextTooLong, "text", new Dictionary<string, object>
             {
-                ["max"] = InferenceLimits.MaxTextLength,
+                ["max"] = MaxTextLength,
                 ["actual"] = text.Length,
             });
         }
@@ -86,8 +97,8 @@ public static class LanguageModelInferenceValidator
         if (temperature is not { } value || !double.IsFinite(value)) return false;
         var tenths = value * 10;
         return Math.Abs(tenths - Math.Round(tenths)) < 1e-9 &&
-            value >= InferenceLimits.MinTemperature - 1e-9 &&
-            value <= InferenceLimits.MaxTemperature + 1e-9;
+            value >= MinTemperature - 1e-9 &&
+            value <= MaxTemperature + 1e-9;
     }
 
     /// <summary>True when the text has half of a UTF-16 pair without its other half, which is not a character.</summary>

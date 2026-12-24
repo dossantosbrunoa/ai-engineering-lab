@@ -54,7 +54,7 @@ public sealed class SeedJob(IServiceScopeFactory scopes, ILogger<SeedJob> logger
             }
 
             cancellation = work.Cancellation;
-            progress = new SeedProgress(true, plan.Corpus.Records.Count, plan.Stored, false, null);
+            progress = new SeedProgress(true, plan.Corpus.Passages.Count, plan.Stored, false, null);
             Completion = work.Done.Task;
             return progress;
         }

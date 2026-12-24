@@ -11,7 +11,7 @@ import { useErrorMessage, useLocaleFormat } from './format'
 import { samplePath, sampleText } from './sample'
 import { strategies, type ApiError, type ChunkingRequest, type ChunkingRun, type Strategy } from './types'
 
-// Must match ChunkingLimits in the backend; used for input hints only. The API is authoritative.
+// Must match ChunkingValidator in the backend; used for input hints only. The API is authoritative.
 const chunkSizeLimits = { min: 10, max: 5000 }
 const maxTextLength = 100_000
 
@@ -23,7 +23,8 @@ const sourceFiles = [
   { key: 'fixed', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/Domain/FixedSizeChunker.cs', symbol: 'FixedSizeChunker.Split' },
   { key: 'paragraph', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/Domain/ParagraphChunker.cs', symbol: 'ParagraphChunker.Split' },
   { key: 'sentence', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/Domain/SentenceChunker.cs', symbol: 'SentenceChunker.Split' },
-  { key: 'metrics', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/Domain/ChunkMetrics.cs', symbol: 'ChunkMetrics.BuildChunks, ChunkMetrics.Calculate' },
+  { key: 'chunk', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/Domain/Chunk.cs', symbol: 'Chunk.FromSpans' },
+  { key: 'metrics', path: 'src/backend/AiEngineeringLab.Api/Features/Chunking/Domain/ChunkingMetrics.cs', symbol: 'ChunkingMetrics.For' },
 ] as const
 
 const toNumberOrNull = (value: string) => (value.trim() === '' ? null : Number(value))

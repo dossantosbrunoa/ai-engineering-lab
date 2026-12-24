@@ -10,6 +10,12 @@ namespace AiEngineeringLab.Api.Features.TextEmbeddings.Application;
 /// </summary>
 public static class TextEmbeddingsValidator
 {
+    /// <summary>
+    /// Chosen so that even text made only of rare characters fits the model's 2K input limit, so the
+    /// lab never needs to explain how the model splits text (see the LAB-003 specification).
+    /// </summary>
+    public const int MaxTextLength = 600;
+
     public static IReadOnlyList<LabError> Validate(TextEmbeddingsRequest request)
     {
         var errors = new List<LabError>();
@@ -22,11 +28,11 @@ public static class TextEmbeddingsValidator
     {
         if (string.IsNullOrWhiteSpace(text)) return new(TextEmbeddingsErrorCodes.TextRequired, field);
 
-        if (text.Length > TextEmbeddingsLimits.MaxTextLength)
+        if (text.Length > MaxTextLength)
         {
             return new(TextEmbeddingsErrorCodes.TextTooLong, field, new Dictionary<string, object>
             {
-                ["maxLength"] = TextEmbeddingsLimits.MaxTextLength,
+                ["maxLength"] = MaxTextLength,
                 ["actual"] = text.Length,
             });
         }

@@ -148,10 +148,11 @@
     "intro": "The backend code that runs this experiment:",
     "files": {
       "endpoint": "Endpoint: validation, one run at a time, time limit and errors",
-      "runner": "Runner: decides the settings, calls the Ollama client, compares the installed model with the evaluated one and builds the trace",
+      "runner": "Runner: decides the settings, calls the Ollama client, compares the installed model with the evaluated one and builds the response",
       "settings": "Decoding settings: greedy selection is temperature 0 with a fixed seed; the fixed options of every run",
       "client": "Ollama client: the exact generation request, the model check and the check of the answer",
-      "stepRules": "The rules of each step: probabilities, other tokens, chosen position and warnings"
+      "step": "One generation step: probabilities, other tokens, chosen position and warnings",
+      "trace": "The whole generation: why it stopped and the warning when the token count differs from the steps"
     }
   }
 }

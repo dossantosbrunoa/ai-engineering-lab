@@ -3,11 +3,8 @@ using System.Text;
 
 namespace AiEngineeringLab.Api.Features.HybridSearch.Domain;
 
-/// <summary>One passage the lexical search reads: its stable ID and its text.</summary>
-public sealed record LexicalPassage(string SourceId, string Content);
-
 /// <summary>A passage with a BM25 score above 0, and the search words it contains (in the search text's order).</summary>
-public sealed record ScoredPassage(int Index, double Score, IReadOnlyList<string> MatchedWords);
+public sealed record ScoredPassage(CorpusPassage Passage, double Score, IReadOnlyList<string> MatchedWords);
 
 /// <summary>The outcome of one lexical search; <c>Ranked</c> holds every passage with a score above 0, best first.</summary>
 public sealed record LexicalScoring(IReadOnlyList<string> SearchWords, IReadOnlyList<string> NotInCollection, IReadOnlyList<ScoredPassage> Ranked);
@@ -20,6 +17,11 @@ public sealed record LexicalScoring(IReadOnlyList<string> SearchWords, IReadOnly
 /// </summary>
 public static class LexicalSearch
 {
+    /// <summary>BM25 settings: Apache Lucene's defaults, fixed in this lab.</summary>
+    public const double K1 = 1.2;
+
+    public const double B = 0.75;
+
     /// <summary>
     /// The words of a text, in order and in lowercase: LAB-002's extraction policy, re-implemented in this slice
     /// (features do not import each other). A word starts with a letter or a decimal digit and continues with letters,
@@ -73,7 +75,7 @@ public static class LexicalSearch
     /// word repeated in the search text counts once. Only passages with a score above 0 are listed, sorted by score
     /// (highest first) and then by source ID (ordinal), so ties always come out in the same order.
     /// </summary>
-    public static LexicalScoring Score(string searchText, IReadOnlyList<LexicalPassage> passages, double k1, double b)
+    public static LexicalScoring Score(string searchText, IReadOnlyList<CorpusPassage> passages, double k1, double b)
     {
         // Distinct words in the order of their first occurrence (Enumerable.Distinct does not promise an order).
         var seen = new HashSet<string>(StringComparer.Ordinal);
@@ -117,13 +119,13 @@ public static class LexicalSearch
                 matched.Add(word);
             }
 
-            if (score > 0) ranked.Add(new ScoredPassage(i, score, matched));
+            if (score > 0) ranked.Add(new ScoredPassage(passages[i], score, matched));
         }
 
         ranked.Sort((x, y) =>
         {
             var byScore = y.Score.CompareTo(x.Score);
-            return byScore != 0 ? byScore : string.CompareOrdinal(passages[x.Index].SourceId, passages[y.Index].SourceId);
+            return byScore != 0 ? byScore : string.CompareOrdinal(x.Passage.SourceId, y.Passage.SourceId);
         });
         return new(searchWords, notInCollection, ranked);
     }

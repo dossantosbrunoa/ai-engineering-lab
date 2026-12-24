@@ -41,16 +41,16 @@ public sealed class ChunkingRunnerTests
 
     [Fact]
     public void TextAtMaximumLength_IsAccepted() =>
-        Success(Fixed(new string('a', ChunkingLimits.MaxTextLength), size: 5000));
+        Success(Fixed(new string('a', ChunkingValidator.MaxTextLength), size: 5000));
 
     [Fact]
     public void TextOverMaximumLength_IsRejectedWithParameters()
     {
-        var error = SingleError(Fixed(new string('a', ChunkingLimits.MaxTextLength + 1), size: 5000));
+        var error = SingleError(Fixed(new string('a', ChunkingValidator.MaxTextLength + 1), size: 5000));
 
         Assert.Equal(ChunkingErrorCodes.TextTooLong, error.Code);
-        Assert.Equal(ChunkingLimits.MaxTextLength, error.Parameters!["max"]);
-        Assert.Equal(ChunkingLimits.MaxTextLength + 1, error.Parameters!["actual"]);
+        Assert.Equal(ChunkingValidator.MaxTextLength, error.Parameters!["max"]);
+        Assert.Equal(ChunkingValidator.MaxTextLength + 1, error.Parameters!["actual"]);
     }
 
     [Theory]
@@ -149,7 +149,7 @@ public sealed class ChunkingRunnerTests
         var error = SingleError(Fixed(new string('a', 20_000), size: 10, overlap: 9));
 
         Assert.Equal(ChunkingErrorCodes.TooManyChunks, error.Code);
-        Assert.Equal(ChunkingLimits.MaxChunks, error.Parameters!["max"]);
+        Assert.Equal(ChunkingValidator.MaxChunks, error.Parameters!["max"]);
         Assert.Equal(19_991, error.Parameters!["estimated"]); // ceil((20000 - 9) / 1)
     }
 

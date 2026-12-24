@@ -75,28 +75,46 @@ public sealed class VectorSearchValidatorTests
         Assert.Empty(VectorSearchValidator.ValidateSearch(Search(methods: ["exact", "hnsw", "ivfflat"], probes: 3)));
         Assert.Equal(["PROBES_OUT_OF_RANGE"], Codes(VectorSearchValidator.ValidateSearch(Search(methods: ["ivfflat"], probes: 0))));
         // A first bound only; the search checks the lists of the actual index later (PostgreSQL tests).
-        Assert.Empty(VectorSearchValidator.ValidateSearch(Search(methods: ["ivfflat"], probes: VectorSearchLimits.MaxIvfflatLists)));
-        var tooMany = VectorSearchValidator.ValidateSearch(Search(methods: ["ivfflat"], probes: VectorSearchLimits.MaxIvfflatLists + 1));
+        Assert.Empty(VectorSearchValidator.ValidateSearch(Search(methods: ["ivfflat"], probes: VectorSearchValidator.MaxIvfflatLists)));
+        var tooMany = VectorSearchValidator.ValidateSearch(Search(methods: ["ivfflat"], probes: VectorSearchValidator.MaxIvfflatLists + 1));
         Assert.Equal(["PROBES_OUT_OF_RANGE"], Codes(tooMany));
-        Assert.Equal(VectorSearchLimits.MaxIvfflatLists, tooMany[0].Parameters!["max"]);
+        Assert.Equal(VectorSearchValidator.MaxIvfflatLists, tooMany[0].Parameters!["max"]);
     }
 }
 
 public sealed class VectorSearchRulesTests
 {
     [Fact]
-    public void ModelDigest_MatchesTheSameVersion_OrAnEmptyCollection()
+    public void Collection_AcceptsTheSameModelVersion_OrAnyWhenEmpty()
     {
-        Assert.True(ModelDigest.Matches(null, "abc"));
-        Assert.True(ModelDigest.Matches("abc", "abc"));
-        Assert.False(ModelDigest.Matches("abc", "abd"));
+        Assert.True(new StoredCollection(0, 0, [], null).AcceptsModel("abc"));
+        Assert.True(new StoredCollection(1, 1, ["a"], "abc").AcceptsModel("abc"));
+        Assert.False(new StoredCollection(1, 1, ["a"], "abc").AcceptsModel("abd"));
     }
 
     [Fact]
-    public void PassageText_ShowsOnlyTheStart()
+    public void Collection_ComesFromAnotherCorpus_WhenAnyPassageDoes()
     {
-        Assert.Equal("short", PassageText.Start("short"));
-        Assert.Equal(VectorSearchLimits.TextStartLength, PassageText.Start(new string('a', VectorSearchLimits.TextStartLength + 1)).Length);
+        Assert.False(new StoredCollection(0, 0, [], null).ComesFromAnotherCorpus("a"));
+        Assert.False(new StoredCollection(2, 2, ["a"], "m").ComesFromAnotherCorpus("a"));
+        Assert.True(new StoredCollection(2, 2, ["a", "b"], "m").ComesFromAnotherCorpus("a"));
+    }
+
+    [Fact]
+    public void Corpus_MissingFrom_KeepsTheCorpusOrder()
+    {
+        static CorpusPassage Passage(string id) => new(new RecordSource(id, "1", "Fixture", "https://example.org", "en", "fixture", "1", "1"), "text");
+        var corpus = new Corpus("sha", "fixture", "1", "1", [Passage("c"), Passage("a"), Passage("b")]);
+
+        Assert.Equal(["c", "b"], corpus.MissingFrom(new HashSet<string> { "a" }).Select(passage => passage.SourceId));
+    }
+
+    [Fact]
+    public void Neighbor_ShowsOnlyTheStartOfItsText()
+    {
+        static Neighbor Found(string content) => new(1, "seed", content, null, 0.1);
+        Assert.Equal("short", Found("short").TextStart);
+        Assert.Equal(Neighbor.TextStartLength, Found(new string('a', Neighbor.TextStartLength + 1)).TextStart.Length);
     }
 }
 
@@ -110,16 +128,16 @@ public sealed class VectorIndexSettingsTests
     {
         // rows / 1000 is pgvector's and Microsoft Learn's starting point; the 573 passages of the shared corpus would
         // get no list, and 1 list checks every vector, so the lab uses at least 4.
-        Assert.Equal(lists, VectorSearchLimits.IvfflatListsFor(records));
+        Assert.Equal(lists, VectorIndex.IvfflatListsFor(records));
     }
 
     [Fact]
     public void AnIndex_IsCurrentOnlyForTheRecordsItWasBuiltFrom_WithTheirSettings()
     {
         static bool IvfflatIsCurrent(int lists, int builtFrom, int records) =>
-            VectorIndexRules.IsCurrent(VectorSearchMethods.IvfFlat, builtFrom, lists, null, null, records);
+            new VectorIndex(VectorSearchMethods.IvfFlat, builtFrom, lists, null, null).IsCurrent(records);
         static bool HnswIsCurrent(int m, int builtFrom, int records) =>
-            VectorIndexRules.IsCurrent(VectorSearchMethods.Hnsw, builtFrom, null, m, 64, records);
+            new VectorIndex(VectorSearchMethods.Hnsw, builtFrom, null, m, 64).IsCurrent(records);
 
         Assert.True(IvfflatIsCurrent(4, 100, 100));
         Assert.True(HnswIsCurrent(16, 100, 100));
@@ -132,40 +150,49 @@ public sealed class VectorIndexSettingsTests
     }
 }
 
-public sealed class SearchMetricsTests
+public sealed class SearchRunTests
 {
+    /// <summary>A search that found these records, in this order.</summary>
+    internal static SearchRun Run(string method, params long[] ids) =>
+        new(method, SearchRun.OtherPlan, [.. ids.Select((id, index) => new Neighbor(id, "seed", "text", null, index * 0.1))], []);
+
+    private static SearchRun ExactWithDistances(params double[] distances) =>
+        new("exact", SearchRun.SequentialScan, [.. distances.Select((distance, index) => new Neighbor(index, "seed", "text", null, distance))], []);
+
     [Fact]
     public void Recall_IsTheSharedFractionOfTheExactNeighbors()
     {
-        Assert.Equal(1.0, SearchMetrics.Recall([1, 2, 3, 4, 5], [5, 4, 3, 2, 1], 5, 99));
-        Assert.Equal(0.6, SearchMetrics.Recall([1, 2, 3, 4, 5], [1, 2, 3, 8, 9], 5, 99), 12);
+        Assert.Equal(1.0, Run("hnsw", 5, 4, 3, 2, 1).Recall(Run("exact", 1, 2, 3, 4, 5), 5, 99));
+        Assert.Equal(0.6, Run("hnsw", 1, 2, 3, 8, 9).Recall(Run("exact", 1, 2, 3, 4, 5), 5, 99), 12);
         // A method that returned fewer rows than K still counts the missing ones as misses.
-        Assert.Equal(0.4, SearchMetrics.Recall([1, 2, 3, 4, 5], [1, 2], 5, 99), 12);
+        Assert.Equal(0.4, Run("hnsw", 1, 2).Recall(Run("exact", 1, 2, 3, 4, 5), 5, 99), 12);
         // The denominator is limited by the number of other records.
-        Assert.Equal(1.0, SearchMetrics.Recall([1, 2], [2, 1], 5, 2));
-        Assert.Throws<ArgumentException>(() => SearchMetrics.Recall([], [], 5, 0));
+        Assert.Equal(1.0, Run("hnsw", 2, 1).Recall(Run("exact", 1, 2), 5, 2));
+        Assert.Throws<ArgumentException>(() => Run("hnsw").Recall(Run("exact"), 5, 0));
+        // The exact search reads K + 1 neighbors; the extra one never counts.
+        Assert.Equal(0.5, Run("hnsw", 1, 3).Recall(Run("exact", 1, 2, 3), 2, 99), 12);
     }
 
     [Fact]
     public void Missed_ListsExactNeighborsNotFoundInExactOrder()
     {
-        Assert.Equal([2L, 4L], SearchMetrics.Missed([1, 2, 3, 4], [3, 1, 9]));
+        Assert.Equal([2L, 4L], Run("hnsw", 3, 1, 9).Missed(Run("exact", 1, 2, 3, 4, 5), 4));
     }
 
     [Fact]
     public void BoundaryTie_ComparesTheKthAndTheNextExactDistance()
     {
-        Assert.True(SearchMetrics.HasBoundaryTie([0.1, 0.2, 0.3, 0.3], 3));
-        Assert.False(SearchMetrics.HasBoundaryTie([0.1, 0.2, 0.3, 0.31], 3));
-        Assert.False(SearchMetrics.HasBoundaryTie([0.1, 0.2, 0.3], 3));
+        Assert.True(ExactWithDistances(0.1, 0.2, 0.3, 0.3).HasBoundaryTie(3));
+        Assert.False(ExactWithDistances(0.1, 0.2, 0.3, 0.31).HasBoundaryTie(3));
+        Assert.False(ExactWithDistances(0.1, 0.2, 0.3).HasBoundaryTie(3));
     }
 
     [Fact]
     public void Median_OfOddAndEvenCounts()
     {
-        Assert.Equal(3.0, SearchMetrics.Median([5, 1, 3, 9, 2]));
-        Assert.Equal(2.5, SearchMetrics.Median([4, 1, 3, 2]));
-        Assert.Throws<ArgumentException>(() => SearchMetrics.Median([]));
+        Assert.Equal(3.0, (Run("exact") with { TimedRunsMilliseconds = [5, 1, 3, 9, 2] }).Median());
+        Assert.Equal(2.5, (Run("exact") with { TimedRunsMilliseconds = [4, 1, 3, 2] }).Median());
+        Assert.Throws<InvalidOperationException>(() => Run("exact").Median());
     }
 
     private static string Plan(string nodeType, string? indexName, string relation = "vector_records") =>
@@ -197,13 +224,16 @@ public sealed class SearchMetricsTests
     }
 
     [Fact]
-    public void PlanMethods_ExpectedPerRequest()
+    public void PlanMatches_OnlyWhenThePlanUsedTheRequestedMethod()
     {
-        Assert.Equal("sequentialScan", SearchPlanMethods.Expected("exact"));
-        Assert.Equal("hnswIndex", SearchPlanMethods.Expected("hnsw"));
-        Assert.Equal("ivfflatIndex", SearchPlanMethods.Expected("ivfflat"));
-        // A wrong index does not match the requested method.
-        Assert.NotEqual(SearchPlanMethods.Expected("hnsw"), SearchPlanReader.MethodUsed(Plan("Index Scan", VectorSearchDbContext.IvfflatIndex)));
+        static bool Matches(string method, string methodUsed) => (Run(method) with { MethodUsed = methodUsed }).PlanMatches;
+        Assert.True(Matches("exact", "sequentialScan"));
+        Assert.True(Matches("hnsw", "hnswIndex"));
+        Assert.True(Matches("ivfflat", "ivfflatIndex"));
+        // A wrong index, or no index, does not match the requested method.
+        Assert.False(Matches("hnsw", "ivfflatIndex"));
+        Assert.False(Matches("ivfflat", "sequentialScan"));
+        Assert.False(Matches("exact", "other"));
     }
 
     [Fact]
@@ -301,9 +331,12 @@ public sealed class CorpusReaderTests
 
         Assert.Null(result.ErrorCode);
         var corpus = result.Corpus!;
-        Assert.Equal(["en:1:fixture1", "pt:2:fixture2", "en:3:fixture3", "pt:4:fixture4"], corpus.Records.Select(record => record.Id));
-        var first = corpus.Records[0];
-        Assert.Equal(("en", "Fixture en:1:fixture1", "https://example.org/en:1:fixture1", "1"), (first.Language, first.Title, first.SourceUrl, first.ArticleId));
+        Assert.Equal(["en:1:fixture1", "pt:2:fixture2", "en:3:fixture3", "pt:4:fixture4"], corpus.Passages.Select(passage => passage.SourceId));
+        Assert.Equal(
+            new RecordSource(
+                "en:1:fixture1", "1", "Fixture en:1:fixture1", "https://example.org/en:1:fixture1", "en",
+                "fixture/source", "20240101", "0123456789abcdef0123456789abcdef01234567"),
+            corpus.Passages[0].Source);
         Assert.Equal(("fixture/source", "20240101", "0123456789abcdef0123456789abcdef01234567"), (corpus.Source, corpus.Snapshot, corpus.Revision));
     }
 
@@ -373,11 +406,11 @@ public sealed class CorpusReaderTests
             ["text_sha256"] = CorpusFixture.Sha(text),
         });
 
-        var (records, reason) = CorpusReader.Parse(line + "\n", 1);
+        var (passages, reason) = CorpusReader.Parse(line + "\n", 1, "source", "snapshot", "revision");
 
         Assert.Null(reason);
-        var record = Assert.Single(records!);
-        Assert.Equal(("en:3383:0:0123456789abcdef", "Brazil", "3383", text), (record.Id, record.Title, record.ArticleId, record.Text));
+        var passage = Assert.Single(passages!);
+        Assert.Equal(("en:3383:0:0123456789abcdef", "Brazil", "3383", text), (passage.SourceId, passage.Source.Title, passage.Source.ArticleId, passage.Content));
     }
 }
 

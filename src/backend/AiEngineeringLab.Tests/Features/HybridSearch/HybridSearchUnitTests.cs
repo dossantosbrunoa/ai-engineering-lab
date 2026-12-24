@@ -38,13 +38,16 @@ public sealed class HybridSearchUnitTests
     /// repeats "whale" (counted once), writes "shark" in another case and has "cafe" without its accent, which no
     /// passage contains ("café" is a different word).
     /// </summary>
-    private static readonly LexicalPassage[] Fixture =
+    private static readonly CorpusPassage[] Fixture =
     [
-        new("a", "x whale whale shark"),
-        new("b", "x baleia é um mamífero"),
-        new("c", "x Shark SHARK café"),
-        new("d", "x nothing"),
+        Passage("a", "x whale whale shark"),
+        Passage("b", "x baleia é um mamífero"),
+        Passage("c", "x Shark SHARK café"),
+        Passage("d", "x nothing"),
     ];
+
+    private static CorpusPassage Passage(string sourceId, string content) => new(
+        new PassageSource(sourceId, "1", "Fixture", "https://example.org", "en", "astronomy", 0, "fixture", "fixture", "1"), content);
 
     private const string FixtureSearch = "Whale SHARK whale x café cafe";
 
@@ -72,11 +75,11 @@ public sealed class HybridSearchUnitTests
         Assert.Equal(4, scoring.Ranked.Count);
         foreach (var item in scoring.Ranked)
         {
-            Assert.Equal(expected[Fixture[item.Index].SourceId], item.Score, 1e-9);
+            Assert.Equal(expected[item.Passage.SourceId], item.Score, 1e-9);
         }
 
-        Assert.Equal(expected.OrderByDescending(pair => pair.Value).Select(pair => pair.Key), scoring.Ranked.Select(item => Fixture[item.Index].SourceId));
-        Assert.Equal(["whale", "shark", "x"], scoring.Ranked.Single(item => Fixture[item.Index].SourceId == "a").MatchedWords);
+        Assert.Equal(expected.OrderByDescending(pair => pair.Value).Select(pair => pair.Key), scoring.Ranked.Select(item => item.Passage.SourceId));
+        Assert.Equal(["whale", "shark", "x"], scoring.Ranked.Single(item => item.Passage.SourceId == "a").MatchedWords);
         // A word that every passage contains still has an IDF above 0.
         Assert.True(LexicalSearch.Idf(4, 4) > 0);
     }
@@ -84,17 +87,17 @@ public sealed class HybridSearchUnitTests
     [Fact]
     public void Bm25_LeavesOutPassagesWithoutSearchWords_AndOrdersTiesBySourceId()
     {
-        LexicalPassage[] passages = [new("p2", "tie tie"), new("p1", "tie tie"), new("p3", "nothing in common")];
+        CorpusPassage[] passages = [Passage("p2", "tie tie"), Passage("p1", "tie tie"), Passage("p3", "nothing in common")];
 
         var scoring = LexicalSearch.Score("tie", passages, K1, B);
 
-        Assert.Equal(["p1", "p2"], scoring.Ranked.Select(item => passages[item.Index].SourceId));
+        Assert.Equal(["p1", "p2"], scoring.Ranked.Select(item => item.Passage.SourceId));
         Assert.Equal(scoring.Ranked[0].Score, scoring.Ranked[1].Score);
     }
 
     [Fact]
     public void Bm25_SearchWords_KeepTheOrderOfTheirFirstOccurrence() =>
-        Assert.Equal(["moon", "comet", "sun"], LexicalSearch.Score("Moon comet MOON sun comet", [new LexicalPassage("a", "moon")], 1.2, 0.75).SearchWords);
+        Assert.Equal(["moon", "comet", "sun"], LexicalSearch.Score("Moon comet MOON sun comet", [Passage("a", "moon")], 1.2, 0.75).SearchWords);
 
     [Fact]
     public void TextStart_NeverEndsInTheMiddleOfASurrogatePair()
@@ -102,11 +105,11 @@ public sealed class HybridSearchUnitTests
         // 299 letters, then an emoji (two UTF-16 units) across the 300-unit limit.
         var content = new string('a', 299) + "😀" + "tail";
 
-        var start = PassageText.Start(content);
+        var start = Passage("a", content).TextStart;
 
         Assert.Equal(new string('a', 299), start);
         Assert.False(SearchTextRules.HasLoneSurrogate(start));
-        Assert.Equal(300, PassageText.Start(new string('a', 300) + "😀").Length);
+        Assert.Equal(300, Passage("a", new string('a', 300) + "😀").TextStart.Length);
     }
 
     [Fact]
@@ -168,10 +171,10 @@ public sealed class HybridSearchUnitTests
         var relevant = new HashSet<string> { "b", "z" };
         string[] results = ["a", "b", "c"];
 
-        Assert.Equal(1.0 / 5, SearchMeasures.Precision(results, relevant, 5), 1e-12);
-        Assert.Equal(0.5, SearchMeasures.Recall(results, relevant, 5));
-        Assert.Equal(0.5, SearchMeasures.ReciprocalRank(results, relevant, 5));
-        Assert.Equal(0, SearchMeasures.ReciprocalRank(["a", "c"], relevant, 5));
+        Assert.Equal(1.0 / 5, SearchMeasures.PrecisionAt(5, results, relevant), 1e-12);
+        Assert.Equal(0.5, SearchMeasures.RecallAt(5, results, relevant));
+        Assert.Equal(0.5, SearchMeasures.ReciprocalRankAt(5, results, relevant));
+        Assert.Equal(0, SearchMeasures.ReciprocalRankAt(5, ["a", "c"], relevant));
     }
 
     [Fact]
@@ -179,9 +182,9 @@ public sealed class HybridSearchUnitTests
     {
         var none = new HashSet<string>();
 
-        Assert.Equal(0, SearchMeasures.Precision(["a"], none, 5));
-        Assert.Null(SearchMeasures.Recall(["a"], none, 5));
-        Assert.Null(SearchMeasures.ReciprocalRank(["a"], none, 5));
+        Assert.Equal(0, SearchMeasures.PrecisionAt(5, ["a"], none));
+        Assert.Null(SearchMeasures.RecallAt(5, ["a"], none));
+        Assert.Null(SearchMeasures.ReciprocalRankAt(5, ["a"], none));
     }
 
     [Fact]
@@ -189,11 +192,11 @@ public sealed class HybridSearchUnitTests
     {
         var example = new ExampleSearch("e", "text", "en", "exact", [new("b", 2), new("a", 1)]);
 
-        var evaluation = HybridSearchRunner.Evaluate(example, 5, ["a", "b"], ["a"], ["b", "a"]);
+        var measures = example.Evaluate(5, ["a", "b"], ["a"], ["b", "a"]);
 
-        Assert.Equal([1.0 / 5, 0, 1.0 / 5], evaluation.Measures.Select(measure => measure.Precision));
-        Assert.Equal([0.5, 0, 1.0], evaluation.Measures.Select(measure => measure.ReciprocalRank!.Value));
-        Assert.Equal(["lexical", "vector", "hybrid"], evaluation.Measures.Select(measure => measure.Method));
+        Assert.Equal([1.0 / 5, 0, 1.0 / 5], measures.Select(measure => measure.Precision));
+        Assert.Equal([0.5, 0, 1.0], measures.Select(measure => measure.ReciprocalRank!.Value));
+        Assert.Equal(["lexical", "vector", "hybrid"], measures.Select(measure => measure.Method));
     }
 
     // ---- Example file -----------------------------------------------------------------------------------------------
@@ -243,25 +246,56 @@ public sealed class HybridSearchUnitTests
     [Theory]
     [MemberData(nameof(InvalidExampleFiles))]
     public void ExampleFile_Invalid_IsReported(byte[] bytes) =>
-        Assert.Equal(ExamplesUnavailableReasons.Invalid, ExampleSearchesReader.Parse(bytes).Unavailable);
+        Assert.Equal(ExampleSearchSet.Invalid, ExampleSearchesReader.Parse(bytes).Unavailable);
+
+    /// <summary>A collection of 2 expected passages; each origin is a corpus and the model digest "m".</summary>
+    private static StoredCollection Collection(string? corpus, int stored, params string[] passageCorpora) =>
+        new(corpus, corpus is null ? null : 2, null, corpus is null ? null : "m", null, stored, [.. passageCorpora.Select(sha => (sha, "m"))]);
 
     [Fact]
     public void Collection_ComesFromAnotherCorpus_WhenAnyRecordOfItSaysSo()
     {
-        Assert.False(CollectionRules.ComesFromAnotherCorpus(null, [], "a"));
-        Assert.False(CollectionRules.ComesFromAnotherCorpus("a", ["a"], "a"));
-        Assert.True(CollectionRules.ComesFromAnotherCorpus("b", [], "a"));
-        Assert.True(CollectionRules.ComesFromAnotherCorpus("a", ["a", "b"], "a"));
+        Assert.False(Collection(null, 0).ComesFromAnotherCorpus("a"));
+        Assert.False(Collection("a", 1, "a").ComesFromAnotherCorpus("a"));
+        Assert.True(Collection("b", 0).ComesFromAnotherCorpus("a"));
+        Assert.True(Collection("a", 2, "a", "b").ComesFromAnotherCorpus("a"));
         // Passages without the collection row come from a loading the lab did not record.
-        Assert.True(CollectionRules.ComesFromAnotherCorpus(null, ["a"], "a"));
+        Assert.True(Collection(null, 1, "a").ComesFromAnotherCorpus("a"));
     }
 
     [Fact]
-    public void ModelDigest_MatchesTheSameVersion_OrAnEmptyCollection()
+    public void Collection_AcceptsTheSameModelVersion_OrAnyWhenNotStarted()
     {
-        Assert.True(ModelDigest.Matches(null, "abc"));
-        Assert.True(ModelDigest.Matches("abc", "abc"));
-        Assert.False(ModelDigest.Matches("abc", "abd"));
+        Assert.True(Collection(null, 0).AcceptsModel("abc"));
+        Assert.True(Collection("a", 0).AcceptsModel("m"));
+        Assert.False(Collection("a", 0).AcceptsModel("n"));
+    }
+
+    [Fact]
+    public void Collection_IsComplete_OnlyWithEveryPassageFromOneCorpusAndModel()
+    {
+        Assert.True(Collection("a", 2, "a").Complete);
+        Assert.False(Collection("a", 1, "a").Complete);
+        Assert.False(Collection("a", 2, "a", "b").Complete);
+        Assert.False((Collection("a", 2) with { PassageOrigins = [("a", "m"), ("a", "n")] }).Complete);
+        Assert.False(Collection(null, 0).Complete);
+    }
+
+    [Fact]
+    public void Collection_MustBeReset_WhenLoadingMoreCannotCompleteIt()
+    {
+        Assert.False(Collection(null, 0).MustBeReset);
+        Assert.False(Collection("a", 1, "a").MustBeReset);
+        Assert.True(Collection("a", 1, "b").MustBeReset);
+        Assert.True(Collection(null, 1, "a").MustBeReset);
+    }
+
+    [Fact]
+    public void Corpus_MissingFrom_KeepsTheCorpusOrder()
+    {
+        var corpus = new Corpus("sha", "fixture", "fixture", "1", Fixture);
+
+        Assert.Equal(["a", "c", "d"], corpus.MissingFrom(new HashSet<string> { "b" }).Select(passage => passage.SourceId));
     }
 
     [Fact]
@@ -269,9 +303,9 @@ public sealed class HybridSearchUnitTests
     {
         var set = ExampleSearchesReader.Parse(ExampleBytes(new[] { Example("e1", "one") })).Set!;
 
-        Assert.Equal(ExamplesUnavailableReasons.CorpusMismatch, CollectionRules.CheckExamples(set, new string('b', 64), new HashSet<string> { "en:1:0:x" }));
-        Assert.Equal(ExamplesUnavailableReasons.UnknownPassage, CollectionRules.CheckExamples(set, Sha, new HashSet<string>()));
-        Assert.Null(CollectionRules.CheckExamples(set, Sha.ToUpperInvariant(), new HashSet<string> { "en:1:0:x" }));
+        Assert.Equal(ExampleSearchSet.CorpusMismatch, set.ProblemWith(new string('b', 64), new HashSet<string> { "en:1:0:x" }));
+        Assert.Equal(ExampleSearchSet.UnknownPassage, set.ProblemWith(Sha, new HashSet<string>()));
+        Assert.Null(set.ProblemWith(Sha.ToUpperInvariant(), new HashSet<string> { "en:1:0:x" }));
     }
 
     /// <summary>
@@ -317,11 +351,14 @@ public sealed class HybridSearchUnitTests
     [Fact]
     public void Corpus_ReadsTheNewFields()
     {
-        var (records, reason) = CorpusReader.Parse(string.Join('\n', HybridCorpusFixture.Lines(20)), 20);
+        var (passages, reason) = CorpusReader.Parse(string.Join('\n', HybridCorpusFixture.Lines(20)), 20, "dataset", "snapshot");
 
         Assert.Null(reason);
-        Assert.Equal(20, records!.Count);
-        Assert.Equal(("astronomy", 1, "701"), (records[0].Theme, records[0].ParagraphIndex, records[0].RevisionId));
+        Assert.Equal(20, passages!.Count);
+        Assert.Equal(
+            new PassageSource("en:1:0:f1", "1", "Fixture en:1:0:f1", "https://example.org/en:1:0:f1", "en", "astronomy", 1, "dataset", "snapshot", "701"),
+            passages[0].Source);
+        Assert.Equal(("Fixture passage number 1 written for tests.", 0L), (passages[0].Content, passages[0].Id));
     }
 
     [Theory]
@@ -334,12 +371,12 @@ public sealed class HybridSearchUnitTests
         var lines = HybridCorpusFixture.Lines(20);
         lines[3] = HybridCorpusFixture.Line("en:4:0:d", "en", "Fixture passage four.", change: (field, value));
 
-        Assert.Equal(reason, CorpusReader.Parse(string.Join('\n', lines), 20).Reason);
+        Assert.Equal(reason, CorpusReader.Parse(string.Join('\n', lines), 20, "dataset", "snapshot").Reason);
     }
 
     [Fact]
     public void Corpus_NeedsAtLeast20Passages() =>
-        Assert.Equal(CorpusInvalidReasons.Count, CorpusReader.Parse(string.Join('\n', HybridCorpusFixture.Lines(19)), 19).Reason);
+        Assert.Equal(Corpus.InvalidCount, CorpusReader.Parse(string.Join('\n', HybridCorpusFixture.Lines(19)), 19, "dataset", "snapshot").Reason);
 
     // ---- Validation -------------------------------------------------------------------------------------------------
 

@@ -12,6 +12,7 @@ namespace AiEngineeringLab.Api.Features.Tokenization.Endpoints;
 public static class TokenizationEndpoints
 {
     private const string InvalidRequestTitle = "Invalid tokenization request";
+    private const long MaxRequestBodyBytes = 1_048_576; // 1 MiB, the same transport limit as LAB-001.
 
     public static IEndpointRouteBuilder MapTokenizationEndpoints(this IEndpointRouteBuilder endpoints)
     {
@@ -26,7 +27,7 @@ public static class TokenizationEndpoints
         CancellationToken cancellationToken)
     {
         var (request, problem) = await LabRequestReader.ReadAsync<TokenizationRequest>(
-            httpRequest, jsonOptions, TokenizationLimits.MaxRequestBodyBytes, InvalidRequestTitle, cancellationToken);
+            httpRequest, jsonOptions, MaxRequestBodyBytes, InvalidRequestTitle, cancellationToken);
         if (request is null) return problem!;
 
         TokenizationOutcome outcome;

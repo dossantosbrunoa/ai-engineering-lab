@@ -341,14 +341,15 @@ Implemented on 2026-12-09. The card lists only real backend files of `src/backen
 - `Infrastructure/Database/Migrations/20261209163842_InitialHybridSearch.cs` — the `hybrid_search` schema, the passages table with its unique source ID, and the one-row collection table.
 - `Domain/LexicalSearch.cs` — `ExtractWords` (LAB-002's policy), `Idf`, `WordScore`, `Score` (BM25 over all passages, ties by source ID).
 - `Domain/ReciprocalRankFusion.cs` — `Fuse` and `Contribution` (first 20 of each list, tie rules).
-- `Application/HybridSearchRunner.cs` — `SearchAsync` (the order of one search and its times), `Evaluate`.
+- `Application/HybridSearchRunner.cs` — `SearchAsync` (the order of one search and its times).
 - `Infrastructure/Database/Repositories/PassagesRepository.cs` — `LexicalSql`, `VectorSql`, `ReadAllAsync`, `NearestAsync`, `InsertBatchAsync` (the SQL of both reads and of the loading).
-- `Domain/SearchMeasures.cs` — precision at K, recall at K, reciprocal rank.
+- `Domain/SearchMeasures.cs` — precision at K, recall at K, reciprocal rank (`PrecisionAt`, `RecallAt`, `ReciprocalRankAt`).
 - `Domain/EmbeddingFormats.cs` — the EmbeddingGemma instructions for stored passages and for the search text (since 2026-12-23, [ADR-017](../decisions/ADR-017.md)).
 - `Infrastructure/Files/ExampleSearchesReader.cs` — reading and validating `evaluation_queries.json`.
 - `Application/StatusRunner.cs` — `GetAsync` (status) and `PrepareDatabaseAsync`.
 - `Application/CollectionRunner.cs` — the state of the stored collection (`GetStoredAsync`), whether a search can use it (`GetCompleteAsync`) and which example searches can be offered (`GetUsableExamplesAsync`).
-- `Domain/CollectionRules.cs` — whether the stored passages came from another corpus (`ComesFromAnotherCorpus`) and whether the example searches fit the collection (`CheckExamples`).
+- `Domain/StoredCollection.cs` — whether the collection is complete (`Complete`), came from another corpus (`ComesFromAnotherCorpus`) and accepts the current model version (`AcceptsModel`). Since 2026-12-23 it replaces `CollectionRules`.
+- `Domain/ExampleSearchSet.cs` — whether the example searches fit the collection (`ProblemWith`).
 - `Application/SeedRunner.cs`, `Application/SeedJob.cs`, `Infrastructure/Files/CorpusReader.cs`, `Infrastructure/Ollama/HybridSearchOllamaClient.cs` — loading, corpus and Ollama (copied from LAB-004 where the specification says so). Since 2026-12-22 ([ADR-015](../decisions/ADR-015.md)), the database, Ollama and file access is in `Infrastructure/` (`HybridSearchDatabase`, `PassagesRepository`, `CollectionRepository`), and the other classes apply the lab's rules. Since 2026-12-23 ([ADR-016](../decisions/ADR-016.md)), they are in `Application/`, `Domain/` and `Endpoints/`. `Infrastructure/` has one subfolder per resource: `Database/`, `Ollama/` and `Files/` ([ADR-017](../decisions/ADR-017.md)).
 
 ## Refinement of 2026-12-09 (formulas, introduction, figure, result cards, module recap)

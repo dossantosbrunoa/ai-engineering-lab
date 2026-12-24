@@ -41,7 +41,7 @@ public sealed class LanguageModelInferenceSmokeTests(WebApplicationFactory<Progr
         Assert.Contains(body.GetProperty("stopReason").GetString(), new[] { "length", "stop" });
         foreach (var step in steps)
         {
-            Assert.InRange(step.GetProperty("probability").GetDouble(), 0, 1 + InferenceStepRules.Tolerance);
+            Assert.InRange(step.GetProperty("probability").GetDouble(), 0, 1 + InferenceStep.Tolerance);
             Assert.InRange(step.GetProperty("candidates").GetArrayLength(), 1, 5);
         }
 

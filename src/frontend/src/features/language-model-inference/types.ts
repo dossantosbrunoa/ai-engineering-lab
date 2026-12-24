@@ -3,7 +3,7 @@
 // Text lengths are UTF-16 code units, the same unit as String.prototype.length.
 import type { ClientErrorCode, LabApiError, LabRunResult } from '@/lib/labApi'
 
-// Must match InferenceLimits in the backend. The API is authoritative.
+// Must match LanguageModelInferenceValidator in the backend. The API is authoritative.
 export const limits = {
   maxTextLength: 300,
   minSeed: 0,

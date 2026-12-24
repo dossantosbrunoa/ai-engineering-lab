@@ -10,6 +10,9 @@ namespace AiEngineeringLab.Api.Features.Tokenization.Application;
 /// </summary>
 public static class TokenizationValidator
 {
+    /// <summary>An educational safeguard that bounds the number of rendered tokens, not a tokenizer or model limit.</summary>
+    public const int MaxTextLength = 5_000;
+
     public static IReadOnlyList<LabError> Validate(TokenizationRequest request)
     {
         var text = request.Text;
@@ -19,11 +22,11 @@ public static class TokenizationValidator
             return [new(TokenizationErrorCodes.TextRequired, "text")];
         }
 
-        if (text.Length > TokenizationLimits.MaxTextLength)
+        if (text.Length > MaxTextLength)
         {
             return [new(TokenizationErrorCodes.TextTooLong, "text", new Dictionary<string, object>
             {
-                ["max"] = TokenizationLimits.MaxTextLength,
+                ["max"] = MaxTextLength,
                 ["actual"] = text.Length,
             })];
         }

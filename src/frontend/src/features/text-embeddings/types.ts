@@ -2,7 +2,7 @@
 // Text lengths are UTF-16 code units, the same unit as String.prototype.length.
 import type { ClientErrorCode, LabApiError, LabRunResult } from '@/lib/labApi'
 
-// Must match TextEmbeddingsLimits in the backend. The API is authoritative.
+// Must match TextEmbeddingsValidator in the backend. The API is authoritative.
 export const limits = { maxTextLength: 600 } as const
 
 /** The model configured in the backend (appsettings.json, TextEmbeddings:Model). Shown before the first run. */

@@ -16,6 +16,7 @@ namespace AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
 
 public static class VectorSearchEndpoints
 {
+    private const long MaxRequestBodyBytes = 32 * 1024;
     private const string Prefix = "/api/labs/vector-search";
     private const string InvalidRequestTitle = "Invalid vector search request";
 
@@ -99,7 +100,7 @@ public static class VectorSearchEndpoints
     {
         var services = http.RequestServices;
         var (request, problem) = await LabRequestReader.ReadAsync<TRequest>(
-            http.Request, services.GetRequiredService<IOptions<JsonOptions>>(), VectorSearchLimits.MaxRequestBodyBytes,
+            http.Request, services.GetRequiredService<IOptions<JsonOptions>>(), MaxRequestBodyBytes,
             InvalidRequestTitle, cancellationToken);
         if (request is null) return problem!;
 

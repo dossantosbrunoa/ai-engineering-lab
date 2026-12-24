@@ -2,7 +2,7 @@ import type { ChunkingMetrics, Strategy } from './types'
 
 /**
  * Which summary metrics the UI shows, and how to read their value from the API response.
- * The backend keeps returning every metric (see ChunkMetrics.cs); this module only selects what is
+ * The backend keeps returning every metric (see ChunkingMetrics.cs); this module only selects what is
  * shown. Formulas are documented in docs/labs/LAB-001-chunking.md ("Metrics").
  */
 export type SummaryMetricKey =

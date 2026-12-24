@@ -210,7 +210,7 @@ public sealed class VectorSearchPostgresTests(WebApplicationFactory<Program> fac
         Assert.Equal(("Fixture " + sourceId, "https://example.org/" + sourceId, sourceId[..2]), (
             source.GetProperty("title").GetString(), source.GetProperty("sourceUrl").GetString(), source.GetProperty("language").GetString()));
         Assert.Equal("0123456789abcdef0123456789abcdef01234567", source.GetProperty("datasetRevision").GetString());
-        Assert.True(exactResults[0].GetProperty("textStart").GetString()!.Length <= VectorSearchLimits.TextStartLength);
+        Assert.True(exactResults[0].GetProperty("textStart").GetString()!.Length <= Neighbor.TextStartLength);
 
         // Both indexes are used when requested; with probes = lists, IVFFlat checks every list and finds every neighbor.
         Assert.Equal(("hnswIndex", true), (methods["hnsw"].GetProperty("methodUsed").GetString(), methods["hnsw"].GetProperty("planMatches").GetBoolean()));

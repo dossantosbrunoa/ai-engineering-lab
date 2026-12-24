@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 namespace AiEngineeringLab.Tests.Architecture;
 
 /// <summary>
-/// The folder and dependency rules of a feature slice (ADR-016, ADR-017, ADR-018), checked on the source files. The checks
+/// The folder and dependency rules of a feature slice (ADR-016, ADR-017, ADR-018, ADR-019), checked on the source files. The checks
 /// compare names in the text, not compiled references: they catch ordinary mistakes, not every possible way around a rule.
 /// </summary>
 public class FeatureLayoutTests
