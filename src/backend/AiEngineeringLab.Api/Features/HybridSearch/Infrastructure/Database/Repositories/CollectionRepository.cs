@@ -13,10 +13,6 @@ public sealed class CollectionRepository(HybridSearchDbContext context)
     public Task<CollectionInfo?> GetAsync(CancellationToken cancellationToken) =>
         context.Collection.AsNoTracking().SingleOrDefaultAsync(cancellationToken);
 
-    /// <summary>The collection row; throws when it is missing, which a started loading never allows.</summary>
-    public Task<CollectionInfo> GetRequiredAsync(CancellationToken cancellationToken) =>
-        context.Collection.AsNoTracking().SingleAsync(cancellationToken);
-
     public async Task AddAsync(CollectionInfo info, CancellationToken cancellationToken)
     {
         context.Collection.Add(info);

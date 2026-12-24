@@ -16,12 +16,6 @@ public sealed record LanguageModelInferenceRequest(
     long? Seed,
     int? MaxNewTokens);
 
-/// <summary>
-/// The model that answered. <c>Validated</c> is true only when the installed digest equals the digest this lab was
-/// evaluated with; a different digest is shown as a notice and does not block the run.
-/// </summary>
-public sealed record InferenceModel(string Tag, string? Digest, string EvaluatedDigest, bool Validated);
-
 public sealed record LanguageModelInferenceResponse(
     InferenceInput Input,
     InferenceSettings Settings,

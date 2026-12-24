@@ -474,7 +474,7 @@ The card lists these backend files and functions (`TokenEmbeddingsLabPage.tsx`, 
 - [`ModelHolder.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Infrastructure/Files/ModelHolder.cs): `ModelHolder.GetOrLoadModel` (lazy load inside the gate).
 - [`TokenEmbeddingsRunner.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Application/TokenEmbeddingsRunner.cs): `TokenEmbeddingsRunner.Tokenize`, `TokenEmbeddingsRunner.CompareRows`, `TokenEmbeddingsRunner.RunLayers`.
 - [`TokenEmbeddingsValidator.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Application/TokenEmbeddingsValidator.cs): `TokenEmbeddingsValidator.ValidateCounts`, `TokenEmbeddingsValidator.ValidateSelection`.
-- [`ReferenceToken.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Domain/ReferenceToken.cs): `ReferenceToken.Position`.
+- [`SentenceTokens.cs`](../../src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/Domain/SentenceTokens.cs): `SentenceTokens.ReferenceFor`.
 
 ## Implementation notes (2026-12-14)
 
@@ -525,7 +525,7 @@ The feedback asked the figure to show vectors "converging to a higher cosine sim
 - **Figure 1:** stage 2 is an HTML table (rows 0, 1, ⋮, ID − 1, ID, ID + 1, ⋮, 151935) with a pointer from the token of both sentences to its row; stage 3 shows, per sentence, the rows of every token going into an empty "Layer 1" box and new vectors coming out, written with symbols, and two sentences about the cosine similarity going in (1) and coming out (can fall below 1). See [Figures](#figures-fixed-examples).
 - **Figure 2:** centred; every weight is a box filled with a gradient, a number and a word; a gradient scale. The weights are illustrative and stored in `aboutExamples.json`.
 - **Experiment:** an Example select box with four checked pairs per locale (`prefix`, `suffix`, `position`, `different`), the tokens preselected; one **Run** button that sends `tokenize`, `compare-rows` and, when it applies, `run-layers`; "Load default sentences", "Tokenize", "Compare table rows" and "Run layers" removed. A new selection on the same texts is kept and a note says the results are for the previous tokens. See [Inputs and parameters](#inputs-and-parameters) and [Layout and interaction](#layout-and-interaction).
-- **Table rows:** the last 3 numbers of each row are shown after the first 8. API: `compare-rows` gained `tailA` and `tailB` (additive; `TokenEmbeddingsLimits.TailLength`).
+- **Table rows:** the last 3 numbers of each row are shown after the first 8. API: `compare-rows` gained `tailA` and `tailB` (additive; `TailLength` in `TokenEmbeddingsRunner`).
 - **Chart:** a single marker for all points (exact identity stays in the tooltips and accessible names); room above the plot so the label "1.0" and the markers at 1 are no longer cut by the horizontal scroll area.
 - **About text:** part 3 now describes the examples and the Run button (both locales). The other parts and the subtitle did not change.
 - **Translation keys:** added `examples.*`, `run.*`, `results.selectionChanged` and `figure.tracks.{lookup, tableId, tableNumbers, tableReadBy, pointer, toLayers, input, layer, output, repeat, inputSame, outputDiffer}`; removed `input.defaults`, `input.tokenize`, `input.tokenizing`, `compare.run`, `compare.running`, `compare.dimension`, `layers.run`, `layers.runningShort`, `layers.identicalMarker` and `figure.tracks.{row, same, vector, from, differ}`; reworded the keys that named the old buttons. The UI copy table was regenerated.

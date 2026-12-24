@@ -82,7 +82,7 @@ public sealed class TokenEmbeddingsFullModelTests(ITestOutputHelper output)
                     var actual = states[s].AsSpan(p * d, d);
                     var scale = 0.0;
                     foreach (var value in reference) scale = Math.Max(scale, Math.Abs(value));
-                    var difference = VectorComparison.MaxAbsDifference(actual, reference);
+                    var difference = VectorComparison.Compare(actual, reference).MaxAbsDifference;
                     worstAbsolute = Math.Max(worstAbsolute, difference);
                     worstRelative = Math.Max(worstRelative, difference / scale);
                     Assert.True(difference <= RelativeTolerance * scale + AbsoluteTolerance,
@@ -106,15 +106,15 @@ public sealed class TokenEmbeddingsFullModelTests(ITestOutputHelper output)
         Assert.Equal(today[..6], yesterday[..6]);
         var a = model.Run(today, 2, CancellationToken.None);
         var b = model.Run(yesterday, 2, CancellationToken.None);
-        for (var s = 0; s < a.Length; s++) Assert.True(VectorComparison.ExactlyIdentical(a[s].AsSpan(5 * d, d), b[s].AsSpan(5 * d, d)), $"state {s}");
+        for (var s = 0; s < a.Length; s++) Assert.True(VectorComparison.Compare(a[s].AsSpan(5 * d, d), b[s].AsSpan(5 * d, d)).ExactlyIdentical, $"state {s}");
 
         // Different prefix: the table row is identical, at least one layer differs.
         var river = model.Run(Ids("The river bank"), 2, CancellationToken.None);
         var savings = model.Run(Ids("The savings bank"), 2, CancellationToken.None);
-        Assert.True(VectorComparison.ExactlyIdentical(river[0].AsSpan(2 * d, d), savings[0].AsSpan(2 * d, d)));
-        Assert.Contains(Enumerable.Range(1, river.Length - 1), s => !VectorComparison.ExactlyIdentical(river[s].AsSpan(2 * d, d), savings[s].AsSpan(2 * d, d)));
+        Assert.True(VectorComparison.Compare(river[0].AsSpan(2 * d, d), savings[0].AsSpan(2 * d, d)).ExactlyIdentical);
+        Assert.Contains(Enumerable.Range(1, river.Length - 1), s => !VectorComparison.Compare(river[s].AsSpan(2 * d, d), savings[s].AsSpan(2 * d, d)).ExactlyIdentical);
         for (var s = 0; s < river.Length; s++)
-            output.WriteLine($"state {s}: cosine {VectorComparison.Cosine(river[s].AsSpan(2 * d, d), savings[s].AsSpan(2 * d, d)):F6}");
+            output.WriteLine($"state {s}: cosine {VectorComparison.Compare(river[s].AsSpan(2 * d, d), savings[s].AsSpan(2 * d, d)).Cosine:F6}");
     }
 
     [Qwen3ModelFact]

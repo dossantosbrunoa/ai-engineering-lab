@@ -10,6 +10,7 @@ namespace AiEngineeringLab.Api.Features.Vectorization.Endpoints;
 public static class VectorizationEndpoints
 {
     private const string InvalidRequestTitle = "Invalid vectorization request";
+    private const long MaxRequestBodyBytes = 1_048_576; // 1 MiB, the same transport limit as the other labs.
 
     public static IEndpointRouteBuilder MapVectorizationEndpoints(this IEndpointRouteBuilder endpoints)
     {
@@ -24,7 +25,7 @@ public static class VectorizationEndpoints
         CancellationToken cancellationToken)
     {
         var (request, problem) = await LabRequestReader.ReadAsync<VectorizationRequest>(
-            httpRequest, jsonOptions, VectorizationLimits.MaxRequestBodyBytes, InvalidRequestTitle, cancellationToken);
+            httpRequest, jsonOptions, MaxRequestBodyBytes, InvalidRequestTitle, cancellationToken);
         if (request is null) return problem!;
 
         VectorizationOutcome outcome;

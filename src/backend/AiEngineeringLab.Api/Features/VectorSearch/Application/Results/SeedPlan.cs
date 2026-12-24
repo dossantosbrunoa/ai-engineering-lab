@@ -6,4 +6,4 @@ namespace AiEngineeringLab.Api.Features.VectorSearch.Application.Results;
 /// What the background loading has to do: the passages of the target that are not stored yet, in corpus order, and
 /// how many are stored already.
 /// </summary>
-public sealed record SeedPlan(int TargetSize, Corpus Corpus, IReadOnlyList<CorpusRecord> Missing, int Stored);
+public sealed record SeedPlan(int TargetSize, Corpus Corpus, IReadOnlyList<CorpusPassage> Missing, int Stored);

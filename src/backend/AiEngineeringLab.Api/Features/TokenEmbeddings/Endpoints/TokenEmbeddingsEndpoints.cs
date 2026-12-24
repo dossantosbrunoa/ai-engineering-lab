@@ -17,6 +17,7 @@ namespace AiEngineeringLab.Api.Features.TokenEmbeddings.Endpoints;
 /// </summary>
 public static class TokenEmbeddingsEndpoints
 {
+    private const long MaxRequestBodyBytes = 1024 * 1024;
     private const string Prefix = "/api/labs/token-embeddings";
     private const string InvalidRequestTitle = "Invalid token embeddings request";
 
@@ -75,7 +76,7 @@ public static class TokenEmbeddingsEndpoints
     {
         var services = http.RequestServices;
         var (request, problem) = await LabRequestReader.ReadAsync<TRequest>(
-            http.Request, services.GetRequiredService<IOptions<JsonOptions>>(), TokenEmbeddingsLimits.MaxRequestBodyBytes,
+            http.Request, services.GetRequiredService<IOptions<JsonOptions>>(), MaxRequestBodyBytes,
             InvalidRequestTitle, requestAborted);
         if (request is null) return problem!;
 

@@ -22,11 +22,11 @@ public static partial class ParagraphChunker
 
         foreach (Match separator in ParagraphSeparator().Matches(text))
         {
-            SpanTrimming.AddTrimmed(text, segmentStart, separator.Index, spans);
+            spans.Add(new SourceSpan(segmentStart, separator.Index));
             segmentStart = separator.Index + separator.Length;
         }
 
-        SpanTrimming.AddTrimmed(text, segmentStart, text.Length, spans);
-        return spans;
+        spans.Add(new SourceSpan(segmentStart, text.Length));
+        return [.. spans.Select(span => span.Trim(text)).Where(span => span.Length > 0)];
     }
 }

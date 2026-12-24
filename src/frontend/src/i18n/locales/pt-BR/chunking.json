@@ -127,7 +127,8 @@
       "fixed": "Estratégia de tamanho fixo, overlap e a regra que mantém emoji inteiros",
       "paragraph": "Estratégia por parágrafos (regra das linhas em branco)",
       "sentence": "Estratégia por frases (regra da pontuação)",
-      "metrics": "Campos dos fragmentos e métricas do resumo"
+      "chunk": "Campos de cada fragmento, como posição, tamanho e sobreposição",
+      "metrics": "Métricas do resumo"
     }
   },
   "errors": {

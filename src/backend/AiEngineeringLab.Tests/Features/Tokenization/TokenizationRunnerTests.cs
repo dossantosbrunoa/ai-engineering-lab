@@ -355,7 +355,7 @@ public sealed class TokenizationRunnerTests
     [Fact]
     public void TextAtTheLimit_IsAccepted()
     {
-        var response = RunOk(new string('a', TokenizationLimits.MaxTextLength));
+        var response = RunOk(new string('a', TokenizationValidator.MaxTextLength));
 
         Assert.Equal(5_000, response.Metrics.TextLength);
     }

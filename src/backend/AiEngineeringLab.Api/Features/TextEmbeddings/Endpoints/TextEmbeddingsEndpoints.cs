@@ -12,6 +12,7 @@ namespace AiEngineeringLab.Api.Features.TextEmbeddings.Endpoints;
 public static class TextEmbeddingsEndpoints
 {
     private const string InvalidRequestTitle = "Invalid text embeddings request";
+    private const long MaxRequestBodyBytes = 32 * 1024;
 
     /// <summary>Registers the settings, the Ollama client and the runner. Ollama is not contacted at startup.</summary>
     public static IServiceCollection AddTextEmbeddings(this IServiceCollection services, IConfiguration configuration)
@@ -43,7 +44,7 @@ public static class TextEmbeddingsEndpoints
         CancellationToken cancellationToken)
     {
         var (request, problem) = await LabRequestReader.ReadAsync<TextEmbeddingsRequest>(
-            httpRequest, jsonOptions, TextEmbeddingsLimits.MaxRequestBodyBytes, InvalidRequestTitle, cancellationToken);
+            httpRequest, jsonOptions, MaxRequestBodyBytes, InvalidRequestTitle, cancellationToken);
         if (request is null) return problem!;
 
         var errors = TextEmbeddingsValidator.Validate(request);

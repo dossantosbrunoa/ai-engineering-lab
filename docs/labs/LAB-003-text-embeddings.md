@@ -181,11 +181,11 @@ No chart, angle simulation, history, comparison between runs or extra summary. T
 
 **Backend slice** `AiEngineeringLab.Api/Features/TextEmbeddings/` (folders since 2026-12-23, [ADR-016](../decisions/ADR-016.md), [ADR-017](../decisions/ADR-017.md) and [ADR-018](../decisions/ADR-018.md)):
 - `Endpoints/TextEmbeddingsEndpoints.cs`: `AddTextEmbeddings(IServiceCollection, IConfiguration)` registers the options and the typed client; `MapTextEmbeddingsEndpoints` maps the route, reads the body with `LabRequestReader`, validates and calls the runner.
-- `Endpoints/TextEmbeddingsContracts.cs`: request and response records. The limits and error codes are in `Domain/`.
+- `Endpoints/TextEmbeddingsContracts.cs`: request and response records. The error codes are in `Domain/`, the text limit in the validator and the body limit in the endpoints.
 - `Application/TextEmbeddingsValidator.cs`: required, length, malformed Unicode. JSON can carry an unpaired surrogate only as an escape (`\uD800`), which the JSON reader rejects first, so over HTTP such a text gives `INVALID_REQUEST` with no field. The page checks the texts before sending them and shows `INVALID_TEXT` next to the right text; the validator stays as a second check for direct callers.
 - `Infrastructure/TextEmbeddingsOptions.cs`: `OllamaBaseUrl` (default `http://127.0.0.1:11434`), `Model`, `ExpectedDimensions` (768) and `Timeout` (45 s), bound from the `TextEmbeddings` configuration section.
-- `Infrastructure/Ollama/TextEmbeddingsOllamaClient.cs`: a typed `HttpClient` that sends one `POST /api/embed` with `model`, both prefixed texts in `input` and `truncate: false`, and maps the HTTP outcome. No interface, no other abstraction.
-- `Application/TextEmbeddingsRunner.cs`: gets both embeddings, checks them (two vectors, expected dimensions, finite values, nonzero, response model equals the configured one) and calls `CosineSimilarity`. It returns `Application/Results/TextEmbeddingsOutcome.cs`: the response or an error code.
+- `Infrastructure/Ollama/TextEmbeddingsOllamaClient.cs`: a typed `HttpClient` that sends one `POST /api/embed` with `model`, both prefixed texts in `input` and `truncate: false`, maps the HTTP outcome and checks the answer (two vectors, expected dimensions, finite values, nonzero, response model equals the configured one). No interface, no other abstraction.
+- `Application/TextEmbeddingsRunner.cs`: gets both embeddings and calls `CosineSimilarity`. It returns `Application/Results/TextEmbeddingsOutcome.cs`: the response or an error code.
 - `Domain/CosineSimilarity.cs`: the explicit calculation.
 - `Domain/EmbeddingFormats.cs`: the similarity prefix sent before each text (since 2026-12-23, [ADR-017](../decisions/ADR-017.md)).
 
@@ -298,9 +298,9 @@ One model and selected examples cannot establish general semantic quality. Relat
 Backend files only, reconciled with the actual file names after implementation:
 - `Endpoints/TextEmbeddingsEndpoints.cs` (HTTP boundary and registration)
 - `Application/TextEmbeddingsValidator.cs` (input limits)
-- `Infrastructure/Ollama/TextEmbeddingsOllamaClient.cs` (the exact request to Ollama: model, prefixed inputs, `truncate: false`)
+- `Infrastructure/Ollama/TextEmbeddingsOllamaClient.cs` (the exact request to Ollama: model, prefixed inputs, `truncate: false`, and the check of the answer)
 - `Domain/EmbeddingFormats.cs` (the similarity prefix)
-- `Application/TextEmbeddingsRunner.cs` (generate, check, compare)
+- `Application/TextEmbeddingsRunner.cs` (generate, compare)
 - `Domain/CosineSimilarity.cs` (the calculation)
 
 Follow the existing Under the hood conventions; link only files and symbols that exist. No frontend files and no JSON.

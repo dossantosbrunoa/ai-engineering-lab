@@ -1,5 +1,4 @@
 using AiEngineeringLab.Api.Features.Chunking.Application;
-using AiEngineeringLab.Api.Features.Chunking.Domain;
 using AiEngineeringLab.Api.Http;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.Extensions.Options;
@@ -9,6 +8,7 @@ namespace AiEngineeringLab.Api.Features.Chunking.Endpoints;
 public static class ChunkingEndpoints
 {
     private const string InvalidRequestTitle = "Invalid chunking request";
+    private const long MaxRequestBodyBytes = 1_048_576; // 1 MiB
 
     public static IEndpointRouteBuilder MapChunkingEndpoints(this IEndpointRouteBuilder endpoints)
     {
@@ -22,7 +22,7 @@ public static class ChunkingEndpoints
         CancellationToken cancellationToken)
     {
         var (request, problem) = await LabRequestReader.ReadAsync<ChunkingRequest>(
-            httpRequest, jsonOptions, ChunkingLimits.MaxRequestBodyBytes, InvalidRequestTitle, cancellationToken);
+            httpRequest, jsonOptions, MaxRequestBodyBytes, InvalidRequestTitle, cancellationToken);
         if (request is null) return problem!;
 
         var outcome = ChunkingRunner.Run(request);

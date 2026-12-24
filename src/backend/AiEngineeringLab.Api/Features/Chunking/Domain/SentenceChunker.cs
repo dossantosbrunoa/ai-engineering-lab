@@ -30,15 +30,15 @@ public static class SentenceChunker
 
                 if (end == paragraph.End || char.IsWhiteSpace(text[end]))
                 {
-                    SpanTrimming.AddTrimmed(text, sentenceStart, end, spans);
+                    spans.Add(new SourceSpan(sentenceStart, end));
                     sentenceStart = end;
                     i = end - 1;
                 }
             }
 
-            SpanTrimming.AddTrimmed(text, sentenceStart, paragraph.End, spans);
+            spans.Add(new SourceSpan(sentenceStart, paragraph.End));
         }
 
-        return spans;
+        return [.. spans.Select(span => span.Trim(text)).Where(span => span.Length > 0)];
     }
 }

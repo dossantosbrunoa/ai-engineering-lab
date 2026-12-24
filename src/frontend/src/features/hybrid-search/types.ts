@@ -2,7 +2,7 @@
 // Text lengths are UTF-16 code units, the same unit as String.prototype.length.
 import type { ClientErrorCode, LabApiError, LabRunResult } from '@/lib/labApi'
 
-// Must match HybridSearchLimits in the backend. The API is authoritative.
+// Must match SearchTextRules, HybridSearchValidator and CorpusPassage in the backend. The API is authoritative.
 export const limits = {
   maxTextLength: 600,
   kValues: [5, 10],

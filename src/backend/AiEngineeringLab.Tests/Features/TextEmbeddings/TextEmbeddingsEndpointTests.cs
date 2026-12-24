@@ -219,7 +219,7 @@ public sealed class TextEmbeddingsEndpointTests(WebApplicationFactory<Program> f
             "wrong size" => Embeddings(Model, good, [1f, 2f]),
             "zero vector" => Embeddings(Model, good, new float[768]),
             // JSON has no NaN or Infinity; a body that contains them is not valid JSON. The vectors have the
-            // expected 768 values, so only the literal can make the answer invalid. (The runner's own check for
+            // expected 768 values, so only the literal can make the answer invalid. (The client's own check for
             // non-finite values is a second defense that a JSON answer cannot reach.)
             "nan literal" => RawBody(
                 $"{{\"model\":\"{Model}\",\"embeddings\":[{VectorStartingWith("NaN")},{VectorStartingWith("1")}]}}"),

@@ -18,6 +18,7 @@ namespace AiEngineeringLab.Api.Features.HybridSearch.Application;
 /// </summary>
 public sealed class SeedRunner(
     HybridSearchDatabase database,
+    CollectionRunner collection,
     CollectionRepository collectionRows,
     PassagesRepository passages,
     CorpusReader corpusReader,
@@ -36,27 +37,23 @@ public sealed class SeedRunner(
         var corpusResult = await corpusReader.LoadAsync(cancellationToken);
         if (corpusResult.Corpus is not { } corpus) return new(null, HybridSearchErrors.Corpus(corpusResult));
 
-        var info = await collectionRows.GetAsync(cancellationToken);
-        if (CollectionRules.ComesFromAnotherCorpus(info?.CorpusSha256, await passages.CorporaAsync(cancellationToken), corpus.Sha256))
-        {
-            return Outcome<SeedPlan>.Failure(HybridSearchErrorCodes.CorpusMismatch);
-        }
+        var stored = await collection.GetStoredAsync(cancellationToken);
+        if (stored.ComesFromAnotherCorpus(corpus.Sha256)) return Outcome<SeedPlan>.Failure(HybridSearchErrorCodes.CorpusMismatch);
 
-        var (digest, digestError) = await CheckDigestAsync(info?.ModelDigest, cancellationToken);
+        var (digest, digestError) = await CheckDigestAsync(stored, cancellationToken);
         if (digestError is not null) return new(null, digestError);
 
-        if (info is null)
+        if (!stored.Started)
         {
             await collectionRows.AddAsync(new CollectionInfo
             {
-                Id = 1, CorpusSha256 = corpus.Sha256, ExpectedCount = corpus.Records.Count, ModelTag = options.Value.Model,
+                Id = 1, CorpusSha256 = corpus.Sha256, ExpectedCount = corpus.Passages.Count, ModelTag = options.Value.Model,
                 ModelDigest = digest!, EmbeddingProfile = EmbeddingFormats.DocumentProfile,
             }, cancellationToken);
         }
 
-        var stored = await passages.SourceIdsAsync(cancellationToken);
-        var missing = corpus.Records.Where(record => !stored.Contains(record.Id)).ToList();
-        return Outcome<SeedPlan>.Success(new SeedPlan(corpus, missing, corpus.Records.Count - missing.Count));
+        var missing = corpus.MissingFrom(await passages.SourceIdsAsync(cancellationToken));
+        return Outcome<SeedPlan>.Success(new SeedPlan(corpus, missing, corpus.Passages.Count - missing.Count));
     }
 
     /// <summary>
@@ -69,17 +66,18 @@ public sealed class SeedRunner(
     public async Task<LabError?> RunAsync(SeedPlan plan, Action<int> onCommitted, CancellationToken cancellationToken)
     {
         var settings = options.Value;
-        var info = await collectionRows.GetRequiredAsync(cancellationToken);
+        var stored = await collection.GetStoredAsync(cancellationToken);
+        if (!stored.Started) throw new InvalidOperationException("The collection row of this loading is missing.");
         var committed = plan.Stored;
         foreach (var batch in plan.Missing.Chunk(settings.SeedBatchSize))
         {
-            var (_, digestError) = await CheckDigestAsync(info.ModelDigest, cancellationToken);
+            var (_, digestError) = await CheckDigestAsync(stored, cancellationToken);
             if (digestError is not null) return digestError;
 
-            var result = await ollama.EmbedDocumentsAsync([.. batch.Select(record => record.Text)], cancellationToken, settings.SeedTimeout);
+            var result = await ollama.EmbedDocumentsAsync([.. batch.Select(passage => passage.Content)], cancellationToken, settings.SeedTimeout);
             if (result.ErrorCode is { } embedError) return HybridSearchErrors.Ollama(embedError, settings.Model);
 
-            await passages.InsertBatchAsync(batch, plan.Corpus, result.Embeddings!, info.ModelDigest, cancellationToken);
+            await passages.InsertBatchAsync(batch, plan.Corpus.Sha256, result.Embeddings!, stored.ModelDigest!, cancellationToken);
 
             committed += batch.Length;
             onCommitted(committed);
@@ -89,13 +87,13 @@ public sealed class SeedRunner(
     }
 
     /// <summary>Reads the model digest from Ollama and checks it against the stored vectors' digest, if any.</summary>
-    private async Task<(string? Digest, LabError? Error)> CheckDigestAsync(string? storedDigest, CancellationToken cancellationToken)
+    private async Task<(string? Digest, LabError? Error)> CheckDigestAsync(StoredCollection stored, CancellationToken cancellationToken)
     {
         var current = await ollama.GetModelDigestAsync(cancellationToken);
         if (current.ErrorCode is { } error) return (null, HybridSearchErrors.Ollama(error, options.Value.Model));
 
-        return ModelDigest.Matches(storedDigest, current.Digest)
+        return stored.AcceptsModel(current.Digest)
             ? (current.Digest, null)
-            : (null, HybridSearchErrors.ModelChanged(storedDigest!, current.Digest!));
+            : (null, HybridSearchErrors.ModelChanged(stored.ModelDigest!, current.Digest!));
     }
 }

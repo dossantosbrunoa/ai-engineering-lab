@@ -718,7 +718,7 @@ describe('VectorizationLabPage — documents and settings', () => {
   })
 
   it('uses the same limits as the API', () => {
-    const backendLimits = repositoryFile('src/backend/AiEngineeringLab.Api/Features/Vectorization/Domain/VectorizationLimits.cs')
+    const backendLimits = repositoryFile('src/backend/AiEngineeringLab.Api/Features/Vectorization/Application/VectorizationValidator.cs')
     const backendLimit = (name: string) => Number(new RegExp(`const int ${name} = (\\d+);`).exec(backendLimits)?.[1])
     expect(limits.maxDocuments).toBe(backendLimit('MaxDocuments'))
     expect(limits.maxDocumentLength).toBe(backendLimit('MaxDocumentLength'))

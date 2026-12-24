@@ -28,7 +28,7 @@ public sealed class StatusRunner(
         var corpusResult = await corpusReader.LoadAsync(cancellationToken);
         var corpus = corpusResult.Corpus;
         var corpusStatus = new CorpusStatus(
-            corpus is not null, corpusResult.ErrorCode, corpusResult.Reason, corpus?.Records.Count ?? 0,
+            corpus is not null, corpusResult.ErrorCode, corpusResult.Reason, corpus?.Passages.Count ?? 0,
             corpus?.Sha256, corpus?.Source, corpus?.Snapshot, corpus?.Revision);
         var empty = new StatusResponse(
             false, false, null, corpusStatus, 0, 0, false, settings.Model,
@@ -47,21 +47,21 @@ public sealed class StatusRunner(
 
         if (!await database.IsPreparedAsync(cancellationToken)) return empty with { DatabaseReachable = true };
 
-        var targetIds = corpus?.Records.Select(record => record.Id).ToArray() ?? [];
-        var seedRecords = await records.CountSeedAsync(cancellationToken);
+        var targetIds = corpus?.Passages.Select(passage => passage.SourceId).ToArray() ?? [];
+        var stored = await records.GetCollectionAsync(cancellationToken);
         // Without a usable corpus, the stored passages cannot be matched to it, so all of them count: a collection that
         // was loaded completely stays searchable after the corpus files are removed or moved (the search does not read them).
         // With a corpus, a passage counts only when both its ID and the corpus it was loaded from match.
         var seedInTarget = corpus is null
-            ? seedRecords
+            ? stored.SeedCount
             : await records.CountFromCorpusAsync(targetIds, corpus.Sha256, cancellationToken);
         // The same check as the start of a loading (CORPUS_MISMATCH), made here too so the page can say it at once.
-        var storedMismatch = corpus is not null && await records.HasSeedFromAnotherCorpusAsync(corpus.Sha256, cancellationToken);
+        var storedMismatch = corpus is not null && stored.ComesFromAnotherCorpus(corpus.Sha256);
 
         return new StatusResponse(
             true, true, await database.PgvectorVersionAsync(cancellationToken), corpusStatus,
-            seedRecords, seedInTarget, storedMismatch, settings.Model, EmbeddingFormats.DocumentProfile,
-            await records.StoredDigestAsync(cancellationToken), await indexes.GetStatusAsync(cancellationToken), seedJob.Progress);
+            stored.SeedCount, seedInTarget, storedMismatch, settings.Model, EmbeddingFormats.DocumentProfile,
+            stored.ModelDigest, await indexes.GetStatusAsync(cancellationToken), seedJob.Progress);
     }
 
     /// <summary>Applies pending EF Core migrations. Runs only when the learner presses "Prepare database" (ADR-008).</summary>

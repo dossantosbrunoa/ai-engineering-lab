@@ -10,7 +10,7 @@ namespace AiEngineeringLab.Tests.Features.VectorSearch;
 /// would not produce: the exact order and comparisons; the HNSW search over the drawn links (algorithms 2 and
 /// 5 of the HNSW paper: greedy with ef = 1 in the upper layers, the search effort in layer 0) and its comparisons; the
 /// IVFFlat lists and centers (a k-means result), their ellipses and comparisons; and the recalls with the lab's own
-/// <see cref="SearchMetrics.Recall"/>. The HNSW and IVFFlat code here is a small teaching check, not what pgvector runs.
+/// <see cref="SearchRun.Recall"/>. The HNSW and IVFFlat code here is a small teaching check, not what pgvector runs.
 /// </summary>
 public sealed class VectorSearchAboutExamplesTests
 {
@@ -236,7 +236,8 @@ public sealed class VectorSearchAboutExamplesTests
             // The search text is compared with every center, then with every word of the lists checked.
             Assert.Equal(examples.Ivfflat.Centers.Length + checkedWords.Length, run.Comparisons);
 
-            var recall = SearchMetrics.Recall([.. exact.Select(id => ids[id])], [.. found.Select(id => ids[id])], examples.K, examples.Words.Length);
+            var recall = SearchRunTests.Run("ivfflat", [.. found.Select(id => ids[id])])
+                .Recall(SearchRunTests.Run("exact", [.. exact.Select(id => ids[id])]), examples.K, examples.Words.Length);
             Assert.Equal(Math.Round(recall, 4), run.Recall, 1e-12);
         }
 

@@ -33,7 +33,7 @@ const errorTranslationKeys = {
 /** Errors that mean Ollama or its model is missing: the page adds that the lexical results are not shown alone. */
 export const ollamaMissingCodes: readonly ApiErrorCode[] = ['EMBEDDING_SERVICE_UNAVAILABLE', 'EMBEDDING_MODEL_NOT_AVAILABLE']
 
-/** Stable values of the CORPUS_INVALID reason (CorpusInvalidReasons in the backend). */
+/** Stable values of the CORPUS_INVALID reason (constants of Corpus in the backend). */
 const corpusInvalidReasons = ['manifest', 'checksum', 'line', 'language', 'duplicate', 'count'] as const
 
 /** The translation key of a CORPUS_INVALID reason, or null for a value this version does not know. */

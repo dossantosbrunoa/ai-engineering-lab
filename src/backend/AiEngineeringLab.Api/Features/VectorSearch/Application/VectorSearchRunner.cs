@@ -29,9 +29,10 @@ public sealed class VectorSearchRunner(
         var k = request.K!.Value;
         var methods = request.Methods!;
         var efSearch = VectorSearchValidator.EffectiveEfSearch(request);
-        var probes = request.Probes ?? VectorSearchLimits.DefaultProbes;
+        var probes = request.Probes ?? VectorSearchValidator.DefaultProbes;
 
-        var count = await records.CountAsync(cancellationToken);
+        var stored = await records.GetCollectionAsync(cancellationToken);
+        var count = stored.Count;
         if (count < k)
         {
             return Outcome<SearchResponse>.Failure(VectorSearchErrorCodes.NotEnoughRecords, "k", new() { ["required"] = k, ["available"] = count });
@@ -46,7 +47,7 @@ public sealed class VectorSearchRunner(
             }
         }
 
-        var lists = indexStatus.Single(index => index.Method == VectorSearchMethods.IvfFlat).Lists ?? VectorSearchLimits.MaxIvfflatLists;
+        var lists = indexStatus.Single(index => index.Method == VectorSearchMethods.IvfFlat).Lists ?? VectorSearchValidator.MaxIvfflatLists;
         if (methods.Contains(VectorSearchMethods.IvfFlat) && probes > lists)
         {
             return Outcome<SearchResponse>.Failure(VectorSearchErrorCodes.ProbesOutOfRange, "probes", new() { ["min"] = 1, ["max"] = lists });
@@ -54,55 +55,50 @@ public sealed class VectorSearchRunner(
 
         // Embedding happens after the checks above, so a request that cannot run never waits for Ollama, and before
         // the searches, so its time is never part of a measured search time.
-        var (embedding, embedError) = await EmbedQueryAsync(request.Text!, cancellationToken);
+        var (embedding, embedError) = await EmbedQueryAsync(request.Text!, stored, cancellationToken);
         if (embedError is not null) return new(null, embedError);
 
         // First the baseline for recall: exact search, K + 1 rows so a tie at the boundary can be detected, untimed.
-        var baseline = (await records.SearchAsync(
-            VectorSearchMethods.Exact, embedding!, k + 1, timedRuns: 0, efSearch, probes, cancellationToken)).Rows;
-        var exactIds = baseline.Take(k).Select(row => row.Id).ToList();
-        var boundaryTie = SearchMetrics.HasBoundaryTie([.. baseline.Select(row => row.Distance)], k);
+        var exact = await records.SearchAsync(
+            VectorSearchMethods.Exact, embedding!, k + 1, timedRuns: 0, efSearch, probes, cancellationToken);
+        var boundaryTie = exact.HasBoundaryTie(k);
 
         // Then each chosen method, timed, one after the other.
         var results = new List<MethodResult>();
         foreach (var method in methods)
         {
-            var run = await records.SearchAsync(method, embedding!, k, VectorSearchLimits.TimedRuns, efSearch, probes, cancellationToken);
-            var methodUsed = SearchPlanReader.MethodUsed(run.PlanJson);
-            var planMatches = methodUsed == SearchPlanMethods.Expected(method);
-            var ids = run.Rows.Select(row => row.Id).ToList();
-            var isApproximate = method != VectorSearchMethods.Exact;
+            var run = await records.SearchAsync(method, embedding!, k, SearchRun.TimedRuns, efSearch, probes, cancellationToken);
             results.Add(new MethodResult(
                 method,
-                methodUsed,
-                planMatches,
-                [.. run.Rows.Select((row, index) => new SearchResultItem(index + 1, row.Id, row.Kind, PassageText.Start(row.Content), row.Source, row.Distance))],
-                SearchMetrics.Median(run.RunsMilliseconds),
-                run.RunsMilliseconds,
-                isApproximate && planMatches ? SearchMetrics.Recall(exactIds, ids, k, count) : null,
-                isApproximate ? SearchMetrics.Missed(exactIds, ids) : [],
-                isApproximate && boundaryTie,
+                run.MethodUsed,
+                run.PlanMatches,
+                Items(run.Neighbors),
+                run.Median(),
+                run.TimedRunsMilliseconds,
+                run.IsApproximate && run.PlanMatches ? run.Recall(exact, k, count) : null,
+                run.IsApproximate ? run.Missed(exact, k) : [],
+                run.IsApproximate && boundaryTie,
                 Settings(method, efSearch, probes, lists)));
         }
 
-        var exactNeighbors = baseline.Take(k)
-            .Select((row, index) => new SearchResultItem(index + 1, row.Id, row.Kind, PassageText.Start(row.Content), row.Source, row.Distance))
-            .ToList();
-        return Outcome<SearchResponse>.Success(new SearchResponse(k, count, EmbeddingFormats.QueryProfile, exactNeighbors, results));
+        return Outcome<SearchResponse>.Success(new SearchResponse(k, count, EmbeddingFormats.QueryProfile, Items(exact.Neighbors.Take(k)), results));
     }
+
+    private static IReadOnlyList<SearchResultItem> Items(IEnumerable<Neighbor> neighbors) =>
+        [.. neighbors.Select((item, index) => new SearchResultItem(index + 1, item.Id, item.Kind, item.TextStart, item.Source, item.Distance))];
 
     /// <summary>
     /// Embeds the learner's search text, unchanged, with the query profile; it is never stored. The model digest must
     /// match the stored vectors, so the text and the passages are compared in the same vector space.
     /// </summary>
-    private async Task<(float[]? Embedding, LabError? Error)> EmbedQueryAsync(string text, CancellationToken cancellationToken)
+    private async Task<(float[]? Embedding, LabError? Error)> EmbedQueryAsync(
+        string text, StoredCollection stored, CancellationToken cancellationToken)
     {
         var model = options.Value.Model;
         var current = await ollama.GetModelDigestAsync(cancellationToken);
         if (current.ErrorCode is { } digestError) return (null, VectorSearchErrors.Ollama(digestError, model));
 
-        var stored = await records.StoredDigestAsync(cancellationToken);
-        if (!ModelDigest.Matches(stored, current.Digest)) return (null, VectorSearchErrors.ModelChanged(stored!, current.Digest!));
+        if (!stored.AcceptsModel(current.Digest)) return (null, VectorSearchErrors.ModelChanged(stored.ModelDigest!, current.Digest!));
 
         var result = await ollama.EmbedQueryAsync(text, cancellationToken);
         return result.ErrorCode is { } embedError ? (null, VectorSearchErrors.Ollama(embedError, model)) : (result.Embeddings![0], null);
@@ -113,8 +109,8 @@ public sealed class VectorSearchRunner(
         VectorSearchMethods.Hnsw => new Dictionary<string, int>
         {
             ["efSearch"] = efSearch,
-            ["m"] = VectorSearchLimits.HnswM,
-            ["efConstruction"] = VectorSearchLimits.HnswEfConstruction,
+            ["m"] = VectorIndex.HnswM,
+            ["efConstruction"] = VectorIndex.HnswEfConstruction,
         },
         VectorSearchMethods.IvfFlat => new Dictionary<string, int> { ["probes"] = probes, ["lists"] = lists },
         _ => new Dictionary<string, int>(),

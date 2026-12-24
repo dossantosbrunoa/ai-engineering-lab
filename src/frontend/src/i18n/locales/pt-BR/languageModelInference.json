@@ -148,10 +148,11 @@
     "intro": "O código do backend que executa este experimento:",
     "files": {
       "endpoint": "Endpoint: validação, uma execução por vez, limite de tempo e erros",
-      "runner": "Runner: define as configurações, chama o cliente do Ollama, compara o modelo instalado com o avaliado e monta os passos",
+      "runner": "Runner: define as configurações, chama o cliente do Ollama, compara o modelo instalado com o avaliado e monta a resposta",
       "settings": "Configurações de decodificação: a seleção greedy é temperatura 0 com uma seed fixa; as opções fixas de toda execução",
       "client": "Cliente do Ollama: a requisição exata de geração, a verificação do modelo e a conferência da resposta",
-      "stepRules": "As regras de cada passo: probabilidades, outros tokens, posição escolhida e avisos"
+      "step": "Um passo da geração: probabilidades, outros tokens, posição escolhida e avisos",
+      "trace": "A geração inteira: por que parou e o aviso quando a contagem de tokens difere dos passos"
     }
   }
 }

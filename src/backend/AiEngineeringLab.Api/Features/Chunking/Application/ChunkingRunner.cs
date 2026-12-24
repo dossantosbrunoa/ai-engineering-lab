@@ -26,13 +26,13 @@ public static class ChunkingRunner
         };
 
         // Paragraph and sentence counts cannot be estimated up front, so check after splitting.
-        if (spans.Count > ChunkingLimits.MaxChunks)
+        if (spans.Count > ChunkingValidator.MaxChunks)
         {
             return new ChunkingOutcome(null, [ChunkingValidator.TooManyChunks(spans.Count)]);
         }
 
-        var chunks = ChunkMetrics.BuildChunks(text, spans);
-        var metrics = ChunkMetrics.Calculate(text.Length, chunks);
+        var chunks = Chunk.FromSpans(text, spans);
+        var metrics = ChunkingMetrics.For(text.Length, chunks);
 
         return new ChunkingOutcome(new ChunkingResponse(strategy, configuration, CountingUnit, chunks, metrics), []);
     }

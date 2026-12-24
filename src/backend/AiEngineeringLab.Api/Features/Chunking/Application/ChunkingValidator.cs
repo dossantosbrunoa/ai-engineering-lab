@@ -10,6 +10,13 @@ namespace AiEngineeringLab.Api.Features.Chunking.Application;
 /// </summary>
 public static class ChunkingValidator
 {
+    public const int MaxTextLength = 100_000;
+    public const int MinChunkSize = 10;
+    public const int MaxChunkSize = 5_000;
+
+    /// <summary>Also checked by <see cref="ChunkingRunner"/> after splitting by paragraph or sentence.</summary>
+    public const int MaxChunks = 10_000;
+
     public static IReadOnlyList<LabError> Validate(ChunkingRequest request)
     {
         var errors = new List<LabError>();
@@ -18,10 +25,10 @@ public static class ChunkingValidator
         {
             errors.Add(new(ChunkingErrorCodes.TextRequired, "text"));
         }
-        else if (request.Text.Length > ChunkingLimits.MaxTextLength)
+        else if (request.Text.Length > MaxTextLength)
         {
             errors.Add(new(ChunkingErrorCodes.TextTooLong, "text", Parameters(
-                ("max", ChunkingLimits.MaxTextLength), ("actual", request.Text.Length))));
+                ("max", MaxTextLength), ("actual", request.Text.Length))));
         }
 
         if (string.IsNullOrWhiteSpace(request.Strategy))
@@ -51,10 +58,10 @@ public static class ChunkingValidator
             return;
         }
 
-        if (chunkSize < ChunkingLimits.MinChunkSize || chunkSize > ChunkingLimits.MaxChunkSize)
+        if (chunkSize < MinChunkSize || chunkSize > MaxChunkSize)
         {
             errors.Add(new(ChunkingErrorCodes.ChunkSizeOutOfRange, "chunkSize", Parameters(
-                ("min", ChunkingLimits.MinChunkSize), ("max", ChunkingLimits.MaxChunkSize), ("actual", chunkSize))));
+                ("min", MinChunkSize), ("max", MaxChunkSize), ("actual", chunkSize))));
             return; // The valid overlap range depends on a valid chunk size.
         }
 
@@ -70,7 +77,7 @@ public static class ChunkingValidator
         if (errors.Count == 0 && request.Text is { } text)
         {
             var estimated = EstimateFixedChunkCount(text.Length, chunkSize, overlap);
-            if (estimated > ChunkingLimits.MaxChunks)
+            if (estimated > MaxChunks)
             {
                 errors.Add(TooManyChunks(estimated));
             }
@@ -86,7 +93,7 @@ public static class ChunkingValidator
     }
 
     public static LabError TooManyChunks(int estimated) =>
-        new(ChunkingErrorCodes.TooManyChunks, null, Parameters(("max", ChunkingLimits.MaxChunks), ("estimated", estimated)));
+        new(ChunkingErrorCodes.TooManyChunks, null, Parameters(("max", MaxChunks), ("estimated", estimated)));
 
     private static Dictionary<string, object> Parameters(params (string Key, object Value)[] values) =>
         values.ToDictionary(pair => pair.Key, pair => pair.Value);

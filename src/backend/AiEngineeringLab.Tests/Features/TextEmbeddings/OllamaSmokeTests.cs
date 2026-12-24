@@ -43,7 +43,7 @@ public sealed class OllamaSmokeTests
             new HttpClient { BaseAddress = TextEmbeddingsOllamaClient.WithTrailingSlash(Settings.OllamaBaseUrl), Timeout = Timeout.InfiniteTimeSpan },
             options,
             NullLogger<TextEmbeddingsOllamaClient>.Instance);
-        return new TextEmbeddingsRunner(client, options, NullLogger<TextEmbeddingsRunner>.Instance);
+        return new TextEmbeddingsRunner(client);
     }
 
     private static async Task<TextEmbeddingsResponse> Run(string textA, string textB)
@@ -77,7 +77,7 @@ public sealed class OllamaSmokeTests
     {
         // The worst case for the 600 code unit limit: rare CJK characters, which the model may split into
         // several pieces each. With truncate = false, Ollama would return an error if it did not fit.
-        var rare = string.Concat(Enumerable.Range(0, TextEmbeddingsLimits.MaxTextLength).Select(i => (char)(0x9F00 + i % 160)));
+        var rare = string.Concat(Enumerable.Range(0, TextEmbeddingsValidator.MaxTextLength).Select(i => (char)(0x9F00 + i % 160)));
 
         var response = await Run(rare, rare);
 

@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database.Entities;
-using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database.ReadModels;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Npgsql;
@@ -49,30 +48,22 @@ public sealed class VectorRecordsRepository(
 
     public Task<int> CountAsync(CancellationToken cancellationToken) => context.Records.CountAsync(cancellationToken);
 
-    public Task<int> CountSeedAsync(CancellationToken cancellationToken) =>
-        context.Records.CountAsync(record => record.Kind == VectorRecord.SeedKind, cancellationToken);
+    /// <summary>The stored records as a whole: how many, from which corpora and from which model.</summary>
+    public async Task<StoredCollection> GetCollectionAsync(CancellationToken cancellationToken)
+    {
+        var seed = context.Records.Where(record => record.Kind == VectorRecord.SeedKind);
+        return new StoredCollection(
+            await CountAsync(cancellationToken),
+            await seed.CountAsync(cancellationToken),
+            await seed.Where(record => record.CorpusSha256 != null).Select(record => record.CorpusSha256!).Distinct().ToListAsync(cancellationToken),
+            await context.Records.Select(record => record.ModelDigest).FirstOrDefaultAsync(cancellationToken));
+    }
 
     /// <summary>How many stored passages have one of these IDs and were loaded from this corpus.</summary>
     public Task<int> CountFromCorpusAsync(string[] ids, string corpusSha256, CancellationToken cancellationToken) =>
         context.Records.CountAsync(
             record => record.SourceId != null && ids.Contains(record.SourceId) && record.CorpusSha256 == corpusSha256,
             cancellationToken);
-
-    /// <summary>True when a stored sample passage was loaded from another corpus.</summary>
-    public Task<bool> HasSeedFromAnotherCorpusAsync(string corpusSha256, CancellationToken cancellationToken) =>
-        context.Records.AnyAsync(
-            record => record.Kind == VectorRecord.SeedKind && record.CorpusSha256 != null && record.CorpusSha256 != corpusSha256,
-            cancellationToken);
-
-    /// <summary>The SHA-256 of every corpus the stored sample passages were loaded from.</summary>
-    public Task<List<string>> SeedCorporaAsync(CancellationToken cancellationToken) =>
-        context.Records
-            .Where(record => record.Kind == VectorRecord.SeedKind && record.CorpusSha256 != null)
-            .Select(record => record.CorpusSha256!).Distinct().ToListAsync(cancellationToken);
-
-    /// <summary>The digest of the model that produced the stored vectors, or null when nothing is stored.</summary>
-    public async Task<string?> StoredDigestAsync(CancellationToken cancellationToken) =>
-        await context.Records.Select(record => record.ModelDigest).FirstOrDefaultAsync(cancellationToken);
 
     /// <summary>Which of these source IDs are stored.</summary>
     public async Task<HashSet<string>> StoredSourceIdsAsync(string[] ids, CancellationToken cancellationToken) =>
@@ -86,7 +77,7 @@ public sealed class VectorRecordsRepository(
     /// transactional in PostgreSQL, so the indexes are dropped only if the batch is stored.
     /// </summary>
     public async Task InsertBatchAsync(
-        IReadOnlyList<CorpusRecord> batch, Corpus corpus, IReadOnlyList<float[]> embeddings, string digest, bool dropIndexesFirst,
+        IReadOnlyList<CorpusPassage> batch, string corpusSha256, IReadOnlyList<float[]> embeddings, string digest, bool dropIndexesFirst,
         CancellationToken cancellationToken)
     {
         await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
@@ -95,7 +86,7 @@ public sealed class VectorRecordsRepository(
 
         for (var i = 0; i < batch.Count; i++)
         {
-            await InsertAsync(connection, batch[i], corpus, embeddings[i], digest, cancellationToken);
+            await InsertAsync(connection, batch[i], corpusSha256, embeddings[i], digest, cancellationToken);
         }
 
         await transaction.CommitAsync(cancellationToken);
@@ -107,7 +98,7 @@ public sealed class VectorRecordsRepository(
     /// executing the query and reading all rows; it never includes opening the connection, embedding, EXPLAIN or index
     /// builds. <paramref name="efSearch"/> applies only to HNSW and <paramref name="probes"/> only to IVFFlat.
     /// </summary>
-    public async Task<SearchRunReadModel> SearchAsync(
+    public async Task<SearchRun> SearchAsync(
         string method, float[] query, int limit, int timedRuns, int efSearch, int probes, CancellationToken cancellationToken)
     {
         var vector = new Vector(query);
@@ -138,7 +129,7 @@ public sealed class VectorRecordsRepository(
         }
 
         await transaction.CommitAsync(cancellationToken);
-        return new SearchRunReadModel(rows, plan, timings);
+        return new SearchRun(method, SearchPlanReader.MethodUsed(plan), rows, timings);
 
         NpgsqlCommand Command(string text)
         {
@@ -148,15 +139,15 @@ public sealed class VectorRecordsRepository(
             return command;
         }
 
-        async Task<IReadOnlyList<NearestRecordReadModel>> ReadAsync(CancellationToken token)
+        async Task<IReadOnlyList<Neighbor>> ReadAsync(CancellationToken token)
         {
             await using var command = Command(sql);
             await using var reader = await command.ExecuteReaderAsync(token);
-            var result = new List<NearestRecordReadModel>();
+            var result = new List<Neighbor>();
             while (await reader.ReadAsync(token))
             {
                 string? Text(int ordinal) => reader.IsDBNull(ordinal) ? null : reader.GetString(ordinal);
-                result.Add(new NearestRecordReadModel(
+                result.Add(new Neighbor(
                     reader.GetInt64(0), reader.GetString(1), reader.GetString(2),
                     Source(Text(3), Text(4), Text(5), Text(6), Text(7), Text(8), Text(9), Text(10)),
                     reader.GetDouble(11)));
@@ -174,8 +165,9 @@ public sealed class VectorRecordsRepository(
             : new RecordSource(sourceId, articleId, title, url, language, dataset, snapshot, revision);
 
     private async Task InsertAsync(
-        NpgsqlConnection connection, CorpusRecord record, Corpus corpus, float[] embedding, string digest, CancellationToken cancellationToken)
+        NpgsqlConnection connection, CorpusPassage passage, string corpusSha256, float[] embedding, string digest, CancellationToken cancellationToken)
     {
+        var source = passage.Source;
         await using var command = new NpgsqlCommand(
             $"""
             INSERT INTO {VectorSearchDbContext.RecordsTable}
@@ -185,16 +177,16 @@ public sealed class VectorRecordsRepository(
                     @content, @embedding, @embedding, @model, @digest, @profile)
             ON CONFLICT (source_id) DO NOTHING
             """, connection);
-        command.Parameters.AddWithValue("sourceId", record.Id);
-        command.Parameters.AddWithValue("articleId", record.ArticleId);
-        command.Parameters.AddWithValue("title", record.Title);
-        command.Parameters.AddWithValue("url", record.SourceUrl);
-        command.Parameters.AddWithValue("language", record.Language);
-        command.Parameters.AddWithValue("dataset", corpus.Source);
-        command.Parameters.AddWithValue("snapshot", corpus.Snapshot);
-        command.Parameters.AddWithValue("revision", corpus.Revision);
-        command.Parameters.AddWithValue("corpusSha", corpus.Sha256);
-        command.Parameters.AddWithValue("content", record.Text);
+        command.Parameters.AddWithValue("sourceId", source.SourceId);
+        command.Parameters.AddWithValue("articleId", source.ArticleId);
+        command.Parameters.AddWithValue("title", source.Title);
+        command.Parameters.AddWithValue("url", source.SourceUrl);
+        command.Parameters.AddWithValue("language", source.Language);
+        command.Parameters.AddWithValue("dataset", source.DatasetSource);
+        command.Parameters.AddWithValue("snapshot", source.DatasetSnapshot);
+        command.Parameters.AddWithValue("revision", source.DatasetRevision);
+        command.Parameters.AddWithValue("corpusSha", corpusSha256);
+        command.Parameters.AddWithValue("content", passage.Content);
         command.Parameters.AddWithValue("embedding", new Vector(embedding));
         command.Parameters.AddWithValue("model", options.Value.Model);
         command.Parameters.AddWithValue("digest", digest);

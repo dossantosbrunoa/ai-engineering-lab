@@ -127,7 +127,8 @@
       "fixed": "Fixed-size strategy, overlap and the rule that keeps emoji whole",
       "paragraph": "Paragraph strategy (blank-line rule)",
       "sentence": "Sentence strategy (punctuation rule)",
-      "metrics": "Chunk fields and summary metrics"
+      "chunk": "Chunk fields, such as position, length and overlap",
+      "metrics": "Summary metrics"
     }
   },
   "errors": {

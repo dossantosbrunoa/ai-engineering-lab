@@ -9,7 +9,7 @@ namespace AiEngineeringLab.Api.Features.LanguageModelInference.Application;
 
 /// <summary>
 /// One run: decides the decoding settings, asks Ollama for the continuation, checks whether the installed model is the
-/// evaluated one and builds the trace (<see cref="InferenceStepRules"/>). The caller holds the lab's
+/// evaluated one and builds the response from the <see cref="InferenceTrace"/>. The caller holds the lab's
 /// <see cref="OperationGate"/>, and its token carries the time budget and the learner's cancellation.
 /// </summary>
 public sealed class LanguageModelInferenceRunner(
@@ -19,30 +19,23 @@ public sealed class LanguageModelInferenceRunner(
     /// <summary>Expects an input from <see cref="LanguageModelInferenceValidator"/>.</summary>
     public async Task<LanguageModelInferenceOutcome> RunAsync(InferenceInput input, CancellationToken cancellationToken)
     {
-        var settings = options.Value;
-        var effective = InferenceSettingsPolicy.Effective(input);
-        var result = await ollama.GenerateAsync(input.Text, effective, cancellationToken);
-        if (result.ErrorCode is { } code) return new(null, code);
+        var config = options.Value;
+        var settings = InferenceSettings.For(input);
+        var result = await ollama.GenerateAsync(input.Text, settings, cancellationToken);
+        if (result.Trace is not { } trace) return new(null, result.ErrorCode);
 
-        var evaluated = ModelDigest.Normalize(settings.EvaluatedModelDigest);
-        var validated = result.Digest is { } digest && evaluated.Length > 0 &&
-            ModelDigest.Normalize(digest) == evaluated;
-        // The configuration can leave the evaluated digest empty or null: the model is then reported as not validated.
-        var model = new InferenceModel(settings.Model, result.Digest, settings.EvaluatedModelDigest ?? string.Empty, validated);
-
-        var steps = result.Tokens.Select((token, index) => InferenceStepRules.Build(index, token)).ToList();
         return new(new LanguageModelInferenceResponse(
             input,
-            effective,
-            model,
-            result.Text,
-            steps,
-            InferenceStepRules.TraceWarnings(result.TokenCount, steps.Count),
-            InferenceStepRules.StopReason(result.StopReason),
-            result.StopReason,
-            result.TokenCount,
-            result.PromptTokenCount,
-            result.TotalSeconds,
-            result.LoadSeconds), null);
+            settings,
+            InferenceModel.For(config.Model, result.Digest, config.EvaluatedModelDigest),
+            trace.Text,
+            trace.Steps,
+            trace.Warnings,
+            trace.StopReason,
+            trace.ReportedStopReason,
+            trace.TokenCount,
+            trace.PromptTokenCount,
+            trace.TotalSeconds,
+            trace.LoadSeconds), null);
     }
 }

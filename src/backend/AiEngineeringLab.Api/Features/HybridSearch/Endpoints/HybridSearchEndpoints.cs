@@ -17,6 +17,7 @@ namespace AiEngineeringLab.Api.Features.HybridSearch.Endpoints;
 public static class HybridSearchEndpoints
 {
     private const string Prefix = "/api/labs/hybrid-search";
+    private const long MaxRequestBodyBytes = 32 * 1024;
     private const string InvalidRequestTitle = "Invalid hybrid search request";
 
     /// <summary>
@@ -102,7 +103,7 @@ public static class HybridSearchEndpoints
     {
         var services = http.RequestServices;
         var (request, problem) = await LabRequestReader.ReadAsync<TRequest>(
-            http.Request, services.GetRequiredService<IOptions<JsonOptions>>(), HybridSearchLimits.MaxRequestBodyBytes,
+            http.Request, services.GetRequiredService<IOptions<JsonOptions>>(), MaxRequestBodyBytes,
             InvalidRequestTitle, cancellationToken);
         if (request is null) return problem!;
 

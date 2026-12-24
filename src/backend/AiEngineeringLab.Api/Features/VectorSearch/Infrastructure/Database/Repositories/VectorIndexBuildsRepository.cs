@@ -18,16 +18,16 @@ public sealed class VectorIndexBuildsRepository(VectorSearchDbContext context, V
     /// come from code, never from a request (CREATE INDEX cannot take parameters). Both use cosine distance
     /// (vector_cosine_ops).
     /// </summary>
-    public static string CreateIndexSql(string method, int records) => method switch
+    public static string CreateIndexSql(string method, int records) => VectorIndex.For(method, records) switch
     {
-        VectorSearchMethods.Hnsw =>
+        { Method: VectorSearchMethods.Hnsw } index =>
             $"CREATE INDEX {VectorSearchDbContext.HnswIndex} ON {VectorSearchDbContext.RecordsTable} " +
             $"USING hnsw ({VectorSearchDbContext.HnswColumn} vector_cosine_ops) " +
-            $"WITH (m = {VectorSearchLimits.HnswM}, ef_construction = {VectorSearchLimits.HnswEfConstruction})",
-        VectorSearchMethods.IvfFlat =>
+            $"WITH (m = {index.M}, ef_construction = {index.EfConstruction})",
+        { Method: VectorSearchMethods.IvfFlat } index =>
             $"CREATE INDEX {VectorSearchDbContext.IvfflatIndex} ON {VectorSearchDbContext.RecordsTable} " +
             $"USING ivfflat ({VectorSearchDbContext.IvfflatColumn} vector_cosine_ops) " +
-            $"WITH (lists = {VectorSearchLimits.IvfflatListsFor(records)})",
+            $"WITH (lists = {index.Lists})",
         _ => throw new ArgumentOutOfRangeException(nameof(method)),
     };
 
@@ -90,10 +90,11 @@ public sealed class VectorIndexBuildsRepository(VectorSearchDbContext context, V
             context.IndexBuilds.Add(build);
         }
 
-        build.Lists = method == VectorSearchMethods.IvfFlat ? VectorSearchLimits.IvfflatListsFor(records) : null;
-        build.M = method == VectorSearchMethods.Hnsw ? VectorSearchLimits.HnswM : null;
-        build.EfConstruction = method == VectorSearchMethods.Hnsw ? VectorSearchLimits.HnswEfConstruction : null;
-        build.RecordCount = records;
+        var index = VectorIndex.For(method, records);
+        build.Lists = index.Lists;
+        build.M = index.M;
+        build.EfConstruction = index.EfConstruction;
+        build.RecordCount = index.RecordCount;
         build.BuildMilliseconds = milliseconds;
         build.BuiltAt = DateTimeOffset.UtcNow;
         await context.SaveChangesAsync(cancellationToken);

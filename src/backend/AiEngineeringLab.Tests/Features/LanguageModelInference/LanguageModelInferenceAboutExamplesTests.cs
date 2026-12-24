@@ -7,7 +7,7 @@ namespace AiEngineeringLab.Tests.Features.LanguageModelInference;
 /// <summary>
 /// The figures of the About text show fixed examples (aboutExamples.json): the first steps of real greedy runs of this
 /// lab, recorded on 2026-12-16. These tests check every probability and "Other tokens" value the figures display with
-/// the lab's own <see cref="InferenceStepRules"/>, so the figures cannot say something the lab would not.
+/// the lab's own <see cref="InferenceStep.From"/>, so the figures cannot say something the lab would not.
 /// </summary>
 public sealed class LanguageModelInferenceAboutExamplesTests
 {
@@ -24,11 +24,10 @@ public sealed class LanguageModelInferenceAboutExamplesTests
         return JsonDocument.Parse(File.ReadAllText(path)).RootElement.Clone();
     }
 
-    private static ReportedToken Entry(JsonElement item, JsonElement[]? candidates = null) => new(
+    private static ReportedToken Entry(JsonElement item) => new(
         item.GetProperty("text").GetString()!,
         null,
-        item.GetProperty("logProbability").GetDouble(),
-        candidates?.Select(candidate => Entry(candidate)).ToArray() ?? []);
+        item.GetProperty("logProbability").GetDouble());
 
     [Theory]
     [InlineData("en-US")]
@@ -38,7 +37,7 @@ public sealed class LanguageModelInferenceAboutExamplesTests
         var example = Examples().GetProperty(language);
         var steps = example.GetProperty("steps").EnumerateArray().ToArray();
         var built = steps
-            .Select((step, index) => InferenceStepRules.Build(index, Entry(step, step.GetProperty("candidates").EnumerateArray().ToArray())))
+            .Select((step, index) => InferenceStep.From(index, Entry(step), step.GetProperty("candidates").EnumerateArray().Select(Entry).ToArray()))
             .ToArray();
 
         for (var i = 0; i < steps.Length; i++)

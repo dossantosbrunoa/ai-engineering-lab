@@ -11,14 +11,30 @@ namespace AiEngineeringLab.Api.Features.VectorSearch.Application;
 /// </summary>
 public static class VectorSearchValidator
 {
+    /// <summary>The limit validated in LAB-003 for the same model; it keeps the search text inside the model's input limit.</summary>
+    public const int MaxTextLength = 600;
+
+    public static readonly IReadOnlyList<int> AllowedK = [5, 10, 20];
+
+    public const int DefaultEfSearch = 40;
+    public const int MaxEfSearch = 200;
+
+    /// <summary>
+    /// A first bound of "lists searched", checked before the index is read. The search then checks the lists of the
+    /// actual index (4 for the shared corpus) and reports that as the maximum.
+    /// </summary>
+    public const int MaxIvfflatLists = 100;
+
+    public const int DefaultProbes = 1;
+
     /// <summary>The search text: required, at most 600 UTF-16 code units, and made of whole characters.</summary>
     public static IReadOnlyList<LabError> ValidateText(string? text)
     {
         if (string.IsNullOrWhiteSpace(text)) return [new(VectorSearchErrorCodes.TextRequired, "text")];
 
-        if (text.Length > VectorSearchLimits.MaxTextLength)
+        if (text.Length > MaxTextLength)
         {
-            return [new(VectorSearchErrorCodes.TextTooLong, "text", Parameters(("maxLength", VectorSearchLimits.MaxTextLength), ("actual", text.Length)))];
+            return [new(VectorSearchErrorCodes.TextTooLong, "text", Parameters(("maxLength", MaxTextLength), ("actual", text.Length)))];
         }
 
         return HasLoneSurrogate(text) ? [new(VectorSearchErrorCodes.InvalidText, "text")] : [];
@@ -33,9 +49,9 @@ public static class VectorSearchValidator
     {
         var errors = new List<LabError>(ValidateText(request.Text));
 
-        if (request.K is not { } k || !VectorSearchLimits.AllowedK.Contains(k))
+        if (request.K is not { } k || !AllowedK.Contains(k))
         {
-            errors.Add(new(VectorSearchErrorCodes.KOutOfRange, "k", Parameters(("allowed", VectorSearchLimits.AllowedK))));
+            errors.Add(new(VectorSearchErrorCodes.KOutOfRange, "k", Parameters(("allowed", AllowedK))));
             return errors;
         }
 
@@ -47,15 +63,15 @@ public static class VectorSearchValidator
         }
 
         if (methods.Contains(VectorSearchMethods.Hnsw) && request.EfSearch is { } efSearch &&
-            (efSearch < k || efSearch > VectorSearchLimits.MaxEfSearch))
+            (efSearch < k || efSearch > MaxEfSearch))
         {
-            errors.Add(new(VectorSearchErrorCodes.SearchEffortOutOfRange, "efSearch", Parameters(("min", k), ("max", VectorSearchLimits.MaxEfSearch))));
+            errors.Add(new(VectorSearchErrorCodes.SearchEffortOutOfRange, "efSearch", Parameters(("min", k), ("max", MaxEfSearch))));
         }
 
         // A first bound only: the search checks the lists of the actual index, which is 4 for the shared corpus.
-        if (methods.Contains(VectorSearchMethods.IvfFlat) && request.Probes is { } probes && (probes < 1 || probes > VectorSearchLimits.MaxIvfflatLists))
+        if (methods.Contains(VectorSearchMethods.IvfFlat) && request.Probes is { } probes && (probes < 1 || probes > MaxIvfflatLists))
         {
-            errors.Add(new(VectorSearchErrorCodes.ProbesOutOfRange, "probes", Parameters(("min", 1), ("max", VectorSearchLimits.MaxIvfflatLists))));
+            errors.Add(new(VectorSearchErrorCodes.ProbesOutOfRange, "probes", Parameters(("min", 1), ("max", MaxIvfflatLists))));
         }
 
         return errors;
@@ -63,7 +79,7 @@ public static class VectorSearchValidator
 
     /// <summary>The search effort used for a request: the one given, or the default raised to K when needed.</summary>
     public static int EffectiveEfSearch(SearchRequest request) =>
-        request.EfSearch ?? Math.Max(VectorSearchLimits.DefaultEfSearch, request.K!.Value);
+        request.EfSearch ?? Math.Max(DefaultEfSearch, request.K!.Value);
 
     /// <summary>True when the text has half of a UTF-16 pair without its other half, which is not a character.</summary>
     public static bool HasLoneSurrogate(string text)

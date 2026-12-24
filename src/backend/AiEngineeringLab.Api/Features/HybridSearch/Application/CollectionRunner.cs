@@ -13,13 +13,14 @@ namespace AiEngineeringLab.Api.Features.HybridSearch.Application;
 /// </summary>
 public sealed class CollectionRunner(CollectionRepository collectionRows, PassagesRepository passages, CorpusReader corpusReader)
 {
-    /// <summary>The collection row, the stored count and whether every stored row comes from its corpus and model digest.</summary>
+    /// <summary>The collection row, the stored count and where the stored passages came from.</summary>
     public async Task<StoredCollection> GetStoredAsync(CancellationToken cancellationToken)
     {
         var info = await collectionRows.GetAsync(cancellationToken);
         var count = await passages.CountAsync(cancellationToken);
-        var consistent = info is not null && !await passages.AnyNotFromAsync(info.CorpusSha256, info.ModelDigest, cancellationToken);
-        return new StoredCollection(info, count, consistent);
+        var origins = await passages.OriginsAsync(cancellationToken);
+        return new StoredCollection(
+            info?.CorpusSha256, info?.ExpectedCount, info?.ModelTag, info?.ModelDigest, info?.EmbeddingProfile, count, origins);
     }
 
     /// <summary>
@@ -33,18 +34,18 @@ public sealed class CollectionRunner(CollectionRepository collectionRows, Passag
 
         // Stored rows from another corpus or model digest, or rows without the collection row that records them:
         // loading more would not make the collection usable.
-        if ((stored.Info is not null && !stored.Consistent) || (stored.Info is null && stored.StoredCount > 0))
+        if (stored.MustBeReset)
         {
             return Outcome<StoredCollection>.Failure(HybridSearchErrorCodes.CorpusMismatch);
         }
 
-        var expected = stored.Info?.ExpectedCount;
+        var expected = stored.ExpectedCount;
         if (expected is null)
         {
             // No loading has started yet, so the expected count comes from the corpus files; without them, say so.
             var corpusResult = await corpusReader.LoadAsync(cancellationToken);
             if (corpusResult.Corpus is not { } corpus) return new(null, HybridSearchErrors.Corpus(corpusResult));
-            expected = corpus.Records.Count;
+            expected = corpus.Passages.Count;
         }
 
         return Outcome<StoredCollection>.Failure(
@@ -59,10 +60,10 @@ public sealed class CollectionRunner(CollectionRepository collectionRows, Passag
         ExampleLoadResult examples, StoredCollection stored, CancellationToken cancellationToken)
     {
         if (examples.Set is not { } set) return ([], examples.Unavailable);
-        if (!stored.Complete) return ([], ExamplesUnavailableReasons.CollectionNotReady);
+        if (!stored.Complete) return ([], ExampleSearchSet.CollectionNotReady);
 
         var storedIds = await passages.SourceIdsAsync(cancellationToken);
-        var problem = CollectionRules.CheckExamples(set, stored.Info!.CorpusSha256, storedIds);
+        var problem = set.ProblemWith(stored.CorpusSha256!, storedIds);
         return problem is null
             ? ([.. set.Examples.Select(example => new ExampleSummary(example.Id, example.Text, example.Language, example.Category))], null)
             : ([], problem);

@@ -10,7 +10,7 @@ import { useErrorMessage, useIntegerFormat } from './format'
 import { initialSample, samples } from './samples'
 import type { TokenizationFailure, TokenizationRun } from './types'
 
-// Must match TokenizationLimits.MaxTextLength in the backend. Shown as a hint and checked before a request
+// Must match TokenizationValidator.MaxTextLength in the backend. Shown as a hint and checked before a request
 // (the API checks it too). The textarea has no maxLength, so a long paste is never cut silently.
 const maxTextLength = 5_000
 

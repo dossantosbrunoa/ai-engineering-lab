@@ -33,7 +33,7 @@ const errorTranslationKeys = {
   UNKNOWN_ERROR: 'errors.unknownError',
 } as const satisfies Record<ApiErrorCode, `errors.${string}`>
 
-/** Stable values of the CORPUS_INVALID reason (CorpusInvalidReasons in the backend). */
+/** Stable values of the CORPUS_INVALID reason (constants of Corpus in the backend). */
 const corpusInvalidReasons = ['manifest', 'checksum', 'line', 'language', 'duplicate', 'count'] as const
 
 /** The translation key of a CORPUS_INVALID reason, or null for a value this version does not know. */

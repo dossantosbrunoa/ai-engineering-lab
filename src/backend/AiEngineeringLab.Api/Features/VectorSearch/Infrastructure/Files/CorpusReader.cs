@@ -46,31 +46,35 @@ public sealed class CorpusReader(IOptions<VectorSearchOptions> options, IHostEnv
         }
         catch (JsonException)
         {
-            return CorpusLoadResult.Invalid(CorpusInvalidReasons.Manifest);
+            return CorpusLoadResult.Invalid(Corpus.InvalidManifest);
         }
 
         if (manifest is not { Sha256: { Length: 64 } expectedSha, Source: { Length: > 0 } source, Snapshot: { Length: > 0 } snapshot, Revision: { Length: > 0 } revision, Count: > 0 })
         {
-            return CorpusLoadResult.Invalid(CorpusInvalidReasons.Manifest);
+            return CorpusLoadResult.Invalid(Corpus.InvalidManifest);
         }
 
         var bytes = await File.ReadAllBytesAsync(corpusPath, cancellationToken);
         if (!string.Equals(Sha256(bytes), expectedSha, StringComparison.OrdinalIgnoreCase))
         {
-            return CorpusLoadResult.Invalid(CorpusInvalidReasons.Checksum);
+            return CorpusLoadResult.Invalid(Corpus.InvalidChecksum);
         }
 
-        return Parse(Encoding.UTF8.GetString(bytes), manifest.Count!.Value) switch
+        return Parse(Encoding.UTF8.GetString(bytes), manifest.Count!.Value, source, snapshot, revision) switch
         {
-            ({ } records, null) => new(new Corpus(expectedSha.ToLowerInvariant(), source, snapshot, revision, records), null, null),
+            ({ } passages, null) => new(new Corpus(expectedSha.ToLowerInvariant(), source, snapshot, revision, passages), null, null),
             (_, var reason) => CorpusLoadResult.Invalid(reason!),
         };
     }
 
-    /// <summary>Parses and checks every line: all fields present, language en or pt, matching text hash, unique IDs.</summary>
-    public static (IReadOnlyList<CorpusRecord>? Records, string? Reason) Parse(string content, int expectedCount)
+    /// <summary>
+    /// Parses and checks every line: all fields present, language en or pt, matching text hash, unique IDs. Every
+    /// passage keeps the dataset source, snapshot and revision of the manifest.
+    /// </summary>
+    public static (IReadOnlyList<CorpusPassage>? Passages, string? Reason) Parse(
+        string content, int expectedCount, string source, string snapshot, string revision)
     {
-        var records = new List<CorpusRecord>();
+        var passages = new List<CorpusPassage>();
         var ids = new HashSet<string>(StringComparer.Ordinal);
         foreach (var text in content.Split('\n', StringSplitOptions.RemoveEmptyEntries))
         {
@@ -81,25 +85,25 @@ public sealed class CorpusReader(IOptions<VectorSearchOptions> options, IHostEnv
             }
             catch (JsonException)
             {
-                return (null, CorpusInvalidReasons.Line);
+                return (null, Corpus.InvalidLine);
             }
 
             if (line is not
                 {
                     Id: { Length: > 0 } id, Language: { } language, Title: { Length: > 0 } title, SourceUrl: { Length: > 0 } url,
-                    ArticleId: { Length: > 0 } articleId, Text: { Length: > 0 } passage, TextSha256: { Length: 64 } textSha,
+                    ArticleId: { Length: > 0 } articleId, Text: { Length: > 0 } passageText, TextSha256: { Length: 64 } textSha,
                 })
             {
-                return (null, CorpusInvalidReasons.Line);
+                return (null, Corpus.InvalidLine);
             }
 
-            if (language is not ("en" or "pt")) return (null, CorpusInvalidReasons.Language);
-            if (!string.Equals(Sha256(Encoding.UTF8.GetBytes(passage)), textSha, StringComparison.OrdinalIgnoreCase)) return (null, CorpusInvalidReasons.Checksum);
-            if (!ids.Add(id)) return (null, CorpusInvalidReasons.Duplicate);
-            records.Add(new CorpusRecord(id, language, title, url, articleId, passage, textSha));
+            if (language is not ("en" or "pt")) return (null, Corpus.InvalidLanguage);
+            if (!string.Equals(Sha256(Encoding.UTF8.GetBytes(passageText)), textSha, StringComparison.OrdinalIgnoreCase)) return (null, Corpus.InvalidChecksum);
+            if (!ids.Add(id)) return (null, Corpus.DuplicatePassage);
+            passages.Add(new CorpusPassage(new RecordSource(id, articleId, title, url, language, source, snapshot, revision), passageText));
         }
 
-        return records.Count == expectedCount ? (records, null) : (null, CorpusInvalidReasons.Count);
+        return passages.Count == expectedCount ? (passages, null) : (null, Corpus.InvalidCount);
     }
 
     private static string Sha256(byte[] bytes) => Convert.ToHexStringLower(SHA256.HashData(bytes));
