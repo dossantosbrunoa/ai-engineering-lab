@@ -1,4 +1,5 @@
 using AiEngineeringLab.Api.Features.VectorSearch.Application;
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Results;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database;
@@ -42,9 +43,10 @@ public static class VectorSearchEndpoints
         services.AddScoped<VectorSearchDatabase>();
         services.AddScoped<VectorRecordsRepository>();
         services.AddScoped<VectorIndexBuildsRepository>();
-        services.AddScoped<VectorIndexes>();
-        services.AddScoped<VectorCollection>();
-        services.AddScoped<NearestNeighborSearch>();
+        services.AddScoped<IndexRunner>();
+        services.AddScoped<StatusRunner>();
+        services.AddScoped<SeedRunner>();
+        services.AddScoped<VectorSearchRunner>();
         return services;
     }
 
@@ -53,19 +55,19 @@ public static class VectorSearchEndpoints
     {
         var group = endpoints.MapGroup(Prefix);
 
-        group.MapPost("/status", (HttpContext http, VectorCollection collection, CancellationToken token) =>
-            Handle<EmptyRequest>(http, token, gated: false, _ => [], async (_, _) => Ok(await collection.StatusAsync(token))));
+        group.MapPost("/status", (HttpContext http, StatusRunner runner, CancellationToken token) =>
+            Handle<EmptyRequest>(http, token, gated: false, _ => [], async (_, _) => Ok(await runner.GetAsync(token))));
 
-        group.MapPost("/setup", (HttpContext http, VectorCollection collection, CancellationToken token) =>
-            Handle<EmptyRequest>(http, token, gated: true, _ => [], async (_, _) => Ok(await collection.PrepareAsync(token))));
+        group.MapPost("/setup", (HttpContext http, StatusRunner runner, CancellationToken token) =>
+            Handle<EmptyRequest>(http, token, gated: true, _ => [], async (_, _) => Ok(await runner.PrepareDatabaseAsync(token))));
 
         // The loading runs in the background (SeedJob, ADR-009): start checks what it can at once, then answers while the
         // loading goes on, holding the operation gate until it ends. It also builds the HNSW and IVFFlat indexes.
         // There is nothing to choose: the loading always stores every passage of the corpus.
-        group.MapPost("/seed/start", (HttpContext http, VectorCollection collection, SeedJob job, CancellationToken token) =>
+        group.MapPost("/seed/start", (HttpContext http, SeedRunner runner, SeedJob job, CancellationToken token) =>
             Handle<EmptyRequest>(http, token, gated: true, _ => [], async (_, gate) =>
             {
-                var plan = await collection.PrepareSeedAsync(token);
+                var plan = await runner.PrepareAsync(token);
                 return plan.Value is { } value ? Ok(job.Start(value, gate.Take())) : Problem(plan.Error!);
             }));
 
@@ -75,11 +77,9 @@ public static class VectorSearchEndpoints
         group.MapPost("/seed/cancel", (HttpContext http, SeedJob job, CancellationToken token) =>
             Handle<EmptyRequest>(http, token, gated: false, _ => [], (_, _) => Task.FromResult(Ok(job.Cancel()))));
 
-        group.MapPost("/search", (HttpContext http, VectorCollection collection, NearestNeighborSearch search, CancellationToken token) =>
+        group.MapPost("/search", (HttpContext http, VectorSearchRunner runner, CancellationToken token) =>
             Handle<SearchRequest>(http, token, gated: true, VectorSearchValidator.ValidateSearch, async (request, _) =>
-                await collection.IsPreparedAsync(token)
-                    ? ToResult(await search.SearchAsync(request, token))
-                    : Problem(new LabError(VectorSearchErrorCodes.DatabaseNotPrepared))));
+                ToResult(await runner.SearchAsync(request, token))));
 
         return endpoints;
     }

@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using AiEngineeringLab.Api.Features.VectorSearch.Application;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
+using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Ollama;

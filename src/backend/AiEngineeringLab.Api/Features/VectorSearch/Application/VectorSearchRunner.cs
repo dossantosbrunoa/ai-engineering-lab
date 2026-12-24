@@ -1,7 +1,12 @@
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Results;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database.Repositories;
+using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Ollama;
+using AiEngineeringLab.Api.Http;
+using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.VectorSearch.Application;
 
@@ -10,10 +15,17 @@ namespace AiEngineeringLab.Api.Features.VectorSearch.Application;
 /// plan, takes the median time and compares each approximate result with the exact one (recall). The query, its
 /// planner settings and its timing are in <see cref="VectorRecordsRepository"/>.
 /// </summary>
-public sealed class NearestNeighborSearch(VectorRecordsRepository records, VectorIndexes indexes, VectorCollection collection)
+public sealed class VectorSearchRunner(
+    VectorSearchDatabase database,
+    VectorRecordsRepository records,
+    IndexRunner indexes,
+    VectorSearchOllamaClient ollama,
+    IOptions<VectorSearchOptions> options)
 {
     public async Task<Outcome<SearchResponse>> SearchAsync(SearchRequest request, CancellationToken cancellationToken)
     {
+        if (!await database.IsPreparedAsync(cancellationToken)) return Outcome<SearchResponse>.Failure(VectorSearchErrorCodes.DatabaseNotPrepared);
+
         var k = request.K!.Value;
         var methods = request.Methods!;
         var efSearch = VectorSearchValidator.EffectiveEfSearch(request);
@@ -25,7 +37,7 @@ public sealed class NearestNeighborSearch(VectorRecordsRepository records, Vecto
             return Outcome<SearchResponse>.Failure(VectorSearchErrorCodes.NotEnoughRecords, "k", new() { ["required"] = k, ["available"] = count });
         }
 
-        var indexStatus = await indexes.StatusAsync(cancellationToken);
+        var indexStatus = await indexes.GetStatusAsync(cancellationToken);
         foreach (var method in methods.Where(VectorSearchMethods.Indexed.Contains))
         {
             if (!indexStatus.Single(index => index.Method == method).Ready)
@@ -42,7 +54,7 @@ public sealed class NearestNeighborSearch(VectorRecordsRepository records, Vecto
 
         // Embedding happens after the checks above, so a request that cannot run never waits for Ollama, and before
         // the searches, so its time is never part of a measured search time.
-        var (embedding, embedError) = await collection.EmbedQueryAsync(request.Text!, cancellationToken);
+        var (embedding, embedError) = await EmbedQueryAsync(request.Text!, cancellationToken);
         if (embedError is not null) return new(null, embedError);
 
         // First the baseline for recall: exact search, K + 1 rows so a tie at the boundary can be detected, untimed.
@@ -64,7 +76,7 @@ public sealed class NearestNeighborSearch(VectorRecordsRepository records, Vecto
                 method,
                 methodUsed,
                 planMatches,
-                [.. run.Rows.Select((row, index) => new SearchResultItem(index + 1, row.Id, row.Kind, VectorCollection.TextStart(row.Content), row.Source, row.Distance))],
+                [.. run.Rows.Select((row, index) => new SearchResultItem(index + 1, row.Id, row.Kind, PassageText.Start(row.Content), row.Source, row.Distance))],
                 SearchMetrics.Median(run.RunsMilliseconds),
                 run.RunsMilliseconds,
                 isApproximate && planMatches ? SearchMetrics.Recall(exactIds, ids, k, count) : null,
@@ -74,9 +86,26 @@ public sealed class NearestNeighborSearch(VectorRecordsRepository records, Vecto
         }
 
         var exactNeighbors = baseline.Take(k)
-            .Select((row, index) => new SearchResultItem(index + 1, row.Id, row.Kind, VectorCollection.TextStart(row.Content), row.Source, row.Distance))
+            .Select((row, index) => new SearchResultItem(index + 1, row.Id, row.Kind, PassageText.Start(row.Content), row.Source, row.Distance))
             .ToList();
         return Outcome<SearchResponse>.Success(new SearchResponse(k, count, EmbeddingFormats.QueryProfile, exactNeighbors, results));
+    }
+
+    /// <summary>
+    /// Embeds the learner's search text, unchanged, with the query profile; it is never stored. The model digest must
+    /// match the stored vectors, so the text and the passages are compared in the same vector space.
+    /// </summary>
+    private async Task<(float[]? Embedding, LabError? Error)> EmbedQueryAsync(string text, CancellationToken cancellationToken)
+    {
+        var model = options.Value.Model;
+        var current = await ollama.GetModelDigestAsync(cancellationToken);
+        if (current.ErrorCode is { } digestError) return (null, VectorSearchErrors.Ollama(digestError, model));
+
+        var stored = await records.StoredDigestAsync(cancellationToken);
+        if (!ModelDigest.Matches(stored, current.Digest)) return (null, VectorSearchErrors.ModelChanged(stored!, current.Digest!));
+
+        var result = await ollama.EmbedQueryAsync(text, cancellationToken);
+        return result.ErrorCode is { } embedError ? (null, VectorSearchErrors.Ollama(embedError, model)) : (result.Embeddings![0], null);
     }
 
     private static IReadOnlyDictionary<string, int> Settings(string method, int efSearch, int probes, int lists) => method switch

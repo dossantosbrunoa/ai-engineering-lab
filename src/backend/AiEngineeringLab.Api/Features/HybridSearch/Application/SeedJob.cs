@@ -1,4 +1,5 @@
 using System.Threading.Channels;
+using AiEngineeringLab.Api.Features.HybridSearch.Application.Results;
 using AiEngineeringLab.Api.Features.HybridSearch.Domain;
 using AiEngineeringLab.Api.Features.HybridSearch.Endpoints;
 using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database;
@@ -36,7 +37,7 @@ public sealed class SeedJob(IServiceScopeFactory scopes, ILogger<SeedJob> logger
 
     /// <summary>
     /// Starts the loading of <paramref name="plan"/>. The caller has passed the checks of
-    /// <see cref="HybridCollection.PrepareSeedAsync"/> and owns <paramref name="lease"/>, which this loading releases
+    /// <see cref="SeedRunner.PrepareAsync"/> and owns <paramref name="lease"/>, which this loading releases
     /// when it ends.
     /// </summary>
     public SeedProgress Start(SeedPlan plan, IDisposable lease)
@@ -88,8 +89,8 @@ public sealed class SeedJob(IServiceScopeFactory scopes, ILogger<SeedJob> logger
         try
         {
             await using var scope = scopes.CreateAsyncScope();
-            var collection = scope.ServiceProvider.GetRequiredService<HybridCollection>();
-            error = await collection.RunSeedAsync(
+            var runner = scope.ServiceProvider.GetRequiredService<SeedRunner>();
+            error = await runner.RunAsync(
                 plan,
                 committed =>
                 {

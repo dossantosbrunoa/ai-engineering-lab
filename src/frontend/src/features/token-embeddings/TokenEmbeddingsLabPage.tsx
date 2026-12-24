@@ -29,7 +29,9 @@ const sourceFiles = [
   { key: 'model', path: `${folder}Domain/Qwen3PartialModel.cs`, symbol: 'Qwen3PartialModel.Run, Qwen3PartialModel.CausalAttention' },
   { key: 'comparison', path: `${folder}Domain/VectorComparison.cs`, symbol: 'VectorComparison.Compare' },
   { key: 'holder', path: `${folder}Infrastructure/Files/ModelHolder.cs`, symbol: 'ModelHolder.GetOrLoadModel' },
-  { key: 'service', path: `${folder}Application/TokenEmbeddingsService.cs`, symbol: 'TokenEmbeddingsService.RunLayers, TokenEmbeddingsService.ReferencePosition' },
+  { key: 'runner', path: `${folder}Application/TokenEmbeddingsRunner.cs`, symbol: 'TokenEmbeddingsRunner.Tokenize, TokenEmbeddingsRunner.CompareRows, TokenEmbeddingsRunner.RunLayers' },
+  { key: 'validator', path: `${folder}Application/TokenEmbeddingsValidator.cs`, symbol: 'TokenEmbeddingsValidator.ValidateCounts, TokenEmbeddingsValidator.ValidateSelection' },
+  { key: 'reference', path: `${folder}Domain/ReferenceToken.cs`, symbol: 'ReferenceToken.Position' },
 ] as const
 
 const emphasis = { strong: <strong /> }

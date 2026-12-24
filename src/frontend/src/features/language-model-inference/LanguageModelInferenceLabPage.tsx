@@ -20,7 +20,7 @@ import {
   type Selection,
 } from './types'
 
-// "Under the hood" lists only the backend files: that is where the request is built and the trace is mapped.
+// "Under the hood" lists only the backend files: that is where the request and the trace are built.
 const sourceFiles = [
   {
     key: 'endpoint',
@@ -40,12 +40,12 @@ const sourceFiles = [
   {
     key: 'client',
     path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Infrastructure/Ollama/LanguageModelInferenceOllamaClient.cs',
-    symbol: 'LanguageModelInferenceOllamaClient.BuildRequest, GenerateAsync',
+    symbol: 'LanguageModelInferenceOllamaClient.BuildRequest, GenerateAsync, ToResult',
   },
   {
-    key: 'mapper',
-    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Application/InferenceTraceMapper.cs',
-    symbol: 'InferenceTraceMapper.Map, FindSelectedRank',
+    key: 'stepRules',
+    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Domain/InferenceStepRules.cs',
+    symbol: 'InferenceStepRules.Build, FindSelectedRank',
   },
 ] as const
 

@@ -1,4 +1,5 @@
 using AiEngineeringLab.Api.Features.Vectorization.Application;
+using AiEngineeringLab.Api.Features.Vectorization.Application.Results;
 using AiEngineeringLab.Api.Features.Vectorization.Domain;
 using AiEngineeringLab.Api.Http;
 using Microsoft.AspNetCore.Http.Json;

@@ -102,11 +102,11 @@ public sealed class HybridSearchUnitTests
         // 299 letters, then an emoji (two UTF-16 units) across the 300-unit limit.
         var content = new string('a', 299) + "😀" + "tail";
 
-        var start = HybridCollection.TextStart(content);
+        var start = PassageText.Start(content);
 
         Assert.Equal(new string('a', 299), start);
         Assert.False(SearchTextRules.HasLoneSurrogate(start));
-        Assert.Equal(300, HybridCollection.TextStart(new string('a', 300) + "😀").Length);
+        Assert.Equal(300, PassageText.Start(new string('a', 300) + "😀").Length);
     }
 
     [Fact]
@@ -189,7 +189,7 @@ public sealed class HybridSearchUnitTests
     {
         var example = new ExampleSearch("e", "text", "en", "exact", [new("b", 2), new("a", 1)]);
 
-        var evaluation = HybridSearchService.Evaluate(example, 5, ["a", "b"], ["a"], ["b", "a"]);
+        var evaluation = HybridSearchRunner.Evaluate(example, 5, ["a", "b"], ["a"], ["b", "a"]);
 
         Assert.Equal([1.0 / 5, 0, 1.0 / 5], evaluation.Measures.Select(measure => measure.Precision));
         Assert.Equal([0.5, 0, 1.0], evaluation.Measures.Select(measure => measure.ReciprocalRank!.Value));
@@ -246,13 +246,32 @@ public sealed class HybridSearchUnitTests
         Assert.Equal(ExamplesUnavailableReasons.Invalid, ExampleSearchesReader.Parse(bytes).Unavailable);
 
     [Fact]
+    public void Collection_ComesFromAnotherCorpus_WhenAnyRecordOfItSaysSo()
+    {
+        Assert.False(CollectionRules.ComesFromAnotherCorpus(null, [], "a"));
+        Assert.False(CollectionRules.ComesFromAnotherCorpus("a", ["a"], "a"));
+        Assert.True(CollectionRules.ComesFromAnotherCorpus("b", [], "a"));
+        Assert.True(CollectionRules.ComesFromAnotherCorpus("a", ["a", "b"], "a"));
+        // Passages without the collection row come from a loading the lab did not record.
+        Assert.True(CollectionRules.ComesFromAnotherCorpus(null, ["a"], "a"));
+    }
+
+    [Fact]
+    public void ModelDigest_MatchesTheSameVersion_OrAnEmptyCollection()
+    {
+        Assert.True(ModelDigest.Matches(null, "abc"));
+        Assert.True(ModelDigest.Matches("abc", "abc"));
+        Assert.False(ModelDigest.Matches("abc", "abd"));
+    }
+
+    [Fact]
     public void ExampleFile_IsCheckedAgainstTheStoredCollection()
     {
         var set = ExampleSearchesReader.Parse(ExampleBytes(new[] { Example("e1", "one") })).Set!;
 
-        Assert.Equal(ExamplesUnavailableReasons.CorpusMismatch, HybridCollection.CheckExamplesAgainst(set, new string('b', 64), new HashSet<string> { "en:1:0:x" }));
-        Assert.Equal(ExamplesUnavailableReasons.UnknownPassage, HybridCollection.CheckExamplesAgainst(set, Sha, new HashSet<string>()));
-        Assert.Null(HybridCollection.CheckExamplesAgainst(set, Sha.ToUpperInvariant(), new HashSet<string> { "en:1:0:x" }));
+        Assert.Equal(ExamplesUnavailableReasons.CorpusMismatch, CollectionRules.CheckExamples(set, new string('b', 64), new HashSet<string> { "en:1:0:x" }));
+        Assert.Equal(ExamplesUnavailableReasons.UnknownPassage, CollectionRules.CheckExamples(set, Sha, new HashSet<string>()));
+        Assert.Null(CollectionRules.CheckExamples(set, Sha.ToUpperInvariant(), new HashSet<string> { "en:1:0:x" }));
     }
 
     /// <summary>

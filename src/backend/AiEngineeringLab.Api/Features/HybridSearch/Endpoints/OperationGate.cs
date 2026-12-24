@@ -1,9 +1,10 @@
-namespace AiEngineeringLab.Api.Features.TokenEmbeddings.Application;
+namespace AiEngineeringLab.Api.Features.HybridSearch.Endpoints;
 
 /// <summary>
-/// Lets one Run layers request (including the first model load) run at a time. A second request does not wait: it gets
-/// OPERATION_BUSY at once. The same pattern as LAB-005's gate, in this slice's own copy: there is no lock shared between
-/// labs (ADR-010).
+/// Lets one loading, database preparation or search run at a time, so a search never reads a collection that a
+/// loading is changing. A second request does not wait: it gets OPERATION_BUSY at once. One API process is enough for
+/// this local lab, so an in-process lock is used instead of a database lock. It is separate from LAB-004's gate:
+/// there is no lock shared between labs (LAB-005 specification, Concurrency).
 /// </summary>
 public sealed class OperationGate
 {

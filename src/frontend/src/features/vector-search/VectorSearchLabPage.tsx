@@ -27,15 +27,16 @@ import {
 const backend = 'src/backend/AiEngineeringLab.Api/Features/VectorSearch/'
 const sourceFiles = [
   { key: 'migration', path: `${backend}Infrastructure/Database/Migrations/20261203215112_InitialVectorSearch.cs`, symbol: 'InitialVectorSearch.Up' },
-  { key: 'collection', path: `${backend}Application/VectorCollection.cs`, symbol: 'VectorCollection.PrepareAsync, PrepareSeedAsync, RunSeedAsync, EmbedQueryAsync' },
+  { key: 'status', path: `${backend}Application/StatusRunner.cs`, symbol: 'StatusRunner.GetAsync, PrepareDatabaseAsync' },
+  { key: 'seedRunner', path: `${backend}Application/SeedRunner.cs`, symbol: 'SeedRunner.PrepareAsync, RunAsync' },
   { key: 'records', path: `${backend}Infrastructure/Database/Repositories/VectorRecordsRepository.cs`, symbol: 'VectorRecordsRepository.InsertBatchAsync, SearchSql, PlannerSettings, SearchAsync' },
   { key: 'seedJob', path: `${backend}Application/SeedJob.cs`, symbol: 'SeedJob.Start, Cancel, Progress' },
   { key: 'corpus', path: `${backend}Infrastructure/Files/CorpusReader.cs`, symbol: 'CorpusReader.LoadAsync' },
   { key: 'ollama', path: `${backend}Infrastructure/Ollama/VectorSearchOllamaClient.cs`, symbol: 'EmbedDocumentsAsync, EmbedQueryAsync, GetModelDigestAsync' },
   { key: 'formats', path: `${backend}Domain/EmbeddingFormats.cs`, symbol: 'EmbeddingFormats.DocumentPrefix, QueryPrefix' },
-  { key: 'indexes', path: `${backend}Application/VectorIndexes.cs`, symbol: 'VectorIndexes.BuildPendingAsync, StatusAsync, IsCurrent' },
+  { key: 'indexes', path: `${backend}Application/IndexRunner.cs`, symbol: 'IndexRunner.BuildPendingAsync, GetStatusAsync' },
   { key: 'indexBuilds', path: `${backend}Infrastructure/Database/Repositories/VectorIndexBuildsRepository.cs`, symbol: 'VectorIndexBuildsRepository.CreateIndexSql, BuildAsync, DropAllAsync' },
-  { key: 'search', path: `${backend}Application/NearestNeighborSearch.cs`, symbol: 'NearestNeighborSearch.SearchAsync' },
+  { key: 'search', path: `${backend}Application/VectorSearchRunner.cs`, symbol: 'VectorSearchRunner.SearchAsync' },
   { key: 'plan', path: `${backend}Infrastructure/Database/SearchPlanReader.cs`, symbol: 'SearchPlanReader.MethodUsed' },
   { key: 'metrics', path: `${backend}Domain/SearchMetrics.cs`, symbol: 'SearchMetrics.Recall, HasBoundaryTie, Median' },
 ] as const

@@ -3,8 +3,8 @@ using System.Text.RegularExpressions;
 namespace AiEngineeringLab.Tests.Architecture;
 
 /// <summary>
-/// The folder and dependency rules of a feature slice (ADR-016, ADR-017), checked on the source files. The checks compare
-/// names in the text, not compiled references: they catch ordinary mistakes, not every possible way around a rule.
+/// The folder and dependency rules of a feature slice (ADR-016, ADR-017, ADR-018), checked on the source files. The checks
+/// compare names in the text, not compiled references: they catch ordinary mistakes, not every possible way around a rule.
 /// </summary>
 public class FeatureLayoutTests
 {
@@ -65,6 +65,8 @@ public class FeatureLayoutTests
     [InlineData("Infrastructure/Ollama/Sample.cs", "using static AiEngineeringLab.Api.Features.Lab.Infrastructure.Files.Reader;")]
     [InlineData("Infrastructure/Database/Repositories/Sample.cs", "var x = Ollama.Client.Name;")]
     [InlineData("Application/Sample.cs", "LabEndpoints.Map();")]
+    [InlineData("Application/Helpers/Sample.cs", "")]
+    [InlineData("Application/Results/Helpers/Sample.cs", "")]
     [InlineData("Endpoints/Sample.cs", "using AiEngineeringLab.Api.Features.Other.Domain;")]
     public void Violation_IsReported(string path, string code) =>
         Assert.NotEmpty(Violations("Lab", path, WithNamespace(path, code)));
@@ -79,6 +81,7 @@ public class FeatureLayoutTests
     [InlineData("Infrastructure/Files/Results/Sample.cs", "using AiEngineeringLab.Api.Features.Lab.Domain;")]
     [InlineData("Infrastructure/Ollama/Results/Sample.cs", "")]
     [InlineData("Application/Sample.cs", "using AiEngineeringLab.Api.Features.Lab.Endpoints;")]
+    [InlineData("Application/Results/Sample.cs", "using AiEngineeringLab.Api.Features.Lab.Domain;")]
     [InlineData("Endpoints/Sample.cs", "using AiEngineeringLab.Api.Features.Lab.Infrastructure;")]
     public void AllowedCode_IsNotReported(string path, string code) =>
         Assert.Empty(Violations("Lab", path, WithNamespace(path, code)));
@@ -114,6 +117,12 @@ public class FeatureLayoutTests
         foreach (var other in AllowedFolders.Keys.Where(name => name != folder && !allowed.Contains(name)))
         {
             if (Regex.IsMatch(code, $@"\bFeatures\.{feature}\.{other}\b|(?<!\.)\b{other}\.[A-Z]")) yield return $"{path}: uses {other}/";
+        }
+
+        // The root of Application/ is for the classes that orchestrate; what they return is in Results/.
+        if (folder == "Application" && parts.Length > 2 && parts is not [_, "Results", _])
+        {
+            yield return $"{path}: not at the root of Application/ nor in its Results/";
         }
 
         if (folder == "Infrastructure")

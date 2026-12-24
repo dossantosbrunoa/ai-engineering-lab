@@ -416,12 +416,13 @@ Frontend-only codes: `NOT_A_WHOLE_NUMBER` (a decimal, or text that is not a numb
 ### Source layout
 ```
 src/backend/AiEngineeringLab.Api/Features/Chunking/
-  Endpoints/                  (folders since 2026-12-23, ADR-016)
+  Endpoints/                  (folders since 2026-12-23, ADR-016 and ADR-018)
     ChunkingEndpoints.cs      maps /api/labs/chunking/run
     ChunkingContracts.cs      request/response records
   Application/
     ChunkingValidator.cs      validation
     ChunkingRunner.cs         validation + strategy dispatch + response
+    Results/ChunkingOutcome.cs  the response or the errors
   Domain/
     FixedSizeChunker.cs
     ParagraphChunker.cs

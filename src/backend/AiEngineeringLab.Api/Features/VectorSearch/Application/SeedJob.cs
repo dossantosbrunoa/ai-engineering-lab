@@ -1,4 +1,5 @@
 using System.Threading.Channels;
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Results;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database;
@@ -40,7 +41,7 @@ public sealed class SeedJob(IServiceScopeFactory scopes, ILogger<SeedJob> logger
 
     /// <summary>
     /// Starts the loading of <paramref name="plan"/>. The caller has passed the checks of
-    /// <see cref="VectorCollection.PrepareSeedAsync"/> and owns <paramref name="lease"/>, which this loading releases
+    /// <see cref="SeedRunner.PrepareAsync"/> and owns <paramref name="lease"/>, which this loading releases
     /// when it ends: while it is held, no second loading can start.
     /// </summary>
     public SeedProgress Start(SeedPlan plan, IDisposable lease)
@@ -102,8 +103,8 @@ public sealed class SeedJob(IServiceScopeFactory scopes, ILogger<SeedJob> logger
         try
         {
             await using var scope = scopes.CreateAsyncScope();
-            var collection = scope.ServiceProvider.GetRequiredService<VectorCollection>();
-            error = await collection.RunSeedAsync(
+            var runner = scope.ServiceProvider.GetRequiredService<SeedRunner>();
+            error = await runner.RunAsync(
                 plan,
                 committed => Update(state => state with { Committed = committed }),
                 method => Update(state => state with { Phase = SeedPhases.Indexing, IndexBuilding = method }),

@@ -152,7 +152,9 @@
       "model": "Runs layers 0 to 7 of the code (layers 1 to 8 on this page): RMSNorm, attention with the causal mask and RoPE, then the MLP",
       "comparison": "Cosine similarity, exact identity and largest difference: calculated by the lab, not output by the model",
       "holder": "Opens the files when first needed and loads the layers once, inside the gate that lets one calculation run at a time",
-      "service": "Tokenizes again, checks the positions, runs both sentences and chooses the reference token"
+      "runner": "The steps of each request: tokenizes again, reads the two rows of the table or runs the layers on both sentences, and compares the vectors",
+      "validator": "Checks the number of tokens and the selected positions; to run the layers, both tokens must have the same ID",
+      "reference": "Chooses the reference token: the nearest one with a different ID, never position 0"
     }
   },
   "errors": {

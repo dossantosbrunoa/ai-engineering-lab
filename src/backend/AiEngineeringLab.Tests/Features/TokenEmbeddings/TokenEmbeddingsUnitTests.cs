@@ -90,26 +90,26 @@ public sealed class TokenEmbeddingsUnitTests
     [Fact]
     public void ReferencePosition_IsTheNearestEarlierDifferentToken_NeverPositionZero()
     {
-        Assert.Equal(2, TokenEmbeddingsService.ReferencePosition(Tokens(10, 11, 12, 13), 3));
+        Assert.Equal(2, ReferenceToken.Position(Tokens(10, 11, 12, 13), 3));
         // Repeated IDs are skipped.
-        Assert.Equal(1, TokenEmbeddingsService.ReferencePosition(Tokens(10, 11, 13, 13), 3));
+        Assert.Equal(1, ReferenceToken.Position(Tokens(10, 11, 13, 13), 3));
         // Position 0 is never the reference: the nearest later different token is used instead.
-        Assert.Equal(2, TokenEmbeddingsService.ReferencePosition(Tokens(10, 13, 14), 1));
+        Assert.Equal(2, ReferenceToken.Position(Tokens(10, 13, 14), 1));
         // No other token except position 0: no reference.
-        Assert.Null(TokenEmbeddingsService.ReferencePosition(Tokens(10, 13), 1));
-        Assert.Null(TokenEmbeddingsService.ReferencePosition(Tokens(10, 13, 13), 1));
+        Assert.Null(ReferenceToken.Position(Tokens(10, 13), 1));
+        Assert.Null(ReferenceToken.Position(Tokens(10, 13, 13), 1));
     }
 
     [Fact]
     public void ValidateTexts_ReportsEachSentence()
     {
-        var codes = TokenEmbeddingsService.ValidateTexts(null, new string('a', TokenEmbeddingsLimits.MaxTextLength + 1));
+        var codes = TokenEmbeddingsValidator.ValidateTexts(null, new string('a', TokenEmbeddingsLimits.MaxTextLength + 1));
 
         Assert.Equal(["TEXT_REQUIRED", "TEXT_TOO_LONG"], codes.Select(error => error.Code));
         Assert.Equal(["textA", "textB"], codes.Select(error => error.Field));
         Assert.Equal(TokenEmbeddingsLimits.MaxTextLength + 1, codes[1].Parameters!["actual"]);
-        Assert.Empty(TokenEmbeddingsService.ValidateTexts("a", new string('a', TokenEmbeddingsLimits.MaxTextLength)));
-        Assert.Equal(["TEXT_REQUIRED"], TokenEmbeddingsService.ValidateTexts("", "b").Select(error => error.Code));
+        Assert.Empty(TokenEmbeddingsValidator.ValidateTexts("a", new string('a', TokenEmbeddingsLimits.MaxTextLength)));
+        Assert.Equal(["TEXT_REQUIRED"], TokenEmbeddingsValidator.ValidateTexts("", "b").Select(error => error.Code));
     }
 
     // --- Safetensors reader -----------------------------------------------------------------------------------------

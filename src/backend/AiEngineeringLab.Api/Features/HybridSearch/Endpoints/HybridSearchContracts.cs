@@ -23,7 +23,7 @@ public sealed record ExampleSummary(string Id, string Text, string Language, str
 
 /// <summary>
 /// <c>StoredCorpusMismatch</c> is true when the corpus is usable and the stored collection comes from another corpus
-/// (the same check as the start of a loading, <c>HybridCollection.ComesFromAnotherCorpusAsync</c>): it must
+/// (the same check as the start of a loading, <c>CollectionRules.ComesFromAnotherCorpus</c>): it must
 /// then be reset, which the page says at once. Without a usable corpus there is nothing to compare with, so it is false.
 /// </summary>
 public sealed record StatusResponse(

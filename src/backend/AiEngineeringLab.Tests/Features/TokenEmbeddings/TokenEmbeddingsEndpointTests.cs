@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using AiEngineeringLab.Api.Features.TokenEmbeddings.Application;
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Endpoints;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure.Files;
 using Microsoft.AspNetCore.Builder;

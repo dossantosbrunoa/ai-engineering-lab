@@ -106,7 +106,9 @@ public sealed class LanguageModelInferenceOllamaClient(
 
                 var body = await ReadJsonAsync<OllamaGenerateResponse>(response.Content, cancellationToken);
                 if (body is null) return OllamaGenerationResult.Failure(InvalidResponse);
-                return new OllamaGenerationResult(digest, body, null);
+                var result = ToResult(digest, body);
+                if (result.ErrorCode is not null) logger.LogWarning("Ollama's generation answer is missing required fields");
+                return result;
             }
         }
         catch (Exception) when (cancellationToken.IsCancellationRequested)
@@ -131,6 +133,37 @@ public sealed class LanguageModelInferenceOllamaClient(
             return OllamaGenerationResult.Failure(InvalidResponse);
         }
     }
+
+    /// <summary>
+    /// Checks Ollama's answer and takes it out of Ollama's own JSON. An answer without what every one must have (a
+    /// finished generation with text and, for each token, a piece and a log probability) is INVALID_INFERENCE_RESPONSE.
+    /// Public so tests can check every field.
+    /// </summary>
+    public static OllamaGenerationResult ToResult(string? digest, OllamaGenerateResponse answer)
+    {
+        if (answer.Done is not true || answer.Response is null) return OllamaGenerationResult.Failure(InvalidResponse);
+
+        var tokens = new List<ReportedToken>();
+        foreach (var entry in answer.Logprobs ?? [])
+        {
+            var candidates = new List<ReportedToken>();
+            foreach (var item in entry.TopLogprobs ?? [])
+            {
+                if (item.Token is null || item.Logprob is not { } candidateLogprob) return OllamaGenerationResult.Failure(InvalidResponse);
+                candidates.Add(new ReportedToken(item.Token, item.Bytes, candidateLogprob, []));
+            }
+
+            if (entry.Token is null || entry.Logprob is not { } logprob) return OllamaGenerationResult.Failure(InvalidResponse);
+            tokens.Add(new ReportedToken(entry.Token, entry.Bytes, logprob, candidates));
+        }
+
+        return new OllamaGenerationResult(
+            null, digest, answer.Response, tokens, answer.DoneReason, answer.EvalCount, answer.PromptEvalCount,
+            ToSeconds(answer.TotalDuration), ToSeconds(answer.LoadDuration));
+    }
+
+    /// <summary>Ollama reports durations in nanoseconds.</summary>
+    private static double? ToSeconds(long? nanoseconds) => nanoseconds is { } value ? value / 1e9 : null;
 
     /// <summary>True when a 404 body is one of Ollama's missing-model errors. Its text is never logged.</summary>
     private static async Task<bool> IsMissingModelAsync(HttpResponseMessage response, CancellationToken cancellationToken)

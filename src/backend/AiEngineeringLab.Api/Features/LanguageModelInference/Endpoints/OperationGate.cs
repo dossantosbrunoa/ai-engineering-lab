@@ -1,4 +1,4 @@
-namespace AiEngineeringLab.Api.Features.LanguageModelInference.Application;
+namespace AiEngineeringLab.Api.Features.LanguageModelInference.Endpoints;
 
 /// <summary>
 /// Lets one generation run at a time (including the first model load in Ollama). A second request does not wait: it gets
