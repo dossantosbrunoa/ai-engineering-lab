@@ -1,10 +1,8 @@
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Interfaces;
 using AiEngineeringLab.Api.Features.VectorSearch.Application.Results;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
-using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database;
-using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database.Repositories;
-using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Ollama;
 using AiEngineeringLab.Api.Http;
 using Microsoft.Extensions.Options;
 
@@ -13,13 +11,13 @@ namespace AiEngineeringLab.Api.Features.VectorSearch.Application;
 /// <summary>
 /// Finds the K stored passages closest to the learner's text with exact search, HNSW or IVFFlat, checks the executed
 /// plan, takes the median time and compares each approximate result with the exact one (recall). The query, its
-/// planner settings and its timing are in <see cref="VectorRecordsRepository"/>.
+/// planner settings and its timing are in <c>VectorRecordsRepository</c>.
 /// </summary>
 public sealed class VectorSearchRunner(
-    VectorSearchDatabase database,
-    VectorRecordsRepository records,
+    IVectorSearchDatabase database,
+    IVectorRecordsRepository records,
     IndexRunner indexes,
-    VectorSearchOllamaClient ollama,
+    IVectorSearchOllamaClient ollama,
     IOptions<VectorSearchOptions> options)
 {
     public async Task<Outcome<SearchResponse>> SearchAsync(SearchRequest request, CancellationToken cancellationToken)

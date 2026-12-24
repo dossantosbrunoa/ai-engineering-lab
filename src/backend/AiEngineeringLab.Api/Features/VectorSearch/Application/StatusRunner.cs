@@ -1,9 +1,8 @@
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Interfaces;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database;
-using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database.Repositories;
-using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Files;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.VectorSearch.Application;
@@ -13,9 +12,9 @@ namespace AiEngineeringLab.Api.Features.VectorSearch.Application;
 /// and the loading. It also prepares the database, which ends with the new status.
 /// </summary>
 public sealed class StatusRunner(
-    VectorSearchDatabase database,
-    VectorRecordsRepository records,
-    CorpusReader corpusReader,
+    IVectorSearchDatabase database,
+    IVectorRecordsRepository records,
+    ICorpusReader corpusReader,
     IndexRunner indexes,
     SeedJob seedJob,
     IOptions<VectorSearchOptions> options,

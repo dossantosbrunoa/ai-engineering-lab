@@ -60,7 +60,7 @@ public sealed class VectorizationAboutExamplesTests
                 documents.Select(text => TextVectorizer.BuildTerms(TextVectorizer.ExtractWords(text), request.NgramSize ?? 1)),
                 terms);
 
-            var outcome = VectorizationRunner.Run(request);
+            var outcome = new VectorizationRunner().Run(request);
             Assert.True(outcome.IsValid, string.Join(", ", outcome.Errors.Select(error => error.Code)));
             var actual = outcome.Response!;
 

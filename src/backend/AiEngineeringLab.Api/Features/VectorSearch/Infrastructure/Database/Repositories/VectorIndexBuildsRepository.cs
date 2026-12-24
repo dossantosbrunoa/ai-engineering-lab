@@ -1,4 +1,6 @@
 using System.Diagnostics;
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Interfaces;
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Interfaces.Results;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -12,6 +14,7 @@ namespace AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database.Rep
 /// indexes are not created by the migrations; <c>IndexRunner</c> decides when to build them.
 /// </summary>
 public sealed class VectorIndexBuildsRepository(VectorSearchDbContext context, VectorSearchDataSource database)
+    : IVectorIndexBuildsRepository
 {
     /// <summary>
     /// The SQL that builds one index for a collection of <paramref name="records"/> records. Identifiers and settings
@@ -31,7 +34,7 @@ public sealed class VectorIndexBuildsRepository(VectorSearchDbContext context, V
         _ => throw new ArgumentOutOfRangeException(nameof(method)),
     };
 
-    public static string IndexName(string method) => method == VectorSearchMethods.Hnsw
+    private static string IndexName(string method) => method == VectorSearchMethods.Hnsw
         ? VectorSearchDbContext.HnswIndex
         : VectorSearchDbContext.IvfflatIndex;
 
@@ -100,20 +103,25 @@ public sealed class VectorIndexBuildsRepository(VectorSearchDbContext context, V
         await context.SaveChangesAsync(cancellationToken);
     }
 
-    /// <summary>The size in bytes of each vector index PostgreSQL has, read from its catalog, by index name.</summary>
-    public async Task<Dictionary<string, long>> ExistingIndexSizesAsync(CancellationToken cancellationToken)
+    /// <summary>The size in bytes of each vector index PostgreSQL has, read from its catalog, by method.</summary>
+    public async Task<IReadOnlyDictionary<string, long>> ExistingIndexSizesAsync(CancellationToken cancellationToken)
     {
+        var methods = VectorSearchMethods.Indexed.ToDictionary(IndexName);
         var sizes = new Dictionary<string, long>();
         await using var command = database.DataSource.CreateCommand(
             "SELECT indexname, pg_relation_size(indexname::regclass) FROM pg_indexes WHERE tablename = @table AND indexname = ANY(@names)");
         command.Parameters.AddWithValue("table", VectorSearchDbContext.RecordsTable);
-        command.Parameters.AddWithValue("names", new[] { VectorSearchDbContext.HnswIndex, VectorSearchDbContext.IvfflatIndex });
+        command.Parameters.AddWithValue("names", methods.Keys.ToArray());
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-        while (await reader.ReadAsync(cancellationToken)) sizes[reader.GetString(0)] = reader.GetInt64(1);
+        while (await reader.ReadAsync(cancellationToken)) sizes[methods[reader.GetString(0)]] = reader.GetInt64(1);
         return sizes;
     }
 
     /// <summary>The last successful build of each method, by method.</summary>
-    public Task<Dictionary<string, VectorIndexBuild>> BuildsAsync(CancellationToken cancellationToken) =>
-        context.IndexBuilds.AsNoTracking().ToDictionaryAsync(build => build.Method, cancellationToken);
+    public async Task<IReadOnlyDictionary<string, IndexBuildResult>> BuildsAsync(CancellationToken cancellationToken) =>
+        await context.IndexBuilds.AsNoTracking().ToDictionaryAsync(
+            build => build.Method,
+            build => new IndexBuildResult(
+                new VectorIndex(build.Method, build.RecordCount, build.Lists, build.M, build.EfConstruction), build.BuildMilliseconds),
+            cancellationToken);
 }

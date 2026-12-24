@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Application.Interfaces;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Endpoints;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure.Files;
@@ -36,6 +37,10 @@ public sealed class TokenEmbeddingsEndpointsTests(WebApplicationFactory<Program>
                 configure?.Invoke(options);
             });
         }));
+
+    /// <summary>The real class behind the interface, to check whether the layers are loaded.</summary>
+    private static ModelHolder Holder(WebApplicationFactory<Program> app) =>
+        Assert.IsType<ModelHolder>(app.Services.GetRequiredService<IModelHolder>());
 
     private static async Task<(HttpStatusCode Status, JsonElement Body)> Post(HttpClient client, string path, object body)
     {
@@ -155,7 +160,7 @@ public sealed class TokenEmbeddingsEndpointsTests(WebApplicationFactory<Program>
         var (_, different) = await Post(client, "compare-rows", Selection("1 2", "1", 2, 0));
         Assert.False(different.GetProperty("exactlyIdentical").GetBoolean());
         Assert.True(different.GetProperty("cosine").GetDouble() < 1.0);
-        Assert.False(app.Services.GetRequiredService<ModelHolder>().IsLoaded);
+        Assert.False(Holder(app).IsLoaded);
     }
 
     [Fact]
@@ -189,7 +194,7 @@ public sealed class TokenEmbeddingsEndpointsTests(WebApplicationFactory<Program>
         Assert.Equal(3, states.GetArrayLength());
         Assert.All(states.EnumerateArray(), state => Assert.True(state.GetProperty("exactlyIdentical").GetBoolean()));
         Assert.Equal(1, suffix.GetProperty("reference").GetProperty("position").GetInt32()); // the space before "2"
-        Assert.True(app.Services.GetRequiredService<ModelHolder>().IsLoaded);
+        Assert.True(Holder(app).IsLoaded);
 
         // Different earlier text: the table row is identical, the layers are not.
         var (_, prefix) = await Post(client, "run-layers", Selection("1 2", "3 2", 2, 2));
@@ -255,7 +260,7 @@ public sealed class TokenEmbeddingsEndpointsTests(WebApplicationFactory<Program>
 
         Assert.Equal(HttpStatusCode.GatewayTimeout, status);
         Assert.Equal(["COMPUTATION_TIMEOUT"], Codes(problem));
-        Assert.False(app.Services.GetRequiredService<ModelHolder>().IsLoaded); // the cancelled load left nothing behind
+        Assert.False(Holder(app).IsLoaded); // the cancelled load left nothing behind
         using var lease = app.Services.GetRequiredService<OperationGate>().TryEnter();
         Assert.NotNull(lease);
     }
@@ -289,7 +294,7 @@ public sealed class TokenEmbeddingsEndpointsTests(WebApplicationFactory<Program>
     {
         using var app = App();
         using var client = app.CreateClient();
-        var holder = app.Services.GetRequiredService<ModelHolder>();
+        var holder = Holder(app);
 
         // 1. Disconnected during the first load.
         await AssertStoppedByDisconnect(app, client);

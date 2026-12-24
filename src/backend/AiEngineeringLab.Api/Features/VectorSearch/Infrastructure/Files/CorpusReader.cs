@@ -2,8 +2,9 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Interfaces;
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Interfaces.Results;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
-using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Files.Results;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Files;
@@ -13,7 +14,7 @@ namespace AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Files;
 /// with LAB-005 (ADR-014). Fields this lab does not use (revision, subject, paragraph position) are ignored. It only
 /// reads and validates; it never downloads, writes or changes text (ADR-007).
 /// </summary>
-public sealed class CorpusReader(IOptions<VectorSearchOptions> options, IHostEnvironment environment)
+public sealed class CorpusReader(IOptions<VectorSearchOptions> options, IHostEnvironment environment) : ICorpusReader
 {
     private sealed record Manifest(string? Sha256, string? Source, string? Snapshot, string? Revision, int? Count);
 

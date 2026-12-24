@@ -1,4 +1,5 @@
 using System.Net.Sockets;
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 
@@ -8,7 +9,7 @@ namespace AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database;
 /// Operations on the lab database as a whole, not on one table: whether it can be reached, whether its EF Core
 /// migrations are applied, applying them, and the installed pgvector version.
 /// </summary>
-public sealed class VectorSearchDatabase(VectorSearchDbContext context, VectorSearchDataSource database)
+public sealed class VectorSearchDatabase(VectorSearchDbContext context, VectorSearchDataSource database) : IVectorSearchDatabase
 {
     /// <summary>
     /// Opens and closes one connection. Any failure here means the database cannot be reached, even when it shows up

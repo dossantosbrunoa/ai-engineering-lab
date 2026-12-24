@@ -1,8 +1,9 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces;
+using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces.Results;
 using AiEngineeringLab.Api.Features.HybridSearch.Domain;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Ollama.Results;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Ollama;
@@ -15,7 +16,7 @@ namespace AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Ollama;
 public sealed class HybridSearchOllamaClient(
     HttpClient httpClient,
     IOptions<HybridSearchOptions> options,
-    ILogger<HybridSearchOllamaClient> logger)
+    ILogger<HybridSearchOllamaClient> logger) : IHybridSearchOllamaClient
 {
     /// <summary>
     /// The address to use as an HttpClient base address. A trailing slash keeps any path of the configured

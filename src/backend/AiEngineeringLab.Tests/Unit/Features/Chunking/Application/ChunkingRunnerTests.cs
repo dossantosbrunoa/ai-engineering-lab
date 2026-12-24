@@ -13,14 +13,14 @@ public sealed class ChunkingRunnerTests
 
     private static ChunkingError SingleError(ChunkingRequest request)
     {
-        var outcome = ChunkingRunner.Run(request);
+        var outcome = new ChunkingRunner().Run(request);
         Assert.False(outcome.IsValid);
         return Assert.Single(outcome.Errors);
     }
 
     private static ChunkingResponse Success(ChunkingRequest request)
     {
-        var outcome = ChunkingRunner.Run(request);
+        var outcome = new ChunkingRunner().Run(request);
         Assert.True(outcome.IsValid, string.Join(", ", outcome.Errors.Select(error => error.Code)));
         return outcome.Response!;
     }
@@ -191,8 +191,8 @@ public sealed class ChunkingRunnerTests
     {
         var request = new ChunkingRequest(MixedText, strategy, size, overlap);
 
-        var first = JsonSerializer.Serialize(ChunkingRunner.Run(request).Response);
-        var second = JsonSerializer.Serialize(ChunkingRunner.Run(request).Response);
+        var first = JsonSerializer.Serialize(new ChunkingRunner().Run(request).Response);
+        var second = JsonSerializer.Serialize(new ChunkingRunner().Run(request).Response);
 
         Assert.Equal(first, second);
     }

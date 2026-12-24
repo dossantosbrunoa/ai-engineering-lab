@@ -1,8 +1,9 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Application.Interfaces;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Application.Interfaces.Results;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Domain;
-using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure.Ollama.Results;
 using Microsoft.Extensions.Options;
 using static AiEngineeringLab.Api.Features.LanguageModelInference.Domain.LanguageModelInferenceErrorCodes;
 
@@ -17,7 +18,7 @@ namespace AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure.Ol
 public sealed class LanguageModelInferenceOllamaClient(
     HttpClient httpClient,
     IOptions<LanguageModelInferenceOptions> options,
-    ILogger<LanguageModelInferenceOllamaClient> logger)
+    ILogger<LanguageModelInferenceOllamaClient> logger) : ILanguageModelInferenceOllamaClient
 {
     /// <summary>
     /// The address to use as an HttpClient base address. A trailing slash keeps any path of the configured address

@@ -262,7 +262,7 @@ describe('VectorizationLabPage — education', () => {
     for (const [path, symbols] of listed) {
       const source = repositoryFile(path!)
       for (const symbol of symbols!.split(', ')) {
-        expect(source).toMatch(new RegExp(`static [^=;]*\\b${symbol.split('.').at(-1)}(<[^>]+>)?\\(`))
+        expect(source).toMatch(new RegExp(`(public|private|internal) [^=;\\n]*\\b${symbol.split('.').at(-1)}(<[^>]+>)?\\(`))
       }
     }
   })

@@ -1,5 +1,5 @@
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Interfaces.Results;
 using AiEngineeringLab.Api.Features.VectorSearch.Application.Results;
-using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Files.Results;
 
 namespace AiEngineeringLab.Tests.Unit.Features.VectorSearch.Application.Results;
 

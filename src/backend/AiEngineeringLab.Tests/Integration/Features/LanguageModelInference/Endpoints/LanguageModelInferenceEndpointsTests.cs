@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
+using AiEngineeringLab.Api.Features.LanguageModelInference.Application.Interfaces;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Endpoints;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure.Ollama;
@@ -23,7 +24,7 @@ public sealed class LanguageModelInferenceEndpointsTests(WebApplicationFactory<P
     private WebApplicationFactory<Program> App(FakeGenerateHandler handler, TimeSpan? timeout = null, TimeProvider? clock = null) =>
         factory.WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
         {
-            services.AddHttpClient<LanguageModelInferenceOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => handler);
+            services.AddHttpClient<ILanguageModelInferenceOllamaClient, LanguageModelInferenceOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => handler);
             if (timeout is { } value) services.PostConfigure<LanguageModelInferenceOptions>(options => options.Timeout = value);
             if (clock is not null) services.AddSingleton(clock);
         }));

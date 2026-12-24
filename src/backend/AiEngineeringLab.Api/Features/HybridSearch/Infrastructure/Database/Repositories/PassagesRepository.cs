@@ -1,5 +1,6 @@
+using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces;
+using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces.Results;
 using AiEngineeringLab.Api.Features.HybridSearch.Domain;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database.ReadModels;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Npgsql;
@@ -13,6 +14,7 @@ namespace AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database.Rep
 /// </summary>
 public sealed class PassagesRepository(
     HybridSearchDbContext context, HybridSearchDataSource database, IOptions<HybridSearchOptions> options)
+    : IPassagesRepository
 {
     private const string Columns =
         "id, source_id, article_id, title, source_url, language, theme, paragraph_index, dataset_source, dataset_snapshot, dataset_revision, content";
@@ -77,13 +79,13 @@ public sealed class PassagesRepository(
     }
 
     /// <summary>The <paramref name="limit"/> passages nearest to the query vector, with their cosine distance (<see cref="VectorSql"/>).</summary>
-    public async Task<List<NearestPassageReadModel>> NearestAsync(float[] query, int limit, CancellationToken cancellationToken)
+    public async Task<List<NearestPassageResult>> NearestAsync(float[] query, int limit, CancellationToken cancellationToken)
     {
         await using var command = database.DataSource.CreateCommand(VectorSql);
         command.Parameters.AddWithValue("query", new Vector(query));
         command.Parameters.AddWithValue("limit", limit);
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-        var rows = new List<NearestPassageReadModel>();
+        var rows = new List<NearestPassageResult>();
         while (await reader.ReadAsync(cancellationToken)) rows.Add(new(ReadPassage(reader), reader.GetDouble(12)));
         return rows;
     }

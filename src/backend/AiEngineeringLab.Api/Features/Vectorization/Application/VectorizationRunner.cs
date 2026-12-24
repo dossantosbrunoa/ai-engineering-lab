@@ -8,9 +8,9 @@ namespace AiEngineeringLab.Api.Features.Vectorization.Application;
 /// Validates a request, runs the steps of the selected strategy (<see cref="TextVectorizer"/>) and builds the
 /// response.
 /// </summary>
-public static class VectorizationRunner
+public sealed class VectorizationRunner
 {
-    public static VectorizationOutcome Run(VectorizationRequest request)
+    public VectorizationOutcome Run(VectorizationRequest request)
     {
         var errors = VectorizationValidator.Validate(request);
         if (errors.Count > 0) return new VectorizationOutcome(null, errors);

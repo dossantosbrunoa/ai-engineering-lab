@@ -24,6 +24,7 @@ Look in docs/labs/ for the specification of the requested lab (by ID or name):
    - problem, scope and prerequisites;
    - the subtitle (one plain-language question, with no term the About text has not explained yet) and the "About this lab" text, in en-US and pt-BR, following CLAUDE.md;
    - inputs, outputs, API with stable error codes, UI;
+   - the backend design, following CLAUDE.md "Backend feature layout" and "Backend code quality": the classes of each folder with their responsibility, the interfaces in `Application/Interfaces/` and the lifetime of each registered class;
    - metrics with their formulas, limitations, tests and bilingual acceptance criteria;
    - translation namespaces and sources.
 4. Present the plan in Portuguese and stop for the maintainer's approval.
@@ -40,6 +41,7 @@ Treat the specification as the initial planning proposal, not as technically unq
    - references: check that each one is accessible and supports its claim, following CLAUDE.md "Technical research and references" (Microsoft Learn first);
    - inconsistencies, gaps and contradictory requirements, including what /implement-lab needs from the template and CLAUDE.md (educational UI, internationalization, acceptance criteria, tests);
    - compatibility with the existing architecture and code, and opportunities to reuse components;
+   - the backend design against CLAUDE.md "Backend feature layout" and "Backend code quality": folders, runners, interfaces and dependencies;
    - unnecessary dependencies or abstractions;
    - edge cases, technical risks and limitations;
    - feasibility of the proposed experiments;

@@ -1,10 +1,7 @@
+using AiEngineeringLab.Api.Features.VectorSearch.Application.Interfaces;
 using AiEngineeringLab.Api.Features.VectorSearch.Application.Results;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
-using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database;
-using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Database.Repositories;
-using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Files;
-using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.Ollama;
 using AiEngineeringLab.Api.Http;
 using Microsoft.Extensions.Options;
 
@@ -12,13 +9,13 @@ namespace AiEngineeringLab.Api.Features.VectorSearch.Application;
 
 /// <summary>
 /// The loading of the sample passages: the checks before it and its steps, in batches. <see cref="SeedJob"/> decides
-/// when it runs, follows its progress and cancels it. The SQL is in <see cref="VectorRecordsRepository"/>.
+/// when it runs, follows its progress and cancels it. The SQL is in <c>VectorRecordsRepository</c>.
 /// </summary>
 public sealed class SeedRunner(
-    VectorSearchDatabase database,
-    VectorRecordsRepository records,
-    CorpusReader corpusReader,
-    VectorSearchOllamaClient ollama,
+    IVectorSearchDatabase database,
+    IVectorRecordsRepository records,
+    ICorpusReader corpusReader,
+    IVectorSearchOllamaClient ollama,
     IndexRunner indexes,
     IOptions<VectorSearchOptions> options)
 {
@@ -47,7 +44,7 @@ public sealed class SeedRunner(
 
     /// <summary>
     /// Embeds the missing passages in batches of <see cref="VectorSearchOptions.SeedBatchSize"/> and stores each batch in
-    /// one transaction (<see cref="VectorRecordsRepository.InsertBatchAsync"/>), then builds every index that is not
+    /// one transaction (<see cref="IVectorRecordsRepository.InsertBatchAsync"/>), then builds every index that is not
     /// ready. No transaction is held while Ollama works. Inserting the same passage twice is impossible (unique source
     /// ID, ON CONFLICT DO NOTHING), so a repeated or interrupted loading never duplicates rows, and a cancelled loading
     /// keeps every committed batch. In the transaction that stores the first new passages, it drops the indexes, which

@@ -1,8 +1,9 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using AiEngineeringLab.Api.Features.TextEmbeddings.Application.Interfaces;
+using AiEngineeringLab.Api.Features.TextEmbeddings.Application.Interfaces.Results;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Domain;
-using AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure.Ollama.Results;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure.Ollama;
@@ -14,7 +15,7 @@ namespace AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure.Ollama;
 public sealed class TextEmbeddingsOllamaClient(
     HttpClient httpClient,
     IOptions<TextEmbeddingsOptions> options,
-    ILogger<TextEmbeddingsOllamaClient> logger)
+    ILogger<TextEmbeddingsOllamaClient> logger) : ITextEmbeddingsOllamaClient
 {
     /// <summary>
     /// The address to use as an HttpClient base address. A trailing slash keeps any path of the configured

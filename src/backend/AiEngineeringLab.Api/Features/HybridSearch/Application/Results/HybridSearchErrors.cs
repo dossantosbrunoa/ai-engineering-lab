@@ -1,5 +1,5 @@
+using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces.Results;
 using AiEngineeringLab.Api.Features.HybridSearch.Domain;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Files.Results;
 using AiEngineeringLab.Api.Http;
 
 namespace AiEngineeringLab.Api.Features.HybridSearch.Application.Results;

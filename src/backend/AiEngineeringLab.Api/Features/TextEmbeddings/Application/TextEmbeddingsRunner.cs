@@ -1,12 +1,12 @@
+using AiEngineeringLab.Api.Features.TextEmbeddings.Application.Interfaces;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Application.Results;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Domain;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Endpoints;
-using AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure.Ollama;
 
 namespace AiEngineeringLab.Api.Features.TextEmbeddings.Application;
 
 /// <summary>Gets the embeddings of both texts from the model and compares them.</summary>
-public sealed class TextEmbeddingsRunner(TextEmbeddingsOllamaClient client)
+public sealed class TextEmbeddingsRunner(ITextEmbeddingsOllamaClient client)
 {
     /// <summary>Expects a request that passed <see cref="TextEmbeddingsValidator"/>.</summary>
     public async Task<TextEmbeddingsOutcome> RunAsync(TextEmbeddingsRequest request, CancellationToken cancellationToken)

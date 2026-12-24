@@ -2,8 +2,9 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces;
+using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces.Results;
 using AiEngineeringLab.Api.Features.HybridSearch.Domain;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Files.Results;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Files;
@@ -13,7 +14,7 @@ namespace AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Files;
 /// with LAB-004 (ADR-014). It only reads and validates; it never downloads, writes or changes text (ADR-007). A copy
 /// of LAB-004's reader, with the extra fields this lab uses (features do not import each other).
 /// </summary>
-public sealed class CorpusReader(IOptions<HybridSearchOptions> options, IHostEnvironment environment)
+public sealed class CorpusReader(IOptions<HybridSearchOptions> options, IHostEnvironment environment) : ICorpusReader
 {
     private sealed record Manifest(string? Sha256, string? Source, string? Snapshot, string? Revision, int? Count);
 

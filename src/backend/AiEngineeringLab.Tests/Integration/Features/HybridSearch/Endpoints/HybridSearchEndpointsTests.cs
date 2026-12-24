@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces;
 using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
 using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Ollama;
 using AiEngineeringLab.Tests.TestSupport.Features.HybridSearch;
@@ -33,7 +34,7 @@ public sealed class HybridSearchEndpointsTests(WebApplicationFactory<Program> fa
                 options.ConnectionString = ClosedDatabase;
                 if (corpusDirectory is not null) options.CorpusDirectory = corpusDirectory;
             });
-            services.AddHttpClient<HybridSearchOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => new FakeHybridOllama());
+            services.AddHttpClient<IHybridSearchOllamaClient, HybridSearchOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => new FakeHybridOllama());
         }));
 
     private static async Task<(HttpStatusCode Status, JsonElement Body)> Post(HttpClient client, string path, object body)

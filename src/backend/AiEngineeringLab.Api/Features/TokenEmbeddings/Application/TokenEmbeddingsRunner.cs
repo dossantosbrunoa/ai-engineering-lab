@@ -1,8 +1,8 @@
+using AiEngineeringLab.Api.Features.TokenEmbeddings.Application.Interfaces;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Application.Results;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Domain;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Endpoints;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
-using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure.Files;
 using AiEngineeringLab.Api.Http;
 using Microsoft.Extensions.Options;
 
@@ -11,9 +11,9 @@ namespace AiEngineeringLab.Api.Features.TokenEmbeddings.Application;
 /// <summary>
 /// The three operations of LAB-007. Every request is tokenized again here: the browser sends only texts and positions,
 /// never IDs, vectors or paths. The caller has checked the texts
-/// (<see cref="TokenEmbeddingsValidator.ValidateTexts"/>). Model-file problems surface as <see cref="ModelFilesException"/>.
+/// (<see cref="TokenEmbeddingsValidator.ValidateTexts"/>). Model-file problems surface as exceptions of <see cref="IModelHolder"/>.
 /// </summary>
-public sealed class TokenEmbeddingsRunner(ModelHolder holder, IOptions<TokenEmbeddingsOptions> options)
+public sealed class TokenEmbeddingsRunner(IModelHolder holder, IOptions<TokenEmbeddingsOptions> options)
 {
     /// <summary>Numbers of each table row shown in the comparison of table rows.</summary>
     private const int PreviewLength = 8;
@@ -38,9 +38,8 @@ public sealed class TokenEmbeddingsRunner(ModelHolder holder, IOptions<TokenEmbe
         if (selection.Errors.Count > 0) return Outcome<CompareRowsResponse>.Fail([.. selection.Errors]);
         var (tokenA, tokenB) = (selection.TokenA!, selection.TokenB!);
 
-        var reader = holder.GetFiles().Reader;
-        var rowA = Qwen3ModelLoader.ReadEmbeddingRow(reader, Spec, tokenA.Id);
-        var rowB = Qwen3ModelLoader.ReadEmbeddingRow(reader, Spec, tokenB.Id);
+        var rowA = holder.ReadEmbeddingRow(tokenA.Id);
+        var rowB = holder.ReadEmbeddingRow(tokenB.Id);
         var comparison = VectorComparison.Compare(rowA, rowB);
         return Outcome<CompareRowsResponse>.Ok(new CompareRowsResponse(
             Spec.Identity,
@@ -109,7 +108,7 @@ public sealed class TokenEmbeddingsRunner(ModelHolder holder, IOptions<TokenEmbe
 
     private (SentenceTokens A, SentenceTokens B, IReadOnlyList<LabError> Errors) EncodeBoth(string textA, string textB)
     {
-        var tokenizer = holder.GetFiles().Tokenizer;
+        var tokenizer = holder.GetTokenizer();
         var a = tokenizer.Encode(textA);
         var b = tokenizer.Encode(textB);
         return (a, b, TokenEmbeddingsValidator.ValidateCounts(a, b));
