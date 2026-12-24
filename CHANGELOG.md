@@ -8,6 +8,12 @@ Each section summarizes the state a release delivered, not every intermediate st
 
 ## Unreleased
 
+## v0.10.6 — 2026-12-24
+
+Backend unit and integration tests in separate folders ([release notes](docs/releases/v0.10.6.md)).
+
+- **Unit and integration tests in separate folders** ([ADR-020](docs/decisions/ADR-020.md)), all 5 phases: all the backend tests are in `Unit/` or `Integration/`, with the folders of the API and one test file per class. `TestSupport/` has the opt-in attributes, the test doubles and data builders of the labs, and `RepositoryFiles`, which replaces 10 copies of the search for the repository's root. The checks are the same, except that `FeatureLayoutTests` was removed by the maintainer's decision; one LAB-004 test of two classes became two. Classes with logic of their own that had no direct test now have one, such as `ChunkingMetrics`, `SearchTextRules`, `InferenceSettings` and `LabRequestReader` (the ADR lists them, and what is still covered only by other tests). The tests with the real Qwen3 model now run with `--filter Category=Qwen3Model`. No behaviour change.
+
 ## v0.10.5 — 2026-12-23
 
 Domain concepts in `Domain/`, and an error fix in LAB-008 ([release notes](docs/releases/v0.10.5.md)).

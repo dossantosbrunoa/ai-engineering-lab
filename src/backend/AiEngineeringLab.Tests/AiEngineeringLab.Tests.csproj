@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Using Include="AiEngineeringLab.Tests.TestSupport" />
     <Using Include="Xunit" />
   </ItemGroup>
 

@@ -11,7 +11,7 @@ public static class TextTokenizer
     // One instance for the whole application, as Microsoft Learn recommends ("cache and reuse the
     // tokenizer instance"). The vocabulary comes from the Microsoft.ML.Tokenizers.Data.O200kBase package,
     // so nothing is downloaded at runtime. No normalizer and no extra special tokens: the text is encoded
-    // as received. Concurrent use is covered by TokenizationRunnerTests.
+    // as received. Concurrent use is covered by TextTokenizerTests.
     private static readonly Lazy<TiktokenTokenizer> SharedTokenizer =
         new(() => TiktokenTokenizer.CreateForEncoding(EncodingName));
 

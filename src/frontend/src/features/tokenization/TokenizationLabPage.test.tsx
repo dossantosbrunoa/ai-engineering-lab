@@ -14,7 +14,7 @@ import type { ApiError, TokenizationResponse } from './types'
 
 // Frontend test fixtures. Fetch is mocked in these tests only; they are not experiment evidence.
 // The IDs and values of the Portuguese and emoji fixtures were produced by the real backend
-// (Microsoft.ML.Tokenizers 3.0.0, o200k_base); TokenizationRunnerTests asserts the same IDs
+// (Microsoft.ML.Tokenizers 3.0.0, o200k_base); TextTokenizerTests asserts the same IDs
 // (Samples_ProduceTheRecordedIds and Emoji_PartialCharacterTokensHaveNoValue_ButKeepTheirIds).
 const readDataset = (name: string) => readFileSync(resolve(process.cwd(), '../../datasets/tokenization', name), 'utf8')
 const portugueseText = readDataset('portuguese.txt')
@@ -209,10 +209,10 @@ describe('TokenizationLabPage — education', () => {
   })
 
   // The conclusion names texts to try, and says what this tokenizer does with them. Those results are checked by
-  // TokenizationRunnerTests (SameLength_CanProduceDifferentTokenCounts, WordOrder_SameIds_DifferentSequence,
+  // TextTokenizerTests (SameLength_CanProduceDifferentTokenCounts, WordOrder_SameIds_DifferentSequence,
   // SameWord_DifferentMeanings_SameId) with these exact texts: change the text, this list and those tests together.
   const backendTests = () =>
-    readFileSync(resolve(process.cwd(), '../backend/AiEngineeringLab.Tests/Features/Tokenization/TokenizationRunnerTests.cs'), 'utf8')
+    readFileSync(resolve(process.cwd(), '../backend/AiEngineeringLab.Tests/Unit/Features/Tokenization/Domain/TextTokenizerTests.cs'), 'utf8')
   it.each([
     [
       'en-US',
