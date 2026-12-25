@@ -1,6 +1,6 @@
 using AiEngineeringLab.Application.Errors;
 
-namespace AiEngineeringLab.Application.UseCases.HybridSearch;
+namespace AiEngineeringLab.Application.HybridRetrieval;
 
 /// <summary>
 /// The state of the background loading (<see cref="SeedJob"/>), kept in memory only. <c>Committed</c> counts the

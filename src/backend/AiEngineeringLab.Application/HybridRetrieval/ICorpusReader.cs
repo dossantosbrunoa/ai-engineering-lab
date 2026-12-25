@@ -1,4 +1,4 @@
-namespace AiEngineeringLab.Application.UseCases.HybridSearch;
+namespace AiEngineeringLab.Application.HybridRetrieval;
 
 /// <summary>The local corpus of sample passages.</summary>
 public interface ICorpusReader

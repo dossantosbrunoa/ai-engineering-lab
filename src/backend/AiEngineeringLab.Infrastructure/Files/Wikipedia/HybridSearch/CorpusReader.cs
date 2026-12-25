@@ -2,7 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using AiEngineeringLab.Application.UseCases.HybridSearch;
+using AiEngineeringLab.Application.HybridRetrieval;
 using AiEngineeringLab.Domain.HybridSearch;
 using AiEngineeringLab.Infrastructure.Configuration;
 using Microsoft.Extensions.Hosting;

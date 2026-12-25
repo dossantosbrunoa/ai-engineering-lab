@@ -1,5 +1,5 @@
 using AiEngineeringLab.Application.Embeddings;
-using AiEngineeringLab.Application.UseCases.HybridSearch;
+using AiEngineeringLab.Application.HybridRetrieval;
 using AiEngineeringLab.Domain.Embeddings;
 using AiEngineeringLab.Infrastructure.Configuration;
 using Microsoft.Extensions.Logging;

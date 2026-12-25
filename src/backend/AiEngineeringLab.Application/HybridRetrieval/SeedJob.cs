@@ -6,12 +6,12 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
-namespace AiEngineeringLab.Application.UseCases.HybridSearch;
+namespace AiEngineeringLab.Application.HybridRetrieval;
 
 /// <summary>
 /// Runs the loading of the sample passages in the background, inside the API process (ADR-009), so no HTTP request
-/// waits for it. It works as LAB-004's job, without the index phase: a hosted service with a queue of one item
-/// (Microsoft Learn's "Queued background tasks" pattern). It holds this lab's <see cref="HybridSearchGate"/> from start to
+/// waits for it. It is a hosted service with a queue of one item
+/// (Microsoft Learn's "Queued background tasks" pattern). It holds the <see cref="HybridRetrievalGate"/> from start to
 /// end, so searches and database preparation wait until it ends or is cancelled. The state lives only in memory: when
 /// the API stops, the loading stops, and the committed batches stay in the database.
 /// </summary>
@@ -39,7 +39,7 @@ public sealed class SeedJob(
 
     /// <summary>
     /// Starts the loading of <paramref name="plan"/>. The caller has passed the checks of
-    /// <see cref="SeedUseCase.PrepareAsync"/> and owns <paramref name="lease"/>, which this loading releases
+    /// <see cref="SeedService.PrepareAsync"/> and owns <paramref name="lease"/>, which this loading releases
     /// when it ends.
     /// </summary>
     public SeedProgress Start(SeedPlan plan, IDisposable lease)
@@ -91,7 +91,7 @@ public sealed class SeedJob(
         try
         {
             await using var scope = scopes.CreateAsyncScope();
-            var useCase = scope.ServiceProvider.GetRequiredService<SeedUseCase>();
+            var useCase = scope.ServiceProvider.GetRequiredService<SeedService>();
             error = await useCase.RunAsync(
                 plan,
                 committed =>
@@ -108,7 +108,7 @@ public sealed class SeedJob(
         catch (Exception exception)
         {
             // Log only the kind of failure: a message could contain SQL or connection details.
-            error = HybridSearchErrors.Database(databaseFailures.Classify(exception));
+            error = HybridRetrievalErrors.Database(databaseFailures.Classify(exception));
             logger.LogError("The background loading failed with {ExceptionType} ({Code})", exception.GetType().FullName, error.Code);
         }
         finally

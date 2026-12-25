@@ -1,22 +1,23 @@
 using AiEngineeringLab.Application.Errors;
+using AiEngineeringLab.Application.HybridRetrieval;
 using AiEngineeringLab.Application.UseCases.HybridSearch;
 using AiEngineeringLab.Domain.Embeddings;
 using AiEngineeringLab.Domain.HybridSearch;
 using AiEngineeringLab.Tests.TestSupport.Features.HybridSearch;
 
-namespace AiEngineeringLab.Tests.Unit.Application.UseCases.HybridSearch;
+namespace AiEngineeringLab.Tests.Unit.Application.HybridRetrieval;
 
-public sealed class SeedUseCaseTests
+public sealed class SeedServiceTests
 {
     private readonly HybridSearchFakes lab = new();
     private readonly List<int> committed = [];
 
-    private async Task<string?> PrepareError() => (await lab.SeedUseCase.PrepareAsync(CancellationToken.None)).Error?.Code;
+    private async Task<string?> PrepareError() => (await lab.SeedService.PrepareAsync(CancellationToken.None)).Error?.Code;
 
     private async Task<LabError?> Load()
     {
-        var plan = (await lab.SeedUseCase.PrepareAsync(CancellationToken.None)).Value!;
-        return await lab.SeedUseCase.RunAsync(plan, committed.Add, CancellationToken.None);
+        var plan = (await lab.SeedService.PrepareAsync(CancellationToken.None)).Value!;
+        return await lab.SeedService.RunAsync(plan, committed.Add, CancellationToken.None);
     }
 
     [Fact]
@@ -52,7 +53,7 @@ public sealed class SeedUseCaseTests
     [Fact]
     public async Task Prepare_RecordsTheCollectionOnce_AndPlansThePassagesNotStored()
     {
-        var first = (await lab.SeedUseCase.PrepareAsync(CancellationToken.None)).Value!;
+        var first = (await lab.SeedService.PrepareAsync(CancellationToken.None)).Value!;
         Assert.Equal((5, 0), (first.Missing.Count, first.Stored));
         Assert.Equal(
             new CollectionResult(
@@ -61,7 +62,7 @@ public sealed class SeedUseCaseTests
 
         // The double refuses a second record, so this also checks that a later loading does not add one.
         lab.Passages.Store(lab.Corpus.Passages.Take(2), HybridSearchFakes.CorpusSha256, FakeHybridSearchOllamaClient.Digest);
-        var second = (await lab.SeedUseCase.PrepareAsync(CancellationToken.None)).Value!;
+        var second = (await lab.SeedService.PrepareAsync(CancellationToken.None)).Value!;
         Assert.Equal(["c", "d", "e"], second.Missing.Select(passage => passage.SourceId));
         Assert.Equal(2, second.Stored);
     }
@@ -105,7 +106,7 @@ public sealed class SeedUseCaseTests
     {
         var plan = new SeedPlan(lab.Corpus, lab.Corpus.Passages, 0);
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => lab.SeedUseCase.RunAsync(plan, committed.Add, CancellationToken.None));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => lab.SeedService.RunAsync(plan, committed.Add, CancellationToken.None));
 
         Assert.Empty(lab.Passages.BatchSizes);
     }

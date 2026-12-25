@@ -1,3 +1,4 @@
+using AiEngineeringLab.Application.HybridRetrieval;
 using AiEngineeringLab.Application.UseCases.HybridSearch;
 using AiEngineeringLab.Domain.Embeddings;
 using AiEngineeringLab.Domain.HybridSearch;
@@ -28,7 +29,7 @@ public sealed class HybridSearchFakes
     /// <summary>The calls to the database, the repositories and the model, in order.</summary>
     public CallJournal Journal { get; } = new();
 
-    public HybridSearchSettings Settings { get; } = new() { SeedBatchSize = 2 };
+    public HybridRetrievalSettings Settings { get; } = new() { SeedBatchSize = 2 };
 
     public Corpus Corpus { get; } = new(CorpusSha256, "fixture", "fixture", "1",
     [
@@ -51,12 +52,16 @@ public sealed class HybridSearchFakes
 
     public CollectionService CollectionService => new(Collection, Passages, CorpusReader);
 
-    public SeedUseCase SeedUseCase => new(Database, CollectionService, Collection, Passages, CorpusReader, Ollama, SettingsOf());
+    public SeedService SeedService => new(Database, CollectionService, Collection, Passages, CorpusReader, Ollama, SettingsOf());
 
-    public HybridSearchUseCase SearchUseCase => new(Database, Passages, CollectionService, ExampleSearches, Ollama, SettingsOf());
+    public HybridRetrievalService RetrievalService => new(Database, Passages, CollectionService, Ollama, SettingsOf());
+
+    public UsableExamplesService UsableExamplesService => new(Passages);
+
+    public HybridSearchUseCase SearchUseCase => new(RetrievalService, UsableExamplesService, ExampleSearches);
 
     public StatusUseCase StatusUseCase => new(
-        Database, CollectionService, CorpusReader, ExampleSearches, new SeedJob(null!, null!, NullLogger<SeedJob>.Instance), SettingsOf(),
+        Database, CollectionService, CorpusReader, ExampleSearches, UsableExamplesService, new SeedJob(null!, null!, NullLogger<SeedJob>.Instance), SettingsOf(),
         NullLogger<StatusUseCase>.Instance);
 
     /// <summary>Records a loading of the corpus and stores its first <paramref name="count"/> passages.</summary>
@@ -68,5 +73,5 @@ public sealed class HybridSearchFakes
         return this;
     }
 
-    private Microsoft.Extensions.Options.IOptions<HybridSearchSettings> SettingsOf() => Microsoft.Extensions.Options.Options.Create(Settings);
+    private Microsoft.Extensions.Options.IOptions<HybridRetrievalSettings> SettingsOf() => Microsoft.Extensions.Options.Options.Create(Settings);
 }

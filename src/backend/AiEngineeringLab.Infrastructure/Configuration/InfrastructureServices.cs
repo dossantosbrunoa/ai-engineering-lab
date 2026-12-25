@@ -1,4 +1,5 @@
 using AiEngineeringLab.Application.Database;
+using AiEngineeringLab.Application.HybridRetrieval;
 using AiEngineeringLab.Application.UseCases.HybridSearch;
 using AiEngineeringLab.Application.UseCases.LanguageModelInference;
 using AiEngineeringLab.Application.UseCases.TextEmbeddings;
@@ -21,7 +22,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using Pgvector.EntityFrameworkCore;
 using HybridSearchFiles = AiEngineeringLab.Infrastructure.Files.Wikipedia.HybridSearch;
-using HybridSearchPorts = AiEngineeringLab.Application.UseCases.HybridSearch;
+using HybridRetrievalPorts = AiEngineeringLab.Application.HybridRetrieval;
 using VectorSearchFiles = AiEngineeringLab.Infrastructure.Files.Wikipedia.VectorSearch;
 using VectorSearchPorts = AiEngineeringLab.Application.UseCases.VectorSearch;
 
@@ -40,7 +41,7 @@ public static class InfrastructureServices
         AddTokenEmbeddings(services, configuration.GetSection(TokenEmbeddingsSettings.SectionName));
         services.AddSingleton<IDatabaseFailureClassifier, DatabaseFailureClassifier>();
         AddVectorSearch(services, configuration.GetSection(VectorSearchSettings.SectionName));
-        AddHybridSearch(services, configuration.GetSection(HybridSearchSettings.SectionName));
+        AddHybridSearch(services, configuration.GetSection(HybridRetrievalSettings.SectionName));
         return services;
     }
 
@@ -97,7 +98,7 @@ public static class InfrastructureServices
         services.AddScoped<IHybridSearchDatabase, HybridSearchDatabase>();
         services.AddScoped<ICollectionRepository, CollectionRepository>();
         services.AddScoped<IPassagesRepository, PassagesRepository>();
-        services.AddSingleton<HybridSearchPorts.ICorpusReader, HybridSearchFiles.CorpusReader>();
+        services.AddSingleton<HybridRetrievalPorts.ICorpusReader, HybridSearchFiles.CorpusReader>();
         services.AddSingleton<IExampleSearchesReader, ExampleSearchesReader>();
         services.AddHttpClient<IHybridSearchOllamaClient, HybridSearchOllamaClient>((provider, httpClient) =>
             OllamaHttp.Configure(httpClient, provider.GetRequiredService<IOptions<HybridSearchOptions>>().Value.OllamaBaseUrl));

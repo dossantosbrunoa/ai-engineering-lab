@@ -1,4 +1,4 @@
-using AiEngineeringLab.Application.UseCases.HybridSearch;
+using AiEngineeringLab.Application.HybridRetrieval;
 using AiEngineeringLab.Infrastructure.PostgreSql.HybridSearch.Entities;
 using Microsoft.EntityFrameworkCore;
 

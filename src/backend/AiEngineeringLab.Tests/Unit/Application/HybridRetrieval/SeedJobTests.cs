@@ -1,12 +1,12 @@
 using AiEngineeringLab.Api.Features.HybridSearch;
-using AiEngineeringLab.Application.UseCases.HybridSearch;
+using AiEngineeringLab.Application.HybridRetrieval;
 using AiEngineeringLab.Domain.HybridSearch;
 using AiEngineeringLab.Infrastructure.PostgreSql;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using static AiEngineeringLab.Tests.TestSupport.Features.HybridSearch.HybridCorpusFixture;
 
-namespace AiEngineeringLab.Tests.Unit.Application.UseCases.HybridSearch;
+namespace AiEngineeringLab.Tests.Unit.Application.HybridRetrieval;
 
 public sealed class SeedJobTests
 {
@@ -48,7 +48,7 @@ public sealed class SeedJobTests
     [Fact]
     public async Task AnUnexpectedFailure_EndsWithAStableCodeAndReleasesTheLease()
     {
-        // The container has no SeedUseCase, so the loading fails as soon as it starts.
+        // The container has no SeedService, so the loading fails as soon as it starts.
         await using var services = new ServiceCollection().BuildServiceProvider();
         using var job = new SeedJob(services.GetRequiredService<IServiceScopeFactory>(), new DatabaseFailureClassifier(), NullLogger<SeedJob>.Instance);
         var lease = new CountingLease();

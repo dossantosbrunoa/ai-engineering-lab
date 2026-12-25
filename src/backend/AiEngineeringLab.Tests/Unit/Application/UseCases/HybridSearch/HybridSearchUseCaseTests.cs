@@ -11,37 +11,8 @@ public sealed class HybridSearchUseCaseTests
 
     public HybridSearchUseCaseTests() => lab.Passages.Nearest = ["c", "a", "b", "d", "e"];
 
-    private async Task<string?> Error() => (await lab.SearchUseCase.SearchAsync(new SearchInput("red planet", 2), CancellationToken.None)).Error?.Code;
-
     private async Task<SearchResult> Search(string text, int k) =>
         (await lab.SearchUseCase.SearchAsync(new SearchInput(text, k), CancellationToken.None)).Value!;
-
-    [Fact]
-    public async Task ASearchThatCannotRun_IsRefusedBeforeAskingOllama()
-    {
-        lab.Database.Prepared = false;
-        Assert.Equal("DATABASE_NOT_PREPARED", await Error());
-
-        lab.Database.Prepared = true;
-        lab.Passages.Stored.RemoveAt(0);
-        Assert.Equal("COLLECTION_INCOMPLETE", await Error());
-
-        Assert.Equal(0, lab.Ollama.DigestCalls);
-        Assert.Empty(lab.Ollama.EmbedCalls);
-    }
-
-    [Fact]
-    public async Task AnotherModel_OrAFailedEmbedding_FailsTheWholeSearch()
-    {
-        lab.Ollama.DigestOfCall = _ => new("new-digest", null);
-        Assert.Equal("EMBEDDING_MODEL_CHANGED", await Error());
-        Assert.Empty(lab.Ollama.EmbedCalls);
-
-        lab.Ollama.DigestOfCall = _ => new(FakeHybridSearchOllamaClient.Digest, null);
-        lab.Ollama.ErrorOfEmbedCall = _ => HybridSearchErrorCodes.Timeout;
-        Assert.Equal("EMBEDDING_TIMEOUT", await Error());
-        Assert.Null(lab.Passages.NearestLimit);
-    }
 
     [Fact]
     public async Task TheThreeLists_ComeFromTheSamePassages_AndTheHybridOneKeepsBothPositions()
@@ -59,15 +30,6 @@ public sealed class HybridSearchUseCaseTests
         Assert.Equal(("a", 1, 2), (best.SourceId, best.LexicalRank, best.VectorRank));
         Assert.Equal(1.0 / 61 + 1.0 / 62, best.Score, 12);
         Assert.Equal(2, result.Hybrid.Count);
-    }
-
-    [Fact]
-    public async Task TheVectorSearch_ReadsAtLeastTheCandidatesOfTheFusion()
-    {
-        await Search("red planet", 2);
-
-        Assert.Equal(ReciprocalRankFusion.Candidates, lab.Passages.NearestLimit);
-        Assert.Equal(["red planet"], Assert.Single(lab.Ollama.EmbedCalls).Texts);
     }
 
     [Fact]
@@ -93,24 +55,14 @@ public sealed class HybridSearchUseCaseTests
     }
 
     [Fact]
-    public async Task TheSteps_RunInTheOrderThatTheMeasuredTimesDescribe()
+    public async Task ASearchThatCannotRun_ReturnsTheErrorOfTheRetrieval()
     {
-        await Search("red planet", 2);
+        lab.Passages.Stored.RemoveAt(0);
 
-        Assert.Equal(["prepared", "collection", "digest", "read all", "embed", "nearest"], lab.Journal.Calls);
-    }
+        var outcome = await lab.SearchUseCase.SearchAsync(new SearchInput("red planet", 2), CancellationToken.None);
 
-    [Fact]
-    public async Task EachTime_MeasuresItsOwnStep_AndNoneIncludesTheCheckOfTheModel()
-    {
-        var slow = TimeSpan.FromMilliseconds(100);
-        foreach (var step in new[] { "read all", "embed", "nearest" }) lab.Journal.Delays[step] = slow;
-        lab.Journal.Delays["digest"] = TimeSpan.FromSeconds(1);
-
-        var timings = (await Search("red planet", 2)).Timings;
-
-        // A timer can end a little early, so the lower limit is below the delay.
-        Assert.All([timings.Lexical, timings.Embedding, timings.Vector], time => Assert.InRange(time, 70, 900));
-        Assert.InRange(timings.Fusion, 0, 70);
+        Assert.Null(outcome.Value);
+        Assert.Equal("COLLECTION_INCOMPLETE", outcome.Error?.Code);
+        Assert.Equal((4, 5), (outcome.Error?.Parameters!["stored"], outcome.Error?.Parameters!["expected"]));
     }
 }

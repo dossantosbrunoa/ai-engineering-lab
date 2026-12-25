@@ -1,6 +1,7 @@
 using AiEngineeringLab.Api.Http;
 using AiEngineeringLab.Application.Database;
 using AiEngineeringLab.Application.Errors;
+using AiEngineeringLab.Application.HybridRetrieval;
 using AiEngineeringLab.Application.UseCases.HybridSearch;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.Extensions.Options;
@@ -14,18 +15,13 @@ public static class HybridSearchEndpoints
     private const string InvalidRequestTitle = "Invalid hybrid search request";
 
     /// <summary>
-    /// Registers the lab's operations. Nothing connects at startup: the database and Ollama are contacted only by LAB-005
+    /// Registers the lab's operations; the search and the loading are in <see cref="HybridRetrievalServices"/>. Nothing connects at startup: the database and Ollama are contacted only by LAB-005
     /// requests, so the other labs work without them.
     /// </summary>
-    public static IServiceCollection AddHybridSearch(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddHybridSearch(this IServiceCollection services)
     {
-        services.Configure<HybridSearchSettings>(configuration.GetSection(HybridSearchSettings.SectionName));
-        services.AddSingleton<HybridSearchGate>();
-        services.AddSingleton<SeedJob>();
-        services.AddHostedService(provider => provider.GetRequiredService<SeedJob>());
-        services.AddScoped<CollectionService>();
+        services.AddScoped<UsableExamplesService>();
         services.AddScoped<StatusUseCase>();
-        services.AddScoped<SeedUseCase>();
         services.AddScoped<HybridSearchUseCase>();
         return services;
     }
@@ -43,10 +39,10 @@ public static class HybridSearchEndpoints
 
         // The loading runs in the background (SeedJob, ADR-009): start checks what it can at once, writes the collection
         // row, then answers while the loading goes on, holding the operation gate until it ends.
-        group.MapPost("/seed/start", (HttpContext http, SeedUseCase useCase, SeedJob job, CancellationToken token) =>
+        group.MapPost("/seed/start", (HttpContext http, SeedService seed, SeedJob job, CancellationToken token) =>
             Handle<EmptyRequest>(http, token, gated: true, _ => [], async (_, gate) =>
             {
-                var plan = await useCase.PrepareAsync(token);
+                var plan = await seed.PrepareAsync(token);
                 return plan.Value is { } value ? Ok(SeedProgressResponse.From(job.Start(value, gate.Take()))) : Problem(plan.Error!);
             }));
 
@@ -88,7 +84,7 @@ public static class HybridSearchEndpoints
         var errors = validate(request);
         if (errors.Count > 0) return LabProblems.Validation(StatusCodes.Status400BadRequest, InvalidRequestTitle, errors);
 
-        using var gate = new GateHold(gated ? services.GetRequiredService<HybridSearchGate>().TryEnter() : null);
+        using var gate = new GateHold(gated ? services.GetRequiredService<HybridRetrievalGate>().TryEnter() : null);
         if (gated && !gate.Held) return Problem(new LabError(HybridSearchErrorCodes.OperationBusy));
 
         var logger = services.GetRequiredService<ILoggerFactory>().CreateLogger(typeof(HybridSearchEndpoints));
@@ -104,7 +100,7 @@ public static class HybridSearchEndpoints
         catch (Exception exception)
         {
             // Log only the kind of failure: a message could contain SQL, connection details or the learner's text.
-            var error = HybridSearchErrors.Database(services.GetRequiredService<IDatabaseFailureClassifier>().Classify(exception));
+            var error = HybridRetrievalErrors.Database(services.GetRequiredService<IDatabaseFailureClassifier>().Classify(exception));
             logger.LogError("Hybrid search request failed with {ExceptionType} ({Code})", exception.GetType().FullName, error.Code);
             return Problem(error);
         }

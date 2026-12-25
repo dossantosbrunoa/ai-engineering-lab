@@ -1,4 +1,4 @@
-namespace AiEngineeringLab.Application.UseCases.HybridSearch;
+namespace AiEngineeringLab.Application.HybridRetrieval;
 
 /// <summary>The record of the stored collection: which corpus, how many passages and which model it belongs to.</summary>
 public interface ICollectionRepository

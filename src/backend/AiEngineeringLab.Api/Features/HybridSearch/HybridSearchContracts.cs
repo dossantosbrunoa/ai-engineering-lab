@@ -1,4 +1,5 @@
 using AiEngineeringLab.Application.Errors;
+using AiEngineeringLab.Application.HybridRetrieval;
 using AiEngineeringLab.Application.UseCases.HybridSearch;
 using AiEngineeringLab.Domain.Embeddings;
 using AiEngineeringLab.Domain.HybridSearch;
@@ -112,7 +113,7 @@ public sealed record HybridSection(IReadOnlyList<HybridResult> Results);
 /// <summary>Elapsed milliseconds of each step of one search: single observations, not a benchmark.</summary>
 public sealed record SearchTimingsResponse(double Lexical, double Embedding, double Vector, double Fusion)
 {
-    public static SearchTimingsResponse From(SearchTimings timings) => new(timings.Lexical, timings.Embedding, timings.Vector, timings.Fusion);
+    public static SearchTimingsResponse From(RetrievalTimings timings) => new(timings.Lexical, timings.Embedding, timings.Vector, timings.Fusion);
 }
 
 public sealed record EvaluationResponse(string ExampleId, IReadOnlyList<JudgedPassage> Judgments, IReadOnlyList<SearchMeasures> Measures)

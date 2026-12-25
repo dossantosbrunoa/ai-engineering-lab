@@ -1,3 +1,4 @@
+using AiEngineeringLab.Application.HybridRetrieval;
 using AiEngineeringLab.Domain.HybridSearch;
 
 namespace AiEngineeringLab.Application.UseCases.HybridSearch;
@@ -15,6 +16,6 @@ public sealed record SearchResult(
     IReadOnlyList<ScoredPassage> Lexical,
     IReadOnlyList<NearestPassageResult> Vector,
     IReadOnlyList<HybridPassage> Hybrid,
-    SearchTimings Timings,
+    RetrievalTimings Timings,
     Evaluation? Evaluation,
     string? ExamplesUnavailable);

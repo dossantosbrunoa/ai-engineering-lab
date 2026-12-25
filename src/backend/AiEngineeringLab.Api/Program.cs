@@ -1,3 +1,4 @@
+using AiEngineeringLab.Api;
 using AiEngineeringLab.Api.Features.Chunking;
 using AiEngineeringLab.Api.Features.Health;
 using AiEngineeringLab.Api.Features.HybridSearch;
@@ -22,8 +23,10 @@ builder.Services.AddTokenization();
 builder.Services.AddTextEmbeddings(builder.Configuration);
 // LAB-004 uses a local PostgreSQL with pgvector and Ollama. Neither is contacted at startup either.
 builder.Services.AddVectorSearch(builder.Configuration);
-// LAB-005 uses the same PostgreSQL (its own schema) and Ollama. Neither is contacted at startup either.
-builder.Services.AddHybridSearch(builder.Configuration);
+// LAB-005 uses the hybrid search of a stored collection, with the same PostgreSQL (its own schema) and Ollama. Neither is
+// contacted at startup either.
+builder.Services.AddHybridRetrieval(builder.Configuration);
+builder.Services.AddHybridSearch();
 // LAB-007 reads the Qwen3-0.6B-Base files from a local folder (ADR-010). Nothing is read at startup either.
 builder.Services.AddTokenEmbeddings(builder.Configuration);
 // LAB-008 generates text with a local Ollama (ADR-012). Nothing is contacted at startup either.

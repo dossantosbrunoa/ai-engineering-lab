@@ -1,6 +1,6 @@
 using System.Net.Sockets;
 using AiEngineeringLab.Application.Database;
-using AiEngineeringLab.Application.UseCases.HybridSearch;
+using AiEngineeringLab.Application.HybridRetrieval;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 

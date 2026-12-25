@@ -1,4 +1,5 @@
 using AiEngineeringLab.Application.Database;
+using AiEngineeringLab.Application.HybridRetrieval;
 using AiEngineeringLab.Domain.HybridSearch;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -14,8 +15,9 @@ public sealed class StatusUseCase(
     CollectionService collection,
     ICorpusReader corpusReader,
     IExampleSearchesReader exampleSearches,
+    UsableExamplesService usableExamples,
     SeedJob seedJob,
-    IOptions<HybridSearchSettings> settings,
+    IOptions<HybridRetrievalSettings> settings,
     ILogger<StatusUseCase> logger)
 {
     /// <summary>The current status. An unreachable or unprepared database is part of the answer, not an error.</summary>
@@ -42,13 +44,13 @@ public sealed class StatusUseCase(
         if (!await database.IsPreparedAsync(cancellationToken)) return empty with { DatabaseReachable = true };
 
         var stored = await collection.GetStoredAsync(cancellationToken);
-        var (usable, unavailable) = await collection.GetUsableExamplesAsync(examples, stored, cancellationToken);
+        var (usable, unavailable) = await usableExamples.GetAsync(examples, stored, cancellationToken);
         var mismatch = corpus is not null && stored.ComesFromAnotherCorpus(corpus.Sha256);
         return new StatusResult(
             true, true, corpusResult, stored, mismatch, model, seedJob.Progress, usable, unavailable);
     }
 
-    /// <summary>Applies this lab's pending EF Core migrations. Runs only when the learner presses "Prepare database" (ADR-008).</summary>
+    /// <summary>Applies the pending EF Core migrations of the collection. Runs only when the learner presses "Prepare database" (ADR-008).</summary>
     public async Task<StatusResult> PrepareDatabaseAsync(CancellationToken cancellationToken)
     {
         await database.MigrateAsync(cancellationToken);

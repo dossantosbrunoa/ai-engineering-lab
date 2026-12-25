@@ -1,11 +1,11 @@
 using AiEngineeringLab.Application.Errors;
 using AiEngineeringLab.Domain.HybridSearch;
 
-namespace AiEngineeringLab.Application.UseCases.HybridSearch;
+namespace AiEngineeringLab.Application.HybridRetrieval;
 
 /// <summary>
-/// The stored collection as a whole: its state, whether a search can use it and which example searches fit it. Used by
-/// the status and by the search. The SQL is in <c>CollectionRepository</c> and <c>PassagesRepository</c>.
+/// The stored collection as a whole: its state, and whether a search can use it. Used by the loading, by the
+/// search and by the status of a lab. The SQL is in <c>CollectionRepository</c> and <c>PassagesRepository</c>.
 /// </summary>
 public sealed class CollectionService(ICollectionRepository collectionRows, IPassagesRepository passages, ICorpusReader corpusReader)
 {
@@ -32,7 +32,7 @@ public sealed class CollectionService(ICollectionRepository collectionRows, IPas
         // loading more would not make the collection usable.
         if (stored.MustBeReset)
         {
-            return Outcome<StoredCollection>.Failure(HybridSearchErrorCodes.CorpusMismatch);
+            return Outcome<StoredCollection>.Failure(HybridRetrievalErrorCodes.CorpusMismatch);
         }
 
         var expected = stored.ExpectedCount;
@@ -40,28 +40,11 @@ public sealed class CollectionService(ICollectionRepository collectionRows, IPas
         {
             // No loading has started yet, so the expected count comes from the corpus files; without them, say so.
             var corpusResult = await corpusReader.LoadAsync(cancellationToken);
-            if (corpusResult.Corpus is not { } corpus) return Outcome<StoredCollection>.Failure(HybridSearchErrors.Corpus(corpusResult));
+            if (corpusResult.Corpus is not { } corpus) return Outcome<StoredCollection>.Failure(HybridRetrievalErrors.Corpus(corpusResult));
             expected = corpus.Passages.Count;
         }
 
         return Outcome<StoredCollection>.Failure(
-            HybridSearchErrorCodes.CollectionIncomplete, parameters: new() { ["stored"] = stored.StoredCount, ["expected"] = expected });
-    }
-
-    /// <summary>
-    /// The example searches the page may offer: only when the file is valid, the collection is complete, the file was
-    /// judged for the stored corpus and every judged passage is stored. Otherwise the reason.
-    /// </summary>
-    public async Task<(IReadOnlyList<ExampleSearch> Examples, string? Unavailable)> GetUsableExamplesAsync(
-        ExampleLoadResult examples, StoredCollection stored, CancellationToken cancellationToken)
-    {
-        if (examples.Set is not { } set) return ([], examples.Unavailable);
-        if (!stored.Complete) return ([], ExampleSearchSet.CollectionNotReady);
-
-        var storedIds = await passages.SourceIdsAsync(cancellationToken);
-        var problem = set.ProblemWith(stored.CorpusSha256!, storedIds);
-        return problem is null
-            ? (set.Examples, null)
-            : ([], problem);
+            HybridRetrievalErrorCodes.CollectionIncomplete, parameters: new() { ["stored"] = stored.StoredCount, ["expected"] = expected });
     }
 }

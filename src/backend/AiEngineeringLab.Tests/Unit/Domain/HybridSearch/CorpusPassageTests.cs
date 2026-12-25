@@ -1,4 +1,3 @@
-using AiEngineeringLab.Application.UseCases.HybridSearch;
 using AiEngineeringLab.Domain.Text;
 using static AiEngineeringLab.Tests.TestSupport.Features.HybridSearch.HybridCorpusFixture;
 

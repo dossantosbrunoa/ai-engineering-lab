@@ -3,21 +3,21 @@ using AiEngineeringLab.Domain.Embeddings;
 using AiEngineeringLab.Domain.HybridSearch;
 using Microsoft.Extensions.Options;
 
-namespace AiEngineeringLab.Application.UseCases.HybridSearch;
+namespace AiEngineeringLab.Application.HybridRetrieval;
 
 /// <summary>
 /// The loading of the sample passages: the checks before it and its steps, in batches. <see cref="SeedJob"/> decides
 /// when it runs, follows its progress and cancels it. The SQL is in <c>PassagesRepository</c> and
 /// <c>CollectionRepository</c>.
 /// </summary>
-public sealed class SeedUseCase(
+public sealed class SeedService(
     IHybridSearchDatabase database,
     CollectionService collection,
     ICollectionRepository collectionRows,
     IPassagesRepository passages,
     ICorpusReader corpusReader,
     IHybridSearchOllamaClient ollama,
-    IOptions<HybridSearchSettings> settings)
+    IOptions<HybridRetrievalSettings> settings)
 {
     /// <summary>
     /// The checks made before the background loading starts, inside the learner's request, so a problem is reported at
@@ -26,13 +26,13 @@ public sealed class SeedUseCase(
     /// </summary>
     public async Task<Outcome<SeedPlan>> PrepareAsync(CancellationToken cancellationToken)
     {
-        if (!await database.IsPreparedAsync(cancellationToken)) return Outcome<SeedPlan>.Failure(HybridSearchErrorCodes.DatabaseNotPrepared);
+        if (!await database.IsPreparedAsync(cancellationToken)) return Outcome<SeedPlan>.Failure(HybridRetrievalErrorCodes.DatabaseNotPrepared);
 
         var corpusResult = await corpusReader.LoadAsync(cancellationToken);
-        if (corpusResult.Corpus is not { } corpus) return Outcome<SeedPlan>.Failure(HybridSearchErrors.Corpus(corpusResult));
+        if (corpusResult.Corpus is not { } corpus) return Outcome<SeedPlan>.Failure(HybridRetrievalErrors.Corpus(corpusResult));
 
         var stored = await collection.GetStoredAsync(cancellationToken);
-        if (stored.ComesFromAnotherCorpus(corpus.Sha256)) return Outcome<SeedPlan>.Failure(HybridSearchErrorCodes.CorpusMismatch);
+        if (stored.ComesFromAnotherCorpus(corpus.Sha256)) return Outcome<SeedPlan>.Failure(HybridRetrievalErrorCodes.CorpusMismatch);
 
         var (digest, digestError) = await CheckDigestAsync(stored, cancellationToken);
         if (digestError is not null) return Outcome<SeedPlan>.Failure(digestError);
@@ -48,7 +48,7 @@ public sealed class SeedUseCase(
     }
 
     /// <summary>
-    /// Embeds the missing passages in batches of <see cref="HybridSearchSettings.SeedBatchSize"/> with the document
+    /// Embeds the missing passages in batches of <see cref="HybridRetrievalSettings.SeedBatchSize"/> with the document
     /// profile and stores each batch in one transaction (<see cref="IPassagesRepository.InsertBatchAsync"/>). No
     /// transaction is held while Ollama works. Inserting the same passage twice is impossible (unique source ID, ON
     /// CONFLICT DO NOTHING), so a repeated or interrupted loading never duplicates rows, and a cancelled loading keeps
@@ -66,7 +66,7 @@ public sealed class SeedUseCase(
             if (digestError is not null) return digestError;
 
             var result = await ollama.EmbedDocumentsAsync([.. batch.Select(passage => passage.Content)], cancellationToken, limits.SeedTimeout);
-            if (result.ErrorCode is { } embedError) return HybridSearchErrors.Ollama(embedError, limits.Model);
+            if (result.ErrorCode is { } embedError) return HybridRetrievalErrors.Ollama(embedError, limits.Model);
 
             await passages.InsertBatchAsync(batch, plan.Corpus.Sha256, result.Embeddings!, stored.ModelDigest!, cancellationToken);
 
@@ -81,10 +81,10 @@ public sealed class SeedUseCase(
     private async Task<(string? Digest, LabError? Error)> CheckDigestAsync(StoredCollection stored, CancellationToken cancellationToken)
     {
         var current = await ollama.GetModelDigestAsync(cancellationToken);
-        if (current.ErrorCode is { } error) return (null, HybridSearchErrors.Ollama(error, settings.Value.Model));
+        if (current.ErrorCode is { } error) return (null, HybridRetrievalErrors.Ollama(error, settings.Value.Model));
 
         return stored.AcceptsModel(current.Digest)
             ? (current.Digest, null)
-            : (null, HybridSearchErrors.ModelChanged(stored.ModelDigest!, current.Digest!));
+            : (null, HybridRetrievalErrors.ModelChanged(stored.ModelDigest!, current.Digest!));
     }
 }

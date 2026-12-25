@@ -1,3 +1,4 @@
+using AiEngineeringLab.Application.HybridRetrieval;
 using AiEngineeringLab.Domain.HybridSearch;
 
 namespace AiEngineeringLab.Application.UseCases.HybridSearch;

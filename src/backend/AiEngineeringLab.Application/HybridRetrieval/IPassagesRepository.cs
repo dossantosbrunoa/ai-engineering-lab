@@ -1,6 +1,6 @@
 using AiEngineeringLab.Domain.HybridSearch;
 
-namespace AiEngineeringLab.Application.UseCases.HybridSearch;
+namespace AiEngineeringLab.Application.HybridRetrieval;
 
 /// <summary>The stored passages: their counts and checks, the loading of a batch and the reads of both searches.</summary>
 public interface IPassagesRepository

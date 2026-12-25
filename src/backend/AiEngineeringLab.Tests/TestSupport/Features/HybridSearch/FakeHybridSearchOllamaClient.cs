@@ -1,5 +1,5 @@
 using AiEngineeringLab.Application.Embeddings;
-using AiEngineeringLab.Application.UseCases.HybridSearch;
+using AiEngineeringLab.Application.HybridRetrieval;
 
 namespace AiEngineeringLab.Tests.TestSupport.Features.HybridSearch;
 

@@ -1,7 +1,7 @@
-namespace AiEngineeringLab.Application.UseCases.HybridSearch;
+namespace AiEngineeringLab.Application.HybridRetrieval;
 
-/// <summary>What the lab's operations need from the "HybridSearch" configuration section.</summary>
-public sealed class HybridSearchSettings
+/// <summary>What the loading and the search need from the "HybridSearch" configuration section.</summary>
+public sealed class HybridRetrievalSettings
 {
     public const string SectionName = "HybridSearch";
 
