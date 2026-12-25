@@ -1,7 +1,6 @@
 using System.Threading.Channels;
 using AiEngineeringLab.Application.Database;
 using AiEngineeringLab.Application.Errors;
-using AiEngineeringLab.Domain.HybridSearch;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -91,8 +90,8 @@ public sealed class SeedJob(
         try
         {
             await using var scope = scopes.CreateAsyncScope();
-            var useCase = scope.ServiceProvider.GetRequiredService<SeedService>();
-            error = await useCase.RunAsync(
+            var seed = scope.ServiceProvider.GetRequiredService<SeedService>();
+            error = await seed.RunAsync(
                 plan,
                 committed =>
                 {

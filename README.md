@@ -186,7 +186,7 @@ AI_LAB_OLLAMA_URL=http://127.0.0.1:11434 dotnet test src/backend/AiEngineeringLa
 
 The same filter also runs two LAB-008 opt-in tests, which need `qwen3:4b` and can take minutes on the first run. They check the structure of a real trace (bounded steps, valid probabilities, pieces that rebuild the generated text), never its wording or numbers. In Compose, Ollama publishes no port, so these tests need a native Ollama. The default LAB-008 tests replace Ollama with a test double and synthetic traces.
 
-The LAB-004 and LAB-005 backend tests never need PostgreSQL or Ollama: the database address points to a closed port and Ollama is a test double. Opt-in tests (three for LAB-004, seven for LAB-005) run each slice against a real PostgreSQL with pgvector (it creates and drops its own temporary database, so lab data is not touched; Ollama is still a test double with invented vectors). It is skipped unless `AI_LAB_POSTGRES_URL` is set, and never runs in CI:
+The LAB-004 and LAB-005 backend tests never need PostgreSQL or Ollama: the database address points to a closed port and Ollama is a test double. Opt-in tests (three for LAB-004, seven for LAB-005) run each lab against a real PostgreSQL with pgvector (it creates and drops its own temporary database, so lab data is not touched; Ollama is still a test double with invented vectors). It is skipped unless `AI_LAB_POSTGRES_URL` is set, and never runs in CI:
 ```bash
 AI_LAB_POSTGRES_URL='Host=127.0.0.1;Port=55432;Database=ai_lab;Username=ai_lab;Password=ai_lab_local' dotnet test src/backend/AiEngineeringLab.slnx --filter Category=Postgres
 ```
@@ -205,10 +205,11 @@ Releases are published by `.github/workflows/release.yml` after a release pull r
 
 ## Project structure
 ```
-src/backend/AiEngineeringLab.Api      ASP.NET Core Minimal API, one folder per feature under Features/, organized into Endpoints/, Application/, Domain/ and Infrastructure/ (ADR-015 to ADR-019, ADR-021)
-src/backend/AiEngineeringLab.Api/Http Request reading and error responses shared by the labs
-src/backend/AiEngineeringLab.Domain, .Application, .Infrastructure   The projects the labs are moving to, one at a time (ADR-022); all the labs have moved
-src/backend/AiEngineeringLab.Tests    xUnit tests: Unit/ and Integration/, each with the API's folders, TestSupport/ and Fixtures/ (ADR-020), and Unit/Architecture/ for the layout rules (ADR-021)
+src/backend/AiEngineeringLab.Domain          Algorithms, concepts and rules, in folders by lab or concept (ADR-022)
+src/backend/AiEngineeringLab.Application     Use cases and validators of each lab, reusable capabilities and the interfaces of external access
+src/backend/AiEngineeringLab.Infrastructure  PostgreSQL, Ollama and the files read at runtime
+src/backend/AiEngineeringLab.Api             ASP.NET Core Minimal API: endpoints and contracts in Features/<Lab>/, shared HTTP code in Http/
+src/backend/AiEngineeringLab.Tests           xUnit tests: Unit/ and Integration/, with the folders of the projects, TestSupport/ and Fixtures/ (ADR-020), and Unit/Architecture/ for the rules between layers
 src/frontend/src/app                  Application shell: routes, navigation, language selector, API status
 src/frontend/src/features             One folder per page or lab (home, chunking, tokenization, vectorization, text-embeddings, vector-search, hybrid-search, token-embeddings)
 src/frontend/src/lib                  Small shared helpers, such as sending lab requests and reading API errors

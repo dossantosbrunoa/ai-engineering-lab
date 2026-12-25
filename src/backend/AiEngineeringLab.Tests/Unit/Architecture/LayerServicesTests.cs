@@ -1,6 +1,6 @@
 using System.Reflection;
+using AiEngineeringLab.Application.Concurrency;
 using AiEngineeringLab.Application.Errors;
-using AiEngineeringLab.Tests.TestSupport;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -39,6 +39,29 @@ public sealed class LayerServicesTests
         AssertNone(Operations
             .Where(operation => operation.IsAbstract || !operation.IsSealed || operation.GetInterfaces().Length > 0)
             .Select(operation => $"{operation.FullName} is static, not sealed or has an interface"));
+    }
+
+    [Fact]
+    public void Operations_DoNotReceiveAUseCase()
+    {
+        AssertNone(
+            from operation in Operations
+            from constructor in operation.GetConstructors()
+            from parameter in constructor.GetParameters()
+            where UseCases.Contains(parameter.ParameterType)
+            select $"{operation.FullName} uses {parameter.ParameterType.Name}");
+    }
+
+    [Fact]
+    public void Gates_AreRegisteredOnceForTheWholeApplication()
+    {
+        var gates = ApplicationTypes.Where(type => type.IsSubclassOf(typeof(OperationGate))).ToList();
+        Assert.NotEmpty(gates);
+        var services = RegisteredServices();
+        // With another lifetime, each request would have its own gate, and nothing would be locked.
+        AssertNone(gates
+            .Where(gate => services.Where(service => service.ServiceType == gate).ToList() is not [{ Lifetime: ServiceLifetime.Singleton }])
+            .Select(gate => $"{gate.FullName} is not registered once with AddSingleton"));
     }
 
     [Fact]

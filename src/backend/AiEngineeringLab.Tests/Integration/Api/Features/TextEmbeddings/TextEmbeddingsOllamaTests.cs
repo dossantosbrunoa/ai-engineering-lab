@@ -1,6 +1,4 @@
-using AiEngineeringLab.Api.Features.TextEmbeddings;
 using AiEngineeringLab.Application.UseCases.TextEmbeddings;
-using AiEngineeringLab.Domain.Embeddings;
 using AiEngineeringLab.Infrastructure.Configuration;
 using AiEngineeringLab.Infrastructure.Ollama;
 using Microsoft.Extensions.Logging.Abstractions;

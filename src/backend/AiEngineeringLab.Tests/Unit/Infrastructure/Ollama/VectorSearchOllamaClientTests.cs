@@ -1,5 +1,4 @@
 using System.Net;
-using System.Text.Json;
 using AiEngineeringLab.Infrastructure.Configuration;
 using AiEngineeringLab.Infrastructure.Ollama;
 using AiEngineeringLab.Tests.TestSupport.Features.VectorSearch;

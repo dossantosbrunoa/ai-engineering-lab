@@ -19,7 +19,10 @@ public sealed class HybridRetrievalService(
     IHybridSearchOllamaClient ollama,
     IOptions<HybridRetrievalSettings> settings)
 {
-    /// <summary>Searches with a text that the caller has already validated. The text is never stored or logged.</summary>
+    /// <summary>
+    /// Searches with a text that the caller has already validated. The caller holds the <see cref="HybridRetrievalGate"/>, so
+    /// the collection does not change during the search. The text is never stored or logged.
+    /// </summary>
     public async Task<Outcome<RetrievalResult>> SearchAsync(string text, CancellationToken cancellationToken)
     {
         if (!await database.IsPreparedAsync(cancellationToken)) return Outcome<RetrievalResult>.Failure(HybridRetrievalErrorCodes.DatabaseNotPrepared);

@@ -1,6 +1,5 @@
 using AiEngineeringLab.Application.Database;
 using AiEngineeringLab.Application.Errors;
-using AiEngineeringLab.Domain.VectorSearch;
 
 namespace AiEngineeringLab.Application.UseCases.VectorSearch;
 

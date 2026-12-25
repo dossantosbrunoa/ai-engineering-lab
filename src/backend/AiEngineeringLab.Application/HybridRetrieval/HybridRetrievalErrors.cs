@@ -1,6 +1,5 @@
 using AiEngineeringLab.Application.Database;
 using AiEngineeringLab.Application.Errors;
-using AiEngineeringLab.Domain.HybridSearch;
 
 namespace AiEngineeringLab.Application.HybridRetrieval;
 

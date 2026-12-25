@@ -2,7 +2,6 @@ using AiEngineeringLab.Application.Errors;
 using AiEngineeringLab.Application.HybridRetrieval;
 using AiEngineeringLab.Application.UseCases.HybridSearch;
 using AiEngineeringLab.Domain.Embeddings;
-using AiEngineeringLab.Domain.HybridSearch;
 using AiEngineeringLab.Tests.TestSupport.Features.HybridSearch;
 
 namespace AiEngineeringLab.Tests.Unit.Application.HybridRetrieval;

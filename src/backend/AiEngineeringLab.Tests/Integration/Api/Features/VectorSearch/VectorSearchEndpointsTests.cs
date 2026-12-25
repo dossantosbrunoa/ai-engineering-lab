@@ -5,7 +5,6 @@ using AiEngineeringLab.Application.UseCases.VectorSearch;
 using AiEngineeringLab.Infrastructure.Configuration;
 using AiEngineeringLab.Infrastructure.Ollama;
 using AiEngineeringLab.Tests.TestSupport.Features.VectorSearch;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;

@@ -3,7 +3,7 @@ using AiEngineeringLab.Application.Errors;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 
-namespace AiEngineeringLab.Tests.Unit.Http;
+namespace AiEngineeringLab.Tests.Unit.Api.Http;
 
 public sealed class LabProblemsTests
 {

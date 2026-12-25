@@ -1,5 +1,4 @@
 using AiEngineeringLab.Application.Errors;
-using AiEngineeringLab.Domain.VectorSearch;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Application.UseCases.VectorSearch;

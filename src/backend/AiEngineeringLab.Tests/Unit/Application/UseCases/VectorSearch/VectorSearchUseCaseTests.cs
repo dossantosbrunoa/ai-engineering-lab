@@ -1,4 +1,3 @@
-using AiEngineeringLab.Api.Features.VectorSearch;
 using AiEngineeringLab.Application.UseCases.VectorSearch;
 using AiEngineeringLab.Domain.VectorSearch;
 using AiEngineeringLab.Tests.TestSupport.Features.VectorSearch;

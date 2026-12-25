@@ -1,4 +1,3 @@
-using AiEngineeringLab.Api.Features.LanguageModelInference;
 using AiEngineeringLab.Application.UseCases.LanguageModelInference;
 
 namespace AiEngineeringLab.Tests.Unit.Application.UseCases.LanguageModelInference;

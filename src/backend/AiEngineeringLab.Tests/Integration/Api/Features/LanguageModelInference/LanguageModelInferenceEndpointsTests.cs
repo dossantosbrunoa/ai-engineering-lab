@@ -3,7 +3,6 @@ using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using AiEngineeringLab.Application.UseCases.LanguageModelInference;
-using AiEngineeringLab.Infrastructure.Configuration;
 using AiEngineeringLab.Infrastructure.Ollama;
 using AiEngineeringLab.Tests.TestSupport.Features.LanguageModelInference;
 using Microsoft.AspNetCore.Mvc.Testing;

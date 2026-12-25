@@ -1,4 +1,3 @@
-using AiEngineeringLab.Api.Features.HybridSearch;
 using AiEngineeringLab.Application.HybridRetrieval;
 using AiEngineeringLab.Domain.HybridSearch;
 using AiEngineeringLab.Infrastructure.PostgreSql;

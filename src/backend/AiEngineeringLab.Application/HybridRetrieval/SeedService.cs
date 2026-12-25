@@ -22,7 +22,8 @@ public sealed class SeedService(
     /// <summary>
     /// The checks made before the background loading starts, inside the learner's request, so a problem is reported at
     /// once: the database is prepared, the corpus is valid, the stored passages come from the same corpus and the same
-    /// model. Then it writes the collection row and returns the passages that are not stored yet, in corpus order.
+    /// model. Then it writes the collection row and returns the passages that are not stored yet, in corpus order. The
+    /// caller holds the <see cref="HybridRetrievalGate"/>, and hands it over to <see cref="SeedJob"/>.
     /// </summary>
     public async Task<Outcome<SeedPlan>> PrepareAsync(CancellationToken cancellationToken)
     {

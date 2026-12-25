@@ -20,7 +20,11 @@ public sealed partial class ProjectLayersTests
     private static readonly string[] GenericFolders = ["Services", "Helpers", "Utils", "Common", "Models"];
 
     /// <summary>Access to HTTP and files that comes with .NET, so no package or reference shows it.</summary>
-    private static readonly string[] ExternalAccess = ["HttpClient", "IHttpClientFactory", "File", "FileStream", "Directory", "RandomAccess"];
+    private static readonly string[] ExternalAccess =
+    [
+        "HttpClient", "IHttpClientFactory", "HttpMessageHandler", "Socket", "TcpClient",
+        "File", "FileInfo", "FileStream", "Directory", "DirectoryInfo", "StreamReader", "StreamWriter", "RandomAccess",
+    ];
 
     [Theory]
     [InlineData(Domain, new string[0])]

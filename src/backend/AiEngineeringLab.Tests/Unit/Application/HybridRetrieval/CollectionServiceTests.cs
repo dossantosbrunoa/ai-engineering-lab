@@ -1,5 +1,4 @@
 using AiEngineeringLab.Application.HybridRetrieval;
-using AiEngineeringLab.Domain.HybridSearch;
 using AiEngineeringLab.Tests.TestSupport.Features.HybridSearch;
 
 namespace AiEngineeringLab.Tests.Unit.Application.HybridRetrieval;

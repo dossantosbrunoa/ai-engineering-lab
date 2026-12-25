@@ -2,7 +2,6 @@ using AiEngineeringLab.Application.HybridRetrieval;
 using AiEngineeringLab.Application.UseCases.HybridSearch;
 using AiEngineeringLab.Domain.Embeddings;
 using AiEngineeringLab.Domain.HybridSearch;
-using AiEngineeringLab.Infrastructure.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 using static AiEngineeringLab.Tests.TestSupport.Features.HybridSearch.HybridCorpusFixture;
 

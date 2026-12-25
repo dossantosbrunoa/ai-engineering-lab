@@ -5,7 +5,6 @@ using AiEngineeringLab.Application.HybridRetrieval;
 using AiEngineeringLab.Infrastructure.Configuration;
 using AiEngineeringLab.Infrastructure.Ollama;
 using AiEngineeringLab.Tests.TestSupport.Features.HybridSearch;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,7 +13,7 @@ using Npgsql;
 namespace AiEngineeringLab.Tests.Integration.Api.Features.HybridSearch;
 
 /// <summary>
-/// End-to-end tests of the slice against a real PostgreSQL with pgvector, skipped unless AI_LAB_POSTGRES_URL is set
+/// End-to-end tests of the lab against a real PostgreSQL with pgvector, skipped unless AI_LAB_POSTGRES_URL is set
 /// (see <see cref="PostgresFactAttribute"/>). Each test creates and drops its own temporary database, so the learner's
 /// lab data is never touched. Ollama is a test double with invented vectors: these tests check storage, SQL, the
 /// fusion and the measures, never the meaning of embeddings. Never run in CI.

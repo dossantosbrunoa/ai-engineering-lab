@@ -108,24 +108,6 @@ public static class HybridSearchEndpoints
 
     private static IResult Ok<T>(T value) => TypedResults.Ok(value);
 
-    /// <summary>The operation gate's lease for one request: released at the end of the request unless taken.</summary>
-    private sealed class GateHold(IDisposable? lease) : IDisposable
-    {
-        private IDisposable? lease = lease;
-
-        public bool Held => lease is not null;
-
-        /// <summary>Hands the lease over; the request no longer releases it.</summary>
-        public IDisposable Take()
-        {
-            var taken = lease ?? throw new InvalidOperationException("The gate is not held.");
-            lease = null;
-            return taken;
-        }
-
-        public void Dispose() => lease?.Dispose();
-    }
-
     /// <summary>The status and title of each error code. Texts are for developers; the page translates the code.</summary>
     public static IResult Problem(LabError error) => error.Code switch
     {

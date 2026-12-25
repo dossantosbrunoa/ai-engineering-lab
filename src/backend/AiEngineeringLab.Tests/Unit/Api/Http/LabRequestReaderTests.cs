@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.Extensions.Options;
 
-namespace AiEngineeringLab.Tests.Unit.Http;
+namespace AiEngineeringLab.Tests.Unit.Api.Http;
 
 public sealed class LabRequestReaderTests
 {

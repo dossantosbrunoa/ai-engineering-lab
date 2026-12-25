@@ -6,7 +6,6 @@ using AiEngineeringLab.Infrastructure.Configuration;
 using AiEngineeringLab.Infrastructure.Files.Qwen3;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;

@@ -25,7 +25,7 @@ Use the supplied feedback and relevant feedback in the current conversation, inc
 ## Phase 2 — Apply approved changes
 
 1. Update the lab specification and acceptance criteria only when requirements change; update relevant ADRs only for architectural decisions. Update shared rules or templates only for approved cross-lab principles. Keep public documentation in English and UI content bilingual. Do not create experiment records for ordinary UI feedback.
-2. Implement only the approved adjustments, following CLAUDE.md "Backend feature layout", "Backend code quality" and "Backend test layout" for backend changes. Preserve unrelated features, API contracts, algorithms, and existing user changes unless explicitly approved otherwise.
+2. Implement only the approved adjustments, following CLAUDE.md "Backend architecture", "Backend code quality" and "Backend test layout" for backend changes. Preserve unrelated features, API contracts, algorithms, and existing user changes unless explicitly approved otherwise.
 3. Keep both locales consistent, including translated validation messages, locale formatting, and translation-key parity. Keep raw technical outputs and user inputs unchanged by locale switching.
 4. Add or update appropriate regression tests. Run the affected tests and build using the actual project commands. Report observed results and any checks that could not be run. Never fabricate metrics, results, or verification.
 5. Update relevant documentation to reflect actual behavior and any verified references or limitations.

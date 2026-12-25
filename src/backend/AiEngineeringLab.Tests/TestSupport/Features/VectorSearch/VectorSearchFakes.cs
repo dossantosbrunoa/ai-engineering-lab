@@ -1,6 +1,5 @@
 using AiEngineeringLab.Application.UseCases.VectorSearch;
 using AiEngineeringLab.Domain.VectorSearch;
-using AiEngineeringLab.Infrastructure.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace AiEngineeringLab.Tests.TestSupport.Features.VectorSearch;

@@ -57,14 +57,14 @@ Pending.
 Pending. Include:
 
 - the endpoints, with their requests, responses and stable error codes;
-- the backend classes, following "Backend feature layout" in `CLAUDE.md` ([ADR-021](../decisions/ADR-021.md)):
+- the backend classes, following "Backend architecture" in `CLAUDE.md` ([ADR-022](../decisions/ADR-022.md)), and the existing capabilities that the lab uses:
 
-| Folder | Class | Responsibility (one sentence) | Interface | Lifetime |
+| Project and folder | Class | Responsibility (one sentence) | Interface | Lifetime |
 |---|---|---|---|---|
-| `Endpoints/` | | | — | static |
-| `Application/` | `<Feature>Runner` | | none | Scoped |
-| `Domain/` | | | — | static or data |
-| `Infrastructure/<Resource>/` | | | `I<Class>` in `Application/Interfaces/` | |
+| Domain, `<Concept>/` | | | — | static or data |
+| Application, `UseCases/<Lab>/` | `<Operation>UseCase` | | none | Scoped |
+| Infrastructure, `<Resource>/` | | | `I<Class>`, in Application | |
+| Api, `Features/<Lab>/` | `<Lab>Endpoints`, `<Lab>Contracts` | | — | static or data |
 
 - a concrete reason for any other interface, new package or exception to the rules.
 

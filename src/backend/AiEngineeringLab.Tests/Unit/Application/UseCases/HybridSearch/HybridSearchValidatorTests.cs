@@ -1,4 +1,3 @@
-using AiEngineeringLab.Api.Features.HybridSearch;
 using AiEngineeringLab.Application.UseCases.HybridSearch;
 
 namespace AiEngineeringLab.Tests.Unit.Application.UseCases.HybridSearch;
