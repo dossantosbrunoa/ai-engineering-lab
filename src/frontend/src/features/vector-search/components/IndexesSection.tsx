@@ -5,7 +5,7 @@ import { MetricLabel } from './Common'
 
 /**
  * The state of both indexes, their fixed settings and their measurements. There are no build buttons: the background
- * loading builds both indexes when the sample passages finish loading (IndexRunner.BuildPendingAsync).
+ * loading builds both indexes when the sample passages finish loading (VectorIndexService.BuildPendingAsync).
  */
 export function IndexesSection({ status }: { status: StatusResponse }) {
   const { t } = useTranslation('vectorSearch')

@@ -1,12 +1,12 @@
-using AiEngineeringLab.Api.Features.VectorSearch.Application;
-using AiEngineeringLab.Api.Features.VectorSearch.Domain;
-using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
+using AiEngineeringLab.Application.UseCases.VectorSearch;
+using AiEngineeringLab.Domain.VectorSearch;
+using AiEngineeringLab.Infrastructure.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace AiEngineeringLab.Tests.TestSupport.Features.VectorSearch;
 
 /// <summary>
-/// LAB-004's runners with every external resource replaced by a double, for tests with no database, Ollama or files.
+/// LAB-004's operations with every external resource replaced by a double, for tests with no database, Ollama or files.
 /// The corpus has five passages and the loading takes two at a time.
 /// </summary>
 public sealed class VectorSearchFakes
@@ -20,7 +20,7 @@ public sealed class VectorSearchFakes
         Records = new FakeVectorRecordsRepository(IndexBuilds);
     }
 
-    public VectorSearchOptions Options { get; } = new() { SeedBatchSize = 2 };
+    public VectorSearchSettings Settings { get; } = new() { SeedBatchSize = 2 };
 
     public Corpus Corpus { get; }
 
@@ -34,15 +34,15 @@ public sealed class VectorSearchFakes
 
     public FakeVectorSearchOllamaClient Ollama { get; } = new();
 
-    public IndexRunner IndexRunner => new(IndexBuilds, Records);
+    public VectorIndexService Indexes => new(IndexBuilds, Records);
 
-    public SeedRunner SeedRunner => new(Database, Records, CorpusReader, Ollama, IndexRunner, OptionsFor());
+    public SeedUseCase SeedUseCase => new(Database, Records, CorpusReader, Ollama, Indexes, SettingsOf());
 
-    public VectorSearchRunner SearchRunner => new(Database, Records, IndexRunner, Ollama, OptionsFor());
+    public VectorSearchUseCase SearchUseCase => new(Database, Records, Indexes, Ollama, SettingsOf());
 
-    public StatusRunner StatusRunner => new(
-        Database, Records, CorpusReader, IndexRunner, new SeedJob(null!, NullLogger<SeedJob>.Instance),
-        OptionsFor(), NullLogger<StatusRunner>.Instance);
+    public StatusUseCase StatusUseCase => new(
+        Database, Records, CorpusReader, Indexes, new SeedJob(null!, null!, NullLogger<SeedJob>.Instance),
+        SettingsOf(), NullLogger<StatusUseCase>.Instance);
 
     /// <summary>Stores the whole corpus, with both indexes built for it.</summary>
     public VectorSearchFakes Loaded()
@@ -52,7 +52,7 @@ public sealed class VectorSearchFakes
         return this;
     }
 
-    private Microsoft.Extensions.Options.IOptions<VectorSearchOptions> OptionsFor() => Microsoft.Extensions.Options.Options.Create(Options);
+    private Microsoft.Extensions.Options.IOptions<VectorSearchSettings> SettingsOf() => Microsoft.Extensions.Options.Options.Create(Settings);
 
     private static CorpusPassage Passage(int number) => new(
         new RecordSource($"en:{number}", $"{number}", "Fixture", "https://example.org", "en", "fixture", "fixture", "1"), $"Passage {number}");

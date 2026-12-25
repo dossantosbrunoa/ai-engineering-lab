@@ -8,8 +8,8 @@ using Microsoft.Extensions.Logging;
 namespace AiEngineeringLab.Infrastructure.Ollama;
 
 /// <summary>
-/// The requests for embeddings that the clients of the labs share: one POST /api/embed with all the texts, and the
-/// checks of the answer. There is no SDK and no AI framework, so the request is easy to read. Each lab's client has its
+/// The requests for embeddings that the clients of the labs share: one POST /api/embed with all the texts, with the
+/// checks of the answer, and the digest of the model. There is no SDK and no AI framework, so the request is easy to read. Each lab's client has its
 /// own settings and decides the instruction that goes before each text.
 /// </summary>
 public sealed class OllamaEmbeddings(HttpClient httpClient, OllamaEmbeddingOptions settings, ILogger logger)
@@ -39,6 +39,26 @@ public sealed class OllamaEmbeddings(HttpClient httpClient, OllamaEmbeddingOptio
         }
 
         return EmbeddingBatchResult.Success(embeddings);
+    }
+
+    /// <summary>
+    /// Reads the digest of the configured model from Ollama's model list (GET /api/tags). The digest changes when the
+    /// model files change, even if the tag stays the same, so vectors from different models are never mixed.
+    /// </summary>
+    public async Task<ModelDigestResult> GetModelDigestAsync(CancellationToken cancellationToken)
+    {
+        var (body, errorCode) = await SendAsync<OllamaTags>(token => httpClient.GetAsync("api/tags", token), settings.Timeout, cancellationToken);
+        if (errorCode is not null) return new(null, errorCode);
+
+        if (body?.Find(settings.Model) is not { } model)
+        {
+            logger.LogWarning("Ollama does not have the model {Model}", settings.Model);
+            return new(null, EmbeddingErrorCodes.ModelNotAvailable);
+        }
+
+        return string.IsNullOrWhiteSpace(model.Digest)
+            ? new(null, EmbeddingErrorCodes.InvalidResponse)
+            : new(model.Digest, null);
     }
 
     /// <summary>Exactly one vector per text, each with the expected size, finite values and some direction.</summary>

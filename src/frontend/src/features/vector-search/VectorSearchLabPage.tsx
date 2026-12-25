@@ -24,22 +24,22 @@ import {
 } from './types'
 
 // "Under the hood" lists only the backend files: that is where vectors are stored, indexed and searched.
-const backend = 'src/backend/AiEngineeringLab.Api/Features/VectorSearch/'
+const backend = 'src/backend/AiEngineeringLab.'
 const sourceFiles = [
-  { key: 'migration', path: `${backend}Infrastructure/Database/Migrations/20261203215112_InitialVectorSearch.cs`, symbol: 'InitialVectorSearch.Up' },
-  { key: 'status', path: `${backend}Application/StatusRunner.cs`, symbol: 'StatusRunner.GetAsync, PrepareDatabaseAsync' },
-  { key: 'seedRunner', path: `${backend}Application/SeedRunner.cs`, symbol: 'SeedRunner.PrepareAsync, RunAsync' },
-  { key: 'records', path: `${backend}Infrastructure/Database/Repositories/VectorRecordsRepository.cs`, symbol: 'VectorRecordsRepository.InsertBatchAsync, SearchSql, PlannerSettings, SearchAsync' },
-  { key: 'seedJob', path: `${backend}Application/SeedJob.cs`, symbol: 'SeedJob.Start, Cancel, Progress' },
-  { key: 'corpus', path: `${backend}Infrastructure/Files/CorpusReader.cs`, symbol: 'CorpusReader.LoadAsync' },
+  { key: 'migration', path: `${backend}Infrastructure/PostgreSql/VectorSearch/Migrations/20261203215112_InitialVectorSearch.cs`, symbol: 'InitialVectorSearch.Up' },
+  { key: 'status', path: `${backend}Application/UseCases/VectorSearch/StatusUseCase.cs`, symbol: 'StatusUseCase.GetAsync, PrepareDatabaseAsync' },
+  { key: 'seedRunner', path: `${backend}Application/UseCases/VectorSearch/SeedUseCase.cs`, symbol: 'SeedUseCase.PrepareAsync, RunAsync' },
+  { key: 'records', path: `${backend}Infrastructure/PostgreSql/VectorSearch/Repositories/VectorRecordsRepository.cs`, symbol: 'VectorRecordsRepository.InsertBatchAsync, SearchSql, PlannerSettings, SearchAsync' },
+  { key: 'seedJob', path: `${backend}Application/UseCases/VectorSearch/SeedJob.cs`, symbol: 'SeedJob.Start, Cancel, Progress' },
+  { key: 'corpus', path: `${backend}Infrastructure/Files/Wikipedia/VectorSearch/CorpusReader.cs`, symbol: 'CorpusReader.LoadAsync' },
   { key: 'ollama', path: `${backend}Infrastructure/Ollama/VectorSearchOllamaClient.cs`, symbol: 'EmbedDocumentsAsync, EmbedQueryAsync, GetModelDigestAsync' },
-  { key: 'formats', path: `${backend}Domain/EmbeddingFormats.cs`, symbol: 'EmbeddingFormats.DocumentPrefix, QueryPrefix' },
-  { key: 'indexes', path: `${backend}Application/IndexRunner.cs`, symbol: 'IndexRunner.BuildPendingAsync, GetStatusAsync' },
-  { key: 'vectorIndex', path: `${backend}Domain/VectorIndex.cs`, symbol: 'VectorIndex.For, IvfflatListsFor, IsCurrent' },
-  { key: 'indexBuilds', path: `${backend}Infrastructure/Database/Repositories/VectorIndexBuildsRepository.cs`, symbol: 'VectorIndexBuildsRepository.CreateIndexSql, BuildAsync, DropAllAsync' },
-  { key: 'search', path: `${backend}Application/VectorSearchRunner.cs`, symbol: 'VectorSearchRunner.SearchAsync' },
-  { key: 'plan', path: `${backend}Infrastructure/Database/SearchPlanReader.cs`, symbol: 'SearchPlanReader.MethodUsed' },
-  { key: 'metrics', path: `${backend}Domain/SearchRun.cs`, symbol: 'SearchRun.Recall, HasBoundaryTie, Median' },
+  { key: 'formats', path: `${backend}Domain/Embeddings/EmbeddingFormats.cs`, symbol: 'EmbeddingFormats.DocumentPrefix, QueryPrefix' },
+  { key: 'indexes', path: `${backend}Application/UseCases/VectorSearch/VectorIndexService.cs`, symbol: 'VectorIndexService.BuildPendingAsync, GetStatusAsync' },
+  { key: 'vectorIndex', path: `${backend}Domain/VectorSearch/VectorIndex.cs`, symbol: 'VectorIndex.For, IvfflatListsFor, IsCurrent' },
+  { key: 'indexBuilds', path: `${backend}Infrastructure/PostgreSql/VectorSearch/Repositories/VectorIndexBuildsRepository.cs`, symbol: 'VectorIndexBuildsRepository.CreateIndexSql, BuildAsync, DropAllAsync' },
+  { key: 'search', path: `${backend}Application/UseCases/VectorSearch/VectorSearchUseCase.cs`, symbol: 'VectorSearchUseCase.SearchAsync' },
+  { key: 'plan', path: `${backend}Infrastructure/PostgreSql/VectorSearch/SearchPlanReader.cs`, symbol: 'SearchPlanReader.MethodUsed' },
+  { key: 'metrics', path: `${backend}Domain/VectorSearch/SearchRun.cs`, symbol: 'SearchRun.Recall, HasBoundaryTie, Median' },
 ] as const
 
 type Busy = 'prepare' | 'seed' | 'search' | null

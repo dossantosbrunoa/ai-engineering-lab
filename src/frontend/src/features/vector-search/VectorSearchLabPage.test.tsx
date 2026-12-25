@@ -323,7 +323,7 @@ describe('VectorSearchLabPage — educational text', () => {
     const paths = [...card.querySelectorAll('code')].map((code) => code.textContent).filter((text) => text?.startsWith('src/'))
     expect(paths.length).toBeGreaterThan(0)
     for (const path of paths) {
-      expect(path).toMatch(/^src\/backend\/AiEngineeringLab\.Api\/Features\/VectorSearch\//)
+      expect(path).toMatch(/^src\/backend\/AiEngineeringLab\.(Application\/UseCases\/VectorSearch|Domain\/(VectorSearch|Embeddings)|Infrastructure\/(PostgreSql\/VectorSearch|Files\/Wikipedia\/VectorSearch|Ollama))\//)
       expect(() => repositoryFile(path!)).not.toThrow()
     }
   })
@@ -373,7 +373,7 @@ describe('VectorSearchLabPage — dependencies and setup', () => {
   it('asks for the corpus when a partial collection has no corpus files, and hides the search', async () => {
     mockApi({
       status: () =>
-        // Without a corpus, the API counts every stored passage (StatusRunner.GetAsync). The indexes are built
+        // Without a corpus, the API counts every stored passage (StatusUseCase.GetAsync). The indexes are built
         // only after the last passage of a loading, so a partial collection has none.
         jsonResponse(
           status({

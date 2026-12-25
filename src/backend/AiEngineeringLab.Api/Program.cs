@@ -6,7 +6,7 @@ using AiEngineeringLab.Api.Features.TextEmbeddings;
 using AiEngineeringLab.Api.Features.TokenEmbeddings;
 using AiEngineeringLab.Api.Features.Tokenization;
 using AiEngineeringLab.Api.Features.Vectorization;
-using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
+using AiEngineeringLab.Api.Features.VectorSearch;
 using AiEngineeringLab.Infrastructure.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);

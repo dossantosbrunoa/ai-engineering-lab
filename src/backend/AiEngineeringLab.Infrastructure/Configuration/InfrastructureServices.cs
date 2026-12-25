@@ -1,13 +1,21 @@
+using AiEngineeringLab.Application.Database;
 using AiEngineeringLab.Application.UseCases.LanguageModelInference;
 using AiEngineeringLab.Application.UseCases.TextEmbeddings;
 using AiEngineeringLab.Application.UseCases.TokenEmbeddings;
+using AiEngineeringLab.Application.UseCases.VectorSearch;
 using AiEngineeringLab.Domain.TokenEmbeddings;
 using AiEngineeringLab.Infrastructure.Files.Qwen3;
+using AiEngineeringLab.Infrastructure.Files.Wikipedia.VectorSearch;
 using AiEngineeringLab.Infrastructure.Ollama;
+using AiEngineeringLab.Infrastructure.PostgreSql;
+using AiEngineeringLab.Infrastructure.PostgreSql.VectorSearch;
+using AiEngineeringLab.Infrastructure.PostgreSql.VectorSearch.Repositories;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
+using Pgvector.EntityFrameworkCore;
 
 namespace AiEngineeringLab.Infrastructure.Configuration;
 
@@ -22,6 +30,8 @@ public static class InfrastructureServices
         AddTextEmbeddings(services, configuration.GetSection(TextEmbeddingsSettings.SectionName));
         AddLanguageModelInference(services, configuration.GetSection(LanguageModelInferenceSettings.SectionName));
         AddTokenEmbeddings(services, configuration.GetSection(TokenEmbeddingsSettings.SectionName));
+        services.AddSingleton<IDatabaseFailureClassifier, DatabaseFailureClassifier>();
+        AddVectorSearch(services, configuration.GetSection(VectorSearchSettings.SectionName));
         return services;
     }
 
@@ -50,5 +60,19 @@ public static class InfrastructureServices
         // Tests replace the checkpoint shape with the one of their tiny checkpoint.
         services.TryAddSingleton(ModelSpec.Qwen3_0_6B_Base);
         services.AddSingleton<IModelHolder, ModelHolder>();
+    }
+
+    private static void AddVectorSearch(IServiceCollection services, IConfigurationSection section)
+    {
+        services.Configure<VectorSearchOptions>(section);
+        services.AddSingleton<VectorSearchDataSource>();
+        services.AddDbContext<VectorSearchDbContext>((provider, options) =>
+            options.UseNpgsql(provider.GetRequiredService<VectorSearchDataSource>().DataSource, npgsql => npgsql.UseVector()));
+        services.AddScoped<IVectorSearchDatabase, VectorSearchDatabase>();
+        services.AddScoped<IVectorRecordsRepository, VectorRecordsRepository>();
+        services.AddScoped<IVectorIndexBuildsRepository, VectorIndexBuildsRepository>();
+        services.AddSingleton<ICorpusReader, CorpusReader>();
+        services.AddHttpClient<IVectorSearchOllamaClient, VectorSearchOllamaClient>((provider, httpClient) =>
+            OllamaHttp.Configure(httpClient, provider.GetRequiredService<IOptions<VectorSearchOptions>>().Value.OllamaBaseUrl));
     }
 }

@@ -60,7 +60,7 @@ public sealed class HybridSearchPostgresTests(WebApplicationFactory<Program> fac
                 options.CorpusDirectory = corpusDirectory;
                 options.SeedBatchSize = 8;
             });
-            services.PostConfigure<AiEngineeringLab.Api.Features.VectorSearch.Infrastructure.VectorSearchOptions>(options => options.ConnectionString = connectionString!);
+            services.PostConfigure<AiEngineeringLab.Infrastructure.Configuration.VectorSearchOptions>(options => options.ConnectionString = connectionString!);
             services.AddHttpClient<IHybridSearchOllamaClient, HybridSearchOllamaClient>().ConfigurePrimaryHttpMessageHandler(() => ollama);
         }));
 
