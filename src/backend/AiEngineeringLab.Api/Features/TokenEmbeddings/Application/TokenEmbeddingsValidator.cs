@@ -1,6 +1,6 @@
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Domain;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Endpoints;
-using AiEngineeringLab.Api.Http;
+using AiEngineeringLab.Application.Errors;
 using static AiEngineeringLab.Api.Features.TokenEmbeddings.Domain.TokenEmbeddingsErrorCodes;
 
 namespace AiEngineeringLab.Api.Features.TokenEmbeddings.Application;

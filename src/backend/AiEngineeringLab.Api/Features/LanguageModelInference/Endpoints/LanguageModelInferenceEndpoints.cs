@@ -4,6 +4,7 @@ using AiEngineeringLab.Api.Features.LanguageModelInference.Domain;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Infrastructure.Ollama;
 using AiEngineeringLab.Api.Http;
+using AiEngineeringLab.Application.Errors;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;

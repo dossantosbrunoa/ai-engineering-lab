@@ -1,5 +1,6 @@
 using AiEngineeringLab.Api.Features.HybridSearch.Endpoints;
 using AiEngineeringLab.Api.Http;
+using AiEngineeringLab.Application.Errors;
 using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace AiEngineeringLab.Tests.Unit.Features.HybridSearch.Endpoints;

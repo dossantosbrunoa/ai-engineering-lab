@@ -1,4 +1,5 @@
 using System.Text.Json;
+using AiEngineeringLab.Application.Errors;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.Extensions.Options;

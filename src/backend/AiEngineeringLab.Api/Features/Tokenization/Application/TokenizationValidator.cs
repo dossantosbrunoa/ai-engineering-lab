@@ -1,6 +1,6 @@
 using AiEngineeringLab.Api.Features.Tokenization.Domain;
 using AiEngineeringLab.Api.Features.Tokenization.Endpoints;
-using AiEngineeringLab.Api.Http;
+using AiEngineeringLab.Application.Errors;
 
 namespace AiEngineeringLab.Api.Features.Tokenization.Application;
 

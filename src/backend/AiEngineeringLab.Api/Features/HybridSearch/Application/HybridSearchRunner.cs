@@ -4,7 +4,7 @@ using AiEngineeringLab.Api.Features.HybridSearch.Application.Results;
 using AiEngineeringLab.Api.Features.HybridSearch.Domain;
 using AiEngineeringLab.Api.Features.HybridSearch.Endpoints;
 using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
-using AiEngineeringLab.Api.Http;
+using AiEngineeringLab.Application.Errors;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.HybridSearch.Application;

@@ -17,4 +17,10 @@
     <PackageReference Include="Pgvector.EntityFrameworkCore" Version="0.3.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\AiEngineeringLab.Application\AiEngineeringLab.Application.csproj" />
+    <ProjectReference Include="..\AiEngineeringLab.Domain\AiEngineeringLab.Domain.csproj" />
+    <ProjectReference Include="..\AiEngineeringLab.Infrastructure\AiEngineeringLab.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>

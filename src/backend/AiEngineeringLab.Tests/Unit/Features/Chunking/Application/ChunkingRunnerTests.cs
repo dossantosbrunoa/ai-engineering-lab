@@ -2,7 +2,7 @@ using System.Text.Json;
 using AiEngineeringLab.Api.Features.Chunking.Application;
 using AiEngineeringLab.Api.Features.Chunking.Domain;
 using AiEngineeringLab.Api.Features.Chunking.Endpoints;
-using ChunkingError = AiEngineeringLab.Api.Http.LabError;
+using ChunkingError = AiEngineeringLab.Application.Errors.LabError;
 
 namespace AiEngineeringLab.Tests.Unit.Features.Chunking.Application;
 

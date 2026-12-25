@@ -1,6 +1,6 @@
 using AiEngineeringLab.Api.Features.VectorSearch.Application.Interfaces.Results;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
-using AiEngineeringLab.Api.Http;
+using AiEngineeringLab.Application.Errors;
 using AiEngineeringLab.Tests.TestSupport.Features.VectorSearch;
 
 namespace AiEngineeringLab.Tests.Unit.Features.VectorSearch.Application;

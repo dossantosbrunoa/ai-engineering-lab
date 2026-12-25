@@ -3,7 +3,7 @@ using AiEngineeringLab.Api.Features.VectorSearch.Application.Results;
 using AiEngineeringLab.Api.Features.VectorSearch.Domain;
 using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
 using AiEngineeringLab.Api.Features.VectorSearch.Infrastructure;
-using AiEngineeringLab.Api.Http;
+using AiEngineeringLab.Application.Errors;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.VectorSearch.Application;

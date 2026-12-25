@@ -1,5 +1,6 @@
 using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
 using AiEngineeringLab.Api.Http;
+using AiEngineeringLab.Application.Errors;
 using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace AiEngineeringLab.Tests.Unit.Features.VectorSearch.Endpoints;

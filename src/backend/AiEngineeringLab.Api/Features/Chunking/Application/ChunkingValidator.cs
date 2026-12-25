@@ -1,6 +1,6 @@
 using AiEngineeringLab.Api.Features.Chunking.Domain;
 using AiEngineeringLab.Api.Features.Chunking.Endpoints;
-using AiEngineeringLab.Api.Http;
+using AiEngineeringLab.Application.Errors;
 
 namespace AiEngineeringLab.Api.Features.Chunking.Application;
 

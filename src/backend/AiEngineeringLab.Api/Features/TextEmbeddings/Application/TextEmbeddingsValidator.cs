@@ -1,6 +1,6 @@
 using AiEngineeringLab.Api.Features.TextEmbeddings.Domain;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Endpoints;
-using AiEngineeringLab.Api.Http;
+using AiEngineeringLab.Application.Errors;
 
 namespace AiEngineeringLab.Api.Features.TextEmbeddings.Application;
 

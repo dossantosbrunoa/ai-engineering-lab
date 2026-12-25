@@ -1,4 +1,7 @@
 <Solution>
   <Project Path="AiEngineeringLab.Api/AiEngineeringLab.Api.csproj" />
+  <Project Path="AiEngineeringLab.Application/AiEngineeringLab.Application.csproj" />
+  <Project Path="AiEngineeringLab.Domain/AiEngineeringLab.Domain.csproj" />
+  <Project Path="AiEngineeringLab.Infrastructure/AiEngineeringLab.Infrastructure.csproj" />
   <Project Path="AiEngineeringLab.Tests/AiEngineeringLab.Tests.csproj" />
 </Solution>

@@ -5,6 +5,7 @@ using AiEngineeringLab.Api.Features.TokenEmbeddings.Domain;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure.Files;
 using AiEngineeringLab.Api.Http;
+using AiEngineeringLab.Application.Errors;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;

@@ -1,7 +1,6 @@
-namespace AiEngineeringLab.Api.Http;
+using AiEngineeringLab.Application.Errors;
 
-/// <summary>A stable, machine-readable error. The frontend localizes it from Code and Parameters.</summary>
-public sealed record LabError(string Code, string? Field = null, IReadOnlyDictionary<string, object>? Parameters = null);
+namespace AiEngineeringLab.Api.Http;
 
 /// <summary>RFC 7807 problem details with a list of stable error codes.</summary>
 public sealed record LabProblem(string Type, string Title, int Status, IReadOnlyList<LabError> Errors);

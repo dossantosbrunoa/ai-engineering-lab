@@ -1,4 +1,4 @@
-using AiEngineeringLab.Api.Http;
+using AiEngineeringLab.Application.Errors;
 
 namespace AiEngineeringLab.Api.Features.VectorSearch.Application.Results;
 

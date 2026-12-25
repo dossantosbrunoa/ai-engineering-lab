@@ -1,7 +1,7 @@
 using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces.Results;
 using AiEngineeringLab.Api.Features.HybridSearch.Application.Results;
 using AiEngineeringLab.Api.Features.HybridSearch.Domain;
-using AiEngineeringLab.Api.Http;
+using AiEngineeringLab.Application.Errors;
 using AiEngineeringLab.Tests.TestSupport.Features.HybridSearch;
 
 namespace AiEngineeringLab.Tests.Unit.Features.HybridSearch.Application;

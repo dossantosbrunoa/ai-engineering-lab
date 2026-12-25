@@ -8,6 +8,7 @@ using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database.Reposit
 using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Files;
 using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Ollama;
 using AiEngineeringLab.Api.Http;
+using AiEngineeringLab.Application.Errors;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;

@@ -5,6 +5,7 @@ using AiEngineeringLab.Api.Features.TextEmbeddings.Domain;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Infrastructure.Ollama;
 using AiEngineeringLab.Api.Http;
+using AiEngineeringLab.Application.Errors;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.Extensions.Options;
 

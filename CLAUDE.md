@@ -22,6 +22,7 @@ The backend is moving from vertical slices to Clean Architecture, one lab at a t
 - Application has the use cases of the labs (`UseCases/<Lab>/`, suffix `UseCase`), validators, error codes, reusable capabilities (suffix `Service`) and the interfaces for external access, next to the code that uses them. It uses no ASP.NET Core, EF Core, Npgsql, Pgvector, `HttpClient` or file access, and has its own settings classes with only the values it uses.
 - Infrastructure implements those interfaces, in folders by external resource. Api has the endpoints, the HTTP contracts and their mapping, and the composition.
 - A use case never uses another one. Labs share code through Domain or a capability, and a capability does not know the labs. Share code only when two real or confirmed users need the same behaviour; keep intentional differences.
+- The tests in `Unit/Architecture/ProjectLayersTests.cs` check the references, packages, external access, folders and isolation of use cases. When one fails, fix the code; changing a rule needs the maintainer's approval and ADR-022.
 - The migration changes no route, JSON, status, error code, setting, database schema, stored data or meaning of a measured time. Report any other problem found instead of fixing it.
 - Temporary exceptions are listed in ADR-022 and end with the migration.
 

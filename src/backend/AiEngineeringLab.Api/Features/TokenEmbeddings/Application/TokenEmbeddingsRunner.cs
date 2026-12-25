@@ -3,7 +3,7 @@ using AiEngineeringLab.Api.Features.TokenEmbeddings.Application.Results;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Domain;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Endpoints;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
-using AiEngineeringLab.Api.Http;
+using AiEngineeringLab.Application.Errors;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Api.Features.TokenEmbeddings.Application;

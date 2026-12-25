@@ -2,6 +2,7 @@ using AiEngineeringLab.Api.Features.Vectorization.Application;
 using AiEngineeringLab.Api.Features.Vectorization.Application.Results;
 using AiEngineeringLab.Api.Features.Vectorization.Domain;
 using AiEngineeringLab.Api.Http;
+using AiEngineeringLab.Application.Errors;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.Extensions.Options;
 
