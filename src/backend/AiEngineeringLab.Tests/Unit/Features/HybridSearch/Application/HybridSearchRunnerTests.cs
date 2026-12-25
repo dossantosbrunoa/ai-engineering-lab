@@ -91,4 +91,26 @@ public sealed class HybridSearchRunnerTests
         Assert.Null(response.Evaluation);
         Assert.NotEmpty(response.Hybrid.Results);
     }
+
+    [Fact]
+    public async Task TheSteps_RunInTheOrderThatTheMeasuredTimesDescribe()
+    {
+        await Search("red planet", 2);
+
+        Assert.Equal(["prepared", "collection", "digest", "read all", "embed", "nearest"], lab.Journal.Calls);
+    }
+
+    [Fact]
+    public async Task EachTime_MeasuresItsOwnStep_AndNoneIncludesTheCheckOfTheModel()
+    {
+        var slow = TimeSpan.FromMilliseconds(100);
+        foreach (var step in new[] { "read all", "embed", "nearest" }) lab.Journal.Delays[step] = slow;
+        lab.Journal.Delays["digest"] = TimeSpan.FromSeconds(1);
+
+        var timings = (await Search("red planet", 2)).Timings;
+
+        // A timer can end a little early, so the lower limit is below the delay.
+        Assert.All([timings.Lexical, timings.Embedding, timings.Vector], time => Assert.InRange(time, 70, 900));
+        Assert.InRange(timings.Fusion, 0, 70);
+    }
 }

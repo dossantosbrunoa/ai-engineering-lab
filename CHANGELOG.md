@@ -8,6 +8,9 @@ Each section summarizes the state a release delivered, not every intermediate st
 
 ## Unreleased
 
+- Decision to move the backend to Clean Architecture, one lab at a time ([ADR-022](docs/decisions/ADR-022.md)). No lab has moved yet, and nothing changes in the app.
+- New backend tests that protect the current behaviour during the move: all the routes of the API, the whole JSON of the successful status and search responses of LAB-004 and LAB-005, the HTTP status of each of their error codes, and the order and measured times of the steps of a hybrid search.
+
 ## v0.10.7 — 2026-12-24
 
 Interfaces for external access, injected runners and tests of the architecture, with no change in behaviour ([release notes](docs/releases/v0.10.7.md)).

@@ -17,9 +17,16 @@ public sealed class HybridSearchFakes
 
     public HybridSearchFakes()
     {
+        Database = new FakeHybridSearchDatabase { Journal = Journal };
+        Collection = new FakeCollectionRepository { Journal = Journal };
+        Passages = new FakePassagesRepository { Journal = Journal };
+        Ollama = new FakeHybridSearchOllamaClient { Journal = Journal };
         CorpusReader = new FakeCorpusReader(Corpus);
         ExampleSearches = new FakeExampleSearchesReader(new ExampleLoadResult(Examples, null));
     }
+
+    /// <summary>The calls to the database, the repositories and the model, in order.</summary>
+    public CallJournal Journal { get; } = new();
 
     public HybridSearchOptions Options { get; } = new() { SeedBatchSize = 2 };
 
@@ -30,17 +37,17 @@ public sealed class HybridSearchFakes
 
     public ExampleSearchSet Examples { get; } = new(CorpusSha256, [new ExampleSearch("example-1", "red planet", "en", "exact", [new JudgedPassage("a", 2)])]);
 
-    public FakeHybridSearchDatabase Database { get; } = new();
+    public FakeHybridSearchDatabase Database { get; }
 
-    public FakeCollectionRepository Collection { get; } = new();
+    public FakeCollectionRepository Collection { get; }
 
-    public FakePassagesRepository Passages { get; } = new();
+    public FakePassagesRepository Passages { get; }
 
     public FakeCorpusReader CorpusReader { get; }
 
     public FakeExampleSearchesReader ExampleSearches { get; }
 
-    public FakeHybridSearchOllamaClient Ollama { get; } = new();
+    public FakeHybridSearchOllamaClient Ollama { get; }
 
     public CollectionRunner CollectionRunner => new(Collection, Passages, CorpusReader);
 

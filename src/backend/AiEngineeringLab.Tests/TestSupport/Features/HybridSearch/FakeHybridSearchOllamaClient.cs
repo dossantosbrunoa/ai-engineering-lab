@@ -10,6 +10,9 @@ public sealed class FakeHybridSearchOllamaClient : IHybridSearchOllamaClient
 {
     public const string Digest = "current-digest";
 
+    /// <summary>Where the calls are recorded, in order.</summary>
+    public CallJournal Journal { get; init; } = new();
+
     /// <summary>The digest of each call, from 1; by default always <see cref="Digest"/>.</summary>
     public Func<int, ModelDigestResult> DigestOfCall { get; set; } = _ => new(Digest, null);
 
@@ -26,13 +29,18 @@ public sealed class FakeHybridSearchOllamaClient : IHybridSearchOllamaClient
 
     public Task<EmbeddingBatchResult> EmbedQueryAsync(string text, CancellationToken cancellationToken) => Embed([text], null);
 
-    public Task<ModelDigestResult> GetModelDigestAsync(CancellationToken cancellationToken) => Task.FromResult(DigestOfCall(++DigestCalls));
-
-    private Task<EmbeddingBatchResult> Embed(IReadOnlyList<string> texts, TimeSpan? timeout)
+    public async Task<ModelDigestResult> GetModelDigestAsync(CancellationToken cancellationToken)
     {
+        await Journal.RecordAsync("digest");
+        return DigestOfCall(++DigestCalls);
+    }
+
+    private async Task<EmbeddingBatchResult> Embed(IReadOnlyList<string> texts, TimeSpan? timeout)
+    {
+        await Journal.RecordAsync("embed");
         EmbedCalls.Add((texts, timeout));
-        return Task.FromResult(ErrorOfEmbedCall(EmbedCalls.Count) is { } error
+        return ErrorOfEmbedCall(EmbedCalls.Count) is { } error
             ? EmbeddingBatchResult.Failure(error)
-            : new EmbeddingBatchResult([.. texts.Select(_ => new[] { 1f, 0f })], null));
+            : new EmbeddingBatchResult([.. texts.Select(_ => new[] { 1f, 0f })], null);
     }
 }
