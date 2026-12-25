@@ -19,19 +19,19 @@ const maxTextLength = 400
 const maxTokens = 32
 
 // "Under the hood" lists only the backend files: that is where the calculation happens.
-const folder = 'src/backend/AiEngineeringLab.Api/Features/TokenEmbeddings/'
+const backend = 'src/backend/AiEngineeringLab.'
 const sourceFiles = [
-  { key: 'tokenizerLoader', path: `${folder}Infrastructure/Files/QwenTokenizerLoader.cs`, symbol: 'QwenTokenizerLoader.Load' },
-  { key: 'tokenizer', path: `${folder}Domain/QwenTokenizer.cs`, symbol: 'QwenTokenizer.Encode' },
-  { key: 'reader', path: `${folder}Infrastructure/Files/SafetensorsReader.cs`, symbol: 'SafetensorsReader.Open, SafetensorsReader.ReadBf16Row' },
-  { key: 'modelLoader', path: `${folder}Infrastructure/Files/Qwen3ModelLoader.cs`, symbol: 'Qwen3ModelLoader.Load, Qwen3ModelLoader.ReadEmbeddingRow' },
-  { key: 'bf16', path: `${folder}Domain/Bf16.cs`, symbol: 'Bf16.ToSingle' },
-  { key: 'model', path: `${folder}Domain/Qwen3PartialModel.cs`, symbol: 'Qwen3PartialModel.Run, Qwen3PartialModel.CausalAttention' },
-  { key: 'comparison', path: `${folder}Domain/VectorComparison.cs`, symbol: 'VectorComparison.Compare' },
-  { key: 'holder', path: `${folder}Infrastructure/Files/ModelHolder.cs`, symbol: 'ModelHolder.GetOrLoadModel' },
-  { key: 'runner', path: `${folder}Application/TokenEmbeddingsRunner.cs`, symbol: 'TokenEmbeddingsRunner.Tokenize, TokenEmbeddingsRunner.CompareRows, TokenEmbeddingsRunner.RunLayers' },
-  { key: 'validator', path: `${folder}Application/TokenEmbeddingsValidator.cs`, symbol: 'TokenEmbeddingsValidator.ValidateCounts, TokenEmbeddingsValidator.ValidateSelection' },
-  { key: 'reference', path: `${folder}Domain/SentenceTokens.cs`, symbol: 'SentenceTokens.ReferenceFor' },
+  { key: 'tokenizerLoader', path: `${backend}Infrastructure/Files/Qwen3/QwenTokenizerLoader.cs`, symbol: 'QwenTokenizerLoader.Load' },
+  { key: 'tokenizer', path: `${backend}Domain/TokenEmbeddings/QwenTokenizer.cs`, symbol: 'QwenTokenizer.Encode' },
+  { key: 'reader', path: `${backend}Infrastructure/Files/Qwen3/SafetensorsReader.cs`, symbol: 'SafetensorsReader.Open, SafetensorsReader.ReadBf16Row' },
+  { key: 'modelLoader', path: `${backend}Infrastructure/Files/Qwen3/Qwen3ModelLoader.cs`, symbol: 'Qwen3ModelLoader.Load, Qwen3ModelLoader.ReadEmbeddingRow' },
+  { key: 'bf16', path: `${backend}Domain/TokenEmbeddings/Bf16.cs`, symbol: 'Bf16.ToSingle' },
+  { key: 'model', path: `${backend}Domain/TokenEmbeddings/Qwen3PartialModel.cs`, symbol: 'Qwen3PartialModel.Run, Qwen3PartialModel.CausalAttention' },
+  { key: 'comparison', path: `${backend}Domain/TokenEmbeddings/VectorComparison.cs`, symbol: 'VectorComparison.Compare' },
+  { key: 'holder', path: `${backend}Infrastructure/Files/Qwen3/ModelHolder.cs`, symbol: 'ModelHolder.GetOrLoadModel' },
+  { key: 'runner', path: `${backend}Application/UseCases/TokenEmbeddings/TokenEmbeddingsUseCase.cs`, symbol: 'TokenEmbeddingsUseCase.Tokenize, TokenEmbeddingsUseCase.CompareRows, TokenEmbeddingsUseCase.RunLayers' },
+  { key: 'validator', path: `${backend}Application/UseCases/TokenEmbeddings/TokenEmbeddingsValidator.cs`, symbol: 'TokenEmbeddingsValidator.ValidateCounts, TokenEmbeddingsValidator.ValidateSelection' },
+  { key: 'reference', path: `${backend}Domain/TokenEmbeddings/SentenceTokens.cs`, symbol: 'SentenceTokens.ReferenceFor' },
 ] as const
 
 const emphasis = { strong: <strong /> }

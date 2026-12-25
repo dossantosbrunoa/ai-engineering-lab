@@ -3,7 +3,7 @@ using AiEngineeringLab.Api.Features.Health;
 using AiEngineeringLab.Api.Features.HybridSearch.Endpoints;
 using AiEngineeringLab.Api.Features.LanguageModelInference;
 using AiEngineeringLab.Api.Features.TextEmbeddings;
-using AiEngineeringLab.Api.Features.TokenEmbeddings.Endpoints;
+using AiEngineeringLab.Api.Features.TokenEmbeddings;
 using AiEngineeringLab.Api.Features.Tokenization;
 using AiEngineeringLab.Api.Features.Vectorization;
 using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;

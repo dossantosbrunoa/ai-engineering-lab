@@ -67,7 +67,7 @@ public sealed partial class ProjectLayersTests
 
     /// <summary>The labs not migrated yet have their layers in subfolders, which <see cref="FeatureFoldersTests"/> checks.</summary>
     private static readonly string[] NotMigrated =
-        ["HybridSearch", "TokenEmbeddings", "VectorSearch"];
+        ["HybridSearch", "VectorSearch"];
 
     [Fact]
     public void Api_HasOnlyTheHttpCodeOfEachLab_InTheFolderOfTheLab()

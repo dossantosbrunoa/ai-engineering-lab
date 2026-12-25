@@ -1,8 +1,12 @@
 using AiEngineeringLab.Application.UseCases.LanguageModelInference;
 using AiEngineeringLab.Application.UseCases.TextEmbeddings;
+using AiEngineeringLab.Application.UseCases.TokenEmbeddings;
+using AiEngineeringLab.Domain.TokenEmbeddings;
+using AiEngineeringLab.Infrastructure.Files.Qwen3;
 using AiEngineeringLab.Infrastructure.Ollama;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 
 namespace AiEngineeringLab.Infrastructure.Configuration;
@@ -17,6 +21,7 @@ public static class InfrastructureServices
     {
         AddTextEmbeddings(services, configuration.GetSection(TextEmbeddingsSettings.SectionName));
         AddLanguageModelInference(services, configuration.GetSection(LanguageModelInferenceSettings.SectionName));
+        AddTokenEmbeddings(services, configuration.GetSection(TokenEmbeddingsSettings.SectionName));
         return services;
     }
 
@@ -37,5 +42,13 @@ public static class InfrastructureServices
             .ValidateOnStart();
         services.AddHttpClient<ILanguageModelInferenceOllamaClient, LanguageModelInferenceOllamaClient>((provider, httpClient) =>
             OllamaHttp.Configure(httpClient, provider.GetRequiredService<IOptions<LanguageModelInferenceOptions>>().Value.OllamaBaseUrl));
+    }
+
+    private static void AddTokenEmbeddings(IServiceCollection services, IConfigurationSection section)
+    {
+        services.Configure<TokenEmbeddingsOptions>(section);
+        // Tests replace the checkpoint shape with the one of their tiny checkpoint.
+        services.TryAddSingleton(ModelSpec.Qwen3_0_6B_Base);
+        services.AddSingleton<IModelHolder, ModelHolder>();
     }
 }
