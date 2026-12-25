@@ -29,13 +29,13 @@ public sealed class SeedRunner(
         if (!await database.IsPreparedAsync(cancellationToken)) return Outcome<SeedPlan>.Failure(VectorSearchErrorCodes.DatabaseNotPrepared);
 
         var corpusResult = await corpusReader.LoadAsync(cancellationToken);
-        if (corpusResult.Corpus is not { } corpus) return new(null, VectorSearchErrors.Corpus(corpusResult));
+        if (corpusResult.Corpus is not { } corpus) return Outcome<SeedPlan>.Failure(VectorSearchErrors.Corpus(corpusResult));
 
         var collection = await records.GetCollectionAsync(cancellationToken);
         if (collection.ComesFromAnotherCorpus(corpus.Sha256)) return Outcome<SeedPlan>.Failure(VectorSearchErrorCodes.CorpusMismatch);
 
         var (_, digestError) = await CheckDigestAsync(cancellationToken);
-        if (digestError is not null) return new(null, digestError);
+        if (digestError is not null) return Outcome<SeedPlan>.Failure(digestError);
 
         var target = corpus.Passages;
         var missing = corpus.MissingFrom(await records.StoredSourceIdsAsync([.. target.Select(passage => passage.SourceId)], cancellationToken));

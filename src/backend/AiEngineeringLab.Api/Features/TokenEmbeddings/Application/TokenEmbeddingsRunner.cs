@@ -1,5 +1,4 @@
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Application.Interfaces;
-using AiEngineeringLab.Api.Features.TokenEmbeddings.Application.Results;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Domain;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Endpoints;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure;
@@ -27,21 +26,21 @@ public sealed class TokenEmbeddingsRunner(IModelHolder holder, IOptions<TokenEmb
     {
         var (a, b, countErrors) = EncodeBoth(request.TextA!, request.TextB!);
         return countErrors.Count > 0
-            ? Outcome<TokenizeResponse>.Fail([.. countErrors])
-            : Outcome<TokenizeResponse>.Ok(new TokenizeResponse(Spec.Identity, a, b, SentenceTokens.MaxTokens));
+            ? Outcome<TokenizeResponse>.Failure(countErrors)
+            : Outcome<TokenizeResponse>.Success(new TokenizeResponse(Spec.Identity, a, b, SentenceTokens.MaxTokens));
     }
 
     /// <summary>Compares the table rows of two selected tokens. Any IDs and positions, including 0; no layers are loaded.</summary>
     public Outcome<CompareRowsResponse> CompareRows(SelectionRequest request)
     {
         var selection = Select(request, forLayers: false);
-        if (selection.Errors.Count > 0) return Outcome<CompareRowsResponse>.Fail([.. selection.Errors]);
+        if (selection.Errors.Count > 0) return Outcome<CompareRowsResponse>.Failure(selection.Errors);
         var (tokenA, tokenB) = (selection.TokenA!, selection.TokenB!);
 
         var rowA = holder.ReadEmbeddingRow(tokenA.Id);
         var rowB = holder.ReadEmbeddingRow(tokenB.Id);
         var comparison = VectorComparison.Compare(rowA, rowB);
-        return Outcome<CompareRowsResponse>.Ok(new CompareRowsResponse(
+        return Outcome<CompareRowsResponse>.Success(new CompareRowsResponse(
             Spec.Identity,
             tokenA,
             tokenB,
@@ -63,7 +62,7 @@ public sealed class TokenEmbeddingsRunner(IModelHolder holder, IOptions<TokenEmb
     public Outcome<RunLayersResponse> RunLayers(SelectionRequest request, CancellationToken cancellationToken)
     {
         var selection = Select(request, forLayers: true);
-        if (selection.Errors.Count > 0) return Outcome<RunLayersResponse>.Fail([.. selection.Errors]);
+        if (selection.Errors.Count > 0) return Outcome<RunLayersResponse>.Failure(selection.Errors);
         var (a, b) = (selection.A, selection.B);
         var (tokenA, tokenB) = (selection.TokenA!, selection.TokenB!);
 
@@ -85,7 +84,7 @@ public sealed class TokenEmbeddingsRunner(IModelHolder holder, IOptions<TokenEmb
                 : VectorComparison.Compare(vectorA, statesA[s].AsSpan(reference.Position * d, d)).Cosine;
             states[s] = new StateComparison(s, comparison.Cosine, comparison.ExactlyIdentical, comparison.MaxAbsDifference, referenceCosine);
         }
-        return Outcome<RunLayersResponse>.Ok(new RunLayersResponse(Spec.Identity, tokenA, tokenB, reference, states));
+        return Outcome<RunLayersResponse>.Success(new RunLayersResponse(Spec.Identity, tokenA, tokenB, reference, states));
     }
 
     private sealed record Selection(

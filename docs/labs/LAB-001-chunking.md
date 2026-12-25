@@ -373,7 +373,7 @@ Definitions:
   - **paragraph**: 3 chunks, total 349; the 2 blank lines (2 units each) and the final line break are dropped: −5 / 354 = −1.4 %;
   - **sentence**: 6 chunks, total 346; the space between the 2 sentences of each paragraph is dropped too: −8 / 354 = −2.3 %.
 
-  These values come from the real implementation and are asserted by `ChunkingRunnerTests.Sample_ParagraphAndSentence_DropOnlyWhitespaceAndNeverCutInsideWords`.
+  These values come from the real implementation and are asserted by `ChunkingUseCaseTests.Sample_ParagraphAndSentence_DropOnlyWhitespaceAndNeverCutInsideWords`.
 
 **Why some metrics are fixed-size only.** Overlap only exists in the fixed-size strategy. Paragraph and sentence chunks always end at punctuation or a blank line, so `endsMidWord` is always false for them, and `midWordCuts` is always 0 (asserted with the sample by the same test).
 
@@ -415,24 +415,23 @@ Frontend-only codes: `NOT_A_WHOLE_NUMBER` (a decimal, or text that is not a numb
 
 ### Source layout
 ```
-src/backend/AiEngineeringLab.Api/Features/Chunking/
-  Endpoints/                  (folders since 2026-12-23, ADR-016 and ADR-018)
+src/backend/                  (one project per layer since 2026-12-25, ADR-022)
+  AiEngineeringLab.Api/Features/Chunking/
     ChunkingEndpoints.cs      maps /api/labs/chunking/run
-    ChunkingContracts.cs      request/response records
-  Application/
-    ChunkingValidator.cs      validation
-    ChunkingRunner.cs         validation + strategy dispatch + response
-    Results/ChunkingOutcome.cs  the response or the errors
-  Domain/
+    ChunkingContracts.cs      request/response records and their mapping
+  AiEngineeringLab.Application/UseCases/Chunking/
+    ChunkingUseCase.cs        validation + strategy dispatch + metrics
+    ChunkingValidator.cs, ChunkingErrorCodes.cs
+    ChunkingInput.cs, ChunkingResult.cs
+  AiEngineeringLab.Domain/Chunking/
     FixedSizeChunker.cs
     ParagraphChunker.cs
     SentenceChunker.cs
     SourceSpan.cs             a range of the text, and its whitespace trimming
     Chunk.cs                  one chunk, and the chunks of a list of spans
     ChunkingMetrics.cs        the summary metrics and their calculation
-    ChunkingStrategies.cs, ChunkingErrorCodes.cs
-src/backend/AiEngineeringLab.Tests/Unit/Features/Chunking/         same folders as the API
-src/backend/AiEngineeringLab.Tests/Integration/Features/Chunking/  the endpoint, through HTTP
+    ChunkingStrategies.cs
+  AiEngineeringLab.Tests/     Unit/ and Integration/, with the same folders as the projects
 src/frontend/src/features/chunking/
   ChunkingLabPage.tsx         uses LabLayout
   api.ts                      typed fetch call and error parsing
@@ -446,7 +445,7 @@ src/frontend/src/i18n/locales/{en-US,pt-BR}/chunking.json
 
 *(2026-11-30: reading the request and returning problem details moved to the API's `Http/` folder, and sending the request and reading its errors moved to `src/frontend/src/lib/labApi.ts`. All labs share this code, and this lab's behavior did not change. See [Shared HTTP code](LAB-002-text-vectorization.md#shared-http-code).)*
 
-Plain functions, no interfaces or DI beyond what Minimal APIs need. Since 2026-12-24 ([ADR-021](../decisions/ADR-021.md)), `ChunkingRunner` is a class injected into the endpoint, like the runners of the other labs; the algorithms are still plain functions. No new NuGet or npm packages: the chunk boxes use plain CSS and the tooltips use the shadcn/ui Tooltip already in the project.
+Plain functions, no interfaces or DI beyond what Minimal APIs need. Since 2026-12-24 ([ADR-021](../decisions/ADR-021.md)), `ChunkingUseCase` (then `ChunkingRunner`) is a class injected into the endpoint, like the runners of the other labs; the algorithms are still plain functions. No new NuGet or npm packages: the chunk boxes use plain CSS and the tooltips use the shadcn/ui Tooltip already in the project.
 
 Infrastructure changes (approved):
 - **API Docker build: unchanged.** Its context stays `src/backend`.
@@ -470,7 +469,7 @@ In order, inside `LabLayout`:
      - Difference = current − previous: signed integers, one decimal for the average, percentage points for the volume increase.
      - The difference is neutral: no colors, and no "better/worse" wording.
      - If the two runs used different texts, a discreet note says that this is not a controlled comparison on the same document.
-3. **Under the hood** card: repository-relative paths and function names of the **backend** implementation only (for example `Features/Chunking/Domain/FixedSizeChunker.cs — FixedSizeChunker.Split`).
+3. **Under the hood** card: repository-relative paths and function names of the **backend** implementation only (for example `src/backend/AiEngineeringLab.Domain/Chunking/FixedSizeChunker.cs — FixedSizeChunker.Split`).
 
 The text inside both cards lines up horizontally with the "About this lab" text. The subtitle, the About text, all text inside both cards (help lines, notes, legends, table, buttons, code paths, the text box and the chunk boxes) and the tooltips use the same size as the body text. Only the headings and the highlighted value of each summary metric are larger.
 
@@ -559,16 +558,16 @@ Manual end-to-end (recorded in the review, not automated): run the API and UI, b
 
 The same list is shown in the UI (`sourceFiles` in `ChunkingLabPage.tsx`). Only backend files are listed:
 
-| File (under `src/backend/AiEngineeringLab.Api/Features/Chunking/`) | Symbol | Role |
+| File (under `src/backend/`) | Symbol | Role |
 |---|---|---|
-| `Endpoints/ChunkingEndpoints.cs` | `ChunkingEndpoints.RunAsync` | `POST /api/labs/chunking/run`: reads the body, returns problem details |
-| `Application/ChunkingRunner.cs` | `ChunkingRunner.Run` | Validates, picks the strategy, builds the response |
-| `Application/ChunkingValidator.cs` | `ChunkingValidator.Validate` | Rules, limits and error codes |
-| `Domain/FixedSizeChunker.cs` | `FixedSizeChunker.Split` | Fixed size, overlap, surrogate-pair rule, progress guard |
-| `Domain/ParagraphChunker.cs` | `ParagraphChunker.Split` | Blank-line rule |
-| `Domain/SentenceChunker.cs` | `SentenceChunker.Split` | Punctuation rule |
-| `Domain/Chunk.cs` | `Chunk.FromSpans` | Chunk fields, such as position, length and overlap |
-| `Domain/ChunkingMetrics.cs` | `ChunkingMetrics.For` | Summary metrics |
+| `AiEngineeringLab.Api/Features/Chunking/ChunkingEndpoints.cs` | `ChunkingEndpoints.RunAsync` | `POST /api/labs/chunking/run`: reads the body, returns problem details |
+| `AiEngineeringLab.Application/UseCases/Chunking/ChunkingUseCase.cs` | `ChunkingUseCase.Run` | Validates, picks the strategy, builds the response |
+| `AiEngineeringLab.Application/UseCases/Chunking/ChunkingValidator.cs` | `ChunkingValidator.Validate` | Rules, limits and error codes |
+| `AiEngineeringLab.Domain/Chunking/FixedSizeChunker.cs` | `FixedSizeChunker.Split` | Fixed size, overlap, surrogate-pair rule, progress guard |
+| `AiEngineeringLab.Domain/Chunking/ParagraphChunker.cs` | `ParagraphChunker.Split` | Blank-line rule |
+| `AiEngineeringLab.Domain/Chunking/SentenceChunker.cs` | `SentenceChunker.Split` | Punctuation rule |
+| `AiEngineeringLab.Domain/Chunking/Chunk.cs` | `Chunk.FromSpans` | Chunk fields, such as position, length and overlap |
+| `AiEngineeringLab.Domain/Chunking/ChunkingMetrics.cs` | `ChunkingMetrics.For` | Summary metrics |
 
 ## Reproduction
 

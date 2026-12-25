@@ -12,7 +12,7 @@ import { useErrorMessage } from './format'
 import { apiErrorCodes, type ApiError, type ChunkingResponse } from './types'
 
 // Test fixture: the exact API output for the worked example "The cat sat on the mat." with
-// size 10 and overlap 3. The backend test ChunkingRunnerTests.WorkedExample_ReturnsExpectedChunksAndMetrics
+// size 10 and overlap 3. The backend test ChunkingUseCaseTests.WorkedExample_ReturnsExpectedChunksAndMetrics
 // asserts the same values against the real implementation. Fetch is mocked in tests only.
 const workedExampleResponse: ChunkingResponse = {
   strategy: 'fixed',
@@ -241,7 +241,7 @@ describe('ChunkingLabPage — education', () => {
       .getAllByRole('listitem')
       .map((item) => item.querySelector('code')?.textContent)
     expect(paths).toHaveLength(8)
-    for (const path of paths) expect(path).toMatch(/^src\/backend\/AiEngineeringLab\.Api\/Features\/Chunking\/(Endpoints|Application|Domain)\/\w+\.cs$/)
+    for (const path of paths) expect(path).toMatch(/^src\/backend\/AiEngineeringLab\.(Api\/Features|Application\/UseCases|Domain)\/Chunking\/\w+\.cs$/)
   })
 
   it.each([

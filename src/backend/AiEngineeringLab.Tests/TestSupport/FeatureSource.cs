@@ -2,7 +2,10 @@ using System.Text.RegularExpressions;
 
 namespace AiEngineeringLab.Tests.TestSupport;
 
-/// <summary>One C# file of a feature of the API, read as text by the architecture tests.</summary>
+/// <summary>
+/// One C# file of a lab that still has all its layers in the API, read as text by the architecture tests. The files of a
+/// migrated lab (ADR-022) are directly in its folder; <c>ProjectLayersTests</c> and <c>LayerServicesTests</c> check them.
+/// </summary>
 /// <param name="Feature">The feature it belongs to, such as <c>HybridSearch</c>.</param>
 /// <param name="Folder">Its folder inside the feature, with dots, such as <c>Infrastructure.Database</c>.</param>
 /// <param name="Path">Its path from the folder with all the features, for the messages of the tests.</param>
@@ -27,7 +30,8 @@ public sealed partial record FeatureSource(string Feature, string Folder, string
     private static List<FeatureSource> ReadAll()
     {
         var root = RepositoryFiles.PathTo("src", "backend", "AiEngineeringLab.Api", "Features");
-        var files = Directory.EnumerateFiles(root, "*.cs", SearchOption.AllDirectories).Select(file => Read(root, file)).ToList();
+        var files = Directory.EnumerateFiles(root, "*.cs", SearchOption.AllDirectories).Select(file => Read(root, file))
+            .Where(file => file.Folder.Length > 0).ToList();
         return files.Count > 0 ? files : throw new InvalidOperationException($"No C# file was found in {root}.");
     }
 

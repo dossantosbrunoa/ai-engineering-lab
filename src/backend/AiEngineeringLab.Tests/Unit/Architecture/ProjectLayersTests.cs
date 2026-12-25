@@ -65,6 +65,27 @@ public sealed partial class ProjectLayersTests
             .Select(file => $"{file.Path} uses Infrastructure"));
     }
 
+    /// <summary>The labs not migrated yet have their layers in subfolders, which <see cref="FeatureFoldersTests"/> checks.</summary>
+    private static readonly string[] NotMigrated =
+        ["HybridSearch", "LanguageModelInference", "TextEmbeddings", "TokenEmbeddings", "VectorSearch"];
+
+    [Fact]
+    public void Api_HasOnlyTheHttpCodeOfEachLab_InTheFolderOfTheLab()
+    {
+        var files = ProjectSource.Of(Api).Where(file => file.Folder.Length > 0 && !NotMigrated.Any(lab => file.Folder.StartsWith($"Features.{lab}.", StringComparison.Ordinal))).ToList();
+        AssertNone(files
+            .Where(file => file.Folder != "Http" && !LabFile().IsMatch(file.Path))
+            .Select(file => $"{file.Path} is not in Http/, nor the Endpoints or Contracts of a lab in Features/<Lab>/"));
+        AssertNone(files
+            .Where(file => Namespace().Match(file.Code).Groups[1].Value != file.ExpectedNamespace)
+            .Select(file => $"{file.Path} is not in the namespace {file.ExpectedNamespace}"));
+        AssertNone(
+            from file in files
+            from Match reference in FeatureReference().Matches(file.Code)
+            where file.Folder != $"Features.{reference.Groups[1].Value}"
+            select $"{file.Path} uses the feature {reference.Groups[1].Value}");
+    }
+
     [Fact]
     public void UseCases_DoNotUseTheOnesOfAnotherLab_AndCapabilitiesUseNone()
     {
@@ -98,6 +119,12 @@ public sealed partial class ProjectLayersTests
         var found = violations.ToList();
         Assert.True(found.Count == 0, "See ADR-022 and \"Backend architecture\" in CLAUDE.md:\n" + string.Join('\n', found));
     }
+
+    [GeneratedRegex(@"^AiEngineeringLab\.Api/Features/(\w+)/\1(Endpoints|Contracts)\.cs$")]
+    private static partial Regex LabFile();
+
+    [GeneratedRegex(@"\bApi\.Features\.(\w+)")]
+    private static partial Regex FeatureReference();
 
     [GeneratedRegex(@"\bUseCases\.(\w+)")]
     private static partial Regex UseCasesReference();

@@ -54,7 +54,7 @@ public sealed class VectorSearchRunner(
         // Embedding happens after the checks above, so a request that cannot run never waits for Ollama, and before
         // the searches, so its time is never part of a measured search time.
         var (embedding, embedError) = await EmbedQueryAsync(request.Text!, stored, cancellationToken);
-        if (embedError is not null) return new(null, embedError);
+        if (embedError is not null) return Outcome<SearchResponse>.Failure(embedError);
 
         // First the baseline for recall: exact search, K + 1 rows so a tie at the boundary can be detected, untimed.
         var exact = await records.SearchAsync(

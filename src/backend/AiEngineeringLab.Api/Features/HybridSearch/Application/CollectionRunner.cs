@@ -1,3 +1,4 @@
+using AiEngineeringLab.Application.Errors;
 using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces;
 using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces.Results;
 using AiEngineeringLab.Api.Features.HybridSearch.Application.Results;
@@ -43,7 +44,7 @@ public sealed class CollectionRunner(ICollectionRepository collectionRows, IPass
         {
             // No loading has started yet, so the expected count comes from the corpus files; without them, say so.
             var corpusResult = await corpusReader.LoadAsync(cancellationToken);
-            if (corpusResult.Corpus is not { } corpus) return new(null, HybridSearchErrors.Corpus(corpusResult));
+            if (corpusResult.Corpus is not { } corpus) return Outcome<StoredCollection>.Failure(HybridSearchErrors.Corpus(corpusResult));
             expected = corpus.Passages.Count;
         }
 

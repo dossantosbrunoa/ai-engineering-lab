@@ -1,12 +1,12 @@
-using AiEngineeringLab.Api.Features.Chunking.Endpoints;
-using AiEngineeringLab.Api.Features.Health.Endpoints;
+using AiEngineeringLab.Api.Features.Chunking;
+using AiEngineeringLab.Api.Features.Health;
 using AiEngineeringLab.Api.Features.HybridSearch.Endpoints;
 using AiEngineeringLab.Api.Features.LanguageModelInference.Endpoints;
 using AiEngineeringLab.Api.Features.TextEmbeddings.Endpoints;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Endpoints;
-using AiEngineeringLab.Api.Features.Tokenization.Endpoints;
+using AiEngineeringLab.Api.Features.Tokenization;
+using AiEngineeringLab.Api.Features.Vectorization;
 using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
-using AiEngineeringLab.Api.Features.Vectorization.Endpoints;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,7 +27,7 @@ builder.Services.AddLanguageModelInference(builder.Configuration);
 
 var app = builder.Build();
 
-// Each feature slice registers its own endpoints.
+// Each lab registers its own endpoints.
 app.MapHealthEndpoints();
 app.MapChunkingEndpoints();
 app.MapTokenizationEndpoints();

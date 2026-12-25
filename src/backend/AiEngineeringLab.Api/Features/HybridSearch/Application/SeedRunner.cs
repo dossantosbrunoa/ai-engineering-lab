@@ -31,13 +31,13 @@ public sealed class SeedRunner(
         if (!await database.IsPreparedAsync(cancellationToken)) return Outcome<SeedPlan>.Failure(HybridSearchErrorCodes.DatabaseNotPrepared);
 
         var corpusResult = await corpusReader.LoadAsync(cancellationToken);
-        if (corpusResult.Corpus is not { } corpus) return new(null, HybridSearchErrors.Corpus(corpusResult));
+        if (corpusResult.Corpus is not { } corpus) return Outcome<SeedPlan>.Failure(HybridSearchErrors.Corpus(corpusResult));
 
         var stored = await collection.GetStoredAsync(cancellationToken);
         if (stored.ComesFromAnotherCorpus(corpus.Sha256)) return Outcome<SeedPlan>.Failure(HybridSearchErrorCodes.CorpusMismatch);
 
         var (digest, digestError) = await CheckDigestAsync(stored, cancellationToken);
-        if (digestError is not null) return new(null, digestError);
+        if (digestError is not null) return Outcome<SeedPlan>.Failure(digestError);
 
         if (!stored.Started)
         {

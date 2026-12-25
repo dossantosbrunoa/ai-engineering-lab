@@ -35,10 +35,10 @@ public sealed class HybridSearchRunner(
 
         // The collection must be complete, from one corpus and one model, and the model must not have changed.
         var complete = await collection.GetCompleteAsync(cancellationToken);
-        if (complete.Value is not { } stored) return new(null, complete.Error);
+        if (complete.Value is not { } stored) return Outcome<SearchResponse>.Failure(complete.Errors);
 
         var modelError = await CheckModelAsync(stored, cancellationToken);
-        if (modelError is not null) return new(null, modelError);
+        if (modelError is not null) return Outcome<SearchResponse>.Failure(modelError);
 
         // Lexical: reading the passages + extracting words + scoring + sorting.
         var watch = Stopwatch.StartNew();
@@ -50,7 +50,7 @@ public sealed class HybridSearchRunner(
         watch.Restart();
         var (embedding, embedError) = await EmbedQueryAsync(text, cancellationToken);
         var embeddingMs = watch.Elapsed.TotalMilliseconds;
-        if (embedError is not null) return new(null, embedError);
+        if (embedError is not null) return Outcome<SearchResponse>.Failure(embedError);
 
         // Vector: executing the SQL and reading its rows.
         watch.Restart();

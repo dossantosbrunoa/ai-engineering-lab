@@ -28,22 +28,22 @@ import {
 const sourceFiles = [
   {
     key: 'vectorizer',
-    path: 'src/backend/AiEngineeringLab.Api/Features/Vectorization/Domain/TextVectorizer.cs',
+    path: 'src/backend/AiEngineeringLab.Domain/Vectorization/TextVectorizer.cs',
     symbol: 'TextVectorizer.ExtractWords, BuildTerms, BuildVocabulary, CountTerms, CalculateIdf, CalculateWeights',
   },
   {
     key: 'runner',
-    path: 'src/backend/AiEngineeringLab.Api/Features/Vectorization/Application/VectorizationRunner.cs',
-    symbol: 'VectorizationRunner.Run',
+    path: 'src/backend/AiEngineeringLab.Application/UseCases/Vectorization/VectorizationUseCase.cs',
+    symbol: 'VectorizationUseCase.Run',
   },
   {
     key: 'validator',
-    path: 'src/backend/AiEngineeringLab.Api/Features/Vectorization/Application/VectorizationValidator.cs',
+    path: 'src/backend/AiEngineeringLab.Application/UseCases/Vectorization/VectorizationValidator.cs',
     symbol: 'VectorizationValidator.Validate',
   },
   {
     key: 'endpoint',
-    path: 'src/backend/AiEngineeringLab.Api/Features/Vectorization/Endpoints/VectorizationEndpoints.cs',
+    path: 'src/backend/AiEngineeringLab.Api/Features/Vectorization/VectorizationEndpoints.cs',
     symbol: 'VectorizationEndpoints.RunAsync',
   },
 ] as const
