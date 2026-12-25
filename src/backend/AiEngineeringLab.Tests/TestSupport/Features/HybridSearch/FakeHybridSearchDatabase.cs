@@ -1,11 +1,14 @@
-using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Database;
+using AiEngineeringLab.Application.Database;
+using AiEngineeringLab.Application.HybridRetrieval;
 
 namespace AiEngineeringLab.Tests.TestSupport.Features.HybridSearch;
 
 /// <summary>A database that is only its state: reachable or not, prepared or not.</summary>
 public sealed class FakeHybridSearchDatabase : IHybridSearchDatabase
 {
+    /// <summary>Where the calls are recorded, in order.</summary>
+    public CallJournal Journal { get; init; } = new();
+
     public bool Reachable { get; set; } = true;
 
     public bool Prepared { get; set; } = true;
@@ -21,6 +24,7 @@ public sealed class FakeHybridSearchDatabase : IHybridSearchDatabase
 
     public async Task<bool> IsPreparedAsync(CancellationToken cancellationToken)
     {
+        await Journal.RecordAsync("prepared");
         await EnsureReachableAsync(cancellationToken);
         return Prepared;
     }

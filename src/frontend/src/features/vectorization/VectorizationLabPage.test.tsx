@@ -249,14 +249,14 @@ describe('VectorizationLabPage — education', () => {
     renderPage()
 
     const items = within(screen.getByRole('region', { name: 'Under the hood' })).getAllByRole('listitem')
-    const folder = 'src/backend/AiEngineeringLab.Api/Features/Vectorization/'
+    const folder = 'src/backend/AiEngineeringLab.'
     const listed = items.map((item) => [...item.querySelectorAll('code')].map((code) => code.textContent))
     expect(listed.map(([path]) => path)).toEqual(
       [
-        'Domain/TextVectorizer.cs',
-        'Application/VectorizationRunner.cs',
-        'Application/VectorizationValidator.cs',
-        'Endpoints/VectorizationEndpoints.cs',
+        'Domain/Vectorization/TextVectorizer.cs',
+        'Application/UseCases/Vectorization/VectorizationUseCase.cs',
+        'Application/UseCases/Vectorization/VectorizationValidator.cs',
+        'Api/Features/Vectorization/VectorizationEndpoints.cs',
       ].map((file) => folder + file),
     )
     for (const [path, symbols] of listed) {
@@ -718,7 +718,7 @@ describe('VectorizationLabPage — documents and settings', () => {
   })
 
   it('uses the same limits as the API', () => {
-    const backendLimits = repositoryFile('src/backend/AiEngineeringLab.Api/Features/Vectorization/Application/VectorizationValidator.cs')
+    const backendLimits = repositoryFile('src/backend/AiEngineeringLab.Application/UseCases/Vectorization/VectorizationValidator.cs')
     const backendLimit = (name: string) => Number(new RegExp(`const int ${name} = (\\d+);`).exec(backendLimits)?.[1])
     expect(limits.maxDocuments).toBe(backendLimit('MaxDocuments'))
     expect(limits.maxDocumentLength).toBe(backendLimit('MaxDocumentLength'))

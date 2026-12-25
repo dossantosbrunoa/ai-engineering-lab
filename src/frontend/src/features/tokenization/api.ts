@@ -3,7 +3,7 @@ import { apiErrorCodes, type RunResult, type TokenizationResponse } from './type
 
 export const runEndpoint = '/api/labs/tokenization/run'
 
-// Half of a UTF-16 pair without its other half (same rule as TokenizationValidator.IsWellFormedUtf16).
+// Half of a UTF-16 pair without its other half (same rule as Utf16Text.HasLoneSurrogate in the backend).
 // JSON.stringify sends it as an escape that the API's JSON reader rejects, so the page checks it first.
 const loneSurrogate = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/
 export const hasLoneSurrogate = (text: string) => loneSurrogate.test(text)

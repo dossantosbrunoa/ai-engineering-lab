@@ -22,32 +22,32 @@ import {
 const sourceFiles = [
   {
     key: 'client',
-    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/Infrastructure/Ollama/TextEmbeddingsOllamaClient.cs',
-    symbol: 'TextEmbeddingsOllamaClient.EmbedAsync',
+    path: 'src/backend/AiEngineeringLab.Infrastructure/Ollama/OllamaEmbeddings.cs',
+    symbol: 'OllamaEmbeddings.EmbedAsync',
   },
   {
     key: 'formats',
-    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/Domain/EmbeddingFormats.cs',
+    path: 'src/backend/AiEngineeringLab.Domain/Embeddings/EmbeddingFormats.cs',
     symbol: 'EmbeddingFormats.SimilarityPrefix',
   },
   {
     key: 'runner',
-    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/Application/TextEmbeddingsRunner.cs',
-    symbol: 'TextEmbeddingsRunner.RunAsync',
+    path: 'src/backend/AiEngineeringLab.Application/UseCases/TextEmbeddings/TextEmbeddingsUseCase.cs',
+    symbol: 'TextEmbeddingsUseCase.RunAsync',
   },
   {
     key: 'cosine',
-    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/Domain/CosineSimilarity.cs',
+    path: 'src/backend/AiEngineeringLab.Domain/Embeddings/CosineSimilarity.cs',
     symbol: 'CosineSimilarity.Calculate',
   },
   {
     key: 'validator',
-    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/Application/TextEmbeddingsValidator.cs',
+    path: 'src/backend/AiEngineeringLab.Application/UseCases/TextEmbeddings/TextEmbeddingsValidator.cs',
     symbol: 'TextEmbeddingsValidator.Validate',
   },
   {
     key: 'endpoint',
-    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/Endpoints/TextEmbeddingsEndpoints.cs',
+    path: 'src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/TextEmbeddingsEndpoints.cs',
     symbol: 'TextEmbeddingsEndpoints.RunAsync',
   },
 ] as const

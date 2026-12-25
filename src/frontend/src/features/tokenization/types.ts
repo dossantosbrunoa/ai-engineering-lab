@@ -1,4 +1,4 @@
-// Mirrors src/backend/AiEngineeringLab.Api/Features/Tokenization (Endpoints/TokenizationContracts.cs and Domain/).
+// Mirrors src/backend/AiEngineeringLab.Api/Features/Tokenization/TokenizationContracts.cs and src/backend/AiEngineeringLab.Domain/Tokenization.
 // Text lengths are UTF-16 code units, the same unit as String.prototype.length.
 
 export interface TokenizationRequest {

@@ -18,22 +18,22 @@ const maxTextLength = 5_000
 const sourceFiles = [
   {
     key: 'tokenizer',
-    path: 'src/backend/AiEngineeringLab.Api/Features/Tokenization/Domain/TextTokenizer.cs',
+    path: 'src/backend/AiEngineeringLab.Domain/Tokenization/TextTokenizer.cs',
     symbol: 'TextTokenizer.Encode',
   },
   {
     key: 'runner',
-    path: 'src/backend/AiEngineeringLab.Api/Features/Tokenization/Application/TokenizationRunner.cs',
-    symbol: 'TokenizationRunner.Run',
+    path: 'src/backend/AiEngineeringLab.Application/UseCases/Tokenization/TokenizationUseCase.cs',
+    symbol: 'TokenizationUseCase.Run',
   },
   {
     key: 'validator',
-    path: 'src/backend/AiEngineeringLab.Api/Features/Tokenization/Application/TokenizationValidator.cs',
+    path: 'src/backend/AiEngineeringLab.Application/UseCases/Tokenization/TokenizationValidator.cs',
     symbol: 'TokenizationValidator.Validate',
   },
   {
     key: 'endpoint',
-    path: 'src/backend/AiEngineeringLab.Api/Features/Tokenization/Endpoints/TokenizationEndpoints.cs',
+    path: 'src/backend/AiEngineeringLab.Api/Features/Tokenization/TokenizationEndpoints.cs',
     symbol: 'TokenizationEndpoints.RunAsync',
   },
 ] as const

@@ -1,0 +1,331 @@
+{
+  "k": 5,
+  "passages": 5,
+  "settings": {
+    "k1": 1.2,
+    "b": 0.75,
+    "candidates": 20,
+    "rrfConstant": 60
+  },
+  "queryProfile": "task: search result | query: {content}",
+  "lexical": {
+    "searchWords": [
+      "red",
+      "planet"
+    ],
+    "notInCollection": [],
+    "results": [
+      {
+        "rank": 1,
+        "id": 1,
+        "sourceId": "a",
+        "source": {
+          "sourceId": "a",
+          "articleId": "1",
+          "title": "Fixture",
+          "sourceUrl": "https://example.org",
+          "language": "en",
+          "theme": "astronomy",
+          "paragraphIndex": 0,
+          "datasetSource": "fixture",
+          "datasetSnapshot": "fixture",
+          "datasetRevision": "1"
+        },
+        "textStart": "red planet",
+        "score": 0.7958806703,
+        "matchedWords": [
+          "red",
+          "planet"
+        ]
+      },
+      {
+        "rank": 2,
+        "id": 3,
+        "sourceId": "b",
+        "source": {
+          "sourceId": "b",
+          "articleId": "1",
+          "title": "Fixture",
+          "sourceUrl": "https://example.org",
+          "language": "en",
+          "theme": "astronomy",
+          "paragraphIndex": 0,
+          "datasetSource": "fixture",
+          "datasetSnapshot": "fixture",
+          "datasetRevision": "1"
+        },
+        "textStart": "blue planet",
+        "score": 0.3979403352,
+        "matchedWords": [
+          "planet"
+        ]
+      },
+      {
+        "rank": 3,
+        "id": 5,
+        "sourceId": "c",
+        "source": {
+          "sourceId": "c",
+          "articleId": "1",
+          "title": "Fixture",
+          "sourceUrl": "https://example.org",
+          "language": "en",
+          "theme": "astronomy",
+          "paragraphIndex": 0,
+          "datasetSource": "fixture",
+          "datasetSnapshot": "fixture",
+          "datasetRevision": "1"
+        },
+        "textStart": "red star",
+        "score": 0.3979403352,
+        "matchedWords": [
+          "red"
+        ]
+      }
+    ]
+  },
+  "vector": {
+    "results": [
+      {
+        "rank": 1,
+        "id": 5,
+        "sourceId": "c",
+        "source": {
+          "sourceId": "c",
+          "articleId": "1",
+          "title": "Fixture",
+          "sourceUrl": "https://example.org",
+          "language": "en",
+          "theme": "astronomy",
+          "paragraphIndex": 0,
+          "datasetSource": "fixture",
+          "datasetSnapshot": "fixture",
+          "datasetRevision": "1"
+        },
+        "textStart": "red star",
+        "distance": 0.1
+      },
+      {
+        "rank": 2,
+        "id": 1,
+        "sourceId": "a",
+        "source": {
+          "sourceId": "a",
+          "articleId": "1",
+          "title": "Fixture",
+          "sourceUrl": "https://example.org",
+          "language": "en",
+          "theme": "astronomy",
+          "paragraphIndex": 0,
+          "datasetSource": "fixture",
+          "datasetSnapshot": "fixture",
+          "datasetRevision": "1"
+        },
+        "textStart": "red planet",
+        "distance": 0.2
+      },
+      {
+        "rank": 3,
+        "id": 3,
+        "sourceId": "b",
+        "source": {
+          "sourceId": "b",
+          "articleId": "1",
+          "title": "Fixture",
+          "sourceUrl": "https://example.org",
+          "language": "en",
+          "theme": "astronomy",
+          "paragraphIndex": 0,
+          "datasetSource": "fixture",
+          "datasetSnapshot": "fixture",
+          "datasetRevision": "1"
+        },
+        "textStart": "blue planet",
+        "distance": 0.3
+      },
+      {
+        "rank": 4,
+        "id": 7,
+        "sourceId": "d",
+        "source": {
+          "sourceId": "d",
+          "articleId": "1",
+          "title": "Fixture",
+          "sourceUrl": "https://example.org",
+          "language": "en",
+          "theme": "astronomy",
+          "paragraphIndex": 0,
+          "datasetSource": "fixture",
+          "datasetSnapshot": "fixture",
+          "datasetRevision": "1"
+        },
+        "textStart": "green leaf",
+        "distance": 0.4
+      },
+      {
+        "rank": 5,
+        "id": 9,
+        "sourceId": "e",
+        "source": {
+          "sourceId": "e",
+          "articleId": "1",
+          "title": "Fixture",
+          "sourceUrl": "https://example.org",
+          "language": "en",
+          "theme": "astronomy",
+          "paragraphIndex": 0,
+          "datasetSource": "fixture",
+          "datasetSnapshot": "fixture",
+          "datasetRevision": "1"
+        },
+        "textStart": "old bridge",
+        "distance": 0.5
+      }
+    ]
+  },
+  "hybrid": {
+    "results": [
+      {
+        "rank": 1,
+        "id": 1,
+        "sourceId": "a",
+        "source": {
+          "sourceId": "a",
+          "articleId": "1",
+          "title": "Fixture",
+          "sourceUrl": "https://example.org",
+          "language": "en",
+          "theme": "astronomy",
+          "paragraphIndex": 0,
+          "datasetSource": "fixture",
+          "datasetSnapshot": "fixture",
+          "datasetRevision": "1"
+        },
+        "textStart": "red planet",
+        "rrfScore": 0.0325224749,
+        "lexicalRank": 1,
+        "vectorRank": 2
+      },
+      {
+        "rank": 2,
+        "id": 5,
+        "sourceId": "c",
+        "source": {
+          "sourceId": "c",
+          "articleId": "1",
+          "title": "Fixture",
+          "sourceUrl": "https://example.org",
+          "language": "en",
+          "theme": "astronomy",
+          "paragraphIndex": 0,
+          "datasetSource": "fixture",
+          "datasetSnapshot": "fixture",
+          "datasetRevision": "1"
+        },
+        "textStart": "red star",
+        "rrfScore": 0.0322664585,
+        "lexicalRank": 3,
+        "vectorRank": 1
+      },
+      {
+        "rank": 3,
+        "id": 3,
+        "sourceId": "b",
+        "source": {
+          "sourceId": "b",
+          "articleId": "1",
+          "title": "Fixture",
+          "sourceUrl": "https://example.org",
+          "language": "en",
+          "theme": "astronomy",
+          "paragraphIndex": 0,
+          "datasetSource": "fixture",
+          "datasetSnapshot": "fixture",
+          "datasetRevision": "1"
+        },
+        "textStart": "blue planet",
+        "rrfScore": 0.0320020481,
+        "lexicalRank": 2,
+        "vectorRank": 3
+      },
+      {
+        "rank": 4,
+        "id": 7,
+        "sourceId": "d",
+        "source": {
+          "sourceId": "d",
+          "articleId": "1",
+          "title": "Fixture",
+          "sourceUrl": "https://example.org",
+          "language": "en",
+          "theme": "astronomy",
+          "paragraphIndex": 0,
+          "datasetSource": "fixture",
+          "datasetSnapshot": "fixture",
+          "datasetRevision": "1"
+        },
+        "textStart": "green leaf",
+        "rrfScore": 0.015625,
+        "lexicalRank": null,
+        "vectorRank": 4
+      },
+      {
+        "rank": 5,
+        "id": 9,
+        "sourceId": "e",
+        "source": {
+          "sourceId": "e",
+          "articleId": "1",
+          "title": "Fixture",
+          "sourceUrl": "https://example.org",
+          "language": "en",
+          "theme": "astronomy",
+          "paragraphIndex": 0,
+          "datasetSource": "fixture",
+          "datasetSnapshot": "fixture",
+          "datasetRevision": "1"
+        },
+        "textStart": "old bridge",
+        "rrfScore": 0.0153846154,
+        "lexicalRank": null,
+        "vectorRank": 5
+      }
+    ]
+  },
+  "timings": {
+    "lexical": 0,
+    "embedding": 0,
+    "vector": 0,
+    "fusion": 0
+  },
+  "evaluation": {
+    "exampleId": "example-1",
+    "judgments": [
+      {
+        "sourceId": "a",
+        "grade": 2
+      }
+    ],
+    "measures": [
+      {
+        "method": "lexical",
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1
+      },
+      {
+        "method": "vector",
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 0.5
+      },
+      {
+        "method": "hybrid",
+        "precision": 0.2,
+        "recall": 1,
+        "reciprocalRank": 1
+      }
+    ]
+  },
+  "examplesUnavailable": null
+}

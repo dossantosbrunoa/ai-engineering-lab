@@ -1,6 +1,5 @@
-using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces;
-using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces.Results;
-using AiEngineeringLab.Api.Features.HybridSearch.Domain;
+using AiEngineeringLab.Application.HybridRetrieval;
+using AiEngineeringLab.Domain.HybridSearch;
 
 namespace AiEngineeringLab.Tests.TestSupport.Features.HybridSearch;
 
@@ -11,6 +10,9 @@ namespace AiEngineeringLab.Tests.TestSupport.Features.HybridSearch;
 public sealed class FakePassagesRepository : IPassagesRepository
 {
     public List<(CorpusPassage Passage, string CorpusSha256, string ModelDigest)> Stored { get; } = [];
+
+    /// <summary>Where the calls are recorded, in order.</summary>
+    public CallJournal Journal { get; init; } = new();
 
     public List<int> BatchSizes { get; } = [];
 
@@ -39,13 +41,17 @@ public sealed class FakePassagesRepository : IPassagesRepository
         return Task.CompletedTask;
     }
 
-    public Task<List<CorpusPassage>> ReadAllAsync(CancellationToken cancellationToken) =>
-        Task.FromResult(Stored.Select(item => item.Passage).OrderBy(passage => passage.SourceId, StringComparer.Ordinal).ToList());
-
-    public Task<List<NearestPassageResult>> NearestAsync(float[] query, int limit, CancellationToken cancellationToken)
+    public async Task<List<CorpusPassage>> ReadAllAsync(CancellationToken cancellationToken)
     {
+        await Journal.RecordAsync("read all");
+        return Stored.Select(item => item.Passage).OrderBy(passage => passage.SourceId, StringComparer.Ordinal).ToList();
+    }
+
+    public async Task<List<NearestPassageResult>> NearestAsync(float[] query, int limit, CancellationToken cancellationToken)
+    {
+        await Journal.RecordAsync("nearest");
         NearestLimit = limit;
-        return Task.FromResult(Nearest.Take(limit)
-            .Select((id, index) => new NearestPassageResult(Stored.Single(item => item.Passage.SourceId == id).Passage, (index + 1) * 0.1)).ToList());
+        return Nearest.Take(limit)
+            .Select((id, index) => new NearestPassageResult(Stored.Single(item => item.Passage.SourceId == id).Passage, (index + 1) * 0.1)).ToList();
     }
 }

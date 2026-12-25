@@ -1,0 +1,99 @@
+using AiEngineeringLab.Application.Errors;
+using AiEngineeringLab.Domain.Chunking;
+
+namespace AiEngineeringLab.Application.UseCases.Chunking;
+
+/// <summary>
+/// Validates a chunking request and returns every independent problem at once,
+/// so the learner can fix all fields in one go.
+/// </summary>
+public static class ChunkingValidator
+{
+    public const int MaxTextLength = 100_000;
+    public const int MinChunkSize = 10;
+    public const int MaxChunkSize = 5_000;
+
+    /// <summary>Also checked by <see cref="ChunkingUseCase"/> after splitting by paragraph or sentence.</summary>
+    public const int MaxChunks = 10_000;
+
+    public static IReadOnlyList<LabError> Validate(ChunkingInput input)
+    {
+        var errors = new List<LabError>();
+
+        if (string.IsNullOrWhiteSpace(input.Text))
+        {
+            errors.Add(new(ChunkingErrorCodes.TextRequired, "text"));
+        }
+        else if (input.Text.Length > MaxTextLength)
+        {
+            errors.Add(new(ChunkingErrorCodes.TextTooLong, "text", Parameters(
+                ("max", MaxTextLength), ("actual", input.Text.Length))));
+        }
+
+        if (string.IsNullOrWhiteSpace(input.Strategy))
+        {
+            errors.Add(new(ChunkingErrorCodes.StrategyRequired, "strategy"));
+        }
+        else if (!ChunkingStrategies.All.Contains(input.Strategy))
+        {
+            errors.Add(new(ChunkingErrorCodes.StrategyUnsupported, "strategy", Parameters(
+                ("actual", input.Strategy), ("supported", ChunkingStrategies.All))));
+        }
+
+        // Chunk size and overlap only apply to the fixed strategy; other strategies ignore them.
+        if (input.Strategy == ChunkingStrategies.Fixed)
+        {
+            ValidateFixedSettings(input, errors);
+        }
+
+        return errors;
+    }
+
+    private static void ValidateFixedSettings(ChunkingInput input, List<LabError> errors)
+    {
+        if (input.ChunkSize is not { } chunkSize)
+        {
+            errors.Add(new(ChunkingErrorCodes.ChunkSizeRequired, "chunkSize"));
+            return;
+        }
+
+        if (chunkSize < MinChunkSize || chunkSize > MaxChunkSize)
+        {
+            errors.Add(new(ChunkingErrorCodes.ChunkSizeOutOfRange, "chunkSize", Parameters(
+                ("min", MinChunkSize), ("max", MaxChunkSize), ("actual", chunkSize))));
+            return; // The valid overlap range depends on a valid chunk size.
+        }
+
+        var overlap = input.Overlap ?? 0;
+        if (overlap < 0 || overlap >= chunkSize)
+        {
+            errors.Add(new(ChunkingErrorCodes.OverlapOutOfRange, "overlap", Parameters(
+                ("min", 0), ("max", chunkSize - 1), ("actual", overlap))));
+            return;
+        }
+
+        // Reject huge runs before doing the work. Only checked when the text itself is valid.
+        if (errors.Count == 0 && input.Text is { } text)
+        {
+            var estimated = EstimateFixedChunkCount(text.Length, chunkSize, overlap);
+            if (estimated > MaxChunks)
+            {
+                errors.Add(TooManyChunks(estimated));
+            }
+        }
+    }
+
+    /// <summary>ceil((textLength - overlap) / (chunkSize - overlap)), and 1 for short texts.</summary>
+    public static int EstimateFixedChunkCount(int textLength, int chunkSize, int overlap)
+    {
+        if (textLength <= chunkSize) return 1;
+        var step = chunkSize - overlap;
+        return (int)Math.Ceiling((textLength - overlap) / (double)step);
+    }
+
+    public static LabError TooManyChunks(int estimated) =>
+        new(ChunkingErrorCodes.TooManyChunks, null, Parameters(("max", MaxChunks), ("estimated", estimated)));
+
+    private static Dictionary<string, object> Parameters(params (string Key, object Value)[] values) =>
+        values.ToDictionary(pair => pair.Key, pair => pair.Value);
+}

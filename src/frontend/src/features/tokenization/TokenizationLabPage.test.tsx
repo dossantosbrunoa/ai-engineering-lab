@@ -212,7 +212,7 @@ describe('TokenizationLabPage — education', () => {
   // TextTokenizerTests (SameLength_CanProduceDifferentTokenCounts, WordOrder_SameIds_DifferentSequence,
   // SameWord_DifferentMeanings_SameId) with these exact texts: change the text, this list and those tests together.
   const backendTests = () =>
-    readFileSync(resolve(process.cwd(), '../backend/AiEngineeringLab.Tests/Unit/Features/Tokenization/Domain/TextTokenizerTests.cs'), 'utf8')
+    readFileSync(resolve(process.cwd(), '../backend/AiEngineeringLab.Tests/Unit/Domain/Tokenization/TextTokenizerTests.cs'), 'utf8')
   it.each([
     [
       'en-US',
@@ -247,10 +247,10 @@ describe('TokenizationLabPage — education', () => {
       .getAllByRole('listitem')
       .map((item) => item.querySelector('code')?.textContent)
     expect(paths).toEqual([
-      'src/backend/AiEngineeringLab.Api/Features/Tokenization/Domain/TextTokenizer.cs',
-      'src/backend/AiEngineeringLab.Api/Features/Tokenization/Application/TokenizationRunner.cs',
-      'src/backend/AiEngineeringLab.Api/Features/Tokenization/Application/TokenizationValidator.cs',
-      'src/backend/AiEngineeringLab.Api/Features/Tokenization/Endpoints/TokenizationEndpoints.cs',
+      'src/backend/AiEngineeringLab.Domain/Tokenization/TextTokenizer.cs',
+      'src/backend/AiEngineeringLab.Application/UseCases/Tokenization/TokenizationUseCase.cs',
+      'src/backend/AiEngineeringLab.Application/UseCases/Tokenization/TokenizationValidator.cs',
+      'src/backend/AiEngineeringLab.Api/Features/Tokenization/TokenizationEndpoints.cs',
     ])
     for (const path of paths) expect(readFileSync(resolve(process.cwd(), '../..', path!), 'utf8')).toBeTruthy()
   })

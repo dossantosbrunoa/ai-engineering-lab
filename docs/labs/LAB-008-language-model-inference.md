@@ -154,17 +154,17 @@ Architecture decision: [ADR-012](../decisions/ADR-012.md).
 
 ### Backend design
 
-New slice `src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/`, registered in `Program.cs` like the other slices (folders since 2026-12-23, [ADR-016](../decisions/ADR-016.md) and [ADR-018](../decisions/ADR-018.md)):
+Registered in `Program.cs` like the other labs (one project per layer since 2026-12-25, [ADR-022](../decisions/ADR-022.md); paths under `src/backend/`):
 
-- `Endpoints/LanguageModelInferenceEndpoints.cs`: maps the route, reads the request with `LabRequestReader`, applies the gate and the single time budget, maps errors.
-- `Application/LanguageModelInferenceValidator.cs`: the validation rules above.
-- `Application/LanguageModelInferenceRunner.cs` (moved out of the endpoint on 2026-12-23): one run, from the validated input to the trace or an error code.
-- `Domain/InferenceSettings.cs`: the decoding settings of a run (`For`).
-- `Infrastructure/Ollama/LanguageModelInferenceOllamaClient.cs` (since 2026-12-22, ADR-015): typed `HttpClient` (`Timeout = Timeout.InfiniteTimeSpan`; the endpoint's token applies the limit); `GET /api/tags` for the digest, then `POST /api/generate`. Since 2026-12-24 ([ADR-021](../decisions/ADR-021.md)), the runner uses it through `Application/Interfaces/ILanguageModelInferenceOllamaClient.cs`.
-- `Domain/InferenceModel.cs` (since 2026-12-23): the model that answered and whether it is the evaluated one.
-- `Domain/InferenceStep.cs`: one step, with its probabilities, remainder, selected rank and warnings (`From`, `FindSelectedRank`).
-- `Domain/InferenceTrace.cs`: the whole generation, with its stop reason and the warning about the token count.
-- `Endpoints/LanguageModelInferenceContracts.cs`, `Infrastructure/LanguageModelInferenceOptions.cs`, `Endpoints/OperationGate.cs` (a copy of LAB-007's gate, no lock shared between labs).
+- `AiEngineeringLab.Api/Features/LanguageModelInference/LanguageModelInferenceEndpoints.cs`: maps the route, reads the request with `LabRequestReader`, applies the gate and the single time budget, maps errors.
+- `AiEngineeringLab.Application/UseCases/LanguageModelInference/LanguageModelInferenceValidator.cs`: the validation rules above.
+- `AiEngineeringLab.Application/UseCases/LanguageModelInference/LanguageModelInferenceUseCase.cs` (moved out of the endpoint on 2026-12-23): one run, from the validated input to the trace or an error code.
+- `AiEngineeringLab.Domain/LanguageModelInference/InferenceSettings.cs`: the decoding settings of a run (`For`).
+- `AiEngineeringLab.Infrastructure/Ollama/LanguageModelInferenceOllamaClient.cs` (since 2026-12-22, ADR-015): typed `HttpClient` (`Timeout = Timeout.InfiniteTimeSpan`; the endpoint's token applies the limit); `GET /api/tags` for the digest, then `POST /api/generate`. Since 2026-12-24 ([ADR-021](../decisions/ADR-021.md)), the use case uses it through `AiEngineeringLab.Application/UseCases/LanguageModelInference/ILanguageModelInferenceOllamaClient.cs`.
+- `AiEngineeringLab.Domain/LanguageModelInference/InferenceModel.cs` (since 2026-12-23): the model that answered and whether it is the evaluated one.
+- `AiEngineeringLab.Domain/LanguageModelInference/InferenceStep.cs`: one step, with its probabilities, remainder, selected rank and warnings (`From`, `FindSelectedRank`).
+- `AiEngineeringLab.Domain/LanguageModelInference/InferenceTrace.cs`: the whole generation, with its stop reason and the warning about the token count.
+- `AiEngineeringLab.Api/Features/LanguageModelInference/LanguageModelInferenceContracts.cs`, `AiEngineeringLab.Application/UseCases/LanguageModelInference/LanguageModelInferenceSettings.cs`, `AiEngineeringLab.Infrastructure/Configuration/LanguageModelInferenceOptions.cs`, `AiEngineeringLab.Application/UseCases/LanguageModelInference/LanguageModelInferenceGate.cs` (its own gate, no lock shared between labs).
 
 No startup contact with Ollama, no preload, no new package, no SDK or AI framework. The embedding labs and LAB-007 are unchanged.
 
@@ -266,7 +266,7 @@ Links to backend code only, following the existing source-link convention: the e
 
 ## Implementation notes (2026-12-16)
 
-- **Files.** Backend slice `src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/` (endpoint, validator, Ollama client, trace mapper, contracts, options, gate), registered in `Program.cs`, with the `LanguageModelInference` section in `appsettings.json`. Frontend feature `src/frontend/src/features/language-model-inference/`, namespace `languageModelInference`, navigation and home card in `common.json` (title kept in English in both languages), entry in `labs.ts` and route in `App.tsx`. `compose.yaml` (variable and profile comment), `src/frontend/nginx.conf` (route location), README, `docs/architecture.md` and the roadmap status.
+- **Files.** Backend slice `Features/LanguageModelInference/` of that time (endpoint, validator, Ollama client, trace mapper, contracts, options, gate), registered in `Program.cs`, with the `LanguageModelInference` section in `appsettings.json`. Frontend feature `src/frontend/src/features/language-model-inference/`, namespace `languageModelInference`, navigation and home card in `common.json` (title kept in English in both languages), entry in `labs.ts` and route in `App.tsx`. `compose.yaml` (variable and profile comment), `src/frontend/nginx.conf` (route location), README, `docs/architecture.md` and the roadmap status.
 - **UI copy.** The table above now lists the keys as implemented. Besides the specified keys, the page needed `results.title`, `results.announce` (screen-reader announcement), `results.currentStep`, `results.moreInfo` (accessible name of the info buttons), `results.notReported`, `results.stop.label`, `results.settingsValue`, `results.settingsSeed` and `input.fixedOptionsLabel`. `results.duration` and `results.model` were each split into a label and a value (`durationLabel`/`seconds`, `modelLabel`/`modelValue`) for the summary list. `results.warnings.incompleteStep` is the notice for `replacementCharacter`, `emptyPiece` and `invalidProbability`; `ambiguousSelection` has its own. The navigation and home-card texts were written during implementation.
 - **Controls.** Examples are buttons; selection is a radio group; temperature (0.1–1.0) and the new-token limit (1–16) are selects, so they only offer valid values; the seed is a text field checked by the page with the API's rule and code. The fixed options are in a tooltip next to the selection control and next to the settings of a result. The seed is shown as typed (no digit grouping).
 - **Upstream request.** Built in `LanguageModelInferenceOllamaClient.BuildRequest` from the settings of `InferenceSettings.For` (moved out of the client on 2026-12-22, [ADR-015](../decisions/ADR-015.md)); greedy selection always sends temperature 0 and seed 42. JSON names are Ollama's (`top_logprobs`, `num_predict`…).
@@ -497,7 +497,7 @@ Established concepts: next-token prediction, logits and probabilities, greedy se
 | `errors.unknownError` | An unexpected error occurred. | Ocorreu um erro inesperado. |
 | `underTheHood.intro` | The backend code that runs this experiment: | O código do backend que executa este experimento: |
 | `underTheHood.files.endpoint` | Endpoint: validation, one run at a time, time limit and errors | Endpoint: validação, uma execução por vez, limite de tempo e erros |
-| `underTheHood.files.runner` | Runner: decides the settings, calls the Ollama client, compares the installed model with the evaluated one and maps the trace | Runner: define as configurações, chama o cliente do Ollama, compara o modelo instalado com o avaliado e mapeia os passos |
+| `underTheHood.files.runner` | Use case: decides the settings, calls the Ollama client, compares the installed model with the evaluated one and maps the trace | Caso de uso: define as configurações, chama o cliente do Ollama, compara o modelo instalado com o avaliado e mapeia os passos |
 | `underTheHood.files.settings` | Decoding settings: greedy selection is temperature 0 with a fixed seed; the fixed options of every run | Configurações de decodificação: a seleção greedy é temperatura 0 com uma seed fixa; as opções fixas de toda execução |
 | `underTheHood.files.client` | Ollama client: the exact generation request and the model check | Cliente do Ollama: a requisição exata de geração e a verificação do modelo |
 | `underTheHood.files.mapper` | Trace mapping: probabilities, other tokens, chosen position and warnings | Mapeamento dos passos: probabilidades, outros tokens, posição escolhida e avisos |

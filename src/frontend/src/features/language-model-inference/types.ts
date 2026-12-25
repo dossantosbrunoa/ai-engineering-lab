@@ -1,5 +1,5 @@
-// Mirrors src/backend/AiEngineeringLab.Api/Features/LanguageModelInference (Endpoints/LanguageModelInferenceContracts.cs
-// and Domain/).
+// Mirrors src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/LanguageModelInferenceContracts.cs
+// and src/backend/AiEngineeringLab.Domain/LanguageModelInference.
 // Text lengths are UTF-16 code units, the same unit as String.prototype.length.
 import type { ClientErrorCode, LabApiError, LabRunResult } from '@/lib/labApi'
 

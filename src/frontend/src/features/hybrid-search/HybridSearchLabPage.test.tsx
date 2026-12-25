@@ -576,7 +576,7 @@ describe('HybridSearchLabPage — search', () => {
     ['en-US', 'The sample passages cannot be used: a SHA-256 checksum does not match. See README.'],
     ['pt-BR', 'Os trechos de exemplo não podem ser usados: um checksum SHA-256 não confere. Veja o README.'],
   ] as const)('translates the reason of an invalid corpus returned when the loading starts (%s)', async (language, message) => {
-    // The corpus is read when the loading starts (SeedRunner.PrepareAsync), so this is where the error comes from.
+    // The corpus is read when the loading starts (SeedService.PrepareAsync), so this is where the error comes from.
     mockApi({
       status: () => jsonResponse(status({ collection: { ...status().collection, storedCount: 12 } })),
       'seed/start': () => problem('CORPUS_INVALID', 409, { reason: 'checksum' }),
@@ -608,7 +608,7 @@ describe('HybridSearchLabPage — under the hood and API guards', () => {
     const paths = [...document.querySelectorAll('li > code')].map((node) => node.textContent ?? '').filter((path) => path.startsWith('src/'))
     expect(paths.length).toBeGreaterThan(5)
     for (const path of paths) {
-      expect(path.startsWith('src/backend/AiEngineeringLab.Api/Features/HybridSearch/')).toBe(true)
+      expect(path).toMatch(/^src\/backend\/AiEngineeringLab\.(Application\/(UseCases\/HybridSearch|HybridRetrieval)|Domain\/(HybridSearch|Embeddings)|Infrastructure\/(PostgreSql\/HybridSearch|Files\/Wikipedia\/HybridSearch|Ollama))\//)
       expect(existsSync(resolve(process.cwd(), '../..', path)), path).toBe(true)
     }
   })

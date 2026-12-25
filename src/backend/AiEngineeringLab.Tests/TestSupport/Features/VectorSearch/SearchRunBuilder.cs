@@ -1,4 +1,4 @@
-using AiEngineeringLab.Api.Features.VectorSearch.Domain;
+using AiEngineeringLab.Domain.VectorSearch;
 
 namespace AiEngineeringLab.Tests.TestSupport.Features.VectorSearch;
 

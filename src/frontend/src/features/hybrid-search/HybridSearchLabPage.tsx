@@ -17,24 +17,24 @@ import { corpusReasonKey, ollamaMissingCodes, useErrorMessage, useLocaleFormat }
 import { limits, type ApiError, type ExampleSummary, type Method, type SearchRequest, type SearchResponse, type SeedProgress, type StatusResponse } from './types'
 
 // "Under the hood" lists only the backend files: that is where the passages are stored and the searches run.
-const backend = 'src/backend/AiEngineeringLab.Api/Features/HybridSearch/'
+const backend = 'src/backend/AiEngineeringLab.'
 const sourceFiles = [
-  { key: 'migration', path: `${backend}Infrastructure/Database/Migrations/20261209163842_InitialHybridSearch.cs`, symbol: 'InitialHybridSearch.Up' },
-  { key: 'lexical', path: `${backend}Domain/LexicalSearch.cs`, symbol: 'LexicalSearch.ExtractWords, Idf, WordScore, Score' },
-  { key: 'fusion', path: `${backend}Domain/ReciprocalRankFusion.cs`, symbol: 'ReciprocalRankFusion.Fuse, Contribution' },
-  { key: 'search', path: `${backend}Application/HybridSearchRunner.cs`, symbol: 'HybridSearchRunner.SearchAsync' },
-  { key: 'passages', path: `${backend}Infrastructure/Database/Repositories/PassagesRepository.cs`, symbol: 'PassagesRepository.LexicalSql, VectorSql, ReadAllAsync, NearestAsync, InsertBatchAsync' },
-  { key: 'measures', path: `${backend}Domain/SearchMeasures.cs`, symbol: 'SearchMeasures.PrecisionAt, RecallAt, ReciprocalRankAt' },
-  { key: 'examples', path: `${backend}Infrastructure/Files/ExampleSearchesReader.cs`, symbol: 'ExampleSearchesReader.LoadAsync, Parse' },
-  { key: 'status', path: `${backend}Application/StatusRunner.cs`, symbol: 'StatusRunner.GetAsync, PrepareDatabaseAsync' },
-  { key: 'collection', path: `${backend}Application/CollectionRunner.cs`, symbol: 'CollectionRunner.GetStoredAsync, GetCompleteAsync, GetUsableExamplesAsync' },
-  { key: 'storedCollection', path: `${backend}Domain/StoredCollection.cs`, symbol: 'StoredCollection.Complete, ComesFromAnotherCorpus, AcceptsModel' },
-  { key: 'exampleSet', path: `${backend}Domain/ExampleSearchSet.cs`, symbol: 'ExampleSearchSet.ProblemWith' },
-  { key: 'seedRunner', path: `${backend}Application/SeedRunner.cs`, symbol: 'SeedRunner.PrepareAsync, RunAsync' },
-  { key: 'seedJob', path: `${backend}Application/SeedJob.cs`, symbol: 'SeedJob.Start, Cancel, Progress' },
-  { key: 'corpus', path: `${backend}Infrastructure/Files/CorpusReader.cs`, symbol: 'CorpusReader.LoadAsync, Parse' },
+  { key: 'migration', path: `${backend}Infrastructure/PostgreSql/HybridSearch/Migrations/20261209163842_InitialHybridSearch.cs`, symbol: 'InitialHybridSearch.Up' },
+  { key: 'lexical', path: `${backend}Domain/HybridSearch/LexicalSearch.cs`, symbol: 'LexicalSearch.Score, Idf, WordScore' },
+  { key: 'fusion', path: `${backend}Domain/HybridSearch/ReciprocalRankFusion.cs`, symbol: 'ReciprocalRankFusion.Fuse, Contribution' },
+  { key: 'search', path: `${backend}Application/HybridRetrieval/HybridRetrievalService.cs`, symbol: 'HybridRetrievalService.SearchAsync' },
+  { key: 'passages', path: `${backend}Infrastructure/PostgreSql/HybridSearch/Repositories/PassagesRepository.cs`, symbol: 'PassagesRepository.LexicalSql, VectorSql, ReadAllAsync, NearestAsync, InsertBatchAsync' },
+  { key: 'measures', path: `${backend}Domain/HybridSearch/SearchMeasures.cs`, symbol: 'SearchMeasures.PrecisionAt, RecallAt, ReciprocalRankAt' },
+  { key: 'examples', path: `${backend}Infrastructure/Files/Wikipedia/HybridSearch/ExampleSearchesReader.cs`, symbol: 'ExampleSearchesReader.LoadAsync, Parse' },
+  { key: 'status', path: `${backend}Application/UseCases/HybridSearch/StatusUseCase.cs`, symbol: 'StatusUseCase.GetAsync, PrepareDatabaseAsync' },
+  { key: 'collection', path: `${backend}Application/HybridRetrieval/CollectionService.cs`, symbol: 'CollectionService.GetStoredAsync, GetCompleteAsync' },
+  { key: 'storedCollection', path: `${backend}Domain/HybridSearch/StoredCollection.cs`, symbol: 'StoredCollection.Complete, ComesFromAnotherCorpus, AcceptsModel' },
+  { key: 'exampleSet', path: `${backend}Domain/HybridSearch/ExampleSearchSet.cs`, symbol: 'ExampleSearchSet.ProblemWith' },
+  { key: 'seedRunner', path: `${backend}Application/HybridRetrieval/SeedService.cs`, symbol: 'SeedService.PrepareAsync, RunAsync' },
+  { key: 'seedJob', path: `${backend}Application/HybridRetrieval/SeedJob.cs`, symbol: 'SeedJob.Start, Cancel, Progress' },
+  { key: 'corpus', path: `${backend}Infrastructure/Files/Wikipedia/HybridSearch/CorpusReader.cs`, symbol: 'CorpusReader.LoadAsync, Parse' },
   { key: 'ollama', path: `${backend}Infrastructure/Ollama/HybridSearchOllamaClient.cs`, symbol: 'EmbedDocumentsAsync, EmbedQueryAsync, GetModelDigestAsync' },
-  { key: 'formats', path: `${backend}Domain/EmbeddingFormats.cs`, symbol: 'EmbeddingFormats.DocumentPrefix, QueryPrefix' },
+  { key: 'formats', path: `${backend}Domain/Embeddings/EmbeddingFormats.cs`, symbol: 'EmbeddingFormats.DocumentPrefix, QueryPrefix' },
 ] as const
 
 type Busy = 'prepare' | 'seed' | 'search' | null

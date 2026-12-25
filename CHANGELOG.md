@@ -8,6 +8,13 @@ Each section summarizes the state a release delivered, not every intermediate st
 
 ## Unreleased
 
+## v0.10.8 — 2026-12-25
+
+Clean Architecture in the backend, with no change in behaviour ([release notes](docs/releases/v0.10.8.md)).
+
+- The backend has Clean Architecture, with one project per layer instead of independent slices ([ADR-022](docs/decisions/ADR-022.md)). Tests check the rules between the projects. The Ollama requests, the word extraction, the corpus files and the database operations have one implementation, and the hybrid search of LAB-005 is a capability that later labs can use. All the labs have moved, and their "Under the hood" cards show the new paths and names. Nothing else changes in the app: the API, the settings, the databases and the stored data are the same.
+- New backend tests that protect the current behaviour during the move: all the routes of the API, the whole JSON of the successful status and search responses of LAB-004 and LAB-005, the HTTP status of each of their error codes, and the order and measured times of the steps of a hybrid search.
+
 ## v0.10.7 — 2026-12-24
 
 Interfaces for external access, injected runners and tests of the architecture, with no change in behaviour ([release notes](docs/releases/v0.10.7.md)).

@@ -1,8 +1,8 @@
 using System.Buffers.Binary;
 using System.Text;
 using System.Text.Json;
-using AiEngineeringLab.Api.Features.TokenEmbeddings.Domain;
-using AiEngineeringLab.Api.Features.TokenEmbeddings.Infrastructure.Files;
+using AiEngineeringLab.Domain.TokenEmbeddings;
+using AiEngineeringLab.Infrastructure.Files.Qwen3;
 
 namespace AiEngineeringLab.Tests.TestSupport.Features.TokenEmbeddings;
 

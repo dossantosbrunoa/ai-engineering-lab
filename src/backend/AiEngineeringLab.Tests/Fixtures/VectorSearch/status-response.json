@@ -1,0 +1,52 @@
+{
+  "databaseReachable": true,
+  "databasePrepared": true,
+  "pgvectorVersion": "0.8.7",
+  "corpus": {
+    "available": true,
+    "errorCode": null,
+    "reason": null,
+    "count": 5,
+    "sha256": "corpus-sha",
+    "source": "fixture/source",
+    "snapshot": "20240101",
+    "revision": "1"
+  },
+  "seedRecords": 5,
+  "seedRecordsInTarget": 5,
+  "storedCorpusMismatch": false,
+  "model": "embeddinggemma:300m-qat-q4_0",
+  "embeddingProfile": "title: none | text: {content}",
+  "storedModelDigest": "current-digest",
+  "indexes": [
+    {
+      "method": "hnsw",
+      "ready": true,
+      "lists": null,
+      "m": 16,
+      "efConstruction": 64,
+      "sizeBytes": 8192,
+      "buildMilliseconds": 12.5,
+      "recordCountAtBuild": 5
+    },
+    {
+      "method": "ivfflat",
+      "ready": true,
+      "lists": 4,
+      "m": null,
+      "efConstruction": null,
+      "sizeBytes": 8192,
+      "buildMilliseconds": 12.5,
+      "recordCountAtBuild": 5
+    }
+  ],
+  "seed": {
+    "running": false,
+    "targetSize": null,
+    "committed": 0,
+    "phase": null,
+    "indexBuilding": null,
+    "cancelRequested": false,
+    "error": null
+  }
+}

@@ -15,7 +15,7 @@ export const runEndpoint = '/api/labs/text-embeddings/run'
 // reader rejects without saying which text has it, so the page checks it first.
 const loneSurrogate = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/
 
-/** Same rule as TextEmbeddingsValidator.HasLoneSurrogate in the backend. */
+/** Same rule as Utf16Text.HasLoneSurrogate in the backend. */
 export const hasLoneSurrogate = (text: string) => loneSurrogate.test(text)
 
 // Blank by .NET's definition (Char.IsWhiteSpace), which the API's String.IsNullOrWhiteSpace uses.

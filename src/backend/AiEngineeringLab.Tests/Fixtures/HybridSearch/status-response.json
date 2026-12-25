@@ -1,0 +1,41 @@
+{
+  "databaseReachable": true,
+  "databasePrepared": true,
+  "corpus": {
+    "available": true,
+    "errorCode": null,
+    "reason": null,
+    "count": 5,
+    "sha256": "corpus-sha",
+    "source": "fixture",
+    "snapshot": "fixture",
+    "revision": "1"
+  },
+  "collection": {
+    "expectedCount": 5,
+    "storedCount": 5,
+    "corpusSha256": "corpus-sha",
+    "modelTag": "embeddinggemma:300m-qat-q4_0",
+    "modelDigest": "current-digest",
+    "embeddingProfile": "title: none | text: {content}"
+  },
+  "storedCorpusMismatch": false,
+  "model": "embeddinggemma:300m-qat-q4_0",
+  "embeddingProfile": "title: none | text: {content}",
+  "seed": {
+    "running": false,
+    "expected": null,
+    "committed": 0,
+    "cancelRequested": false,
+    "error": null
+  },
+  "examples": [
+    {
+      "id": "example-1",
+      "text": "red planet",
+      "language": "en",
+      "category": "exact"
+    }
+  ],
+  "examplesUnavailable": null
+}

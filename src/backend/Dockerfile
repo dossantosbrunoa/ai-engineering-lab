@@ -4,9 +4,15 @@ WORKDIR /src
 
 COPY AiEngineeringLab.slnx ./
 COPY AiEngineeringLab.Api/AiEngineeringLab.Api.csproj AiEngineeringLab.Api/
+COPY AiEngineeringLab.Application/AiEngineeringLab.Application.csproj AiEngineeringLab.Application/
+COPY AiEngineeringLab.Domain/AiEngineeringLab.Domain.csproj AiEngineeringLab.Domain/
+COPY AiEngineeringLab.Infrastructure/AiEngineeringLab.Infrastructure.csproj AiEngineeringLab.Infrastructure/
 RUN dotnet restore AiEngineeringLab.Api/AiEngineeringLab.Api.csproj
 
 COPY AiEngineeringLab.Api/ AiEngineeringLab.Api/
+COPY AiEngineeringLab.Application/ AiEngineeringLab.Application/
+COPY AiEngineeringLab.Domain/ AiEngineeringLab.Domain/
+COPY AiEngineeringLab.Infrastructure/ AiEngineeringLab.Infrastructure/
 RUN dotnet publish AiEngineeringLab.Api/AiEngineeringLab.Api.csproj -c Release -o /app/publish --no-restore
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
