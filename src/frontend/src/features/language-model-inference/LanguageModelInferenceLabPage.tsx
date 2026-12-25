@@ -24,32 +24,32 @@ import {
 const sourceFiles = [
   {
     key: 'endpoint',
-    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Endpoints/LanguageModelInferenceEndpoints.cs',
+    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/LanguageModelInferenceEndpoints.cs',
     symbol: 'LanguageModelInferenceEndpoints.RunAsync',
   },
   {
     key: 'runner',
-    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Application/LanguageModelInferenceRunner.cs',
-    symbol: 'LanguageModelInferenceRunner.RunAsync',
+    path: 'src/backend/AiEngineeringLab.Application/UseCases/LanguageModelInference/LanguageModelInferenceUseCase.cs',
+    symbol: 'LanguageModelInferenceUseCase.RunAsync',
   },
   {
     key: 'settings',
-    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Domain/InferenceSettings.cs',
+    path: 'src/backend/AiEngineeringLab.Domain/LanguageModelInference/InferenceSettings.cs',
     symbol: 'InferenceSettings.For',
   },
   {
     key: 'client',
-    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Infrastructure/Ollama/LanguageModelInferenceOllamaClient.cs',
+    path: 'src/backend/AiEngineeringLab.Infrastructure/Ollama/LanguageModelInferenceOllamaClient.cs',
     symbol: 'LanguageModelInferenceOllamaClient.BuildRequest, GenerateAsync, ToResult',
   },
   {
     key: 'step',
-    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Domain/InferenceStep.cs',
+    path: 'src/backend/AiEngineeringLab.Domain/LanguageModelInference/InferenceStep.cs',
     symbol: 'InferenceStep.From, FindSelectedRank',
   },
   {
     key: 'trace',
-    path: 'src/backend/AiEngineeringLab.Api/Features/LanguageModelInference/Domain/InferenceTrace.cs',
+    path: 'src/backend/AiEngineeringLab.Domain/LanguageModelInference/InferenceTrace.cs',
     symbol: 'InferenceTrace.StopReason, Warnings',
   },
 ] as const

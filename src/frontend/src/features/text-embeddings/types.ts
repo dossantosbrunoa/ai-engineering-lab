@@ -1,4 +1,4 @@
-// Mirrors src/backend/AiEngineeringLab.Api/Features/TextEmbeddings (Endpoints/TextEmbeddingsContracts.cs and Domain/).
+// Mirrors src/backend/AiEngineeringLab.Api/Features/TextEmbeddings/TextEmbeddingsContracts.cs.
 // Text lengths are UTF-16 code units, the same unit as String.prototype.length.
 import type { ClientErrorCode, LabApiError, LabRunResult } from '@/lib/labApi'
 

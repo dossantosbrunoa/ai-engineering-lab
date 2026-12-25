@@ -222,7 +222,7 @@ describe('LanguageModelInferenceLabPage — educational text', () => {
     const paths = [...card.querySelectorAll('li > code')].map((code) => code.textContent)
     expect(paths.length).toBe(6)
     for (const path of paths) {
-      expect(path).toMatch(/^src\/backend\/AiEngineeringLab\.Api\/Features\/LanguageModelInference\//)
+      expect(path).toMatch(/^src\/backend\/AiEngineeringLab\.(Api\/Features\/LanguageModelInference|Application\/UseCases\/LanguageModelInference|Domain\/LanguageModelInference|Infrastructure\/Ollama)\//)
       expect(() => repositoryFile(path!)).not.toThrow()
     }
   })

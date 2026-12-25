@@ -207,7 +207,7 @@ Releases are published by `.github/workflows/release.yml` after a release pull r
 ```
 src/backend/AiEngineeringLab.Api      ASP.NET Core Minimal API, one folder per feature under Features/, organized into Endpoints/, Application/, Domain/ and Infrastructure/ (ADR-015 to ADR-019, ADR-021)
 src/backend/AiEngineeringLab.Api/Http Request reading and error responses shared by the labs
-src/backend/AiEngineeringLab.Domain, .Application, .Infrastructure   The projects the labs are moving to, one at a time (ADR-022); LAB-001, LAB-002 and LAB-006 have moved
+src/backend/AiEngineeringLab.Domain, .Application, .Infrastructure   The projects the labs are moving to, one at a time (ADR-022); LAB-001, LAB-002, LAB-003, LAB-006 and LAB-008 have moved
 src/backend/AiEngineeringLab.Tests    xUnit tests: Unit/ and Integration/, each with the API's folders, TestSupport/ and Fixtures/ (ADR-020), and Unit/Architecture/ for the layout rules (ADR-021)
 src/frontend/src/app                  Application shell: routes, navigation, language selector, API status
 src/frontend/src/features             One folder per page or lab (home, chunking, tokenization, vectorization, text-embeddings, vector-search, hybrid-search, token-embeddings)

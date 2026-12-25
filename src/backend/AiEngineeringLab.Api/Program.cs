@@ -1,14 +1,18 @@
 using AiEngineeringLab.Api.Features.Chunking;
 using AiEngineeringLab.Api.Features.Health;
 using AiEngineeringLab.Api.Features.HybridSearch.Endpoints;
-using AiEngineeringLab.Api.Features.LanguageModelInference.Endpoints;
-using AiEngineeringLab.Api.Features.TextEmbeddings.Endpoints;
+using AiEngineeringLab.Api.Features.LanguageModelInference;
+using AiEngineeringLab.Api.Features.TextEmbeddings;
 using AiEngineeringLab.Api.Features.TokenEmbeddings.Endpoints;
 using AiEngineeringLab.Api.Features.Tokenization;
 using AiEngineeringLab.Api.Features.Vectorization;
 using AiEngineeringLab.Api.Features.VectorSearch.Endpoints;
+using AiEngineeringLab.Infrastructure.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// PostgreSQL, Ollama and the files read at runtime. None of them is contacted or read at startup.
+builder.Services.AddInfrastructure(builder.Configuration);
 
 // These labs only calculate: they use no resource outside the API process.
 builder.Services.AddChunking();
