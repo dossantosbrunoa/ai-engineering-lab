@@ -1,14 +1,14 @@
-using AiEngineeringLab.Api.Features.HybridSearch.Application;
-using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces.Results;
-using AiEngineeringLab.Api.Features.HybridSearch.Domain;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure;
+using AiEngineeringLab.Application.UseCases.HybridSearch;
+using AiEngineeringLab.Domain.Embeddings;
+using AiEngineeringLab.Domain.HybridSearch;
+using AiEngineeringLab.Infrastructure.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 using static AiEngineeringLab.Tests.TestSupport.Features.HybridSearch.HybridCorpusFixture;
 
 namespace AiEngineeringLab.Tests.TestSupport.Features.HybridSearch;
 
 /// <summary>
-/// LAB-005's runners with every external resource replaced by a double, for tests with no database, Ollama or files.
+/// LAB-005's operations with every external resource replaced by a double, for tests with no database, Ollama or files.
 /// The corpus has five passages and the loading takes two at a time. One example search is judged for it.
 /// </summary>
 public sealed class HybridSearchFakes
@@ -28,7 +28,7 @@ public sealed class HybridSearchFakes
     /// <summary>The calls to the database, the repositories and the model, in order.</summary>
     public CallJournal Journal { get; } = new();
 
-    public HybridSearchOptions Options { get; } = new() { SeedBatchSize = 2 };
+    public HybridSearchSettings Settings { get; } = new() { SeedBatchSize = 2 };
 
     public Corpus Corpus { get; } = new(CorpusSha256, "fixture", "fixture", "1",
     [
@@ -49,24 +49,24 @@ public sealed class HybridSearchFakes
 
     public FakeHybridSearchOllamaClient Ollama { get; }
 
-    public CollectionRunner CollectionRunner => new(Collection, Passages, CorpusReader);
+    public CollectionService CollectionService => new(Collection, Passages, CorpusReader);
 
-    public SeedRunner SeedRunner => new(Database, CollectionRunner, Collection, Passages, CorpusReader, Ollama, OptionsFor());
+    public SeedUseCase SeedUseCase => new(Database, CollectionService, Collection, Passages, CorpusReader, Ollama, SettingsOf());
 
-    public HybridSearchRunner SearchRunner => new(Database, Passages, CollectionRunner, ExampleSearches, Ollama, OptionsFor());
+    public HybridSearchUseCase SearchUseCase => new(Database, Passages, CollectionService, ExampleSearches, Ollama, SettingsOf());
 
-    public StatusRunner StatusRunner => new(
-        Database, CollectionRunner, CorpusReader, ExampleSearches, new SeedJob(null!, NullLogger<SeedJob>.Instance), OptionsFor(),
-        NullLogger<StatusRunner>.Instance);
+    public StatusUseCase StatusUseCase => new(
+        Database, CollectionService, CorpusReader, ExampleSearches, new SeedJob(null!, null!, NullLogger<SeedJob>.Instance), SettingsOf(),
+        NullLogger<StatusUseCase>.Instance);
 
     /// <summary>Records a loading of the corpus and stores its first <paramref name="count"/> passages.</summary>
     public HybridSearchFakes Loaded(int count = 5)
     {
         Collection.Recorded = new CollectionResult(
-            CorpusSha256, Corpus.Passages.Count, Options.Model, FakeHybridSearchOllamaClient.Digest, EmbeddingFormats.DocumentProfile);
+            CorpusSha256, Corpus.Passages.Count, Settings.Model, FakeHybridSearchOllamaClient.Digest, EmbeddingFormats.DocumentProfile);
         Passages.Store(Corpus.Passages.Take(count), CorpusSha256, FakeHybridSearchOllamaClient.Digest);
         return this;
     }
 
-    private Microsoft.Extensions.Options.IOptions<HybridSearchOptions> OptionsFor() => Microsoft.Extensions.Options.Options.Create(Options);
+    private Microsoft.Extensions.Options.IOptions<HybridSearchSettings> SettingsOf() => Microsoft.Extensions.Options.Options.Create(Settings);
 }

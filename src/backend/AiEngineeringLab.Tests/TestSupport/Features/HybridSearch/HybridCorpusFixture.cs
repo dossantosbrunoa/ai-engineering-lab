@@ -1,8 +1,8 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using AiEngineeringLab.Api.Features.HybridSearch.Domain;
-using AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.Files;
+using AiEngineeringLab.Domain.HybridSearch;
+using AiEngineeringLab.Infrastructure.Files.Wikipedia.HybridSearch;
 
 namespace AiEngineeringLab.Tests.TestSupport.Features.HybridSearch;
 

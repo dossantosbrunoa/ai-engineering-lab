@@ -13,6 +13,9 @@ public sealed partial class ProjectLayersTests
     private const string Infrastructure = "Infrastructure";
     private const string Api = "Api";
 
+    /// <summary>The folder of Infrastructure with the settings and the registrations, which knows all the resources.</summary>
+    private const string Composition = "Configuration";
+
     /// <summary>Folder names that do not say what they hold.</summary>
     private static readonly string[] GenericFolders = ["Services", "Helpers", "Utils", "Common", "Models"];
 
@@ -65,13 +68,10 @@ public sealed partial class ProjectLayersTests
             .Select(file => $"{file.Path} uses Infrastructure"));
     }
 
-    /// <summary>The labs not migrated yet have their layers in subfolders, which <see cref="FeatureFoldersTests"/> checks.</summary>
-    private static readonly string[] NotMigrated = ["HybridSearch"];
-
     [Fact]
     public void Api_HasOnlyTheHttpCodeOfEachLab_InTheFolderOfTheLab()
     {
-        var files = ProjectSource.Of(Api).Where(file => file.Folder.Length > 0 && !NotMigrated.Any(lab => file.Folder.StartsWith($"Features.{lab}.", StringComparison.Ordinal))).ToList();
+        var files = ProjectSource.Of(Api).Where(file => file.Folder.Length > 0).ToList();
         AssertNone(files
             .Where(file => file.Folder != "Http" && !LabFile().IsMatch(file.Path))
             .Select(file => $"{file.Path} is not in Http/, nor the Endpoints or Contracts of a lab in Features/<Lab>/"));
@@ -93,6 +93,33 @@ public sealed partial class ProjectLayersTests
             from Match reference in UseCasesReference().Matches(file.Code)
             where !$"{file.Folder}.".StartsWith($"UseCases.{reference.Groups[1].Value}.", StringComparison.Ordinal)
             select $"{file.Path} uses the use cases of {reference.Groups[1].Value}");
+    }
+
+    [Fact]
+    public void InfrastructureResources_DoNotUseEachOther()
+    {
+        AssertNone(
+            from file in ProjectSource.Of(Infrastructure)
+            let resource = file.Folder.Split('.')[0]
+            where resource != Composition
+            from Match reference in InfrastructureReference().Matches(file.Code)
+            let used = reference.Groups[1].Value.Split('.')[0]
+            where used != resource && used != Composition
+            select $"{file.Path} uses {reference.Value}");
+    }
+
+    [Fact]
+    public void InfrastructureOfALab_IsUsedOnlyByTheSameLab()
+    {
+        var labs = ProjectSource.Of(Application).Select(file => file.Folder.Split('.')).Where(folder => folder[0] == "UseCases").Select(folder => folder[1]).ToHashSet();
+        AssertNone(
+            from file in ProjectSource.Of(Infrastructure)
+            let folder = file.Folder.Split('.')
+            where folder[0] != Composition
+            from Match reference in InfrastructureReference().Matches(file.Code)
+            from lab in reference.Groups[1].Value.Split('.').Intersect(labs)
+            where !folder.Contains(lab)
+            select $"{file.Path} uses {reference.Value}");
     }
 
     [Theory]
@@ -124,6 +151,9 @@ public sealed partial class ProjectLayersTests
 
     [GeneratedRegex(@"\bApi\.Features\.(\w+)")]
     private static partial Regex FeatureReference();
+
+    [GeneratedRegex(@"\bAiEngineeringLab\.Infrastructure\.([\w.]+)")]
+    private static partial Regex InfrastructureReference();
 
     [GeneratedRegex(@"\bUseCases\.(\w+)")]
     private static partial Regex UseCasesReference();

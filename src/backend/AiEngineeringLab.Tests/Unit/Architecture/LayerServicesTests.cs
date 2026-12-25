@@ -1,5 +1,6 @@
 using System.Reflection;
 using AiEngineeringLab.Application.Errors;
+using AiEngineeringLab.Tests.TestSupport;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -23,6 +24,12 @@ public sealed class LayerServicesTests
 
     /// <summary>The classes that coordinate an operation: those of the labs and the reusable ones.</summary>
     private static readonly Type[] Operations = [.. UseCases, .. ApplicationTypes.Where(type => type.Name.EndsWith("Service", StringComparison.Ordinal))];
+
+    /// <summary>
+    /// What only the operations and the API use: an external resource returns data or a stable code, and the use case makes
+    /// the error of it.
+    /// </summary>
+    private static readonly HashSet<string> OnlyForOperations = [.. Operations.Select(NameOf), nameof(LabError), NameOf(typeof(Outcome<>))];
 
     [Fact]
     public void Operations_AreSealedInstanceClassesWithoutInterface()
@@ -71,6 +78,27 @@ public sealed class LayerServicesTests
     }
 
     [Fact]
+    public void Interfaces_ExposeNoErrorOfTheApiNorOperation()
+    {
+        AssertNone(
+            from contract in Interfaces
+            from method in contract.GetMethods()
+            from type in method.GetParameters().Select(parameter => parameter.ParameterType).Append(method.ReturnType).SelectMany(WithArguments)
+            where OnlyForOperations.Contains(NameOf(type))
+            select $"{contract.FullName}.{method.Name} exposes {type}");
+    }
+
+    [Fact]
+    public void Infrastructure_UsesNoOperationNorErrorOfTheApi()
+    {
+        AssertNone(
+            from file in ProjectSource.Of("Infrastructure")
+            from name in OnlyForOperations
+            where file.Names.Contains(name)
+            select $"{file.Path} uses {name}");
+    }
+
+    [Fact]
     public void InfrastructureClasses_AreRegisteredOnlyByTheirInterface()
     {
         var services = RegisteredServices();
@@ -79,6 +107,8 @@ public sealed class LayerServicesTests
                 || services.Any(service => service.ServiceType == ImplementationOf(contract)))
             .Select(contract => $"{contract.FullName} is not registered, or its class is also registered by itself"));
     }
+
+    private static string NameOf(Type type) => type.Name.Split('`')[0];
 
     private static Type? ImplementationOf(Type contract) => Infrastructure.GetTypes().SingleOrDefault(type =>
         type.IsClass && "I" + type.Name == contract.Name && contract.IsAssignableFrom(type));

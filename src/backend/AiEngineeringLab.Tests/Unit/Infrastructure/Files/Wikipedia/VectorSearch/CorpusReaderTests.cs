@@ -85,7 +85,7 @@ public sealed class CorpusReaderTests
         Assert.True(File.Exists(Path.Combine(reader.Directory, "prepare_corpus.mjs")));
         Assert.Equal(
             new VectorSearchOptions().CorpusDirectory,
-            new AiEngineeringLab.Api.Features.HybridSearch.Infrastructure.HybridSearchOptions().CorpusDirectory);
+            new AiEngineeringLab.Infrastructure.Configuration.HybridSearchOptions().CorpusDirectory);
     }
 
     [Fact]

@@ -1,13 +1,17 @@
 using AiEngineeringLab.Application.Database;
+using AiEngineeringLab.Application.UseCases.HybridSearch;
 using AiEngineeringLab.Application.UseCases.LanguageModelInference;
 using AiEngineeringLab.Application.UseCases.TextEmbeddings;
 using AiEngineeringLab.Application.UseCases.TokenEmbeddings;
 using AiEngineeringLab.Application.UseCases.VectorSearch;
 using AiEngineeringLab.Domain.TokenEmbeddings;
 using AiEngineeringLab.Infrastructure.Files.Qwen3;
+using AiEngineeringLab.Infrastructure.Files.Wikipedia.HybridSearch;
 using AiEngineeringLab.Infrastructure.Files.Wikipedia.VectorSearch;
 using AiEngineeringLab.Infrastructure.Ollama;
 using AiEngineeringLab.Infrastructure.PostgreSql;
+using AiEngineeringLab.Infrastructure.PostgreSql.HybridSearch;
+using AiEngineeringLab.Infrastructure.PostgreSql.HybridSearch.Repositories;
 using AiEngineeringLab.Infrastructure.PostgreSql.VectorSearch;
 using AiEngineeringLab.Infrastructure.PostgreSql.VectorSearch.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -16,6 +20,10 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using Pgvector.EntityFrameworkCore;
+using HybridSearchFiles = AiEngineeringLab.Infrastructure.Files.Wikipedia.HybridSearch;
+using HybridSearchPorts = AiEngineeringLab.Application.UseCases.HybridSearch;
+using VectorSearchFiles = AiEngineeringLab.Infrastructure.Files.Wikipedia.VectorSearch;
+using VectorSearchPorts = AiEngineeringLab.Application.UseCases.VectorSearch;
 
 namespace AiEngineeringLab.Infrastructure.Configuration;
 
@@ -32,6 +40,7 @@ public static class InfrastructureServices
         AddTokenEmbeddings(services, configuration.GetSection(TokenEmbeddingsSettings.SectionName));
         services.AddSingleton<IDatabaseFailureClassifier, DatabaseFailureClassifier>();
         AddVectorSearch(services, configuration.GetSection(VectorSearchSettings.SectionName));
+        AddHybridSearch(services, configuration.GetSection(HybridSearchSettings.SectionName));
         return services;
     }
 
@@ -71,8 +80,26 @@ public static class InfrastructureServices
         services.AddScoped<IVectorSearchDatabase, VectorSearchDatabase>();
         services.AddScoped<IVectorRecordsRepository, VectorRecordsRepository>();
         services.AddScoped<IVectorIndexBuildsRepository, VectorIndexBuildsRepository>();
-        services.AddSingleton<ICorpusReader, CorpusReader>();
+        services.AddSingleton<VectorSearchPorts.ICorpusReader, VectorSearchFiles.CorpusReader>();
         services.AddHttpClient<IVectorSearchOllamaClient, VectorSearchOllamaClient>((provider, httpClient) =>
             OllamaHttp.Configure(httpClient, provider.GetRequiredService<IOptions<VectorSearchOptions>>().Value.OllamaBaseUrl));
+    }
+
+    private static void AddHybridSearch(IServiceCollection services, IConfigurationSection section)
+    {
+        services.Configure<HybridSearchOptions>(section);
+        services.AddSingleton<HybridSearchDataSource>();
+        // The migration history lives in this lab's own schema, set here so the API and `dotnet ef` see the same table.
+        services.AddDbContext<HybridSearchDbContext>((provider, options) =>
+            options.UseNpgsql(provider.GetRequiredService<HybridSearchDataSource>().DataSource, npgsql => npgsql
+                .UseVector()
+                .MigrationsHistoryTable(HybridSearchDbContext.MigrationsHistoryTable, HybridSearchDbContext.Schema)));
+        services.AddScoped<IHybridSearchDatabase, HybridSearchDatabase>();
+        services.AddScoped<ICollectionRepository, CollectionRepository>();
+        services.AddScoped<IPassagesRepository, PassagesRepository>();
+        services.AddSingleton<HybridSearchPorts.ICorpusReader, HybridSearchFiles.CorpusReader>();
+        services.AddSingleton<IExampleSearchesReader, ExampleSearchesReader>();
+        services.AddHttpClient<IHybridSearchOllamaClient, HybridSearchOllamaClient>((provider, httpClient) =>
+            OllamaHttp.Configure(httpClient, provider.GetRequiredService<IOptions<HybridSearchOptions>>().Value.OllamaBaseUrl));
     }
 }

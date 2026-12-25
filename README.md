@@ -123,7 +123,7 @@ A corpus generated in `datasets/hybrid-search` before 2026-12-22 can be moved un
 ## LAB-005: database, corpus and example searches
 LAB-005 uses the same PostgreSQL and Ollama as LAB-004 (see above), with its own settings section `HybridSearch` in `appsettings.json` (Compose: `HybridSearch__*` variables). Everything it stores lives in its own PostgreSQL schema, `hybrid_search`, including its migration history; LAB-004's tables are never read or changed.
 
-**Prepare the database.** In the lab, press "Prepare database": the API applies only LAB-005's migrations, in the schema `hybrid_search`. Preparing LAB-004 and LAB-005 in either order keeps both migration histories. To create a new migration (maintainers only): `dotnet tool restore` and `dotnet ef migrations add <Name> --project src/backend/AiEngineeringLab.Api --context HybridSearchDbContext --output-dir Features/HybridSearch/Infrastructure/Database/Migrations`. Preparing both labs at the same moment can fail once (both create the `vector` extension); press "Prepare database" again.
+**Prepare the database.** In the lab, press "Prepare database": the API applies only LAB-005's migrations, in the schema `hybrid_search`. Preparing LAB-004 and LAB-005 in either order keeps both migration histories. To create a new migration (maintainers only): `dotnet tool restore` and `dotnet ef migrations add <Name> --project src/backend/AiEngineeringLab.Infrastructure --startup-project src/backend/AiEngineeringLab.Api --context HybridSearchDbContext --output-dir PostgreSql/HybridSearch/Migrations`. Preparing both labs at the same moment can fail once (both create the `vector` extension); press "Prepare database" again.
 
 **Reset LAB-005 only.** Drop its schema; LAB-004's data stays:
 ```bash
@@ -207,7 +207,7 @@ Releases are published by `.github/workflows/release.yml` after a release pull r
 ```
 src/backend/AiEngineeringLab.Api      ASP.NET Core Minimal API, one folder per feature under Features/, organized into Endpoints/, Application/, Domain/ and Infrastructure/ (ADR-015 to ADR-019, ADR-021)
 src/backend/AiEngineeringLab.Api/Http Request reading and error responses shared by the labs
-src/backend/AiEngineeringLab.Domain, .Application, .Infrastructure   The projects the labs are moving to, one at a time (ADR-022); LAB-001, LAB-002, LAB-003, LAB-004, LAB-006, LAB-007 and LAB-008 have moved
+src/backend/AiEngineeringLab.Domain, .Application, .Infrastructure   The projects the labs are moving to, one at a time (ADR-022); all the labs have moved
 src/backend/AiEngineeringLab.Tests    xUnit tests: Unit/ and Integration/, each with the API's folders, TestSupport/ and Fixtures/ (ADR-020), and Unit/Architecture/ for the layout rules (ADR-021)
 src/frontend/src/app                  Application shell: routes, navigation, language selector, API status
 src/frontend/src/features             One folder per page or lab (home, chunking, tokenization, vectorization, text-embeddings, vector-search, hybrid-search, token-embeddings)

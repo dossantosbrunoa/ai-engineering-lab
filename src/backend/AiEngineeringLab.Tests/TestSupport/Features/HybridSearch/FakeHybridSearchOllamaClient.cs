@@ -1,5 +1,5 @@
-using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces;
-using AiEngineeringLab.Api.Features.HybridSearch.Application.Interfaces.Results;
+using AiEngineeringLab.Application.Embeddings;
+using AiEngineeringLab.Application.UseCases.HybridSearch;
 
 namespace AiEngineeringLab.Tests.TestSupport.Features.HybridSearch;
 

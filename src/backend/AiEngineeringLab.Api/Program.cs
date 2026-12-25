@@ -1,6 +1,6 @@
 using AiEngineeringLab.Api.Features.Chunking;
 using AiEngineeringLab.Api.Features.Health;
-using AiEngineeringLab.Api.Features.HybridSearch.Endpoints;
+using AiEngineeringLab.Api.Features.HybridSearch;
 using AiEngineeringLab.Api.Features.LanguageModelInference;
 using AiEngineeringLab.Api.Features.TextEmbeddings;
 using AiEngineeringLab.Api.Features.TokenEmbeddings;
