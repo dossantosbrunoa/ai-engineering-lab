@@ -6,14 +6,6 @@ public sealed record Corpus(string Sha256, string Source, string Snapshot, strin
     /// <summary>The fewest passages a usable corpus has, so the vector list always fills its candidates.</summary>
     public const int MinimumPassages = ReciprocalRankFusion.Candidates;
 
-    // Stable values of the CORPUS_INVALID reason parameter (LAB-004's).
-    public const string InvalidManifest = "manifest";
-    public const string InvalidChecksum = "checksum";
-    public const string InvalidLine = "line";
-    public const string DuplicatePassage = "duplicate";
-    public const string InvalidLanguage = "language";
-    public const string InvalidCount = "count";
-
     /// <summary>The ten subject names a passage can have (datasets/wikipedia/article_selection.json).</summary>
     public static readonly IReadOnlySet<string> Themes = new HashSet<string>(StringComparer.Ordinal)
     {

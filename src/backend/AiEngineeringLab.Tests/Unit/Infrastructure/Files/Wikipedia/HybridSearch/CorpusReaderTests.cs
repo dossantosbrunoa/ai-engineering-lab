@@ -1,4 +1,5 @@
 using AiEngineeringLab.Domain.HybridSearch;
+using AiEngineeringLab.Domain.WikipediaCorpus;
 using AiEngineeringLab.Infrastructure.Files.Wikipedia.HybridSearch;
 using AiEngineeringLab.Tests.TestSupport.Features.HybridSearch;
 
@@ -34,5 +35,5 @@ public sealed class CorpusReaderTests
 
     [Fact]
     public void Corpus_NeedsAtLeast20Passages() =>
-        Assert.Equal(Corpus.InvalidCount, CorpusReader.Parse(string.Join('\n', HybridCorpusFixture.Lines(19)), 19, "dataset", "snapshot").Reason);
+        Assert.Equal(CorpusProblems.InvalidCount, CorpusReader.Parse(string.Join('\n', HybridCorpusFixture.Lines(19)), 19, "dataset", "snapshot").Reason);
 }
