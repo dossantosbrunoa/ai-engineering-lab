@@ -243,7 +243,7 @@
     "files": {
       "migration": "Creates the hybrid_search schema with the passages table, its unique source ID and the one-row collection table.",
       "status": "Gathers the state of the database, the corpus, the stored collection, the example searches and the loading, and prepares the database when asked.",
-      "collection": "The state of the stored collection, whether a search can use it and which example searches can be offered.",
+      "collection": "The state of the stored collection and whether a search can use it.",
       "storedCollection": "The stored collection: whether it is complete, whether it came from another corpus and whether it was made with the current model version.",
       "exampleSet": "The example searches: whether they were judged for this collection.",
       "seedRunner": "The checks before loading, the collection row and the loading in batches: checks the model's version, creates the embeddings and stores the batch.",
@@ -251,9 +251,9 @@
       "corpus": "Reads and validates the local corpus and its manifest.",
       "ollama": "Sends the texts to Ollama with the document instruction or the search instruction and reads the model digest.",
       "formats": "The instructions EmbeddingGemma receives before each text: one for stored passages, another for the search text.",
-      "lexical": "Word extraction (LAB-002's policy), the BM25 statistics and score, and the order of ties.",
+      "lexical": "The BM25 statistics and score, and the order of ties. The words are extracted with LAB-002's code.",
       "fusion": "Reciprocal Rank Fusion of the first 20 of each list, and its tie rules.",
-      "search": "The order of one search: checks, lexical read, embedding of the search text (which is not stored), exact vector search, fusion, examples and times.",
+      "search": "The order of one search: checks, lexical read, embedding of the search text (which is not stored), exact vector search, fusion and times.",
       "passages": "The read of every passage for the lexical search, the SQL of the exact vector search and the INSERT of each batch (ON CONFLICT DO NOTHING).",
       "measures": "Precision at K, recall at K and reciprocal rank.",
       "examples": "Reads and validates the example searches and their judgments."
